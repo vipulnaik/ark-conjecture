@@ -656,3 +656,9 @@ Read in full: solvable-relaxation, three-uniform-note, general-k-note, chiral-gr
 - Every `check_doc_figures` run quoted in §§40–57 used `outputs/mu_table_safe_v2.csv` (n ≤ 3239), a superseded table. Those runs' "17 findings" were its EXPIRED thresholds, old-checkpoint matches, witness disagreements and S2-identity rows, all correct for the current table. Against `outputs/mu_table_ladder.csv` (n ≤ 10⁶) the result is **0 findings**, and against `mu_table_exact.csv` (n ≤ 10⁵) it is one row-count line that is a 10⁶ figure. The structural passes those runs relied on (tables, refs, history, Lean, census) do not read the table, so their verdicts this session stand.
 - The script now warns when a sibling `mu_table*.csv` reaches further than the table it was given, and `pending-checks.md` R1 names the current table.
 
+## 59. `orbital-evasiveness-notes.md` §12: the results in limit language
+
+- A new final section before the appendices. Per class mod 12: unconditionally ess lim sup δ ≤ C_i (so lim inf ≤ C_i too); under (BCG-AA), ess lim δ = C_i; under (BCG-AL), lim inf δ = C_i. lim sup is set by the thin families (prime powers, bounded cofactors, escapes), which is why "ess" is the natural mode.
+- Across classes: under (BCG-AA), δ(n) − C_{n mod 12} → 0 outside a density-zero set (the headline form), with ess lim inf = 7 − 4√3 as its bottom row; under (BCG-AL), the plain lim inf. The short note's lim inf δ ≥ 1/350 is placed as the weakest rung.
+- Owed, added to `pending-checks.md`'s gap inventory: density zero of the escapes proved, and the upper-bound step as one uniform statement.
+

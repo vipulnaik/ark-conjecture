@@ -1120,6 +1120,57 @@ What actually governs the shape is economics, and it has a closed form. With c�
 
    *That probe has since been run, by events rather than by design*: the entangled-generator correction made a matching class's fusion count any integer, and the weak n did move — the floor rose from 0.026 to 0.046 and the low tail emptied — so the right statement does count shifted-prime conditions off the layer word, with the fusion count's prime *not* among them because a rotation carried by the cyclic layer costs the twist nothing. The remaining single-prime constraint is Lemma B′'s on the foreign twist, which is where the whole residue structure now sits.
 
+## 12. The results in limit language
+
+The results of Parts II–III are most compactly stated as limits along residue classes. This section fixes the vocabulary and records which statement each hypothesis buys. It adds no mathematics: every input is proved or argued elsewhere and cited here.
+
+**Vocabulary.** For a residue i (mod 12) let S_i = {n ≥ 6 : n ≡ i (mod 12)}, and let "density" mean natural density relative to S_i. For a function f on S_i:
+
+- **ess lim sup** f is the least c such that {n ∈ S_i : f(n) > c + ε} has density zero for every ε > 0;
+- **ess lim inf** f is the greatest c such that {n ∈ S_i : f(n) < c − ε} has density zero for every ε > 0;
+- **ess lim** f = c means both equal c: f(n) → c outside a set of density zero.
+
+Always lim inf ≤ ess lim inf ≤ ess lim sup ≤ lim sup. Write **C_i** for the class ceiling of `arithmetic-of-density.md` §3.3.5. There are six distinct values across the twelve classes, the least being 7 − 4√3 = 0.071797…, at i = 11.
+
+**Why "ess" is the natural mode, not a weakening.** Within a class, δ(n) = μ\*(n)/C(n,2) has thin families of large values:
+
+- prime powers, with δ = 1, in the classes that contain them;
+- bounded cofactors n/Q(n), where a single fused class reaches about 1/F;
+- the escape routes of `arithmetic-of-density.md` §4.3.
+
+Each of these is O(n/log n) or thinner (§6.6's caveat list there). So the lim sup of δ over a class is set by these families and says nothing about the ceilings. The ceilings are what δ does on a density-one set, which is exactly what an ess statement measures.
+
+**The ladder, per class i.**
+
+| hypothesis | statement about δ on S_i | consequence |
+|---|---|---|
+| none (beyond the enumeration theorem's own hypotheses) | **ess lim sup δ ≤ C_i** | hence lim inf δ ≤ ess lim inf δ ≤ C_i |
+| (BCG-AA), implied by (BH-SW) | ess lim inf δ ≥ C_i | **ess lim δ = C_i**; lim inf not determined |
+| (BCG-AL) | lim inf δ ≥ C_i | **lim inf δ = C_i**, and ess lim δ = C_i |
+| any | — | lim sup δ is set by the thin families, not by C_i |
+
+**Inputs, by row.**
+
+- *Upper bound.* It is the enumeration theorem μ\*(n) = B(n) (`enumeration-proof.md`; in Lean `PartEMu.e6_mu`, whose upper half uses the named hypothesis `HypHuppert`), together with the shape-share analysis of `arithmetic-of-density.md` §4: off the density-zero families, B(n) ≤ (C_i + o(1))·C(n,2).
+- *Lower bounds.* Each is Proposition 5.2′, the unconditional construction, fed by the named supply hypothesis. The (AL)/(AA) distinction is `arithmetic-of-density.md` §3.5.3. The implication (BH-SW) ⟹ (BCG-AA), with the (F, d) assignment agreeing with clause 3 at all six cells, is §6.9(b), (e) there, which has one independent reader and has not been refereed.
+
+**Across classes.** Taking the worst class:
+
+- under (BCG-AA), **ess lim inf δ(n) = min_i C_i = 7 − 4√3**;
+- under (BCG-AL), the same holds for the plain **lim inf**.
+
+The sharper combined statement keeps every class rather than the worst one: **under (BCG-AA), δ(n) − C_{n mod 12} → 0 outside a set of density zero.** Equivalently, the essential limit points of δ(n) are exactly the six ceiling values, each carried by the residue classes §3.3.5 assigns it. That is the headline form; "ess lim inf = 7 − 4√3" is its bottom row. Unconditionally, nothing here is a limit statement. What is unconditional is the finite one: δ(n) ≥ 175813/3804661 = 0.046209… at every composite non-prime-power n ≤ 10⁶.
+
+**Where the short note sits.** `mu-theta-n2-note.md` proves the weakest rung on purpose: under its (BCG_{1/5}-AL), **lim inf δ ≥ 1/350**, from a deliberately loose construction. The ladder above is the framework's statement, and the note need not mention it.
+
+**Other ratios.** The same template applies wherever a variant has class-keyed ceilings: an unconditional ess lim sup, a supply hypothesis's ess lim or lim inf, and lim sup left to thin families. At k = 3 the normalisation must change first, since μ\*₃/C(n,3) → 0; whether the k = 3 constants of `three-uniform-note.md` are class-keyed in the same way has not been checked.
+
+**Owed before this section can be quoted as a theorem.**
+
+1. **Density zero of the escape routes, proved.** `arithmetic-of-density.md` §4.3 measures them and §6.6 bounds them as O(n/log n) or thinner. A short sieve-style proof should be written down, since the ess lim sup row rests on it.
+2. **The upper-bound step as a uniform statement.** The ess lim sup ≤ C_i row needs "B(n) ≤ (C_i + o(1))·C(n,2) off the exceptional families" with the o(1) uniform over the class. `arithmetic-of-density.md` §4 argues this shape by shape across the census, and it should be checked as a single statement.
+3. **The status of (BH-SW) ⟹ (BCG-AA)**, as above. It decides whether the ess lim row is conditional on a fixed prime-tuple conjecture or only on (BCG-AA) itself.
+
 ## Appendix A. The invariant table for small n
 
 Columns: values are exact where an explicit construction meets the enumeration bound of §2.4, which is the case throughout this range. Densities are relative to C(n,2); the ceiling for non-prime-powers is 1/2.
