@@ -463,7 +463,7 @@ At a = 1 the coupling forces ord_r(p) = 1, so the bound is r and the licence rea
 | e = 1, δ ≤ 1/9 | **reduced to a bounded search**: ≤ 2/δ pinned positions per n; empty over the table (4 admissible of 24,322). Not a theorem |
 | e ≥ 2 | supply density zero in n; enumerable at the sparse n where it exists |
 | q = 2 | pinning vacuous, family exponential; needs domination |
-| p-characteristic half of the leftover | **closed at every a** — Lemma C's coupling and Corollary C′, gated locally |
+| p-characteristic half of the leftover | **closed at every a for a semilinear stabiliser** — Lemma C's coupling and Corollary C′, gated locally; at a ≥ 2 the cap reads orb(c, dmax) as an upper bound on a real block group, so it inherits J0a |
 
 *Counting alone does not close e = 1 below 1/9, and the pinned bound n ≥ 3.54√B gives only δ ≤ 0.16, weaker than F.1's 1/9.* Part E″'s pinning is conditional on a floor δ ≥ δ₀, so the unconditional version of this route dies with the asymptotic floor.
 

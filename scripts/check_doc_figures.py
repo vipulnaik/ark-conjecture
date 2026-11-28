@@ -46,6 +46,8 @@ which nothing else notices.  So this script runs five passes.
           risk is handled here instead: every row keyed by an S-number is
           compared across files, and any S-number present in one census but not
           the other, or carrying a different shape description, is reported.
+          Prose that sizes the census ("ten shapes S1-S10") on a line naming
+          the census is checked against the canon's highest S-number too.
 
   PASS 12 BOUNDS.  A rounded floor quoted after >= (B1), a density below the
           table floor in an unlabelled sentence (B2), per-parity counts of
@@ -1677,6 +1679,33 @@ if A.only in ("all", "census"):
                 for d in files:
                     print(f"        {d}: {cens[d][sid][:70]}")
         print(f"\nchecked {len(allS)} S-numbers across the {len(files)} canonical censuses.")
+
+        # CENSUS SIZE in prose.  A sentence describing "the census" by its
+        # range ("ten shapes S1-S10", "S1...S10") goes stale silently when an
+        # S-number is appended, and the row-by-row comparison above cannot see
+        # it because the sentence is not a census row.  Flag any such range
+        # (or a spelled-out shape count) on a line that mentions the census and
+        # stops short of the canon's highest S-number.  A subset named on a
+        # line that does not mention the census is not this claim.
+        maxS = max(int(s[1:]) for s in allS)
+        WORDS = {"eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
+                 "thirteen": 13, "fourteen": 14}
+        rng_re = re.compile(r"S1\s*(?:–|—|-|…|\.\.\.)\s*S(\d+)")
+        cnt_re = re.compile(r"\b(" + "|".join(WORDS) + r") shapes\b", re.I)
+        for d in DOCS:
+            try:
+                txt = open(d).read()
+            except OSError:
+                continue
+            for ln, line in enumerate(txt.split("\n"), 1):
+                if "census" not in line.lower() or CENSUS_ROW.match(line.strip()):
+                    continue
+                stale = [int(k) for k in rng_re.findall(line) if int(k) < maxS]
+                stale += [WORDS[w.lower()] for w in cnt_re.findall(line) if WORDS[w.lower()] < maxS]
+                if stale:
+                    findings += 1
+                    print(f"   {d}:{ln}: describes the census as {max(stale)} shapes; "
+                          f"the canon runs to S{maxS} (S-numbers are append-only)")
         for d in others:
             extra = sorted(set(cens[d]) - allS, key=lambda x: int(x[1:]))
             lacking = sorted(allS - set(cens[d]), key=lambda x: int(x[1:]))
