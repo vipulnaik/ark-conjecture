@@ -30,7 +30,7 @@ Every score it emits is the REFINED score of an admissible configuration, so **l
 
 ## 2. Proposition 1 — what the optimum can be above 1/25
 
-> **Proposition 1.** Let B(n) > C(n,2)/25 and let W attain it. Then W is one of:
+> **Proposition 1.** Let B(n) > C(n,2)/25. Then some configuration W attaining it is one of (an optimum outside this list, e.g. an S12 tying B, is matched by one inside it — the form `Prop1Final.prop1` proves):
 >
 > - **S2, S3, S4, S5, or S7 with F ≤ 16** — the ladder's menu — with, for S3, the matching share c/n in **(1/5, 4/5)** and, for S4/S5/S7, the class share F·c/n below 4/5; or
 > - **S6 or S11** — the two shapes with **two foreign primes**, r₁\* + r₂\* alone or with one matching class (F ≤ 16 blocks, by the same cap) — with both r_j − 1 = k_j·q^{e_j} for a **common** top prime q, k_j ≤ 12 for a foreign part of share below 1/2 and k_j < 32 in general.

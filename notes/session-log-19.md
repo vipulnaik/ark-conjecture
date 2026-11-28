@@ -48,3 +48,53 @@ Theorems 2.1 (both halves) and 2.2, and its 177 exact values below 1000 (recompu
 - aod §3.8's count ratios and §5's 44,091-entry worklist were not recomputed; `converse_check.py`, `validate_table_v3.py` and the certificates were not rerun (the recounts above used an independent parser).
 - The Lean files were spot-checked at the headline theorems, not read statement by statement against the prose.
 - Satellite notes were opened only to resolve claims (`ladder-completeness.md` Proposition 2); the satellite pass is next.
+
+---
+
+# Part 2 (same day, after `3d66f22`): the two skipped checks, then the satellite pass
+
+*Requested: §5's first item (literature) and fourth item (Lean statement by statement), then satellites in the order `threshold-beyond-mu.md`, `three-uniform-note.md` + `general-k-note.md`, the rest. No script reruns (none of the results read looked suspicious); the n = 10 search deprioritised.*
+
+## 6. Literature (oen §10, aod §3.6)
+
+- **Confirmed against sources:** the unit-distance disproof (OpenAI, announced 2026-05-20, Golod–Shafarevich class field towers; remarks by Alon et al. arXiv:2605.20695 and Sawin arXiv:2605.20579); the Jacobian conjecture in dimension 3 (Alpöge, July 2026; Isabelle AFP verification; dimension 2 still open); R. Li arXiv:2508.18285 — the abstract claims 0.679 *for infinitely many p*, so aod's caveat (positive proportion owed) is right; OpenAI, *The Poisson–Dirichlet law for prime predecessors* (openai/math family 011, the 24 September 2026 version, proving Ford–Konyagin–Luca's Conjecture 5) — aod's "Sept 2026" and its description are right. Later papers already build on it (e.g. arXiv:2611.28392, which gives a convergence rate; arXiv:2611.12756).
+- **Fixed, oen §10:** "the falsification of the Dinitz–Garg–Goemans conjecture" — what fell (Rybin, July 2026: fractional cost 58 against unsplittable 60) is Goemans' *cost-preserving strengthening*; the Dinitz–Garg–Goemans congestion theorem stands. Reworded.
+- **Not verified:** whether the PD(1) paper is unformalized (aod says so). openai/math's formalisation catalogue was not reachable from here; a community probe (eigendash/openai-math-visualised) reports components 1–2 agreeing numerically and 3–8 deviating at p ≤ 3·10⁷, which at that range is not evidence against the theorem.
+
+## 7. Lean, statement by statement
+
+Read every *definition* that carries meaning (`OliverChain`, `OliverG`, `minOrb`, `muStar`, `muVT`, `qmax`, `muChi`, `muDir`, `orbit2`, `orbitals`, `chiFix`, `DownProp`, `HypKSSOliver`, `HypHuppert`, `GAdm`, `partAdm`, `FoFree`, `IsBsafe`/`IsBrefined`, `Floor`, `Escape`, `ShapeFr`, `Ceiling`, `FPF`, `theta`, `tau`) and the statements of the headline theorems in `file-notes.md`'s index, against the prose they cite.
+
+- **Proposition 1's form (`ladder-completeness.md` §2).** The prose said "let W attain B; then W is one of …"; `Prop1Final.prop1` proves that *some* optimum C′ (same n, SAFE ≥) is (and assumes `FoFree`, D2 parts being handled by `E6.d2_case`). The stronger reading is false as stated: an S12 can tie B and is only *dominated*. Statement reworded to the existential, citing `prop1`. Its F ≤ 15 holds only with ≥ 2 parts, as the prose's own shapes require.
+- **Checked clean:** `DownProp` is invariant under every permutation of V, so `HypKSSOliver` (quantifying over every non-evasive P) is the true KSS + Oliver statement and not vacuous; `chiFix` is the KSS orbital complex; `HypHuppert` is Galois/Huppert for soluble primitive groups (true, so `muVT_eq`'s "upper half given HypHuppert" and threshold-beyond-mu §1.2's "unconditional" agree); `Floor`, `cover_hyp`'s Fmax condition (gives F ≤ 15, 8, 3 at 1/25, 1/16, 1/9), `Escape` (F ≤ 25 times a prime power, or prime), `Ceiling` (1/4 even, 3 − 2√2 odd), `thr_realised`, `s6_ceiling`/`s11_ceiling` (and `_lt`), `no_three_foreign`, `e6_mu`, `sigma0_muStar`, `muStar_ge_qmax`, `muStar_le_two_muChi`, `muStar_le_muDir`, `orbit_law` (θ as in general-k §2.2, prime c), `free_galois`, `sylow_transitive`, `cross_orbit` — each matches its prose.
+
+## 8. Satellites
+
+**`threshold-beyond-mu.md`** — read §§0–4 and §6.3 critically (§§5, 6.1–6.2, 6.4–6.5, 7–10 skimmed for cross-references only).
+- **Fixed:** §0 said 489 gap rows not yet modelled; §2's table, §6.4 and §10 have 2 of them (n = 1395, 3555) closed, leaving 487. §0 updated.
+- **Fixed:** Proposition L's proof used k for both the Reduction Lemma's block count (k ∈ {1, 2}) and the §3 Proposition's orbital-class count (d/2) in one bullet, so "k ∈ {1, 2, 3, 6} is good" read as a claim about the wrong k. Disambiguated.
+- **Fixed:** §4's hand closure argued that a cyclic-by-q group is 2-homogeneous only in prime degree because "its normal cyclic subgroup must meet the socle trivially" — not so (a nontrivial normal subgroup of a primitive affine group contains the socle). Replaced with the correct two-case argument; the conclusion stands.
+- **Checked clean:** the §3 Proposition and proof; the k = 2, 3, 4 rows of the χ table (enumerated by hand); the prime-power goodness argument and |χ − 1| < 2^k; χ(Δ_{T_B}) = 1 − (−1)^B C(N − 1, B); the bi-resistance window 20–24 at n = 10; the core-passing remark; all six ceiling-table entries (μ\* and cyc columns); Proposition U's proof (all cases, the 3 − 2√2 maximisation, the n/q(n) ≤ 5 count) and the |E| ≈ 1.7·N/log N figure (against the domain, not N); the ten-row "first rows" table (every C(n,2), shape, k, q and value) and n = 63's entangled orbitals; n = 2759, 923, 1159, 15515 decompositions; U at n = 110, 154, 171 and the 294 count; §6.3's AGL(1, 16) example, Steps 3–4 thresholds, Conjecture P's induction, the Sym/Alt(k) j-set bound, the twisted-wreath inequality chain.
+
+**`general-k-note.md`** — read in full.
+- **Fixed:** §5 said κ_k = τθγ "with each factor at most k" — γ_k is at most m, unbounded in k (§5's own parenthetical says the Galois gain is unbounded). Restated as a k² loss against c·d.
+- **Fixed:** §4's closing said the table's modulus is 12 at every arity, two sentences after saying the realised cells depend on the primes of k(k − 1). Scoped to the generic column.
+- **Fixed (letter):** the `KUniform` parenthetical omitted that the Lean law is for prime c.
+- **Checked clean:** Proposition 1 and its Lean check (c = 16, k = 4: 20); the k = 3 J0a′ proof's counts (progressions, component cosets, equilateral triples, the a = 21 order count 15.8 vs 19, Huppert's exceptional ±-transitive values 200/784/4840/93104); the near-counterexample table's AΓL column (80, 4960, 1344, 113792); τ, θ (c = 13, k = 5 at d = 3, 6), θ_k(foreign) at k = 2–5; the non-split examples (36 at c = 9; 3087 at c = 343); the §3 ledger; the β identity; §6's c = 32 partitions.
+
+**`three-uniform-note.md`** — headline statements checked (§§2.1–2.2.3, 3.1–3.2, 5.6.1), not read in full.
+- **Fixed:** §2.1 "orb_k ≤ c·d/κ ≤ c(c−1)/k" — κ can be 1, so the bound is c(c−1), not c(c−1)/k; the density conclusion is unaffected.
+- **Checked clean:** the κ rule, the Galois-gain theorem's conditions (agree with general-k's L₃ = 6 criterion), the c = 2^p free-action Proposition and its a ≤ (c − 2)/6 cap, the solvable 3-homogeneous list, Livingstone–Wagner, orb₃(c, c − 1, 1) by c mod 3.
+
+**Checker.** No new pattern: the two count errors found (489/487, and the c(c−1)/k bound) are a stale count inside one file and an inequality, neither of which a lexical pass catches without false positives. Still 0 findings.
+
+## 9. Skipped for effort budget (Part 2)
+
+- `three-uniform-note.md` §§4–10 (census, engine, ceiling table at k = 3, escapes, n = 133) read only where cited.
+- `threshold-beyond-mu.md` §§5, 6.1–6.2, 6.4–6.5, 7–10 not read critically; `conjecture-p-proof.md` not opened.
+- **The rest of the satellites** (about thirty notes) not yet started.
+- Lean proofs were not read; only statements and definitions (the build already certifies the proofs).
+
+## 10. openai/math formalisation status (after Vipul's check of `lean/docs`)
+
+Cloned openai/math (commit `3344da599`, 2026-11-24). No `lean/docs/011.md` or `029.md`, and neither family in `lean/formalization.yaml`. So aod's and oen's "unformalized" for the Poisson–Dirichlet paper, and the Artin family's status, are confirmed. Other families `literature-findings.md` entry 24 names: 003, 007, 132, 176 and 186 have `lean/docs` pages; 284 and 314 do not. 007, 132, 176 and 186 have pages that postdate the 2026-10-07 snapshot, but entry 24 rules each out on content, so nothing changes. Added a dated recheck line to entry 24 and to `pending-checks.md` A46. The release counts in entry 24 (722 manuscripts, 372 families, 235 linked formalisations) are dated to the release and left as they are; the repository now has 730, 375 and 248 `lean/docs` pages.

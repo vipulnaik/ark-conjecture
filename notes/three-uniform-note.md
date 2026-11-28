@@ -65,7 +65,7 @@ Everything k-specific lives in the analogue of `orb(c, d)` — the minimum size 
 
 > **The general shape, which is the useful statement.** For 1 ≤ k < c, **orb_k(c, d, 1) = c·d/θ_k(d)**, with θ_k(d) the largest j dividing d and dividing k or k − 1 (`general-k-note.md` §2.2; Lean `KUniform.orbit_law`). The familiar k = 2 law, cd/2 if 2 | d else cd, is the case k = 2. The twist buys a factor d, and the *only* thing k changes is how much of that factor the stabiliser can give back — at most a factor k. *(The naive max{m ≤ k : m | d} agrees with θ_k for k ≤ 4 and fails from k = 5, `general-k-note.md` §2.2. No min with C(c,k) is needed, for the reason above.)*
 >
-> **This is the whole reason the density collapses.** orb_k ≤ c·d/κ ≤ c(c−1)/k is Θ(c²) whatever k is, while C(c,k) ~ c^k/k!. The numerator does not grow with k; the denominator does.
+> **This is the whole reason the density collapses.** orb_k = c·d/θ_k(d) ≤ c(c−1) is O(c²) whatever k is (θ_k ≥ 1 can be 1, so no 1/k saving is guaranteed), while C(c,k) ~ c^k/k!. The numerator does not grow with k; the denominator does.
 
 ### 2.2 Prime-power blocks
 
