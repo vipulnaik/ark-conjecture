@@ -154,3 +154,51 @@ Read the statements and meaning-carrying definitions of `Upper` (`Nstar`, `NCx`,
 - **Fixed in both twins:** the quantifier paragraph said "3/2 is conditional" without mentioning Shparlinski's Corollary 4, an **unconditional** c·n^{3/2} for all but O((log x)⁴) n ≤ x. On the all-large-n row 3/2 is indeed conditional, but omitting Cor. 4 understated the unconditional state; it and Cor. 3's exceptional set are now stated. (`aod` §3.6 and `literature-findings.md` already had both.)
 - **Small mismatch, no edit:** the note says EH gives "3/2 − ε for every ε > 0"; Shparlinski states 3/2 (in the n^{·+o(1)} sense). Equivalent for the note's purpose.
 - "Neither (BCG₁/₅) nor Chowla is known to imply the other" is the note's own claim, not the literature's; nothing in either paper bears on it.
+
+---
+
+# Part 4 (after `1722f76`): satellite pass, tiers 1–2
+
+*Order agreed with Vipul: by relevance to live claims in the core documents. Tier 1: `ladder-completeness.md`, `bcp-to-floor.md`, `entangled-generator-finding.md`, `shape-counting.md`, `small-degree-computation.md`. Tier 2: `shparlinski-constants.md`, `monotone-transitive-note.md`, `chiral-graph-properties.md`, `directed-graph-properties.md`, `solvable-relaxation.md` (and `literature-findings.md`, below).*
+
+## 18. Tier 1
+
+**`ladder-completeness.md`** — read in full.
+- **Fixed (letter, with a semantic edge):** Proposition 2's preamble said "S6 reaches 0.113 at n = 12"; that is the continuous ceiling for {5, 7} at q = 2. The actual orbit count is 7/66 = 0.106, below 1/9, as the Lean note further down says. Labelled.
+- **Checked clean:** Proposition 1's proof (share > 1/5, ≤ 4 parts, the window, the S12 merge including p^b ≥ 5 from n ≥ 76, F ≤ 16/15, the three-foreign exclusion both by enumeration bounds and the q ≥ 37 argument: 0.028 and 0.025, k ≤ 17, 2q/17 > 3, and the k < 12.5 efficiency bound); Proposition 2's suprema (1/9 at y₁ = 1/3, 1/16 at x = y₁ = 1/4) and n = 4376's 0.11111 from orb(1459, 729) and orb(2917, 729); Proposition 3's margins 0.023 and 0.0093 and relative margins 0.171 and 0.129; 0.3·log³n/n ≈ 0.023 at n = 10⁴; the caps at F = 13, 14, 15; (2·3^e + 1, 4·3^e + 1) both prime exactly at e = 1, 2, 6 for e ≤ 12 (recomputed).
+
+**`bcp-to-floor.md`** — read in full.
+- **Fixed (cross-reference):** §2 cited the bridge's §5 for the even-twist argument; it is the bridge's §4, item 3.
+- **Checked clean:** the Reduction Lemma's bound and its n²/2 normalisation; the window optimisation and δ(k, d) = cap_k(2/d); every grid cell, rebuilt from the mod-4 and mod-3 pins class by class, plus the class-11 alternatives (0.0670, 0.0670, 0.0502) and the k ↔ d/2 symmetry with the (3, 2)/(1, 6) tie; §4.1's Bessel count and §4.2's error bookkeeping (A ≥ 5B + 1); §6.1's counterexample and §9c's m/φ(m); §9b's local factor via Ramanujan sums, and Π_{ℓ≥5}(1 − 2/((ℓ−1)(ℓ−2))) = 0.72160 (recomputed); §7's 0.96² × 0.07180 = 0.06617 and 0.96² × 0.05051 = 0.04655; 1/13.9 and the 1.8 factor; 140/25,353 and 34/3,114.
+
+**`entangled-generator-finding.md`** — read in full; its repairs are reflected in the current text.
+- **Fixed (status):** §3 item 7 flagged the short note for review because of the mod-24 apparatus and attainment claims; the note now keys mod 12 and states lower bounds only. Status line updated.
+- **Checked clean:** the three witness groups' orders and orbitals (n = 78: {468, 507, 1014, 1014}; n = 105: {812, 841, 1081, 2726}, with 2 of order 23 mod 47; n = 33: {21, 156, 169, 182}); the status box's current values at 207, 231, 253 and 1817's decomposition.
+
+**`shape-counting.md`** — every count recomputed by a fresh enumerator: N(δ₀) = 24, 65, 83, 112, 164; N_foreign = 9, 25, 30, 42, 66 with the parity splits 6/3, 11/14, 14/16, 22/20, 37/29; the strict-reading counts 17, 53, 145; k ≤ and F ≤ columns; the additive partition column 7, 14, 26; the Meinardus constant 2.5317; the "4 at odd n, 5 at even n above 1/16" count. **All match.** This also discharges §16's skipped "covering counts 9/25/66".
+
+**`small-degree-computation.md`** — read §§4–6 (the sections the core cites); §§7–10 are the n = 10 search, which is deprioritised.
+- **Checked clean:** μ\*(10) = 20 and μ\*(12) = 18 against δ_S2 = (Q − 1)/(n − 1); the wreath and trivial-top orders (800, 200); [18, 48]; χ(M₁₀) = 45 − 630 + 3150 − 4725 + 945 = −1215; the 12,005,168 isomorphism-class count; the n = 10 battery tag sum (75), backbone sum (409), and n = 12 census sums (7,115; 425).
+
+## 19. Tier 2
+
+**`shparlinski-constants.md`** — read in full, against the paper read in §17. **Checked clean:** (BH)'s form matches Theorem 2's hypothesis; §1.5's orbital table and the n = 10 cross-check (20 vs 50 > 22); §2.1's c₀ chase; §2.2's minimum (A/8)^{1+α}/2 = 0.0153; §2.3's two branches and 2.1·10⁴; §3(b)'s cap x/(2√2 (log x)^{3/2}) at 411 and 1624, and the 933x; §5's threshold and the n/(log n)^{3/2}, n/(log n)² columns; §6's D(δ₀) = 26.67 at the floor and ≤ 630 at 1/350.
+
+**`monotone-transitive-note.md`** — read in full.
+- **Fixed (scope):** "The chiral frontier is therefore n = 13" — true among prime powers (where KSS is the Sₙ analogue); at non-prime-power n the chiral question is as open as ARK. Qualified, citing chiral Theorem 2′.
+- **Checked clean:** Propositions 1 and 2 (the Sylow count), A₅'s transitive subgroups on pairs, the A₂ₚ construction (order, evenness, chain, transitivity), T(12,162)'s bi-resistance, Illies's 56 sets and zero signed count, the A₄ 32-set example, the grid parity formula in all three cases, §5's rank-3 argument, the A₅ and PSL(2,7) census totals (456,847 / 4,377 / 238; 129,758 / 121), the running total 1,647,681 / 2,630, Lutz's f-vector and nerve χ, the involution complexes' χ = −165 and 168, the Heawood χ.
+
+**`chiral-graph-properties.md`** — read in full. **Checked clean:** Theorem 1; rules (T), (M), (F2) including the full-twist evenness; §4's index-2 split by c mod 4 and every verified orbital; 3²:Q₈; the Zolotarev argument and Theorem 2′; §5's verified orbitals at c = 5, 13, 17; cap_F(η; ε) and its values 3 − 2√2 (×0.686), 0.10102 (×0.754), 1/9; §6 item 4's B_safe argument.
+
+**`directed-graph-properties.md`** — read in full. **Checked clean:** Theorem D1; the −1 ∈ T ⟺ d even criterion and η_dir = t/(r−1); every directed ceiling and ratio, the class-2/8 shape switch (cap₁(1/6) = 0.0840 vs cap₃(1/2) = 0.1010), class 11's 0.0420 vs 0.0505 and F = 8's 0.0359; the two cap identities; the rank sequences; 2^{45} = 3.5·10¹³; 32 of 64 tournaments with a dominant vertex; 42 oriented graphs on 4 vertices. *Remark, no edit:* D3's reflection argument is phrased via "2m ≡ x + y" with a parity case split; the reflections i ↦ m − i give m ≡ x + y directly at every n, so the case split is unnecessary (conclusion unaffected).
+
+**`solvable-relaxation.md`** — read in full. **Checked clean:** Propositions 1–2, the n = 2q family, the odd balance 3 − 2√2 at x₂ = 0.41421, the exceptional thresholds n/4 and n/5.83, Proposition 3's 1/9 and 1/16 and all eight table rows (decompositions and densities), §4's ratios 1.373, 1.698, 1.866, 2.390, the 1.80 factor, and C₅ ≀ C₂'s 10/10/25.
+
+**Checker.** No new pattern; still 0 findings.
+
+## 20. Skipped for effort budget (Part 4)
+
+- `literature-findings.md`: only the entries already checked against sources in §§6, 10, 17 (unit distance, Jacobian, Dinitz–Garg–Goemans, R. Li, PD(1), openai/math, BBKN, Shparlinski). The rest (Angel–Borja, Barmak–Minian, Lutz, Illies, Brown, Shareshian–Woodroofe, Matomäki–Maynard–Shao and others) were not checked against sources.
+- `small-degree-computation.md` §§1–3, 7–10 (pipeline and the n = 10 search).
+- Tier 3: `small-degree-verification.md`, `johnson-presentations.md`, `burnside-ring-view.md`, `restriction-game.md`, `approach-rate-note.md`, `fusion-count-ceilings.md`, `hardness-of-evasiveness.md`, `verification-lessons.md`, `groupprops-lean-thread.md`, and the archived `three-part-family-split.md`, `t5-resolution.md`, `a18-resolution.md`.
+- No script reruns; the census totals and table figures were checked for internal arithmetic only.

@@ -50,7 +50,7 @@ Everything in S2–S5 and S7 is in the ladder's menu after the 2026-09 correctio
 
 ## 3. Proposition 2 — the off-menu shapes have an absolute ceiling
 
-> **Proposition 2.** Excluding the q = 2 pairs {3, 5} and {5, 7}, which exceed the bounds only at n < 30 (S6 reaches 0.113 at n = 12),
+> **Proposition 2.** Excluding the q = 2 pairs {3, 5} and {5, 7}, which exceed the bounds only at n < 30 (the continuous S6 ceiling reaches 0.113 at n = 12 = 5 + 7; the actual orbit count there is 7/66 = 0.106, see the Lean note below),
 >
 > - **S6** (r₁\* + r₂\*) has SAFE ≤ **C(n,2)/9**, with equality approached by (2q^e + 1, 4q^e + 1) — the pair (1459, 2917) at n = 4376 reaches 0.1111;
 > - **S11** (c + r₁\* + r₂\*) has SAFE ≤ **C(n,2)/16**;
