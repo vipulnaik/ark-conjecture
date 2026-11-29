@@ -331,7 +331,7 @@ python3 verify_emission.py groups_out_12_tom.txt --contains groups_out_12.txt
 
 *Results and their interpretation live in `monotone-transitive-note.md` §6 item 3a; this section is only what a future run needs. The family: vertex-homogeneous complexes on a transitive G-set G/K whose facets are G-orbits of H-orbits ("orbit complexes"), Lutz's 30-vertex ℤ-acyclic example being one.*
 
-**Files** (all in outputs): `lutzA.py` (Lutz's A, and Aut(A) via nauty), `orbitcx.py` (face-orbit types for every A₅-set; imports `lutzA`), `orbitsearch.py` (the search; imports `orbitcx`), `psl27.py` (PSL(2,7) as GL(3,2)), `psl27_orbit.py` (its search; imports `orbitsearch` for the filters). One directory, `pynauty` + `numpy`, Python 3.10+.
+**Files** (all in `scripts/`): `lutzA.py` (Lutz's A, and Aut(A) via nauty), `orbitcx.py` (face-orbit types for every A₅-set; imports `lutzA`), `orbitsearch.py` (the search; imports `orbitcx`), `psl27.py` (PSL(2,7) as GL(3,2)), `psl27_orbit.py` (its search; imports `orbitsearch` for the filters). One directory, `pynauty` + `numpy`, Python 3.10+.
 
 **Interface.** `python3 orbitsearch.py <K-order> <max-k> <seconds>` for A₅; `python3 psl27_orbit.py <K-order> <max-k> <seconds> [max-face-size]` for PSL(2,7). `K-order` picks the transitive set G/K by the order of K. Silent until a complex clears 𝔽₂; then one line per survivor, then a final dict of stage counts.
 

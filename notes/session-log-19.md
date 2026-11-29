@@ -248,3 +248,23 @@ Read the statements and meaning-carrying definitions of `Upper` (`Nstar`, `NCx`,
 - `small-degree-verification.md` §§15–16 operating notes: commands and coverage taken as recorded.
 - Mathlib gap list in `groupprops-lean-thread.md`.
 - 425-vs-427 dagger (unchanged from §23).
+
+---
+
+## Part 7 — remaining skipped checks
+
+### §27 Changes
+- `groupprops-lean-thread.md`: archive banner (live outside this project, archived for it), per Vipul.
+- `small-degree-verification.md` §15: "Files (all in outputs)" → `scripts/`, where all seven files actually are.
+- `pending-checks.md` A51: GAP-blocked reruns and the 425-vs-427 dagger, with status and fixes.
+
+### §28 Reproduced
+- `forcing10.py` B = 20/21 infeasible, 22 feasible (CAP 500), counts identical; `--core` gives the same seven groups; `forcing10_core_check.py` infeasible.
+- `nlevel_star.py`: n = 14 at 48/49, n = 22 at 120/121, n = 15 at 44/45, n = 30 two-block at 77/78.
+- `two_p_nlevel_coverage.py`, `three_p_coverage.py`: identical to committed outputs.
+- §§15–16 operating notes: all named files exist; `twosub.py` flags and `betti_f2` present; `stage4_fast.py` has `--first`, `--seed` and the ceil/done logging; `twosub.py` smoke-ran on A₅ at 10 points.
+
+### §29 Not done (recorded in A51)
+- n = 6 Burnside/khier/N-level runs, n = 12/14 forcing, the two GAP group checks: no GAP here.
+- 425-vs-427 dagger.
+- Long `twosub.py`/`orbitsearch.py` coverage runs: not rerun (hours each).

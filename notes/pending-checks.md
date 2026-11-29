@@ -724,3 +724,17 @@ Arguments: the largest orbital count t to check (12), and a wall-clock budget in
 3. Prove Illies-type non-evasiveness from the local structure at a point, so that order-12 genericity becomes a theorem, and find which other local configurations admit such a proof.
 
 *Notation (2026-10-17):* μ(n) is now **μ\*(n)** throughout the current documents, with all variants starred (oen §1). Archived logs and code (script names, identifiers, the `mu-theta-n2-note` file names) keep `mu`.
+
+### A51. Reruns blocked on GAP, and the n = 12 condition-count dagger
+
+*Status 2026-11-28.* Everything in `burnside-ring-view.md` §§4–7 that runs from committed inputs was rerun and reproduces: `forcing10.py` at B = 20, 21 (infeasible) and 22 (feasible) at CAP 500, with the same 961/1,602/173,519 counts; the `--core` seven-group set, identical; `forcing10_core_check.py`, infeasible on 14 groups and 108 classes; `nlevel_star.py` on `star_z14` (48 infeasible, 49 feasible), `star_z22` (120/121), `three_p_star_5` (44/45) and `two_block_star_13_17` (77/78); `two_p_nlevel_coverage.py` and `three_p_coverage.py`, output identical to the committed files.
+
+*Blocked — no GAP in the review environment, and the inputs are not committed:*
+1. `burnside_ocr.py`, `khier6.py` (n = 6): read `/tmp/marks_6.txt` from `burnside_marks.g`.
+2. `nlevel_coupled6.py`: reads `/tmp/gens_6.txt`.
+3. `forcing10.py` at n = 12 and 14 (`burnside-ring-view.md` §6): needs the group lists from `oliver_tom_1214.g`, deliberately not committed. Those bounds (M\*_OCR(12) ≥ 29, M\*_OCR(14) ≥ 49 by forcing) also have no independent check; the n = 14 bound is reproduced independently by the star above.
+4. `two_p_groups.g`, `three_p_groups.g`: the GAP checks of orders, p-by-cyclic and orbital sizes. The Lemmas were checked by hand in session 19.
+
+*Fix:* run the generators in a GAP environment, then the Python scripts; or commit `marks_6.txt` and `gens_6.txt` (small) so the n = 6 checks need no GAP.
+
+*The 425-vs-427 dagger* (`small-degree-computation.md` §§6.1, 8.4, 8.5). Not resolved. `consume_gap.py --estimate-only --maxt 12` on `groups_out_12.txt` printed nothing past degree detection in over 15 minutes and was stopped. The tag census supports the retagging explanation: 645 rows tagged `2` plus 12 tagged `2+3` gives the 657 at q = 2 of §6.1. *Fix:* time stage 1 alone on a larger machine, or reimplement `_orbital_canon`'s count directly (as `small-degree-verification.md` §1 did for its table) and compare with and without the `2+3` rows.
