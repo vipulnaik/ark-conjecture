@@ -281,3 +281,19 @@ Exact recount with a standalone copy of `consume_gap.py`'s `_orbital_canon` (pyn
 
 ### §31 Recounts recorded, not acted on
 Exact whole-file (partitions / conditions): n = 10 hand-built 135 / 192 (189 old-tag), n = 10 TOM 190 / 295, n = 12 TOM 454 / 728; signature 131/188, 186/291, 441/711. n = 10 hand-built by `--maxt` (current tags, old in brackets): 4: 31, 5: 56, 6: 77, 7: 106 (105), 8: 125 (123), 10: 170 (167), 12: 192 (189). §8.5's n = 10 row and verification §7's table mix cuts and vintages; logged as open in A51.
+
+---
+
+## Part 9 — A26 and T4 source checks
+
+### §32 Changes
+- `aod` §3.6 table: new row for Shparlinski Cor. 4 (unconditional c·n^{3/2}, all but O((log x)⁴) n ≤ x), which the "3/2 rungs carry O((log x)⁴)" sentence was describing; Chowla row cites Chowla, J. Indian Math. Soc. 1 (1934) 1–3, via BBKN Conj. 1.1; BV row cites Shparlinski's Lemma 6 / Iwaniec–Kowalski Thm 17.1. Quantifier blockquote reworded. "Source checks owed" replaced by the results.
+- `pending-checks.md` A26: mismatch resolved; wording item found already done. T4: four primary-source checks closed.
+
+### §33 Checked against primary sources
+- Shparlinski arXiv:1304.0188: Thm 1 (n^{5/4+o(1)}, sufficiently large n), Thm 2 exceptional set O(x^{max(0,2γ−1)}(log x)⁴), Cor. 3 (n^{1.677}, x^{0.354}(log x)⁴), Cor. 4 (n^{3/2}, (log x)⁴); §5: E–H replaces 5/4 by 3/2; any α < 1 in Thm 2; Chowla harder than E–H.
+- BBKN arXiv:1001.4829: Thm 1.4(a) n^{3/2−ε} under Chowla, (b) n^{5/4−ε} under ERH, (c) c·n log n, all "eventually evasive" with no exceptional set; Conj. 1.1 and ref. [4].
+
+### §34 Not done
+- T4's Runbo Li item (does arXiv:2508.18285's argument give a positive proportion at 0.679?) — needs reading the paper's proof.
+- T4's open literature search (an endpoint-capable sumset result tolerating a 1/log²x set) and the Bunyakovsky-per-family check: not attempted this pass.
