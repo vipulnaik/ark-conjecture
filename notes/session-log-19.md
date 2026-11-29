@@ -224,3 +224,27 @@ Read the statements and meaning-carrying definitions of `Upper` (`Nstar`, `NCx`,
 - 425-vs-427 dagger: `consume_gap.py --estimate-only` stalled after n-detection for >15 min; stopped. Dagger stays open.
 - `literature-findings.md`: Skorobogatov–Sofos, Black spacing details, Mérai, Lichtman.
 - Tier 3 not read: `small-degree-verification.md`, `burnside-ring-view.md`, `restriction-game.md`, `fusion-count-ceilings.md`, `verification-lessons.md`, `groupprops-lean-thread.md`; `johnson-presentations.md` §5 tables (F / log10 figures) and §6; archived notes (checker confirms they are banner-archived).
+
+---
+
+## Part 6 — literature remainder and tier-3 completion
+
+### §24 Fixes
+- `literature-findings.md` §15 (Skorobogatov–Sofos): the obstacles paragraph said their result is "for linear polynomials in several variables". It is for polynomials in **one variable** of arbitrary degree (n-tuples in Thm 1.2), 100% by coefficient height. Rewritten; the transfer to our shape families (fixed polynomials, varying n) is noted as needing construction.
+- Archived `three-part-family-split.md` was cited as the current treatment at `arithmetic-of-density.md` (two sites), `orbital-evasiveness-notes.md` (two sites) and `enumeration-proof.md` (census S4 row). Each now marks it archived. `pending-checks.md` already did. `t5-resolution.md` and `a18-resolution.md` have no live citations.
+
+### §25 Checked clean
+- Sources: Skorobogatov–Sofos, Invent. Math. 231 (2023) 673–739; Black, ITCS 2015 pp. 383–391 and ACM ToCT 11(3) 2019; Sárközy–Stewart II, J. Reine Angew. Math. 365 (1986) 171–191. Mérai and Lichtman are not cited in `literature-findings.md` (the earlier skip list named them in error); Runbo Li is cited in `aod` only.
+- `restriction-game.md`: 8n²/25 at p = 2n/5; (1 − 1/k)n²/2 at k = 3, 4, 5; Lemma 2 maxima; the order-320 group (orbits 5 and 40, Oliver series C₂⁴ ◁ ·C₅ ◁ ·C₄); C(n,2) − n/2 figures and the 1 − 1/(n−1) fraction; the admissible-m list (Fermat primes and (p−1)/2 odd prime power, 47 included; 13, 29, 31 excluded).
+- `fusion-count-ceilings.md` §§1–3: cap formula and its x*; all nineteen closed forms in §§1–2.1 recomputed; thresholds 2 + √3 and F ≤ 4 / F ≤ 7; the identity cap₄ = cap_C; mod-8 table and §3.5's 6/4/2 residues; §4's ratios 1.295, 1.072, 1.421 and the 676 > 675 margin.
+- `burnside-ring-view.md`: §7.5 Lemma and Theorem (union sizes, K₁ cyclic quotient, p/(2p − 1)); §7.6 face bound (p − 3)/4 and p(p − 3); L(k) prime-power case; coverage list of p ≡ 3 (mod 4) below 127; k = 63 residues 57 ≡ 1 (7), 7 ≡ 1 (3); §7.7 edge partition sums to C(3p,2), the 3-point χ values, 45 and 84, J = 10 at p = 61, 667 primes below 5,000.
+- `small-degree-verification.md`: probe counts (409, 54 = 49 + 5, 70%); 17.9% of 3,782·3,781; the --maxt table rows and 54%/29%/195; 13.7×; both censuses by tag, P-split and stage (967 and 7,115); 44% (75/170); 93% Σ2^t; seed table shares and memo rates.
+- `verification-lessons.md`: 175813/3804661 = 0.0462099; the admissibility ⟹ solvability remark.
+- `groupprops-lean-thread.md`: no checkable claims beyond the Mathlib gap list (not verified against current Mathlib).
+- `check_doc_figures.py`: 0 findings.
+
+### §26 Still skipped
+- `burnside-ring-view.md` §§4–6 computational results (forcing cores, CAP runs) — artefact-dependent, not rerun.
+- `small-degree-verification.md` §§15–16 operating notes: commands and coverage taken as recorded.
+- Mathlib gap list in `groupprops-lean-thread.md`.
+- 425-vs-427 dagger (unchanged from §23).
