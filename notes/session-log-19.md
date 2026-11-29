@@ -381,3 +381,11 @@ Core three, then satellites: each labelled result checked against the README are
 ### §49 `PatternCap.lean` — oen Theorem 9.1, circulant core
 `Adj d x y := y − x = d ∨ y − x = −d` on `ZMod q`. `triangle_forces` (four sign cases, `linear_combination`), `no_triangle` (q prime ≠ 3, d ≠ 0), `nbr_two` and `no_four_clique` (any q), `triangle_three` (by `decide`). The group step (block system of block size q, block stabiliser C_q) stays on the open list, rewritten to say so. oen §7 bipartite congruences and the smaller items (three-uniform fusion lemma, johnson-presentations Prop 1, restriction-game Thm 1 / Lemma 2) not started.
 
+## Part 16
+
+### §50 `FusionLemma.lean` — three-uniform-note fusion lemma
+General form: N ⊴ G (G finite) acting on X gives |G·x| = |N·x|·[G : N ⊔ G_x]. `relIndex_sup_eq` ([N ⊔ H : H] = [N : N ⊓ H]) by four `relIndex_mul_card` identities and `relIndex_sup_left`, then `relIndex_mul_index` on G_x ≤ N ⊔ G_x. The note's m/t is [G : N ⊔ G_x] read through G/N = C_m; that identification is not separately stated.
+
+### §51 `JohnsonPresentation.lean` — johnson-presentations Proposition 1
+Transitivity transfers along a G-equivariant bijection (`transOn_iff`); `prop1` with Oliver an arbitrary predicate on subgroups. Thin, as the note's proof is. restriction-game Theorem 1 / Lemma 2 and oen §7 bipartite congruences not started; both remain open.
+

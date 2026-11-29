@@ -100,7 +100,7 @@ Passing from Γ(d, 1) to Γ(d, m) multiplies the group order by m, and a larger 
 >
 > and the minimum is unchanged iff some minimum-size Γ(d, 1)-orbit is fixed by all of C_m. ∎
 
-*Proof.* Normality gives the union and size statements; orbit–stabiliser for C_m acting on the set of Γ(d,1)-orbits gives the size formula. ∎
+*Proof.* Normality gives the union and size statements; orbit–stabiliser for C_m acting on the set of Γ(d,1)-orbits gives the size formula. ∎ *(Lean: in general form — \|G·x\| = \|N·x\|·[G : N ⊔ G_x] for N ⊴ G — as `FusionLemma.orbit_card`.)*
 
 > **Theorem.** Let c = p^a, d | c − 1, m | a with m > 1. Then
 >

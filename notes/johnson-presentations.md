@@ -56,7 +56,7 @@ Those are the axioms of a **partial linear space**, and the point–line duality
 
 > **Proposition 1.** Suppose (G, Ω) has a k-Johnson presentation over X with base size m. Then G has a **transitive Oliver subgroup on Ω** if and only if G contains a subgroup that is **Oliver and k-homogeneous on X**.
 >
-> *Proof.* If Γ ≤ G is Oliver and k-homogeneous on X then it is transitive on X^{(k)} = Ω. Conversely a transitive Oliver subgroup of Ω is transitive on k-subsets of X, i.e. k-homogeneous. ∎
+> *Proof.* If Γ ≤ G is Oliver and k-homogeneous on X then it is transitive on X^{(k)} = Ω. Conversely a transitive Oliver subgroup of Ω is transitive on k-subsets of X, i.e. k-homogeneous. ∎ *(Lean: `JohnsonPresentation.prop1`.)*
 
 **That is the whole content of the abstraction, and it is a genuine collapse of the search space**: from a set of size C(m, k) ≈ m^k/k! down to one of size m. At k = 2 the base set of m points buys ~m²/2 coordinates — the "square" that makes the graph case tractable at all.
 
