@@ -18,7 +18,7 @@ This is not a difficulty *theorem*. It is the same kind of reasoning as "the onl
 |---|---|---|
 | prime-power **coordinate** count | Rivest–Vuillemin | a Sylow subgroup is already transitive — mild |
 | prime-power **vertex** count (graph properties) | Kahn–Saks–Sturtevant | **Oliver's fixed-point theorem**, i.e. Smith theory for p-group actions |
-| "S lies in a proper coset", at **every** finite group | Shareshian–Woodroofe, via Brown | **invariable generation of finite simple groups**, hence CFSG |
+| "S lies in a proper coset", at **every** finite group | Shareshian–Woodroofe (2016), via Brown | **CFSG** — a fixed-point-free action on the relative coset poset for each possible minimal normal subgroup; Guralnick–Shareshian–Woodroofe's later rational-homology strengthening goes through **invariable generation of finite simple groups**, again CFSG |
 | the asymptotic half of the graph case | this project | a **Goldbach-type hypothesis** (BCG-AL), unproved |
 
 Four corners, four imports from four unrelated deep theories, and no two of them share a technique. That is the observation the rest of this document is about.

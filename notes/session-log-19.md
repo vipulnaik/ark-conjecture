@@ -202,3 +202,25 @@ Read the statements and meaning-carrying definitions of `Upper` (`Nstar`, `NCx`,
 - `small-degree-computation.md` §§1–3, 7–10 (pipeline and the n = 10 search).
 - Tier 3: `small-degree-verification.md`, `johnson-presentations.md`, `burnside-ring-view.md`, `restriction-game.md`, `approach-rate-note.md`, `fusion-count-ceilings.md`, `hardness-of-evasiveness.md`, `verification-lessons.md`, `groupprops-lean-thread.md`, and the archived `three-part-family-split.md`, `t5-resolution.md`, `a18-resolution.md`.
 - No script reruns; the census totals and table figures were checked for internal arithmetic only.
+
+---
+
+## Part 5 — skipped-for-budget checks
+
+### §21 Fixes
+- `directed-graph-properties.md` D3: dihedral self-pairing argument now uses the reflection i ↦ m − i with m ≡ x + y; no parity case split.
+- `literature-findings.md` §19a: coset-poset entry cited the later Guralnick–Shareshian–Woodroofe paper (arXiv:2312.16319) as the non-contractibility result; now cites Shareshian–Woodroofe, arXiv:1406.6067, Adv. Math. 2016 (never 𝔽₂-acyclic), with GSW as the rational-homology strengthening. Neither gives χ̃ ≠ 0.
+- `hardness-of-evasiveness.md` §2 row 3: attribution and CFSG input aligned with the above.
+
+### §22 Checked clean
+- `small-degree-computation.md` §§1–3, 7–10: every §2.4 t-table row; stage totals 967, 7,115; 1,294/1,111/183; 699+577+21 = 1,297; 56%, 94.0%, 10.4%, 0.162; §8.2 projections; §8.2a cost model; §8.4 54%/29%.
+- `approach-rate-note.md`: x*, slopes, 0.30 constant, 69.2%/99.4%, ln 2 argument. Not verified: the "3·C₀ vs 4·(9/8)·C₀" normalisation remark.
+- `outputs/n12/groups_out_12.txt`: `verify_emission.py` passes; tag counts give 645 + 12 = 657 at q = 2, matching §6.1 and supporting the retagging explanation of the 425-vs-427 dagger.
+- `literature-findings.md` sources: Scheidweiler–Triesch, Korneffel–Triesch, Black, Kulkarni–Qiao–Sun, Angel–Borja, Barmak–Minian, Bollobás 1976, Best–van Emde Boas–Lenstra, Chakrabarti–Khot–Shi, Jones–Zvonkin, Oliver 60-vertex / Lutz / Benedetti–Lutz.
+- `johnson-presentations.md` §§1–5: definition, partial-linear-space axioms, Proposition 1, A₅/AGL(1,5) parity, Kantor and Livingstone–Wagner statements, order bound.
+- `check_doc_figures.py`: 0 findings.
+
+### §23 Still skipped
+- 425-vs-427 dagger: `consume_gap.py --estimate-only` stalled after n-detection for >15 min; stopped. Dagger stays open.
+- `literature-findings.md`: Skorobogatov–Sofos, Black spacing details, Mérai, Lichtman.
+- Tier 3 not read: `small-degree-verification.md`, `burnside-ring-view.md`, `restriction-game.md`, `fusion-count-ceilings.md`, `verification-lessons.md`, `groupprops-lean-thread.md`; `johnson-presentations.md` §5 tables (F / log10 figures) and §6; archived notes (checker confirms they are banner-archived).
