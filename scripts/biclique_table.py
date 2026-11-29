@@ -23,6 +23,13 @@ STRUCTURED CONFIGURATIONS ENUMERATED (block sizes in brackets)
   S3/7 n = F*c + r, one foreign prime r    [c, r]         F >= 1
   S6   n = r1 + r2, two foreign primes     [r1, r2]
   S11  n = F*c + r1 + r2                   [c, r1, r2]
+  Sent n = c + r, c = p^a, r | c - 1        [c, r]         entangled: AGammaL(1,c)
+       on the c points and, through its quotient, on r more (`entangled_check.g`;
+       `threshold-beyond-mu.md` sec. 4).  The r points carry y -> y + 1 (image
+       of the twist's order-r element) and y -> p*y (the Frobenius), so the
+       r-block is 2-homogeneous iff k = ord_r(p) is r - 1, or (r - 1)/2 with k
+       odd; the chain is P = GF(c)^+, H/P = C_(c-1), G/H = C_a, so a must be a
+       prime power.  F = 1 only; entangled shapes with F > 1 are not enumerated.
 
 A FOREIGN block must have eta = 1 to be 2-homogeneous: r - 1 = 2^e (Fermat, top
 prime q = 2) or r - 1 = 2*q^e with q an odd prime.  Several foreign blocks must
@@ -56,6 +63,17 @@ def sieve(N):
         if s[i]:
             s[i * i::i] = bytearray(len(s[i * i::i]))
     return s
+
+
+def is_prime_power(a):
+    if a < 2:
+        return False
+    q = 2
+    while a % q:
+        q += 1
+    while a % q == 0:
+        a //= q
+    return a == 1
 
 
 def main():
@@ -145,6 +163,23 @@ def main():
                         if r1 % p and r2 % p and gcd(F * (c - 1), r1 * r2) == 1:
                             offer(min(c, r1, r2), "S11",
                                   f"{F}x{c} + {r1}* + {r2}* (q={q})")
+        # Sent: entangled c + r, r | c - 1
+        for c, p in pp.items():
+            r = n - c
+            if r < 3 or r >= c or not isp[r] or (c - 1) % r:
+                continue
+            ea, x = 0, c
+            while x > 1:
+                x //= p; ea += 1
+            if not is_prime_power(ea):
+                continue
+            k, y = 1, p % r
+            while y != 1:
+                y = y * p % r; k += 1
+            if ea % k:
+                continue
+            if k == r - 1 or (2 * k == r - 1 and k % 2):
+                offer(r, "Sent", f"1x{c} + {r} entangled (AGammaL(1,{c}))")
         rows.append((n, best[0], best[0] / n, best[1], best[2]))
 
     with open(a.out, "w", newline="") as fh:

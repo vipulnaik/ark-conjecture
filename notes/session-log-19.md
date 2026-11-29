@@ -305,3 +305,19 @@ Exact whole-file (partitions / conditions): n = 10 hand-built 135 / 192 (189 old
 740 → ~700 lines. Removed: the landing checklist (all done; the solvable-table recipe moved into R1's `solvable_relaxation.py` bullet, the `wide_cert.py` non-obligation into R1b); the dated `wide_cert.py` paragraph (its two message notes moved into R1's `wide_cert.py` bullet); R0c's retired-tag rows and history; R12's first-run defect story and the long S9 account (condensed to one paragraph); T2's closed J0a reading; T3's model reading (two unread items kept); T4's answered list, dated source-check paragraphs and closed checks; T5's strip measurement; T5a's refuted 1 : 1 : 2 paragraph; T8's second-reading note; A26's two closed bullets; A38 items 1–3 condensed to what is open; A41 rewritten around current state, with the obsolete `n10_search/` instructions replaced by the working `scripts/` recipe; A43 and A49 condensed to owed/open lists; A51's rerun record and resolved dagger. Twelve ledger rows added for the closures. T4's Skorobogatov–Sofos obstacle sentence updated to the corrected reading (one variable, averaged over coefficients). The notation note moved to the companion paragraph; the owed table gains A51.
 
 T5a: confirmed `ceiling_rederive.py --runners` covers class 11 only, so the class 1/5/9 confirmation is stated as needing a small extension.
+
+---
+
+## Part 11 — four small items before the Lean work
+
+### §35 BBKN's "3/2 barrier"
+Not in BBKN's text (ar5iv full text, all three segments: no barrier remark, no concluding discussion of limits). The short note attributed it to them; both versions now state it as ours ("and 3/2 is a natural barrier for their method"). The barrier analysis itself is `oen` §4.
+
+### §36 T5a runner-ups, all odd classes
+New `ceiling_rederive.py --runners-all`: sup per rung (F, η) keyed mod 12, best three per odd class. At n ≤ 20000 every row of T5a's table is confirmed **except class 1**, whose runner-up is F = 4, η = 1/2 at (3 − 2√2)/2 = 0.08579 (gap 0.0858), not F = 2, η = 1/3: at n ≡ 1 (mod 12) an F = 2 foreign prime has r ≡ 2 (mod 3), so the 3-cut rung is unavailable. Class 9 keeps F = 2, η = 1/3. Table split into rows 1 and 9.
+
+### §37 s(15)
+`biclique_table.py` gains the F = 1 entangled shape (n = c + r, c = p^a, r | c − 1, a a prime power, ord_r(p) | a; r-block 2-homogeneous iff ord_r(p) = r − 1 or (r − 1)/2 odd). Regenerated `biclique_table_1000.csv` and `_10000.csv`: the only change is n = 15, s = 5 → 7 (1x8 + 7, AΓL(1, 8)). `oen` §9.7 and `threshold-beyond-mu.md` updated.
+
+### §38 Runbo Li's 0.679
+arXiv:2508.18285 states "infinitely many", but its inequality (5), Σ_{x^{0.679} ≤ p ≤ x+a} π(x; p, −a) log p > εx, gives ≫ x/log x primes: a prime q ≤ x has at most one prime factor of q + a above x^{0.679} (two would exceed x + a), contributing at most log(x + a). `aod` §3.6's flag replaced by this argument. Read from the arXiv text; §6.11 (the final step) was cut off in the fetch, so the "> εx" is taken as the paper states (5), not re-derived.

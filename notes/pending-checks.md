@@ -361,6 +361,10 @@ python3 cyc_floor_scan.py 1000000 0.15 ../outputs/cyc_floor_1000000.csv   # not 
 | **A26 (mismatch, wording)** | `aod` §3.6's quantifier mismatch; the note's Goldbach/Bateman–Horn wording | **done 2026-11-28** — the table was right; the O((log x)⁴) belonged to the unconditional Cor. 4; the wording was already fixed |
 | **A43 items 1–2** | is K\* collapsible when K is? contractible when K is? | **no and no** — an 8-vertex dunce hat (`dunce_dual.py --n8`), minimal given Bagchi–Datta; Lutz's A, recomputed |
 | **A51 dagger** | 425 vs 427 conditions at n = 12 | **resolved 2026-11-28** — 436 exact on the current file, 425 before the `2+3` retagging, 427 from `verify_emission.py`'s incomplete signature; documents updated |
+| **T4 (Li 0.679)** | does Runbo Li's 0.679 come in the positive-proportion form Shparlinski's Thm 2 needs? | **yes** — his weighted inequality Σ π(x; p, −a) log p > εx over p ≥ x^{0.679} yields ≫ x/log x primes, each q + a having at most one such factor; recorded in `aod` §3.6 |
+| **A49 item 5** | `biclique_table.py` missed AΓL(1, c) on c + r points | **done 2026-11-28** — the F = 1 entangled shape is enumerated (r-block 2-homogeneous iff ord_r(p) = r − 1 or (r − 1)/2 odd; a a prime power); both CSVs regenerated; only s(15) moves, 5 → 7 |
+| **T5a scan** | confirm the cap-level runner-ups at every odd class | **done 2026-11-28** — `ceiling_rederive.py --runners-all`; class 1's runner-up corrected to F = 4, η = 1/2 |
+| **T4 (BBKN barrier)** | does BBKN call 3/2 a barrier? | **no** — not in the full text; the short note's attribution is removed in both versions |
 | **A51 reruns** | everything in `burnside-ring-view.md` §§4–7 runnable without GAP | **reproduced 2026-11-28** — forcing at n = 10 (with core and independent check), the five star runs, both coverage scripts |
 | **A44** | bi-resistance: rung, natural properties, the half-split criterion, the degree-12–14 census | **done 2026-10-19** — the census is complete: all 62 transitive groups of degree 12–14 above order 5,000 contain a transitive Oliver subgroup (`halfsplit_large.g`; M₁₂ via a regular C₆ × C₂), and 12T162 is confirmed as the sign kernel in S₄ ≀ C₂ (`t12_162_kernel.g`). Extending past degree 14 is `monotone-transitive-note.md`'s item 1, not a separate item |
 
@@ -408,7 +412,7 @@ Both certificates pass with every Part E′ theorem disabled, so these eight con
 
 **One comparison replaces a reading task.** `literature-findings.md` items 4 and 17 identify Black's spacing framework (ITCS 2015 / ACM ToCT 2019) as containing the sub-board Fourier-degree route, p-group hypothesis included. The specific question: **does our group data give better spacing at composite non-prime-power n than the sequences already in the literature?** Compute spacing for the orbit augmentation sequences our batteries supply. *That route wants many small orbitals, the reverse of the max-m\* battery selection.*
 
-**Two source items still owed.** (i) Whether Runbo Li's 0.679 (arXiv:2508.18285, stated for infinitely many primes) comes in the positive-proportion form Shparlinski's Thm 2 consumes — `aod` §3.6 flags the entry until then. (ii) BBKN's own remark on 3/2 as a barrier, which the short note attributes to them; read the paper's text rather than the abstract.
+
 
 **The step we are missing, and it is elementary.** Jones–Zvonkin's programme (`literature-findings.md` item 20) verifies Bunyakovsky's conditions explicitly for each polynomial. **`aod` §3.5 asserts an ample supply without doing the analogue** — checking, per shape family, that the relevant system satisfies Schinzel's conditions and has no fixed prime divisor. A page of work per family; a shape with unbounded exponent has no polynomial to check, which is itself the finding.
 
@@ -451,12 +455,13 @@ At a = 1 the coupling forces ord_r(p) = 1, so the bound is r and the licence rea
 
 | n mod 12 | ceiling | runner-up rung | runner-up cap | gap |
 |---|---|---|---|---|
-| 1, 9 | 3 − 2√2 = 0.17157 (F = 2, η = 1) | F = 2, η = 1/3 | 5 − 2√6 = 0.10102 | **0.0706** |
+| 1 | 3 − 2√2 = 0.17157 (F = 2, η = 1) | F = 4, η = 1/2 | (3 − 2√2)/2 = 0.08579 | **0.0858** |
+| 9 | 3 − 2√2 = 0.17157 (F = 2, η = 1) | F = 2, η = 1/3 | 5 − 2√6 = 0.10102 | **0.0706** |
 | 3, 7 | 1/8 (F = 2, η = 1/2) | F = 4, η = 1 | 1/9 | **0.0139** |
 | 5 | 5 − 2√6 = 0.10102 (F = 2, η = 1/3) | F = 6, η = 1 | 1/(1 + √6)² = 0.08404 | **0.0170** |
 | 11 | 7 − 4√3 = 0.07180 (F = 4, η = 1/3) | F = 2, η = 1/6 tied with F = 6, η = 1/2 | (2 − √3)/4 = 0.06699 | **0.0048** |
 
-So the gap is bounded below by a constant at every odd class, least at class 11 — the rows `aod` already quotes (11 and 3, 7) are reproduced and those for classes 1, 9 and 5 are new. **In this currency neither S4 nor S5 is ever the runner-up.** S4 is the F = 2 representation n = 2c + r read without its fusion: it has no primes of its own, and its cap, cap₄(η), is what the fused reading of the same pair scores when c sits at S4's balance point, so it is a position on the F = 2 rung rather than a separate system. S5 needs the foreign twist to be a power of 2, which holds η to 1/oddpart(r − 1) and sends its cap to zero outside the §3.3.8 escapes. And Lemma C's coupling does not bite a generic rung at all: it acts only when r | c − 1, which pins c to a bounded number of values per n. **Owed:** (i) a scan confirming the runner-ups at classes 1, 5 and 9 — `ceiling_rederive.py --runners` covers class 11 only, so this needs a small extension; (ii) the human judgement whether cap-level gaps are what §7 needs, rather than a gap between winners at finite n.
+So the gap is bounded below by a constant at every odd class, least at class 11 — the rows `aod` already quotes (11 and 3, 7) are reproduced and those for classes 1, 9 and 5 are new. **In this currency neither S4 nor S5 is ever the runner-up.** S4 is the F = 2 representation n = 2c + r read without its fusion: it has no primes of its own, and its cap, cap₄(η), is what the fused reading of the same pair scores when c sits at S4's balance point, so it is a position on the F = 2 rung rather than a separate system. S5 needs the foreign twist to be a power of 2, which holds η to 1/oddpart(r − 1) and sends its cap to zero outside the §3.3.8 escapes. And Lemma C's coupling does not bite a generic rung at all: it acts only when r | c − 1, which pins c to a bounded number of values per n. *Scan-confirmed* (`ceiling_rederive.py --runners-all`, n ≤ 20000): every row, including class 1's runner-up, which differs from class 9's — at n ≡ 1 (mod 12) an F = 2 foreign prime has r ≡ 2 (mod 3), so the 3-cut rung η = 1/3 is unavailable and F = 4 at η = 1/2 is second. **Owed:** the human judgement whether cap-level gaps are what §7 needs, rather than a gap between winners at finite n.
 
 *Do not reuse `three-part-family-split.md`'s tables* (archived, mod 24, pre-correction); take constants from `aod` §3.3.5.
 
@@ -638,7 +643,7 @@ Arguments: the largest orbital count t to check, and a wall-clock budget in seco
 2. The device inside the exact enumerator, for μ\*_cyc over [6, 10⁶] (R14 is the scan-level run).
 3. The class-by-class ceilings rescanned at efficiency 1.
 4. Certification gaps from `cyc_certify.py`: the matching-prime reading with a partial twist at the rows still open (110, 154, 171 were done by hand), and seven rows of the foreign reading.
-5. `biclique_table.py`'s s(15) = 5 is an undercount — it does not enumerate AΓL(1, c) on c + r points with r | c − 1 (`entangled_check.g`). §9.7's table and the committed CSV are not yet edited; whether entangled shapes with F > 1 matter for s(n) is unexamined.
+5. Whether entangled shapes with F > 1 matter for s(n). (`biclique_table.py` now enumerates the F = 1 entangled shape; to 10⁴ it changes only s(15), 5 → 7.)
 6. G\* at n = 22, 26, 34, 38, 46, 50 (all that is missing to certify μ\*_N = μ\* there; certified at 6, 10, 12, 14, 18). `tom12.txt` is not committed; `oliver_tom.g` regenerates it.
 
 **Open:** whether 1/4 and 3 − 2√2 are the asymptotic values of μ\*_χ, not only lower bounds; μ\*_N and μ\*_χ at n = 10 (needs a real isomorphism routine); the gap between μ\*_χ and M\*_OCR beyond the n = 2p and 3p families; which k admit a cyclically symmetric complex of Euler characteristic 1; the device on partial-twist matching blocks, fused cross classes and unfused blocks; the chiral case; ν\* at other n and any n with μ\*_N > μ\*_cyc; G\*_k against μ\*_k at k ≥ 3; a second computation for the s\*_N biclique region.

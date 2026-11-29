@@ -157,7 +157,7 @@ The comparison is worth making carefully, because the two statements have differ
 
 ## 5. Comparison with BBKN and Shparlinski
 
-BBKN obtain μ\*(n) ≥ n^(3/2−ε) under Chowla's conjecture, and note that 3/2 is a natural barrier for their method: it is the exponent at which the least-prime-in-an-arithmetic-progression input runs out. The present route replaces that input with a Goldbach-type one and passes the barrier, at the cost of a different and not obviously comparable hypothesis. Neither (BCG_{1/5}) nor Chowla is known to imply the other.
+BBKN obtain μ\*(n) ≥ n^(3/2−ε) under Chowla's conjecture, and 3/2 is a natural barrier for their method: it is the exponent at which the least-prime-in-an-arithmetic-progression input runs out. The present route replaces that input with a Goldbach-type one and passes the barrier, at the cost of a different and not obviously comparable hypothesis. Neither (BCG_{1/5}) nor Chowla is known to imply the other.
 
 **All the bounds in this direction, ours included, are governed by one exponent.** The constructions consume a foreign block of prime size r whose twist has order a large divisor of r − 1, so what is needed is a large prime-power divisor of a shifted prime: writing P(r−1) > r^θ for what can be guaranteed, the block contributes about r^(1+θ) and, with r of order n, the family delivers **n^(1+θ)**. BBKN's Chowla bound is θ = 1/2. Hypothesis (BCG_{1/5}) is the **θ = 1 endpoint**, which is why it yields n² and why it is of Goldbach and Sophie Germain difficulty rather than a fixed-system Bateman–Horn statement.
 

@@ -118,6 +118,9 @@ def main():
     ap.add_argument("--runners", action="store_true",
                     help="at n = 11 (mod 12), report the sup per fusion count "
                          "and per mod-24 half -- the RUNNER-UP check")
+    ap.add_argument("--runners-all", action="store_true",
+                    help="at every odd class mod 12, report the sup per rung (F, eta), "
+                         "best three -- the runner-up check for pending-checks T5a")
     ap.add_argument("--mod12", action="store_true",
                     help="also check that each pair {a, a+12} agrees")
     args = ap.parse_args()
@@ -236,6 +239,37 @@ def main():
         print("  cap_2(1/6) = cap_6(1/2) identically, by cap_F(eta) = cap_1(F eta)/F.")
         print("  A split -- F = 2 in one half, F = 6 in the other -- is the mod-24-era")
         print("  reading, and would need a mod-8 condition that is constant on the class.")
+
+    if args.runners_all:
+        # THE RUNNER-UP AT EVERY ODD CLASS.  --runners takes the sup per F at
+        # class 11 only, which cannot see a runner-up at the SAME F and a lower
+        # eta (classes 1, 9: F = 2 at eta = 1 then eta = 1/3).  Here the sup is
+        # per rung (F, eta), keyed mod 12, and the best three rungs are printed.
+        rung = {}
+        for n in range(N // 2 | 1, N + 1, 2):
+            for F in (2, 4, 6, 8):
+                hi = bisect.bisect_right(cand, n // F)
+                for c in cand[:hi]:
+                    r = n - F * c
+                    if r < 5 or not sieve[r]:
+                        continue
+                    t = twist(r - 1, generic)
+                    if t == 1:
+                        continue
+                    m = min(F * comb(c, 2), (F // 2) * c * c, orb(r, t), F * c * r)
+                    d = m / comb(n, 2)
+                    k = (n % 12, F, round(2 * t / (r - 1), 4))
+                    if k not in rung or d > rung[k][0]:
+                        rung[k] = (d, n, c, r)
+        print("\nbest three rungs (F, eta) per odd class mod 12, generic family")
+        for a in range(1, 12, 2):
+            rows = sorted(((v[0], k[1], k[2], v[1]) for k, v in rung.items()
+                           if k[0] == a), reverse=True)[:3]
+            for d, F, eta, n in rows:
+                print(f"  {a:>2}  F={F} eta={eta:<7} sup={d:.5f}  n={n}")
+        print("  expected (pending-checks T5a): 1,9: (2,1) then (2,1/3) ~0.10102;")
+        print("  3,7: (2,1/2) then (4,1) ~1/9; 5: (2,1/3) then (6,1) ~0.08404;")
+        print("  11: (4,1/3) then the (2,1/6) / (6,1/2) tie ~0.06699.")
 
     if not generic:
         print("\nExceedances here are section 3.3.8's escapes, not counterexamples:"
