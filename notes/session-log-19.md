@@ -337,3 +337,19 @@ A table row's witness is a `PartEMu.RealCfg`, so `real_le_mu` (unconditional) bo
 Design found by prototyping in Python first: with exact twists the two-foreign shape is killed by the twist bound alone, independent of the class; the one-foreign shape needs the prime-power test on c; r = r' had to be excluded via the foreign primes' distinctness (with r ≤ r' the check fails at both rows).
 
 **Results:** `mu_eq_2759`: μ\*(2759) = 175813 and `mu_eq_2183`: μ\*(2183) = 114413, given `HypHuppert`; axioms Lean's three. Kernel time ≈ 40 s per row; `Phase3Upper` builds in 35 s. Full `lake build` green; `leancheck.sh` clean on all three files. README area row and open item, `file-notes.md` rows, and the phase-3 paragraph of `formalisation-rationale.md` updated.
+
+---
+
+## Part 13 — the closed 1/25 boundary
+
+Pulled to `41a62fe`, clean. Vipul chose option (c): prove the covering statement at δ ≥ 1/25, falling back to restating the conjecture if blocked. No blocker.
+
+### §41 Where strictness was used, and why each survives at the line
+- **Fusion cap, F = 16** (`Prop1.fusion_cap`): `cap16` was ≤; both branches are in fact strict for c ≥ 1 (25·C(s,2) < C(5s,2) for s ≥ 1; (F + 4)²c − (F + 4) − 25Fc + 25F = (F − 1)(F − 16)c + 24F − 4 > 0). New `pairs_five_lt`, `pairs_F4_lt`, `cap16_lt`; `fusion_cap` now takes 25·SAFE ≥ C(n,2) and 1 ≤ c.
+- **Share** (`Prop1.part_share_le`): `n_add3_le` already took ≤; only the size-0 case needed n ≥ 2.
+- **Three foreign primes** (`ThreeForeign`): the pattern bounds had +6 from n ≥ A·T + 3; at the closed line they hold with +5, and `kill_sound`/`A_le` need no change of argument. `PartH`, `E_arith`, `P_arith`, `part_of`, `no_three_foreign` generalised.
+- **D2 parts** (`E6.d2_small`): the bounds have slack (X ≤ 51 still gives F, r ≤ 25; 25·25·300 = 187500 < C(614,2)).
+- **`Prop1Final.prop1`, `fr_le_two`, `Cover.shape_of_small`, `cover_floor`, `cover_hyp`, `cover_hyp_closed`, `CoverDensity.cover_foreign`, `Part0Mu.cover_mu`, `cover_foreign_mu`**: hypotheses relaxed from < to ≤; strict callers pass `.le`.
+
+### §42 Result
+`Cover.cover_25_closed`: a SAFE floor δ ≥ 1/25 holding L-eventually forces Proposition 1's systems (`ShapeD δ 15`), via `cover_hyp_closed` at s = 4. `Part0Mu.cover_mu` now takes δ ≥ 1/25 with the floor on μ\* itself, so the floor conjecture's closed form δ(n) ≥ 1/25 feeds the covering statement directly. Full `lake build` green; axioms Lean's three. Docs: `Cover.lean` and `ThreeForeign.lean` headers, README (area row; the "δ₀ = 1/25 itself" open item removed), `file-notes.md` rows and the Cover paragraph, `aod`'s Lean pointer.

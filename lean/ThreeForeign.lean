@@ -1,5 +1,5 @@
 /-
-# `ThreeForeign.lean` — Proposition 1: no configuration above 1/25 has three foreign primes
+# `ThreeForeign.lean` — Proposition 1: no configuration at or above 1/25 has three foreign primes
 
 `ladder-completeness.md` Proposition 1's "three or more foreign primes" bullet, proved for
 every q and every exponent (`no_three_foreign`).  The text argues by a continuous enumeration
@@ -9,9 +9,10 @@ for q ≤ 31 (best min ηy² = 0.037) plus a ratio argument for q ≥ 37; this i
 bⱼ = q^(eⱼ) ∣ aⱼ, some bⱼ = 1, and a₁ < a₂ < a₃ (distinct primes).  With A = Σ aⱼ and
 n ≥ A·T + 3, each part gives (`PartH`):
 * share: A < 5aⱼ (`Prop1.part_share`);
-* E: A²T² + 5AT + 6 < 25c·aⱼbⱼT² + 25c·bⱼT, from 2·orb ≤ c·r·t, where c = 1 if q = 2 and
+* E: A²T² + 5AT + 5 < 25c·aⱼbⱼT² + 25c·bⱼT, from 2·orb ≤ c·r·t, where c = 1 if q = 2 and
   t ≥ 2 (the orbit count halves), else c = 2 (`two_orb_le`, `cOf`);
-* P: A²T² + 5AT + 6 < 25aⱼ²T² + 25aⱼT, from orb ≤ C(r, 2);
+* P: A²T² + 5AT + 5 < 25aⱼ²T² + 25aⱼT, from orb ≤ C(r, 2) — both at the closed line
+  25·SAFE ≥ C(n,2), where n(n − 1) ≥ A²T² + 5AT + 6 leaves a unit of slack;
 * parity: if q is odd or T = 1, aⱼ is even or aⱼ = 1 (rⱼ is prime).
 
 **Bounding.** The part with bⱼ = 1 has 5aⱼ < 3A (the other two have share > 1/5), and its E
@@ -122,8 +123,8 @@ theorem chk_all (q : ℕ) (h1 : 2 ≤ q) (h2 : q < 32) : checkQ q (pws q) = true
   · exact chk31
 
 theorem kill_sound {A a b c T : ℕ} (hk : kill A a b c = true)
-    (hE : A * A * T * T + 5 * A * T + 6 < 25 * c * a * b * T * T + 25 * c * b * T)
-    (hP : A * A * T * T + 5 * A * T + 6 < 25 * a * a * T * T + 25 * a * T) : False := by
+    (hE : A * A * T * T + 5 * A * T + 5 < 25 * c * a * b * T * T + 25 * c * b * T)
+    (hP : A * A * T * T + 5 * A * T + 5 < 25 * a * a * T * T + 25 * a * T) : False := by
   simp only [kill, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at hk
   rcases hk with ⟨h1, h2⟩ | ⟨h1, h2⟩
   · have := Nat.mul_le_mul_right (T * T) h1
@@ -138,7 +139,7 @@ theorem cOf_le (two T1 : Bool) (b : ℕ) : cOf two T1 b ≤ 2 := by
 
 /-- Leading-order bound: a part with b = 1 caps A at 31. -/
 theorem A_le {A a c T : ℕ} (hT : 1 ≤ T) (hc : c ≤ 2) (h5 : 5 * a < 3 * A)
-    (hE : A * A * T * T + 5 * A * T + 6 < 25 * c * a * 1 * T * T + 25 * c * 1 * T) :
+    (hE : A * A * T * T + 5 * A * T + 5 < 25 * c * a * 1 * T * T + 25 * c * 1 * T) :
     A < 32 := by
   by_contra hA
   have h1 : 25 * c * a * 1 * T * T + 25 * c * 1 * T ≤ 50 * a * T * T + 50 * T := by
@@ -160,9 +161,9 @@ structure PartH (q T A a e : ℕ) : Prop where
   dvd : q ^ e ∣ a
   par : q ≠ 2 ∨ T = 1 → a % 2 = 0 ∨ a = 1
   share : A < 5 * a
-  E : A * A * T * T + 5 * A * T + 6 <
+  E : A * A * T * T + 5 * A * T + 5 <
     25 * cOf (q == 2) (T == 1) (q ^ e) * a * (q ^ e) * T * T + 25 * cOf (q == 2) (T == 1) (q ^ e) * (q ^ e) * T
-  P : A * A * T * T + 5 * A * T + 6 < 25 * a * a * T * T + 25 * a * T
+  P : A * A * T * T + 5 * A * T + 5 < 25 * a * a * T * T + 25 * a * T
 
 theorem pow_mem_pws {q e a : ℕ} (hq : 2 ≤ q) (ha : a < 32) (h1 : 1 ≤ a) (hd : q ^ e ∣ a) :
     q ^ e ∈ pws q := by
@@ -263,14 +264,14 @@ theorem share_arith {n A a T : ℕ} (h3 : A * T + 3 ≤ n) (hsh : n + 3 ≤ 5 * 
   omega
 
 theorem E_arith {n s o X c a b T : ℕ} (hnn : X ≤ n * (n - 1)) (h2 : 2 * pairs n = n * (n - 1))
-    (hab : pairs n < 25 * s) (hs : s ≤ o) (ho : 2 * o ≤ c * ((a * T + 1) * (T * b))) :
-    X < 25 * c * a * b * T * T + 25 * c * b * T := by
+    (hab : pairs n ≤ 25 * s) (hs : s ≤ o) (ho : 2 * o ≤ c * ((a * T + 1) * (T * b))) :
+    X ≤ 25 * c * a * b * T * T + 25 * c * b * T := by
   have e : 25 * (c * ((a * T + 1) * (T * b))) = 25 * c * a * b * T * T + 25 * c * b * T := by ring
   omega
 
 theorem P_arith {n s o X a T : ℕ} (hnn : X ≤ n * (n - 1)) (h2 : 2 * pairs n = n * (n - 1))
-    (hab : pairs n < 25 * s) (hs : s ≤ o) (ho : o ≤ pairs (a * T + 1)) :
-    X < 25 * a * a * T * T + 25 * a * T := by
+    (hab : pairs n ≤ 25 * s) (hs : s ≤ o) (ho : o ≤ pairs (a * T + 1)) :
+    X ≤ 25 * a * a * T * T + 25 * a * T := by
   have h3 := two_pairs (a * T + 1)
   rw [Nat.add_sub_cancel] at h3
   have e : 25 * ((a * T + 1) * (a * T)) = 25 * a * a * T * T + 25 * a * T := by ring
@@ -320,9 +321,9 @@ theorem c_arith {q T f m : ℕ} (hT : T = q ^ m) (hf : m ≤ f) :
 theorem part_of (C : Config) (hq : Nat.Prime C.q) {A T m r f a : ℕ}
     (hx : CPart.fr r (C.q ^ f) ∈ C.parts) (pr : Nat.Prime r) (hf : m ≤ f) (hT : T = C.q ^ m)
     (hra : r - 1 = a * T) (hdv : C.q ^ (f - m) ∣ a) (h3 : A * T + 3 ≤ C.n)
-    (habove : pairs C.n < 25 * C.safe) : PartH C.q T A a (f - m) := by
+    (habove : pairs C.n ≤ 25 * C.safe) : PartH C.q T A a (f - m) := by
   have hrT : r = a * T + 1 := by have := pr.two_le; omega
-  have hsh := Prop1.part_share C hx habove
+  have hsh := Prop1.part_share_le C hx (by omega) habove
   simp only [CPart.sizeC] at hsh
   have hob : C.safe ≤ orb r (C.q ^ f) false :=
     minL_le (List.mem_append_left _ (List.mem_flatMap.mpr ⟨_, hx, by simp [CPart.safeTerms]⟩))
@@ -337,16 +338,18 @@ theorem part_of (C : Config) (hq : Nat.Prime C.q) {A T m r f a : ℕ}
       (c_arith hT hf) (cOf_cases _ _ _)
     rw [hsplit, hrT] at h2o
     rw [hsplit, hrT] at hob
-    exact E_arith hnn two habove hob h2o
+    have := E_arith hnn two habove hob h2o
+    omega
   · have hp := orb_le_pairs r (C.q ^ f) false
     rw [hrT] at hp hob
-    exact P_arith hnn two habove hob hp
+    have := P_arith hnn two habove hob hp
+    omega
 
 /-- **Proposition 1, three foreign primes — excluded.** No admissible configuration above
 the line has three foreign parts with primes r₁ < r₂ < r₃ (any further parts allowed). -/
 theorem no_three_foreign (C : Config) (hC : GAdm C) {r1 t1 r2 t2 r3 t3 : ℕ} {rest : List CPart}
     (hparts : C.parts.Perm (.fr r1 t1 :: .fr r2 t2 :: .fr r3 t3 :: rest))
-    (h12 : r1 < r2) (h23 : r2 < r3) (habove : pairs C.n < 25 * C.safe) : False := by
+    (h12 : r1 < r2) (h23 : r2 < r3) (habove : pairs C.n ≤ 25 * C.safe) : False := by
   obtain ⟨-, hq, hall, -⟩ := hC
   have hq2 : 2 ≤ C.q := hq.two_le
   have mem : ∀ x, x ∈ (CPart.fr r1 t1 :: .fr r2 t2 :: .fr r3 t3 :: rest) → x ∈ C.parts :=

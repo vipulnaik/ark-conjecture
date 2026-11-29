@@ -231,9 +231,9 @@ theorem isBsafe_of_check {n B : ℕ} (hn : 614 ≤ n) (hnpp : ∀ p b, p.Prime �
     obtain ⟨hb, hFr⟩ := safe_le_bnd C hx
     obtain ⟨hF2, hrP, -, -, -⟩ := hC.2.2.1 _ hx
     have hlt : pairs C.n < 25 * bnd F r C.n := lt_of_lt_of_le habove (Nat.mul_le_mul_left 25 hb)
-    obtain ⟨-, -, h614⟩ := d2_small hF2 hrP.two_le hFr (bnd_le_bnd0 F r C.n) hlt
+    obtain ⟨-, -, h614⟩ := d2_small hF2 hrP.two_le hFr (bnd_le_bnd0 F r C.n) hlt.le
     omega
-  obtain ⟨D, g, f, hn', hs, hc, hr, -, hF15⟩ := prop1 C hC hfo habove
+  obtain ⟨D, g, f, hn', hs, hc, hr, -, hF15⟩ := prop1 C hC hfo habove.le
   have above' : pairs D.n < 25 * D.safe := by rw [hn']; omega
   have hB : B < D.safe := lt_of_lt_of_le hgt hs
   have hDn : D.n = n := by rw [hn', hCn]

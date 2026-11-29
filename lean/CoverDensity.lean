@@ -212,7 +212,7 @@ theorem rate1_atTop : Rate1 atTop := fun s hs => by
 for L = `atTop` or `almostAll` (any `Rate1` filter below `atTop`), then outside O(x/log x)
 exceptions n realises a system with a foreign part, with F ≤ min 15 Fmax — given
 cap_{Fmax+1}(1) < δ, as in `cover_hyp`. -/
-theorem cover_foreign {L : Filter ℕ} (hL : L ≤ atTop) (hR : Rate1 L) {δ : ℝ} (hδ : 1 / 25 < δ)
+theorem cover_foreign {L : Filter ℕ} (hL : L ≤ atTop) (hR : Rate1 L) {δ : ℝ} (hδ : 1 / 25 ≤ δ)
     (Fmax : ℕ) (hcap : 1 < √δ * (1 + √((Fmax + 1 : ℕ) : ℝ))) (H : BCG.Hyp (Floor δ) L) :
     ExcBound {n | ShapeFr δ (min 15 Fmax) n} 1 := by
   have hS := cover_hyp hL hδ Fmax hcap H

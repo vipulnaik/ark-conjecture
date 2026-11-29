@@ -16,7 +16,8 @@ list of additive prime systems, the list shrinking as the floor rises.
   `ShapeD δ (min 15 Fmax)` L-eventually, whenever cap_{Fmax+1}(1) < δ.  Instances: `cover_25`
   (δ > 1/25: F ≤ 15), `cover_16` (δ > 1/16: F ≤ 8, no S11), `cover_9` (δ > 1/9: F ≤ 3, no S6, S11).
 * `fexact` — at a perfect square F = s² the ceiling 1/(1 + s)² is never reached at finite n;
-  hence the closed floors `cover_hyp_closed`, `cover_16_closed` (δ ≥ 1/16: F ≤ 8) and
+  hence the closed floors `cover_hyp_closed`, `cover_25_closed` (δ ≥ 1/25: F ≤ 15),
+  `cover_16_closed` (δ ≥ 1/16: F ≤ 8) and
   `cover_9_closed` (δ ≥ 1/9: F ≤ 3, no S6, no S11).
 * `parity_one`, `parity_two` — §6.4's parity rule, for odd p and odd foreign primes.
 
@@ -25,8 +26,9 @@ enumeration proof (Part 0), unformalised.  The escapes stay as disjuncts here; `
 counts them, O(x/log x), and drops them at that rate — not at (AA)'s O(x/(log x)^A), since the
 primes alone are ≍ x/log x.  Local obstructions
 (§6.3(c)) are not applied.  Boundaries: δ₀ = 1/16 and 1/9 are covered for the F-bounds
-(`fexact`) and for S6/S11 (`TwoForeign.s6_ceiling_lt`, `s11_ceiling_lt`); δ₀ = 1/25 is not
-(Proposition 1 is strict).
+(`fexact`) and for S6/S11 (`TwoForeign.s6_ceiling_lt`, `s11_ceiling_lt`); δ₀ = 1/25 is covered
+too (`cover_25_closed`), Proposition 1 holding at the closed line (`Prop1Final.prop1` takes
+pairs n ≤ 25·SAFE: F = 16 never reaches 1/25 at finite n, `Prop1.cap16_lt`).
 -/
 import Prop1Final
 import TwoForeign
@@ -206,7 +208,7 @@ theorem parts_perm (l : List CPart) (h : ∀ F r t, CPart.fo F r t ∉ l) :
 theorem shape_of_small (δ : ℝ) (Fmax : ℕ) (C : Config) (hC : GAdm C) (hfo : C.FoFree)
     (h1 : (C.parts.filter isPc).length ≤ 1) (h2 : (C.parts.filter isFr).length ≤ 2)
     (hF : ∀ F c d, CPart.pc F c d ∈ C.parts → 2 ≤ C.parts.length → F ≤ Fmax)
-    (hδ : 1 / 25 < δ) (hfl : δ * (pairs C.n : ℝ) ≤ C.safe) (hpos : 0 < pairs C.n) :
+    (hδ : 1 / 25 ≤ δ) (hfl : δ * (pairs C.n : ℝ) ≤ C.safe) (hpos : 0 < pairs C.n) :
     ShapeD δ Fmax C.n := by
   have hC0 := hC
   obtain ⟨hp, -, hadm, hnd⟩ := hC
@@ -275,8 +277,8 @@ theorem shape_of_small (δ : ℝ) (Fmax : ℕ) (C : Config) (hC : GAdm C) (hfo :
       have : δ * (2 * A) ≤ F * (2 * B) := by nlinarith
       rw [t1', t2'] at this; nlinarith
     have h3 : δ * ((F * c : ℝ) - 1) ≤ (c : ℝ) - 1 := le_of_mul_le_mul_left key hFcR
-    have : (1 / 25 : ℝ) * ((F * c : ℝ) - 1) < δ * ((F * c : ℝ) - 1) := by
-      apply mul_lt_mul_of_pos_right hδ; nlinarith
+    have : (1 / 25 : ℝ) * ((F * c : ℝ) - 1) ≤ δ * ((F * c : ℝ) - 1) := by
+      apply mul_le_mul_of_nonneg_right hδ; nlinarith
     nlinarith
   | [], [y], _, _, _, hRm, _, hn, _, _ =>
     obtain ⟨r, t, rfl, hm⟩ := hRm y (by simp)
@@ -329,7 +331,7 @@ theorem sum_two_le {l : List CPart} {a b : CPart} (ha : a ∈ l) (hb : b ∈ l) 
 /-- **The covering statement at a floor, pointwise.**  If some admissible configuration at n has
 SAFE ≥ δ·C(n,2) with δ > 1/25, and every class with company obeys the fusion ceiling at Fmax
 (`hlam`: F > Fmax is excluded by `fbound`), then n < 614 or n realises `ShapeD δ (min 15 Fmax)`. -/
-theorem cover_floor (δ : ℝ) (hδ : 1 / 25 < δ) (Fmax : ℕ) (C : Config) (hC : GAdm C)
+theorem cover_floor (δ : ℝ) (hδ : 1 / 25 ≤ δ) (Fmax : ℕ) (C : Config) (hC : GAdm C)
     (hn2 : 2 ≤ C.n) (hfl : δ * (pairs C.n : ℝ) ≤ C.safe)
     (hlam : ∀ F : ℕ, Fmax < F → (C.n : ℝ) < √δ * (C.n - 1) * (1 + √F) ∨
       ∃ s : ℕ, 1 ≤ s ∧ F = s ^ 2 ∧ 1 ≤ δ * (1 + s) ^ 2) :
@@ -338,8 +340,8 @@ theorem cover_floor (δ : ℝ) (hδ : 1 / 25 < δ) (Fmax : ℕ) (C : Config) (hC
     unfold pairs; apply Nat.div_pos _ (by norm_num)
     have := Nat.mul_le_mul hn2 (show 1 ≤ C.n - 1 by omega); omega
   have hPR : (0 : ℝ) < pairs C.n := by exact_mod_cast hpos
-  have habove : pairs C.n < 25 * C.safe := by
-    have : (pairs C.n : ℝ) < 25 * C.safe := by nlinarith
+  have habove : pairs C.n ≤ 25 * C.safe := by
+    have : (pairs C.n : ℝ) ≤ 25 * C.safe := by nlinarith
     exact_mod_cast this
   by_cases hfo : C.FoFree
   · right
@@ -364,7 +366,7 @@ theorem cover_floor (δ : ℝ) (hδ : 1 / 25 < δ) (Fmax : ℕ) (C : Config) (hC
     have e2 : C'.safe ≤ pairs y.sizeC := le_trans (safe_le_term C' hy hz) hzle
     have hsz : F * c + y.sizeC ≤ C'.n := by
       have := sum_two_le hm hy (Ne.symm hyne); simpa [CPart.sizeC, Config.n, Config.sizes] using this
-    have hδ0 : (0 : ℝ) ≤ δ := le_of_lt (lt_trans (by norm_num) hδ)
+    have hδ0 : (0 : ℝ) ≤ δ := le_trans (by norm_num) hδ
     have g1 : δ * (pairs C'.n : ℝ) ≤ F * pairs c := le_trans hfl' (by exact_mod_cast e1)
     have g2 : δ * (pairs C'.n : ℝ) ≤ pairs y.sizeC := le_trans hfl' (by exact_mod_cast e2)
     rcases hlam F hcon with hl | ⟨s, hs1, rfl, hsq⟩
@@ -378,7 +380,7 @@ theorem cover_floor (δ : ℝ) (hδ : 1 / 25 < δ) (Fmax : ℕ) (C : Config) (hC
     obtain ⟨F, r, t, hx⟩ := hfo
     obtain ⟨hb, hFr⟩ := safe_le_bnd C hx
     obtain ⟨hF2, hrP, -, -, -⟩ := hC.2.2.1 _ hx
-    have hlt : pairs C.n < 25 * bnd F r C.n := lt_of_lt_of_le habove (Nat.mul_le_mul_left 25 hb)
+    have hlt : pairs C.n ≤ 25 * bnd F r C.n := le_trans habove (Nat.mul_le_mul_left 25 hb)
     exact (d2_small hF2 hrP.two_le hFr (bnd_le_bnd0 F r C.n) hlt).2.2
 
 /-- **The floor hypothesis at n**, on SAFE: some admissible configuration at n has
@@ -388,7 +390,7 @@ def Floor (δ : ℝ) (n : ℕ) : Prop := ∃ C : Config, GAdm C ∧ C.n = n ∧ 
 /-- **The covering statement, under either quantifier** (§6.6, "for most n" read as L): a floor
 δ > 1/25 holding L-eventually forces `ShapeD δ (min 15 Fmax)` L-eventually, for any Fmax whose
 next fusion count is excluded by the ceiling, cap_{Fmax+1}(1) = 1/(1 + √(Fmax+1))² < δ. -/
-theorem cover_hyp {L : Filter ℕ} (hL : L ≤ atTop) {δ : ℝ} (hδ : 1 / 25 < δ) (Fmax : ℕ)
+theorem cover_hyp {L : Filter ℕ} (hL : L ≤ atTop) {δ : ℝ} (hδ : 1 / 25 ≤ δ) (Fmax : ℕ)
     (hcap : 1 < √δ * (1 + √((Fmax + 1 : ℕ) : ℝ))) (H : BCG.Hyp (Floor δ) L) :
     BCG.Hyp (ShapeD δ (min 15 Fmax)) L := by
   set lam := √δ * (1 + √((Fmax + 1 : ℕ) : ℝ))
@@ -416,7 +418,7 @@ theorem cover_hyp {L : Filter ℕ} (hL : L ≤ atTop) {δ : ℝ} (hδ : 1 / 25 <
 /-- **At 1/25**: Proposition 1's list (F ≤ 15, with S6 and S11). -/
 theorem cover_25 {L : Filter ℕ} (hL : L ≤ atTop) {δ : ℝ} (hδ : 1 / 25 < δ)
     (H : BCG.Hyp (Floor δ) L) : BCG.Hyp (ShapeD δ 15) L := by
-  have := cover_hyp hL hδ 15 ?_ H
+  have := cover_hyp hL hδ.le 15 ?_ H
   · simpa using this
   have h4 : √((15 + 1 : ℕ) : ℝ) = 4 := by
     rw [show ((15 + 1 : ℕ) : ℝ) = 4 ^ 2 by norm_num]; exact sqrt_sq (by norm_num)
@@ -432,7 +434,7 @@ theorem cover_16 {L : Filter ℕ} (hL : L ≤ atTop) {δ : ℝ} (hδ : 1 / 16 < 
     (H : BCG.Hyp (Floor δ) L) :
     BCG.Hyp (fun n => ShapeD δ 8 n ∧ ¬ δ < 1 / 16) L := by
   have h25 : (1 : ℝ) / 25 < δ := by linarith
-  have := cover_hyp hL h25 8 ?_ H
+  have := cover_hyp hL h25.le 8 ?_ H
   · filter_upwards [this] with n h
     exact ⟨by simpa using h, by linarith⟩
   have h3 : √((8 + 1 : ℕ) : ℝ) = 3 := by
@@ -449,7 +451,7 @@ theorem cover_9 {L : Filter ℕ} (hL : L ≤ atTop) {δ : ℝ} (hδ : 1 / 9 < δ
     (H : BCG.Hyp (Floor δ) L) :
     BCG.Hyp (fun n => ShapeD δ 3 n ∧ ¬ δ < 1 / 9 ∧ ¬ δ < 1 / 16) L := by
   have h25 : (1 : ℝ) / 25 < δ := by linarith
-  have := cover_hyp hL h25 3 ?_ H
+  have := cover_hyp hL h25.le 3 ?_ H
   · filter_upwards [this] with n h
     exact ⟨by simpa using h, by linarith, by linarith⟩
   have h2 : √((3 + 1 : ℕ) : ℝ) = 2 := by
@@ -464,7 +466,7 @@ theorem cover_9 {L : Filter ℕ} (hL : L ≤ atTop) {δ : ℝ} (hδ : 1 / 9 < δ
 /-- **The covering statement at a closed floor.**  As `cover_hyp`, but with δ allowed to sit
 exactly on the ceiling of the next fusion count when that count is a perfect square:
 Fmax + 1 = s², δ·(1 + s)² ≥ 1 (`fexact`), the count after it excluded asymptotically. -/
-theorem cover_hyp_closed {L : Filter ℕ} (hL : L ≤ atTop) {δ : ℝ} (hδ : 1 / 25 < δ) (Fmax s : ℕ)
+theorem cover_hyp_closed {L : Filter ℕ} (hL : L ≤ atTop) {δ : ℝ} (hδ : 1 / 25 ≤ δ) (Fmax s : ℕ)
     (hs : 1 ≤ s) (hsq : Fmax + 1 = s ^ 2) (hδs : 1 ≤ δ * (1 + s) ^ 2)
     (hcap : 1 < √δ * (1 + √((Fmax + 2 : ℕ) : ℝ))) (H : BCG.Hyp (Floor δ) L) :
     BCG.Hyp (ShapeD δ (min 15 Fmax)) L := by
@@ -493,6 +495,22 @@ theorem cover_hyp_closed {L : Filter ℕ} (hL : L ≤ atTop) {δ : ℝ} (hδ : 1
   rcases cover_floor δ hδ Fmax C hC (by omega) hfl hlam with h | h
   · omega
   · exact h
+
+/-- **At or above 1/25, closed**: Proposition 1's list (F ≤ 15, with S6 and S11) at a floor
+δ ≥ 1/25 — the line itself included.  F = 16 sits exactly on the ceiling cap_16(1) = 1/25, which
+is never reached at finite n (`Prop1.cap16_lt`, and `fexact` at s = 4). -/
+theorem cover_25_closed {L : Filter ℕ} (hL : L ≤ atTop) {δ : ℝ} (hδ : 1 / 25 ≤ δ)
+    (H : BCG.Hyp (Floor δ) L) : BCG.Hyp (ShapeD δ 15) L := by
+  have := cover_hyp_closed hL hδ 15 4 (by norm_num) (by norm_num) (by push_cast; nlinarith) ?_ H
+  · simpa using this
+  have h5 : (1 / 5 : ℝ) ≤ √δ := by
+    rw [show (1 / 5 : ℝ) = √(1 / 25) by
+      rw [show (1 / 25 : ℝ) = (1 / 5) ^ 2 by norm_num]; exact (sqrt_sq (by norm_num)).symm]
+    exact sqrt_le_sqrt hδ
+  have h4 : (4 : ℝ) < √((15 + 2 : ℕ) : ℝ) := by
+    rw [show (4 : ℝ) = √(4 ^ 2) by exact (sqrt_sq (by norm_num)).symm]
+    exact sqrt_lt_sqrt (by norm_num) (by norm_num)
+  nlinarith
 
 /-- **At or above 1/16**: F ≤ 8 and no S11. -/
 theorem cover_16_closed {L : Filter ℕ} (hL : L ≤ atTop) {δ : ℝ} (hδ : 1 / 16 ≤ δ)

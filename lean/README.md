@@ -40,7 +40,7 @@ What is proved, by area:
 | `ladder-completeness.md` Propositions 1–2 | `Prop1`, `ThreeForeign`, `Prop1Final`, `TwoForeign` | ≤ 1 class + ≤ 2 foreign parts, F ≤ 15; strict S6/S11 ceilings |
 | the conditional floor | `BCG`, `Sigma`, `SigmaHalf` | Σ₀'s floor at every class, Part E proved for its shapes |
 | threshold beyond μ\* | `CycGood`, `Evasive`, `RGlue`, `Threshold` | evasiveness below (1 − ε)·δ_cyc·C(n,2) |
-| covering statement (§6 ⇒) | `Cover`, `CoverDensity` | a floor δ > 1/25 forces Proposition 1's systems, O(x/log x) exceptions |
+| covering statement (§6 ⇒) | `Cover`, `CoverDensity` | a floor δ ≥ 1/25 — the line itself included — forces Proposition 1's systems, O(x/log x) exceptions |
 | upper side | `Upper`, `UpperDensity` | the ceiling on μ\*_N^fpf, outside O(x/log x) exceptions |
 | Part 0 | `Part0`, `Part0Fr`, `Part0Fo`, `Part0Main`, `Part0Mu` | μ\*(n) ≤ B_safe(n); the covering statement restated on μ\* |
 | table rows (phase 3) | `Phase3`, `Phase3Check`, `Phase3Upper` | a row's witness bounds μ\* below unconditionally; a kernel-checked family check bounds B_safe above. **μ\*(2759) = 175813** and μ\*(2183) = 114413, given `HypHuppert` |
@@ -51,7 +51,6 @@ The per-file index, with the main theorem names, is the first section of `file-n
 
 - **Part E outside the realisable shapes**: configurations with a reduced twist (REFINED below SAFE), or with a foreign prime dividing some Fᵢ·(cᵢ − 1). No computed n needs them (every one is above 1/25, where `PartEMu.e6_real` applies); a statement below 1/25 would.
 - **The upper side's hypotheses** `HypStep2`, `HypStep2Block`, `HypStep5`.
-- **δ₀ = 1/25 itself** in the covering statement (Proposition 1 is strict there).
 - **Phase 3 at more rows**: `Phase3Upper.isBsafe_of_check` applies at any n ≥ 614 that is not a prime power; each row costs a `decide +kernel` run of `Phase3Check`'s three checks (about 40 s at n ≈ 2759). Rows below 614 would also need D2 parts handled (`E6.d2_case`). Optional; the table's validators already cover the rows.
 - **Optionally, `HypHuppert`**: Mathlib has no "solvable primitive ⇒ affine", so this is a sizeable project.
 - **Out of scope:** deriving the chain from Oliver's theorem, KSS, and the analytic inputs ((BH-SW)/(BCG), the circle-method reduction in `bcp-to-floor.md`). They stay named hypotheses.

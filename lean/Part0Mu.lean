@@ -192,15 +192,15 @@ theorem floor_of_mu (HH : HypHuppert) {n : ℕ} (hn : 2 ≤ n) {δ : ℝ}
 /-- **The covering statement on μ\* itself** (§6.6, ⇒): a floor δ > 1/25 on μ\*(n), holding
 L-eventually, forces Proposition 1's systems L-eventually. -/
 theorem cover_mu (HH : HypHuppert) {L : Filter ℕ} (hL : L ≤ Filter.atTop) {δ : ℝ}
-    (hδ : 1 / 25 < δ) (H : BCG.Hyp (fun n => δ * (pairs n : ℝ) ≤ muStar n) L) :
+    (hδ : 1 / 25 ≤ δ) (H : BCG.Hyp (fun n => δ * (pairs n : ℝ) ≤ muStar n) L) :
     BCG.Hyp (Cover.ShapeD δ 15) L := by
-  apply Cover.cover_25 hL hδ
+  apply Cover.cover_25_closed hL hδ
   filter_upwards [H, hL (Filter.eventually_ge_atTop 2)] with n hn h2
   exact floor_of_mu HH h2 hn
 
 /-- **…and with a foreign part**, outside O(x/log x) exceptions. -/
 theorem cover_foreign_mu (HH : HypHuppert) {L : Filter ℕ} (hL : L ≤ Filter.atTop)
-    (hR : CoverDensity.Rate1 L) {δ : ℝ} (hδ : 1 / 25 < δ) (Fmax : ℕ)
+    (hR : CoverDensity.Rate1 L) {δ : ℝ} (hδ : 1 / 25 ≤ δ) (Fmax : ℕ)
     (hcap : 1 < √δ * (1 + √((Fmax + 1 : ℕ) : ℝ)))
     (H : BCG.Hyp (fun n => δ * (pairs n : ℝ) ≤ muStar n) L) :
     BCG.ExcBound {n | CoverDensity.ShapeFr δ (min 15 Fmax) n} 1 := by

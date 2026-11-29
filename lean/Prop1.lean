@@ -74,6 +74,51 @@ theorem cap16 (F c s m : ℕ) (hF : 16 ≤ F) (h1 : m ≤ F * pairs c) (h2 : m �
       _ ≤ pairs ((F + 4) * c) := pairs_F4 F c hF
       _ ≤ _ := pairs_mono (by nlinarith)
 
+/-- 25·C(s,2) < C(5s,2) for s ≥ 1. -/
+theorem pairs_five_lt (s : ℕ) (hs : 1 ≤ s) : 25 * pairs s < pairs (5 * s) := by
+  have h1 := two_pairs s
+  have h2 := two_pairs (5 * s)
+  obtain ⟨k, rfl⟩ : ∃ k, s = k + 1 := ⟨s - 1, by omega⟩
+  have : 5 * (k + 1) - 1 = 5 * k + 4 := by omega
+  rw [this] at h2; rw [Nat.add_sub_cancel] at h1
+  nlinarith
+
+/-- 25·F·C(c,2) < C((F + 4)·c, 2) for F ≥ 16 and c ≥ 1. -/
+theorem pairs_F4_lt (F c : ℕ) (hF : 16 ≤ F) (hc : 1 ≤ c) :
+    25 * (F * pairs c) < pairs ((F + 4) * c) := by
+  have h1 := two_pairs c
+  have h2 := two_pairs ((F + 4) * c)
+  obtain ⟨k, rfl⟩ : ∃ k, c = k + 1 := ⟨c - 1, by omega⟩
+  obtain ⟨G, rfl⟩ : ∃ G, F = G + 16 := ⟨F - 16, by omega⟩
+  have e : (G + 16 + 4) * (k + 1) - 1 = (G + 20) * k + G + 19 := by
+    have : (G + 16 + 4) * (k + 1) = (G + 20) * k + G + 20 := by ring
+    omega
+  rw [e] at h2; rw [Nat.add_sub_cancel] at h1
+  have : 25 * ((G + 16) * ((k + 1) * k)) < (G + 16 + 4) * (k + 1) * ((G + 20) * k + G + 19) := by
+    nlinarith [Nat.zero_le (G * G * k * k), Nat.zero_le (G * k * k), Nat.zero_le (G * k)]
+  nlinarith
+
+/-- **The cap, strictly.** For F ≥ 16 and c ≥ 1, a class of F blocks of size c beside a part of
+size s scores strictly below C(F·c + s, 2)/25 on its two intra terms: cap_16(1) = 1/25 is never
+reached at finite n. -/
+theorem cap16_lt (F c s m : ℕ) (hF : 16 ≤ F) (hc : 1 ≤ c) (h1 : m ≤ F * pairs c)
+    (h2 : m ≤ pairs s) : 25 * m < pairs (F * c + s) := by
+  rcases le_or_gt s (4 * c) with hs | hs
+  · rcases Nat.eq_zero_or_pos s with h0 | hs0
+    · subst h0
+      have : m = 0 := by simp [pairs] at h2; omega
+      subst this
+      have : 2 ≤ F * c := le_trans (by omega) (Nat.le_mul_of_pos_right F hc)
+      have h2p : 1 ≤ pairs (F * c) := le_trans (by decide) (pairs_mono this)
+      simp only [Nat.add_zero, Nat.mul_zero]
+      omega
+    · calc 25 * m ≤ 25 * pairs s := by omega
+        _ < pairs (5 * s) := pairs_five_lt s hs0
+        _ ≤ _ := pairs_mono (by nlinarith)
+  · calc 25 * m ≤ 25 * (F * pairs c) := by omega
+      _ < pairs ((F + 4) * c) := pairs_F4_lt F c hF hc
+      _ ≤ _ := pairs_mono (by nlinarith)
+
 /-- Every part has a SAFE term at most C(size, 2). -/
 theorem exists_term_le (x : CPart) : ∃ y ∈ x.safeTerms, y ≤ pairs x.sizeC := by
   cases x with
@@ -85,8 +130,8 @@ theorem exists_term_le (x : CPart) : ∃ y ∈ x.safeTerms, y ≤ pairs x.sizeC 
 configuration has a class `pc F c d` and at least one other part `x` (in any order), then
 F ≤ 15. -/
 theorem fusion_cap (C : Config) {F c d : ℕ} {x : CPart} {rest : List CPart}
-    (hparts : C.parts.Perm (.pc F c d :: x :: rest)) (habove : pairs C.n < 25 * C.safe) :
-    F ≤ 15 := by
+    (hparts : C.parts.Perm (.pc F c d :: x :: rest)) (hc : 1 ≤ c)
+    (habove : pairs C.n ≤ 25 * C.safe) : F ≤ 15 := by
   by_contra hF
   obtain ⟨y, hy, hyle⟩ := exists_term_le x
   have hmem : ∀ z, z ∈ (CPart.pc F c d :: x :: rest).flatMap CPart.safeTerms →
@@ -101,7 +146,7 @@ theorem fusion_cap (C : Config) {F c d : ℕ} {x : CPart} {rest : List CPart}
     have : C.n = ((CPart.pc F c d :: x :: rest).map CPart.sizeC).sum := by
       simp only [Config.n, Config.sizes]; exact (hparts.map _).sum_eq
     rw [this]; simp only [List.map_cons, List.sum_cons, CPart.sizeC]; omega
-  have := cap16 F c x.sizeC C.safe (by omega) h1 h2
+  have := cap16_lt F c x.sizeC C.safe (by omega) hc h1 h2
   have := pairs_mono hn
   omega
 
@@ -122,6 +167,20 @@ theorem part_share (C : Config) {x : CPart} (hx : x ∈ C.parts)
     by_contra h0
     have : x.sizeC = 0 := by omega
     rw [this] at h; simp [pairs] at h; omega
+  exact n_add3_le hpos (by omega)
+
+/-- The share bound at the closed line, n ≥ 2: pairs C.n ≤ 25·SAFE still gives n + 3 ≤ 5·size. -/
+theorem part_share_le (C : Config) {x : CPart} (hx : x ∈ C.parts) (hn : 2 ≤ C.n)
+    (habove : pairs C.n ≤ 25 * C.safe) : C.n + 3 ≤ 5 * x.sizeC := by
+  obtain ⟨y, hy, hyle⟩ := exists_term_le x
+  have h : C.safe ≤ pairs x.sizeC :=
+    le_trans (minL_le (List.mem_append_left _ (List.mem_flatMap.mpr ⟨x, hx, hy⟩))) hyle
+  have hpos : 1 ≤ x.sizeC := by
+    by_contra h0
+    have : x.sizeC = 0 := by omega
+    rw [this] at h
+    have h1 : 1 ≤ pairs C.n := le_trans (by decide) (pairs_mono hn)
+    simp [pairs] at h; omega
   exact n_add3_le hpos (by omega)
 
 theorem len_mul_le_sum (a : ℕ) : ∀ l : List ℕ, (∀ s ∈ l, a ≤ 5 * s) →

@@ -284,7 +284,7 @@ theorem e6_real (C : Config) (hC : GAdm C)
       exact ⟨C', h1, h2, h5, h6⟩
   have hhi0 : pairs C0.n < 25 * C0.safe := by rw [hn0, hs0]; exact hhi
   -- Proposition 1
-  obtain ⟨C1, hC1, hfo1, hn1, hs1, hpc1, hfr1, -, hF15⟩ := Prop1Final.prop1 C0 hC0 hfo0 hhi0
+  obtain ⟨C1, hC1, hfo1, hn1, hs1, hpc1, hfr1, -, hF15⟩ := Prop1Final.prop1 C0 hC0 hfo0 hhi0.le
   -- canonical order: classes, then foreign parts
   obtain ⟨P, Q, hP, hQ, hperm⟩ := split_parts C1.parts hfo1
   set C2 : Config := ⟨C1.p, C1.q,

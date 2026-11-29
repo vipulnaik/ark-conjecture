@@ -606,8 +606,8 @@ theorem safe_le_bnd (C : Config) {F r t : ℕ} (hx : CPart.fo F r t ∈ C.parts)
 
 /-- Above the line a D2 part is small: F, r ≤ 25 and n < 614. -/
 theorem d2_small {F r n b : ℕ} (hF : 2 ≤ F) (hr : 2 ≤ r) (hFr : F * r ≤ n)
-    (hb : b ≤ bnd0 F r) (hlt : pairs n < 25 * b) : F < 26 ∧ r < 26 ∧ n < 614 := by
-  have hX : pairs (F * r) < 25 * b := lt_of_le_of_lt (pairs_mono hFr) hlt
+    (hb : b ≤ bnd0 F r) (hlt : pairs n ≤ 25 * b) : F < 26 ∧ r < 26 ∧ n < 614 := by
+  have hX : pairs (F * r) ≤ 25 * b := le_trans (pairs_mono hFr) hlt
   have h2X := two_pairs (F * r)
   have h2r := two_pairs r
   have h2F := two_pairs F
@@ -620,20 +620,20 @@ theorem d2_small {F r n b : ℕ} (hF : 2 ≤ F) (hr : 2 ≤ r) (hFr : F * r ≤ 
       rcases le_total (pairs F * r) (F * r) with hm | hm
       · rw [max_eq_right hm] at hb'
         -- X(X − 1) < 50·X, so X ≤ 50
-        have : F * r * (F * r - 1) < F * r * 50 := by nlinarith
-        have := Nat.lt_of_mul_lt_mul_left this
+        have : F * r * (F * r - 1) ≤ F * r * 50 := by nlinarith
+        have := Nat.le_of_mul_le_mul_left this (by omega)
         have h2 : F * 2 ≤ F * r := Nat.mul_le_mul_left F hr
         have h3 : 2 * r ≤ F * r := Nat.mul_le_mul_right r hF
         omega
       · rw [max_eq_left hm] at hb'
         -- X(X − 1) < 25·F(F − 1)·r = 25·X·(F − 1)
-        have hk : F * r * (F * r - 1) < F * r * (25 * (F - 1)) := by
+        have hk : F * r * (F * r - 1) ≤ F * r * (25 * (F - 1)) := by
           have : 2 * (pairs F * r) = F * r * (F - 1) := by
             calc 2 * (pairs F * r) = (2 * pairs F) * r := by ring
               _ = F * (F - 1) * r := by rw [h2F]
               _ = F * r * (F - 1) := by ring
           nlinarith
-        have := Nat.lt_of_mul_lt_mul_left hk
+        have := Nat.le_of_mul_le_mul_left hk (by omega)
         have hr25 : r < 25 := by
           by_contra h
           push Not at h
@@ -643,13 +643,13 @@ theorem d2_small {F r n b : ℕ} (hF : 2 ≤ F) (hr : 2 ≤ r) (hFr : F * r ≤ 
     · rename_i hge
       push Not at hge
       -- X(X − 1) < 25·F·r(r − 1) = 25·X·(r − 1)
-      have hk : F * r * (F * r - 1) < F * r * (25 * (r - 1)) := by
+      have hk : F * r * (F * r - 1) ≤ F * r * (25 * (r - 1)) := by
         have : 2 * (F * pairs r) = F * r * (r - 1) := by
           calc 2 * (F * pairs r) = F * (2 * pairs r) := by ring
             _ = F * (r * (r - 1)) := by rw [h2r]
             _ = F * r * (r - 1) := by ring
         nlinarith
-      have := Nat.lt_of_mul_lt_mul_left hk
+      have := Nat.le_of_mul_le_mul_left hk (by omega)
       have hF25 : F < 25 := by
         by_contra h
         push Not at h
@@ -1018,7 +1018,7 @@ theorem d2_case (C : Config) (hC : GAdm C)
   obtain ⟨hb, hFr⟩ := safe_le_bnd C hx
   obtain ⟨hF2, hrP, -, -, -⟩ := hC.2.2.1 _ hx
   have hlt : pairs C.n < 25 * bnd F r C.n := lt_of_lt_of_le hhi (Nat.mul_le_mul_left 25 hb)
-  obtain ⟨hF26, hr26, hn614⟩ := d2_small hF2 hrP.two_le hFr (bnd_le_bnd0 F r C.n) hlt
+  obtain ⟨hF26, hr26, hn614⟩ := d2_small hF2 hrP.two_le hFr (bnd_le_bnd0 F r C.n) hlt.le
   have hchk := d2check_ok
   unfold d2check at hchk
   simp only [List.all_eq_true, List.mem_range] at hchk

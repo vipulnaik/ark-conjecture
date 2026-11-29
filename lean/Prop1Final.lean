@@ -154,7 +154,7 @@ theorem perm23 {l : List CPart} {x y z : CPart} {r : List CPart}
 
 /-- **At most two foreign parts** above the line. -/
 theorem fr_le_two (C : Config) (hC : GAdm C)
-    (habove : pairs C.n < 25 * C.safe) : (C.parts.filter isFr).length ≤ 2 := by
+    (habove : pairs C.n ≤ 25 * C.safe) : (C.parts.filter isFr).length ≤ 2 := by
   by_contra h3
   obtain ⟨x, y, z, rest, hx, hy, hz, hp⟩ := three_of_filter (P := isFr) (l := C.parts) (by omega)
   cases x with
@@ -202,13 +202,13 @@ SAFE above C(n,2)/25 is matched (same n, SAFE no lower) by an admissible one wit
 class and at most two foreign parts** — so at most three parts: a class alone (S2), a class
 with one foreign part (S3/S4/S5/S7), two foreign parts (S6), a class with two (S11), or one
 foreign part — **and fusion count F ≤ 15** whenever the class has company. -/
-theorem prop1 (C : Config) (hC : GAdm C) (hfo : C.FoFree) (habove : pairs C.n < 25 * C.safe) :
+theorem prop1 (C : Config) (hC : GAdm C) (hfo : C.FoFree) (habove : pairs C.n ≤ 25 * C.safe) :
     ∃ C' : Config, GAdm C' ∧ C'.FoFree ∧ C'.n = C.n ∧ C.safe ≤ C'.safe ∧
       (C'.parts.filter isPc).length ≤ 1 ∧ (C'.parts.filter isFr).length ≤ 2 ∧
       C'.parts.length ≤ 3 ∧
       ∀ F c d, CPart.pc F c d ∈ C'.parts → 2 ≤ C'.parts.length → F ≤ 15 := by
   obtain ⟨C', g, f, hn, hs, hc, hr⟩ := merge_all _ C rfl hC hfo
-  have above' : pairs C'.n < 25 * C'.safe := by rw [hn]; omega
+  have above' : pairs C'.n ≤ 25 * C'.safe := by rw [hn]; omega
   have hr2 : (C'.parts.filter isFr).length ≤ 2 := fr_le_two C' g above'
   refine ⟨C', g, f, hn, hs, hc, hr2, ?_, ?_⟩
   · rw [length_split _ f]; omega
@@ -219,6 +219,7 @@ theorem prop1 (C : Config) (hC : GAdm C) (hfo : C.FoFree) (habove : pairs C.n < 
       have := hp.length_eq; rw [he] at this; simp at this; omega
     | y :: ys, _ =>
       rw [he] at hp
-      exact Prop1.fusion_cap C' hp above'
+      obtain ⟨-, ⟨b, -, hcb⟩, -⟩ := g.2.2.1 _ hx
+      exact Prop1.fusion_cap C' hp (by rw [hcb]; exact Nat.one_le_pow _ _ g.1.pos) above'
 
 end Prop1Final
