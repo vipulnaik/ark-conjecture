@@ -141,19 +141,19 @@ python3 probe_backbone.py --classes <the 54 CAP ids> --nodecap 20000000
 
 Levers, in order of preference: **settle item 11 first**, since the EGF route may make stage 3 unnecessary; failing that, cut `--maxt`.
 
-**But `--maxt` discards far more than `--maxgroups` does, and that is not flagged anywhere.** Distinct (partition, prime) conditions by cut — *verified* by reimplementing `_orbital_canon` against the n = 12 file, reproducing the log's 230 / 203 / 27 at `--maxt 8` exactly:
+**But `--maxt` discards far more than `--maxgroups` does, and that is not flagged anywhere.** Distinct (partition, prime) conditions by cut — *verified* by reimplementing `_orbital_canon` against the n = 12 file, reproducing the log's 230 / 203 / 27 at `--maxt 8` exactly on the file as it then stood. *Recounted 2026-11-28 on the current file, where 12 rows carry `2+3` in place of `2`; the old-tag figures in brackets are reproduced exactly by reading `2+3` as `2`:*
 
 | `--maxt` | groups | distinct conditions | Oliver | p-group |
 |---|---|---|---|---|
-| 4 | 264 | 36 | 35 | 1 |
-| 5 | 392 | 73 | 72 | 1 |
-| **6** | 892 | **125** | 119 | 6 |
-| 7 | 1,541 | 169 | 157 | 12 |
-| **8 (current)** | 2,293 | **230** | 203 | 27 |
-| 10 | 4,803 | 339 | 271 | 68 |
-| **12 (whole file)** | 7,115 | **425** | 309 | 116 |
+| 4 | 264 | 38 (36) | 37 | 1 |
+| 5 | 392 | 75 (73) | 74 | 1 |
+| **6** | 892 | **128** (125) | 122 | 6 |
+| 7 | 1,541 | 174 (169) | 162 | 12 |
+| **8 (current)** | 2,293 | **235** (230) | 208 | 27 |
+| 10 | 4,803 | 347 (339) | 279 | 68 |
+| **12 (whole file)** | 7,115 | **436** (425) | 320 | 116 |
 
-So `--maxgroups 200` silently drops 3 conditions, while **`--maxt 8` silently drops 195** — 425 available against 230 kept. The honest framing of the `--maxt 6` lever is *"we use 54% of the available conditions today; that would use 29%"*, not *"a weaker battery"*.
+So `--maxgroups 200` silently drops 8 conditions (3 before the retagging), while **`--maxt 8` silently drops 201** — 436 available against 235 kept. The percentages below are unchanged by the recount. The honest framing of the `--maxt 6` lever is *"we use 54% of the available conditions today; that would use 29%"*, not *"a weaker battery"*.
 
 > **The count is highly sensitive to the canonical form, so never quote it without naming the form.** The shipped key colours the orbital-class vertices by (size, degree-profile), which is what gives 230 at `--maxt 8`. A plainer two-colour layering — points versus orbital classes, all classes interchangeable — gives **162**, merging 30% more; the note in `consume_gap.py` about an earlier attempt over-splitting sevenfold is the same sensitivity in the other direction. Two independent attempts at the canonicalisation reproduced the group counts exactly and the condition counts not at all, which is the tell.
 

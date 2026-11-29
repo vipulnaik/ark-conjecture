@@ -146,9 +146,9 @@ Each emitted line carries a key, a description, a tag, and the orbital map. The 
 
 ### 3.2 Deduplication by orbital partition
 
-By §2.1 a group's condition depends only on (orbital partition, prime). Deduplicating on that pair is exact, and the reduction is enormous: at n = 12, **7,115 groups impose only 425 distinct conditions** (94.0% redundant), and at the `--maxt 8` cut, 2,293 groups impose 230.
+By §2.1 a group's condition depends only on (orbital partition, prime). Deduplicating on that pair is exact, and the reduction is enormous: at n = 12, **7,115 groups impose only 436 distinct conditions** (93.9% redundant), and at the `--maxt 8` cut, 2,293 groups impose 235. *(Counted on the current `groups_out_12.txt`, whose 12 `2+3` rows were tagged `2` in the file these figures were first taken from; reading them as `2` reproduces the earlier 425 and 230 exactly. Recounted 2026-11-28.)*
 
-**The key must be a complete invariant of the partition.** Keying on (orbital count, sorted sizes, tag, per-vertex valency signature) is strong but incomplete, and *discarding* on it loses conditions. Measured at n = 12: **41 of 278 collision buckets merged inequivalent partitions**, and the retained representatives covered 381 of the 425 conditions — 44 dropped, 10.4% overall and **22.4% of the Smith conditions**. The failure direction is the dangerous one (§1.2): a dropped condition turns a real UNSAT into SAT. The corrected key canonicalises the partition itself, via a layered graph with a node per point, per pair and per orbital, so a colour-preserving isomorphism must carry orbitals onto orbitals.
+**The key must be a complete invariant of the partition.** Keying on (orbital count, sorted sizes, tag, per-vertex valency signature) is strong but incomplete, and *discarding* on it loses conditions. Measured at n = 12: **41 of 278 collision buckets merged inequivalent partitions**, and the retained representatives covered 381 of the 425 conditions then in the file — 44 dropped, 10.4% overall and **22.4% of the Smith conditions**. The failure direction is the dangerous one (§1.2): a dropped condition turns a real UNSAT into SAT. The corrected key canonicalises the partition itself, via a layered graph with a node per point, per pair and per orbital, so a colour-preserving isomorphism must carry orbitals onto orbitals.
 
 **The loss is worse at n = 10, and that is where the published results are.** The same measurement against the n = 10 file gives **40 Oliver conditions kept where 128 exist**, so the published battery carried **75 of 170 available conditions, 44%** — a three-to-one merge rather than n = 12's ten percent. Everything in §5 was computed on that battery; §5.1 states the consequence and §10 carries the rerun.
 
@@ -277,7 +277,7 @@ So "the band is free from 11 to 34" is unsupported, and so are its **endpoints**
 
 ### 6.1 The census
 
-**7,115 groups** = 295 trivial-top + 657 at q = 2 + 67 at q = 3 + 6,096 p-groups (6,004 at p = 2, 88 at p = 3, 2 at p = 5, 2 at p = 11). All lines well-formed with 66-entry orbital maps. Deduplicating: **425 distinct (partition, prime) conditions**, 309 Oliver and 116 p-group.
+**7,115 groups** = 295 trivial-top + 657 at q = 2 + 67 at q = 3 + 6,096 p-groups (6,004 at p = 2, 88 at p = 3, 2 at p = 5, 2 at p = 11). All lines well-formed with 66-entry orbital maps. Deduplicating: **436 distinct (partition, prime) conditions**, 320 Oliver and 116 p-group, on **305** distinct orbital partitions (425 = 309 + 116 before the `2+3` retagging).
 
 ### 6.2 The optimum
 
@@ -401,9 +401,9 @@ Two knobs silently discard conditions, and the documentation has been attending 
 | `--maxt` | 4 | 5 | **6** | 7 | **8** | 10 | **12** |
 |---|---|---|---|---|---|---|---|
 | groups | 264 | 392 | 892 | 1,541 | 2,293 | 4,803 | 7,115 |
-| **conditions** | 36 | 73 | **125** | 169 | **230** | 339 | **425** |
+| **conditions** | 38 | 75 | **128** | 174 | **235** | 347 | **436** |
 
-`--maxgroups 200` drops **3** conditions (203 distinct Oliver conditions capped to 200). `--maxt 8` drops **195**. So the current battery uses 54% of the available conditions, and the proposed remedy of dropping to `--maxt 6` would use 29%.
+`--maxgroups 200` drops **8** conditions (208 distinct Oliver conditions capped to 200; 3 of 203 in the 2026-07 run, before the retagging). `--maxt 8` drops **201**. So the current battery uses 54% of the available conditions, and the proposed remedy of dropping to `--maxt 6` would use 29%.
 
 By §1.2 this only endangers a positive verdict, so both truncations are safe for the μ\* results of §4.1 and unsafe for any UNSAT claim.
 
@@ -424,7 +424,7 @@ This is the concrete gap. By §1.2 it cannot corrupt the μ\* results; it can on
 >
 > **So every conjugacy class of subgroups of Sₙ is represented and the hole is closed at both degrees.** The two batteries agreeing — on all 131 and all 296 partitions the hand-built stages produce, and on all 11 of the hand-built multi-prime partitions — was for a time the only independent check `IsOliverTop` had, and it spans 427 conditions rather than 170. *A direct one now exists:* a second implementation that never enumerates normal subgroups — for each prime q, form O^q(G) as the normal closure of the Sylow subgroups at the other primes and test whether it is p-by-cyclic for some p — returns the same answer as `IsOliverTop` on all 1,554 groups of order ≤ 150 other than 128, and on all 546 transitive groups of degree 2–14 (27 of the former have two usable top primes; F₂₁ × D₁₀ returns {2, 3} from both). Run over the table of marks of S₁₀ it reproduces the TOM emission's tag column in distribution — 558 trivial-top, 532 at `2`, 18 at `3`, 3 at `2+3`, of 1,111 — and `tom10.txt` line by line.
 >
-> † §6.1 and §8.4 count 425 conditions in the same file. The likeliest explanation is the n = 10 one (§8.2a: rows retagged `2+3` on regeneration, same partitions), but it has not been checked; recount from the file before quoting either.
+> † **Resolved 2026-11-28.** This table's counts come from `verify_emission.py`'s signature, which is invariant but not complete: on the n = 12 file it gives 296 partitions and 427 (partition, tag) conditions, where the exact `_orbital_canon` form gives **305 and 436**. §§6.1 and 8.4's earlier 425 was the exact count on the file before 12 rows were retagged `2+3` (reading them as `2` reproduces 425 and every `--maxt` cut exactly). So the two numbers differed on two axes at once — key and file — and neither was wrong for what it measured. The signature's undercount runs in the flattering direction for the containment check, as `small-degree-verification.md` §13b warns; the other rows were recounted the same day. Whole-file exact counts (partitions / conditions): n = 10 hand-built **135 / 192**, n = 10 TOM **190 / 295**, n = 12 TOM **454 / 728**; the signature gives 131 / 188, 186 / 291 and 441 / 711. The n = 10 entries in the table (170, 242) match neither whole-file count and look like `--maxt 10` cuts — 170 is the exact current-tag count at `--maxt 10` — so this table mixes cuts as well as keys; see `pending-checks.md` A51.
 >
 > *TOM emits **fewer rows** at n = 12 while carrying half again as many partitions.* The hand-built file spends 5,924 of its 7,115 rows on stage C's p-subgroups, which collapse to a few hundred distinct partitions; TOM pays once per conjugacy class. **Row count is not a measure of battery strength** and should not be quoted as one — the condition count is.
 >

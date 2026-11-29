@@ -268,3 +268,16 @@ Read the statements and meaning-carrying definitions of `Upper` (`Nstar`, `NCx`,
 - n = 6 Burnside/khier/N-level runs, n = 12/14 forcing, the two GAP group checks: no GAP here.
 - 425-vs-427 dagger.
 - Long `twosub.py`/`orbitsearch.py` coverage runs: not rerun (hours each).
+
+---
+
+## Part 8 — the 425-vs-427 dagger
+
+### §30 Resolution
+Exact recount with a standalone copy of `consume_gap.py`'s `_orbital_canon` (pynauty). The earlier stall was the networkx fallback, pynauty being absent.
+- n = 12 hand-built, current file: 305 partitions, 436 (partition, tag) conditions (320 Oliver + 116 p-group). Reading the 12 `2+3` rows as `2` gives 425 = 309 + 116 and reproduces every `--maxt` cut of the old tables exactly (36/73/125/169/230/339/425).
+- `verify_emission.py`'s signature on the same file: 296 / 427. So 425 and 427 differed in both key and file vintage.
+- Updated: `small-degree-computation.md` §3.2 (436, 93.9%, 235), §6.1 (436 = 320 + 116, 305 partitions), §8.4 table and drops (8 and 201; percentages unchanged), §8.5 footnote; `small-degree-verification.md` §1 table with old figures in brackets.
+
+### §31 Recounts recorded, not acted on
+Exact whole-file (partitions / conditions): n = 10 hand-built 135 / 192 (189 old-tag), n = 10 TOM 190 / 295, n = 12 TOM 454 / 728; signature 131/188, 186/291, 441/711. n = 10 hand-built by `--maxt` (current tags, old in brackets): 4: 31, 5: 56, 6: 77, 7: 106 (105), 8: 125 (123), 10: 170 (167), 12: 192 (189). §8.5's n = 10 row and verification §7's table mix cuts and vintages; logged as open in A51.
