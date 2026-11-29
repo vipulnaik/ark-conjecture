@@ -7,7 +7,7 @@
 #   ./leancheck.sh Note.lean          # check one file
 #   SHOW_SORRY=1 ./leancheck.sh       # include the "uses 'sorry'" warnings
 #
-# Exit status is 1 if any file reported an error.
+# Exit status is 1 if any file reported an error or the compiler exited nonzero.
 #
 # Why the filter: every `sorry` emits `declaration uses 'sorry'` as a WARNING,
 # so a file that is entirely sketch produces a wall of them and the one real
@@ -20,6 +20,17 @@ set -uo pipefail
 if [ ! -f lean-toolchain ]; then
   echo "error: no lean-toolchain here -- run from the project root." >&2
   exit 2
+fi
+
+# A missing `lake` must not read as a clean pass: without this check every file
+# printed "ok, 0 errors" and only a trailer hinted that nothing had compiled.
+if ! command -v lake >/dev/null 2>&1; then
+  if [ -x "$HOME/.elan/bin/lake" ]; then
+    export PATH="$HOME/.elan/bin:$PATH"
+  else
+    echo "error: lake not found on PATH (elan installs it in ~/.elan/bin)." >&2
+    exit 2
+  fi
 fi
 
 FILES=("$@")
@@ -42,7 +53,8 @@ for f in "${FILES[@]}"; do
   errs=$(printf '%s\n' "$shown" | grep -c ': error:')
   warns=$(printf '%s\n' "$shown" | grep -c ': warning:')
 
-  if [ "$errs" -gt 0 ]; then tag="FAIL"; rc=1; else tag="ok  "; fi
+  # A nonzero exit with no parsed error (OOM, timeout, missing tool) is a failure too.
+  if [ "$errs" -gt 0 ] || [ "$status" -ne 0 ]; then tag="FAIL"; rc=1; else tag="ok  "; fi
   printf '%s  %-28s  %d error(s), %d other warning(s), %d sorry\n' \
          "$tag" "$f" "$errs" "$warns" "$sorries"
   if [ -n "$(printf '%s' "$shown" | tr -d '[:space:]')" ]; then

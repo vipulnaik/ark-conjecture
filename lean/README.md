@@ -66,7 +66,7 @@ lake build                # ~20 minutes cold (the kernel checks in TwoForeign, T
 bash leancheck.sh         # per-file errors / warnings / sorry counts; or name files to check a few
 ```
 
-`leancheck.sh` must run from this directory. The only expected warning is Mathlib's suggestion to adopt the module system, which it does not count.
+`leancheck.sh` must run from this directory; it finds `lake` on `PATH` or in `~/.elan/bin`, and marks a file FAIL if the compiler exits nonzero even with no parsed error. The only expected warning is Mathlib's suggestion to adopt the module system, which it does not count.
 
 **Network, for a sandboxed container.** `lake exe cache get` needs `cache.mathlib.org`; cloning Mathlib needs GitHub. elan downloads toolchains from `releases.lean-lang.org`. If that host is blocked, fetch the tarball from GitHub releases and register it by hand:
 

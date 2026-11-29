@@ -353,3 +353,6 @@ Pulled to `41a62fe`, clean. Vipul chose option (c): prove the covering statement
 
 ### §42 Result
 `Cover.cover_25_closed`: a SAFE floor δ ≥ 1/25 holding L-eventually forces Proposition 1's systems (`ShapeD δ 15`), via `cover_hyp_closed` at s = 4. `Part0Mu.cover_mu` now takes δ ≥ 1/25 with the floor on μ\* itself, so the floor conjecture's closed form δ(n) ≥ 1/25 feeds the covering statement directly. Full `lake build` green; axioms Lean's three. Docs: `Cover.lean` and `ThreeForeign.lean` headers, README (area row; the "δ₀ = 1/25 itself" open item removed), `file-notes.md` rows and the Cover paragraph, `aod`'s Lean pointer.
+
+### §43 `leancheck.sh` false pass
+My §42 run of `leancheck.sh` was from a shell without `~/.elan/bin` on PATH. The script then printed "ok, 0 errors" for every file, with only a trailing "compiler exited 127" note, and a total of 0. That was my error of invocation, but the script also made it read as a pass. Fixed: it now finds `lake` on PATH or in `~/.elan/bin`, exits 2 with a message if neither, and marks a file FAIL when the compiler exits nonzero with no parsed error. README's Building paragraph says so. Tested both ways (clean env with elan present: runs; HOME without elan: exits 2). Rerun on the ten files changed in patches m–n: 0 errors, 0 other warnings, 0 sorry.
