@@ -158,3 +158,5 @@ Ratio distribution: median **1.008** (1.003 even, **1.374** odd), maximum **4.12
 3. **Supersolvable rather than solvable**, the narrowest relaxation still permitting a 2-homogeneous group on a prime block.
 
 Each of (2) and (3) is a small edit to `solvable_relaxation.py`'s `score`; (1) is not, since it changes which orbits exist rather than what they are worth.
+
+**Lean.** The arithmetic of Propositions 1–2 is in `lean/SolvableRelaxation.lean` (`orbit_value`, `cross_not_binding`, `multi_part_lt_half`, `fused_lt_half`); the group-level step (Kantor + Huppert) is not formalised.

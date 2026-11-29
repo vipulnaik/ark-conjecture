@@ -369,3 +369,15 @@ Core three, then satellites: each labelled result checked against the README are
 
 ### §46 `MonotoneTransitive.lean` — Rivest–Vuillemin
 `Evasive.lean`'s KSS hypothesis is for graph properties (coordinates = pairs of V), which does not fit Propositions 1–2's general coordinates; so a coordinate form `HypKSSOliverX` with `DownSetX`. `prop1`: a transitive Oliver subgroup leaves one orbit, the fixed complex is empty, χ = 0. `prop2`: Sylow transitivity plus `chain_of_pgroup`. Both files: `leancheck.sh` 0 errors, 0 warnings, 0 sorry; axioms Lean's three. README area rows and open list, `file-notes.md` rows, pointers in oen §2.2 and the monotone-transitive note.
+
+## Part 15
+
+### §47 `SolvableRelaxation.lean` — solvable-relaxation Propositions 1–2, arithmetic
+`orbit_value` (F blocks of size c give F·C(c,2) = s(c − 1)/2), `cross_not_binding` (F·C(c,2) < m·c² for 2m ≥ F, c ≥ 1), `multi_part_lt_half` (2·C(a,2) < C(n,2) for 2a ≤ n), `fused_lt_half` (2·(n/Q)·C(Q,2) < C(n,2) for a proper divisor Q). Mathlib-free, on `ArkCore.two_pairs`. The group-level step of Proposition 1 (solvable 2-homogeneous ⇒ prime-power degree) stays on the README open list. oen Theorem 9.1, oen §7 congruences and the smaller items were not started in §47.
+
+### §48 `LadderCompleteness.lean` — ladder-completeness Proposition 3, assembly
+`IsS6`/`IsS11` as `Perm` shapes with r₁ < r₂ (matching the ceiling theorems' hypotheses); `offmenu_lt` gives 9·SAFE < C(n,2) for both (S11 via 16·SAFE < C(n,2)). `prop3`: a menu witness M (GAdm, Fo-free, not S6/S11, C(n,2) ≤ 9·SAFE(M)) dominates; else `prop1`'s C' is itself off S6/S11. Uniform 1/9 threshold, not the note's odd-n 1/16 refinement. The (BCG-AL) witness stays on the open list.
+
+### §49 `PatternCap.lean` — oen Theorem 9.1, circulant core
+`Adj d x y := y − x = d ∨ y − x = −d` on `ZMod q`. `triangle_forces` (four sign cases, `linear_combination`), `no_triangle` (q prime ≠ 3, d ≠ 0), `nbr_two` and `no_four_clique` (any q), `triangle_three` (by `decide`). The group step (block system of block size q, block stabiliser C_q) stays on the open list, rewritten to say so. oen §7 bipartite congruences and the smaller items (three-uniform fusion lemma, johnson-presentations Prop 1, restriction-game Thm 1 / Lemma 2) not started.
+
