@@ -297,3 +297,11 @@ Exact whole-file (partitions / conditions): n = 10 hand-built 135 / 192 (189 old
 ### §34 Not done
 - T4's Runbo Li item (does arXiv:2508.18285's argument give a positive proportion at 0.679?) — needs reading the paper's proof.
 - T4's open literature search (an endpoint-capable sumset result tolerating a 1/log²x set) and the Bunyakovsky-per-family check: not attempted this pass.
+
+---
+
+## Part 10 — dehistoricization of `pending-checks.md`
+
+740 → ~700 lines. Removed: the landing checklist (all done; the solvable-table recipe moved into R1's `solvable_relaxation.py` bullet, the `wide_cert.py` non-obligation into R1b); the dated `wide_cert.py` paragraph (its two message notes moved into R1's `wide_cert.py` bullet); R0c's retired-tag rows and history; R12's first-run defect story and the long S9 account (condensed to one paragraph); T2's closed J0a reading; T3's model reading (two unread items kept); T4's answered list, dated source-check paragraphs and closed checks; T5's strip measurement; T5a's refuted 1 : 1 : 2 paragraph; T8's second-reading note; A26's two closed bullets; A38 items 1–3 condensed to what is open; A41 rewritten around current state, with the obsolete `n10_search/` instructions replaced by the working `scripts/` recipe; A43 and A49 condensed to owed/open lists; A51's rerun record and resolved dagger. Twelve ledger rows added for the closures. T4's Skorobogatov–Sofos obstacle sentence updated to the corrected reading (one variable, averaged over coefficients). The notation note moved to the companion paragraph; the owed table gains A51.
+
+T5a: confirmed `ceiling_rederive.py --runners` covers class 11 only, so the class 1/5/9 confirmation is stated as needing a small extension.
