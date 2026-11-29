@@ -321,3 +321,19 @@ New `ceiling_rederive.py --runners-all`: sup per rung (F, η) keyed mod 12, best
 
 ### §38 Runbo Li's 0.679
 arXiv:2508.18285 states "infinitely many", but its inequality (5), Σ_{x^{0.679} ≤ p ≤ x+a} π(x; p, −a) log p > εx, gives ≫ x/log x primes: a prime q ≤ x has at most one prime factor of q + a above x^{0.679} (two would exceed x + a), contributing at most log(x + a). `aod` §3.6's flag replaced by this argument. Read from the arXiv text; §6.11 (the final step) was cut off in the fetch, so the "> εx" is taken as the paper states (5), not re-derived.
+
+---
+
+## Part 12 — Lean, phase 3 begun
+
+Pulled to `65b1b4b`, clean. Read `lean/README.md`, `file-notes.md`, `formalisation-rationale.md`. `lake build` green (all 50 roots). Of the README's open items, HypStep2/HypStep5 rest on the CFSG classification of 2-homogeneous almost-simple groups and a GAP scan, so they stay hypotheses; Vipul chose phase 3.
+
+### §39 `Phase3.lean` — the lower half
+A table row's witness is a `PartEMu.RealCfg`, so `real_le_mu` (unconditional) bounds μ\* below by its score. `mu_ge_two_part`, `mu_ge_one_class`; rows `mu_ge_2759` (175813), `mu_ge_2183` (114413), `mu_ge_10`, `mu_ge_12`, `mu_ge_15`. Builds in 26 s; axioms are Lean's three (`decide`, no `native_decide`). Root added to `lakefile.toml`; rows in `file-notes.md` and the README area table; README's phase-3 open item rewritten as the upper half with its plan.
+
+### §40 The upper half: `Phase3Check.lean`, `Phase3Upper.lean`
+`isBsafe_of_check`: at n ≥ 614, n not a prime power, a witness plus three kernel-decided checks give `IsBsafe n B`. Route: above the line no D2 part (`d2_small`); `prop1` leaves ≤ 1 class and ≤ 2 foreign parts; `part_share` puts every part at ≥ (n + 3)/5; each shape is bounded by one SAFE term. A foreign part's twist t = q^f scores ≤ r at f = 0 and ≤ `frBound r q` (q-part of r − 1) at f ≥ 1; two foreign parts share q, so q ∣ gcd(r − 1, r' − 1). The checks over-admit (class sizes need not be prime powers in `check1`; any prime q ∣ r − 1), so passing them is the stronger fact.
+
+Design found by prototyping in Python first: with exact twists the two-foreign shape is killed by the twist bound alone, independent of the class; the one-foreign shape needs the prime-power test on c; r = r' had to be excluded via the foreign primes' distinctness (with r ≤ r' the check fails at both rows).
+
+**Results:** `mu_eq_2759`: μ\*(2759) = 175813 and `mu_eq_2183`: μ\*(2183) = 114413, given `HypHuppert`; axioms Lean's three. Kernel time ≈ 40 s per row; `Phase3Upper` builds in 35 s. Full `lake build` green; `leancheck.sh` clean on all three files. README area row and open item, `file-notes.md` rows, and the phase-3 paragraph of `formalisation-rationale.md` updated.
