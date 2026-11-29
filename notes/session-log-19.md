@@ -394,3 +394,14 @@ Transitivity transfers along a G-equivariant bijection (`transOn_iff`); `prop1` 
 ### §52 `PatternCapGroup.lean` — oen Theorem 9.1, group step
 `exists_block`: T_v is a q-group of order qⁿ with n < N (T_v ≠ T), so `Sylow.exists_subgroup_card_pow_succ` gives H ≥ T_v of order qⁿ⁺¹ and `relIndex_mul_card` gives [H : T_v] = q. `block_card`: |H·v| = q. `block_regular`: Q ≤ Perm B, |B| = q, Q a transitive q-group ⇒ |Q| = q (|Q| divides q!, which q² does not; transitivity rules out |Q| = 1). Remaining: identifying the block with ZMod q. oen §7 congruences, the (BCG-AL) witness, Kantor + Huppert and restriction-game not started this part.
 
+## Part 18
+
+### §53 `LadderWitness.lean` — Proposition 3 under (BCG-AL)
+`sigma0_menu` re-runs `sigma0_half` keeping the witness's shape (`cfg`, two parts: pc and fr), so `cfg_menu` gives Fo-free and not S6/S11 (S6 by membership of the pc part, S11 by length). `witness_nine`: κ/n → 0 (`tendsto_const_div_atTop_nhds_zero_nat`) and (1 − ε)·δ₀(a) > 1/9 give C(n,2) ≤ 9·SAFE eventually at class a. `prop3_al` feeds that to `LadderCompleteness.prop3`. Classes at or below 1/9 after the (1 − ε) factor stay open (odd-n refinement). Not started: oen §7 congruences (needs Stirling/double-factorial machinery), Kantor + Huppert (no group-level δ_solv to attach it to), restriction-game (needs a game model).
+
+### §54 `LadderWitness.lean` — the odd-n refinement
+In the E6 model an S6 can occur at odd n, but only with foreign part 2 (fr 2 1 is admissible): two odd primes sum to an even number. Then SAFE ≤ orb(2, ·) ≤ C(2,2) = 1 (`s6_odd`). So `prop3_odd` needs a witness with C(n,2) ≤ 16·SAFE and SAFE ≥ 2; `witness_sixteen` supplies both (n ≥ 8 gives C(n,2) ≥ 28); `prop3_al_odd` assembles. The class-by-class check that ε ≤ 0.129 clears 1/9 (even) and 1/16 (odd) is not done and replaces the earlier open item.
+
+### §55 `LadderWitness.lean` — the class check
+`class_check`: with √2 < 1.41422, √3 < 1.732051, √6 < 2.449490 and 1 − ε ≥ 0.871, `nlinarith` clears 1/9 at the six even classes and 1/16 at the six odd ones. The tightest is class 11: 0.871·(7 − 4√3) ≈ 0.06253 against 0.0625. `prop3_al_all` combines the twelve classes through `Filter.eventually_all`. This is Proposition 3 in full, read as "the optimum is off S6/S11"; the step from there to "ladder scores it" is E.5 and outside this file. The open-list item is removed.
+
