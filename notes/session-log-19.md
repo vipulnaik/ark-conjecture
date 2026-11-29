@@ -98,3 +98,59 @@ Read every *definition* that carries meaning (`OliverChain`, `OliverG`, `minOrb`
 ## 10. openai/math formalisation status (after Vipul's check of `lean/docs`)
 
 Cloned openai/math (commit `3344da599`, 2026-11-24). No `lean/docs/011.md` or `029.md`, and neither family in `lean/formalization.yaml`. So aod's and oen's "unformalized" for the Poisson–Dirichlet paper, and the Artin family's status, are confirmed. Other families `literature-findings.md` entry 24 names: 003, 007, 132, 176 and 186 have `lean/docs` pages; 284 and 314 do not. 007, 132, 176 and 186 have pages that postdate the 2026-10-07 snapshot, but entry 24 rules each out on content, so nothing changes. Added a dated recheck line to entry 24 and to `pending-checks.md` A46. The release counts in entry 24 (722 manuscripts, 372 families, 235 linked formalisations) are dated to the release and left as they are; the repository now has 730, 375 and 248 `lean/docs` pages.
+
+---
+
+# Part 3 (after `3e4075e`): the three skipped satellite reads, their Lean, and the short note
+
+*Requested: §9's first three items (`three-uniform-note.md` §§4–10; `threshold-beyond-mu.md` §§5, 6.1–6.2, 6.4–6.5, 7–10; `conjecture-p-proof.md`), the Lean behind them, then the short note, its LaTeX twin and the bridge.*
+
+## 11. `three-uniform-note.md` §§4–10
+
+- **Fixed, §6.1's count of the Galois escape.** It read "r ≡ 1 (mod q²) … a positive proportion of primes by Dirichlet … reaches O(n/log n) values of n". But r ≡ 1 (mod q²) gives t = q², a foreign value linear in n, which only beats the class ceilings at small n (n = 133 is the instance). To beat β·n² the foreign twist needs t ≥ β·n, i.e. r − 1 = u·q^e with bounded u and q | a ≤ log n, and the Galois block needs c ≫ n/√(log n). So the escape reaches O((log x)³) values of n ≤ x, polylogarithmically many, not O(x/log x). Rewritten with the derivation; §6.5's "O(n/log n) or finite" stays true.
+- **Fixed, §4.3:** "a a prime power ≥ 5" for the S1 Galois gain — gcd(a, 6) = 1 is needed too (a = 9 fails); restated.
+- **Fixed, §8's Part F row:** orb₃ ≤ c(c−1)/κ₃ omitted the Galois factor m.
+- **Checked clean:** the fibre-bound cases of §4.1 (c′ ≥ 2ℓ/κ₃; r ≥ 2q + 1 ≥ 2ℓ + 1; the a = 5 small-class case; the fused-pair cross bound) and the diagonal AΓL(1, 32) counterexample (9920, 1984); every census figure (S1 0.2, S2 0.0333 and 0.0171, S3 57/19, S4, S6, S7, S9 at n = 78: 506); §4.3's 2^a table (all four rows); the q = 5 foreign table; §5.3's efficiencies and 4.84; §5.4's search table (all four rows and the n²/4 ceilings); §5.6.2's cut costs and §5.6.3's mod-12/mod-24 table; §5.7's table (every β₃, share and k = 2 cap, both κ_c columns), the class-11 tie, and the obstruction box including (2 − √3)/8 = cap₂(1/6)/2 and 1/18 = cap₄(1)/2; §6.2's r-table (all seven rows) and alternatives table; §7's rows.
+
+## 12. `threshold-beyond-mu.md`, the rest
+
+- **Fixed, §7.2:** "the floor, 0.0938 at n = 923, is bound on a fused matching class." It is bound by the rescored foreign block, C(283, 2) = 39,903 = 0.09378·C(923, 2), with the fused class 5·C(128, 2) = 40,640 just above. (The fused-class binding is n = 1159's, under the first goodness rule.)
+- **Fixed, §7.2:** S5's index under q = 2 was called "exceptional at k = 3, 5 and 7". q = 2 is bad at *every* odd index > 1 (the vertex set alone has odd χ), which is the reason S5 gains nothing.
+- **Fixed, §6.5:** "Lemma R … holds for every k ≥ 9" overstated what is proved; the *Status* lists a uniform room bound as open. Restated as holding in every construction run, with the uniform version open.
+- **Checked clean:** §5's Proposition and proof, n = 21's orbitals, the s(n)/s\*_N table and the 1/26 → 1/6 statement, 155/1703/2759 decompositions, n = 15's AΓL(1, 8) orbital; §6.1's ν\* bound and corollary, the G\* table's internal consistency, the n = 10 Smith remark, χ = 9 − 36 ≡ 1 (mod 7) at n = 21, n = 30's (14, 16); §6.2's Proposition B (all cases, including p = 5, 7 by hand), the k-table entries against the seven rechecks, Proposition B′ (G(h), the congruence, k ≡ −2), the p = 3 skeleton, B″; §6.4's row bookkeeping (335 + 106 + 40 + 496 = 977; 481 + 7 + 2 = 490; 487 left), the skeleton χ formula, n = 171's Lucas step, n = 1463's χ = 695, V(4) and V(6), m = 99's construction, n = 1035's Lemma S, the 18 k's factorisations; §6.5's proofs of Lemmas F, R, G, the congruence, union, pure pieces, Theorem G and the pieces; §8.2's three block rows, AGL(1, 32) and AGL(1, 128) orbit counts; §8.3's table and the 20-point witness; §8.4's parity argument.
+
+## 13. `conjecture-p-proof.md`
+
+Read in full. **Checked clean:** F1–F5; Lemma 1's induction; Lemma 2 and the PSL(2, 8) remark; Lemma 3's two branches; Lemma 4's overgroup and induction; Lemma 5's transitivity and 2-closure steps; Lemma 6's maximality argument, the Borel and dihedral cases; Lemma 7's reduction to 2k(|T| − 1) < q(|T|)^k, the Lie-type bound, the k ≥ 6 step and the A_n inequality. The LX case analysis was followed, not checked against the memoir; the appendix computations were not rerun.
+
+## 14. Lean for these notes
+
+Read the statements and meaning-carrying definitions of `Upper` (`Nstar`, `NCx`, `OliverCond`, `Fits`, `mN`, `mtyp`, `SingleType`, `Pin`, `PB`, `HypStep2`, `HypStep2Block`, `HypConjP`, `HypStep5`, `E1`, `E2`, `Utyp_even`, `Utyp_odd`, `step4`, `Utyp_*_steps`), `UpperDensity` (`Ceiling`, `E1_count`, `E2_count`, `ceiling_density`), `Threshold` (`FT`, `kT`, `specT`, `capT`, `WT`, `goodT`, `thr_realised`), `CycGood` (`InvCx`, `Good`, `good1/2/3/6`), `KUniform`, `KUniformPP`, `Mersenne`, `CrossOrbit`. **No mismatch.** Points checked specifically:
+- `OliverCond` asks χ ≡ 1 (mod q) for every chain and never χ = 1; that is the prose's exact condition, since a trivial-top group has a chain for every prime q.
+- `HypStep2`'s `SingleType` is on the pairs of the whole N\*-class, not one orbit, so it is not vacuous on swapped orbits (a first worry, checked against `Pin`); it is the prose's Step 2.
+- `HypConjP`'s existential prime-power divisor is equivalent to q(n); `E1`/`E2` match E's clauses; `Utyp_even` carries no evenness hypothesis, which only makes it hold at odd n too (weaker there).
+- `kT` and `FT` match Proposition L's cells class by class; `WT` takes t = q odd, q > 7, which `goodT` needs.
+
+## 15. The short note, its LaTeX twin, and the bridge
+
+**`mu-theta-n2-note.md` and `-latex.md`** — read in full; the twins compared word by word (no content difference). **No error found.** Checked: Proposition 1's argument (including void fixed complex, χ = 0); the chain's normality (P ⊴ H suffices, and O_p(H) makes it normal in Γ, so `OliverChain`'s stronger form defines the same class); every local-analysis claim, rebuilt from the three mechanisms into the admissible-d table, cell by cell; C0 = 0.6351664 and 2.8582486 recomputed (ℓ < 10⁷); the one-coincidence-per-ℓ argument; condition 4's {r, 2r, 3r, 4r}; both constructions' chains and orbitals; the n ≥ 29 inequality, 1/300 and 1/150 corners; the n = 12 and n = 45 groups (orders, orbitals, BCG conditions); §4's family and the δ ≤ 1/2 argument; 0.0462 and its ×16; δ(6), δ(12). BBKN's abstract confirms n^{5/4−ε} under ERH, n^{3/2−ε} under Chowla, "eventually evasive". *Not verified:* that the Chowla result is BBKN's *Theorem 1.4* (the abstract gives no numbers).
+
+**`note-to-framework-bridge.md`** — read in full.
+- **Fixed, §4b:** J0a′ was "reduced to a component argument but not proved"; it is proved at k = 3 for a stand-alone block (general-k §1). Same staleness fixed in `claude-understanding-of-project-plan.md` §"bullet 5".
+- **Checked clean:** η = 2/d and the served-classes row; the note-family table (all six x\* and δ₀); the framework ceilings and balance points (0.5, 0.3660, 0.2929, 0.25, 0.2247, 0.1340) and the window argument; 25× and the 1/350 < 0.0462 < 0.0718 chain; the 13 + 13 count (8 + 5 per parity); n = 17's group; §4 item 3's 1/48, 1/20, 1/30; the 2183 figure; §4b's directed constant (5 − 2√6)/2. *Remark, no edit:* with Lean's F ≤ 15 the odd-n list is 12 systems, not 13 (F = 16 is the closed boundary); a superset is still a valid covering, so nothing is wrong.
+
+**Checker.** No new pattern; still 0 findings.
+
+## 16. Skipped for effort budget (Part 3)
+
+- The remaining ~30 satellite notes (next, on request).
+- `conjecture-p-proof.md`'s Li–Xia case analysis against the memoir, and its appendix computations.
+- All script reruns (none suspicious); `bcg15_scan.py`'s 26 failures and the covering counts 9/25/66 were not recomputed.
+
+## 17. Follow-up on the short note: local analysis by brute force, §5 against Shparlinski
+
+- **Admissible-d table, brute force.** For each n mod 12 (four representatives each) and d ∈ {2, 4, 6, 12}, enumerated q over residues and tested whether L1·L2·L3 covers every residue mod 2 and mod 3 (odd n with the halved L3). Output matches the note's table cell for cell. ℓ ≥ 5 cannot obstruct (at most three roots). C0 and 2.858249 were already recomputed in §15.
+- **§5 against Shparlinski (arXiv:1304.0188, full text).** Confirmed: Theorem 1, n^{5/4+o(1)} for all large n via Bombieri–Vinogradov; Corollary 3, c·n^{1.677} with exceptional set O(x^{0.354}(log x)⁴) via Baker–Harman; Theorem 2's hypothesis is the positive-proportion form (so the Li caveat stands); §5: Elliott–Halberstam lifts Theorem 1 to 3/2 and allows any α < 1 in Theorem 2, and Chowla (individual progressions) is described as possibly harder than EH. BBKN's Theorem 1.4 (a) is the Chowla n^{3/2−ε} result, as the note says, and (b) is ERH n^{5/4−ε}.
+- **Fixed in both twins:** the quantifier paragraph said "3/2 is conditional" without mentioning Shparlinski's Corollary 4, an **unconditional** c·n^{3/2} for all but O((log x)⁴) n ≤ x. On the all-large-n row 3/2 is indeed conditional, but omitting Cor. 4 understated the unconditional state; it and Cor. 3's exceptional set are now stated. (`aod` §3.6 and `literature-findings.md` already had both.)
+- **Small mismatch, no edit:** the note says EH gives "3/2 − ε for every ε > 0"; Shparlinski states 3/2 (in the n^{·+o(1)} sense). Equivalent for the note's purpose.
+- "Neither (BCG₁/₅) nor Chowla is known to imply the other" is the note's own claim, not the literature's; nothing in either paper bears on it.

@@ -332,7 +332,7 @@ The third argument of orb₃ is not decoration in the census: it changes one row
 
 **It can only help a matching block.** A foreign block has prime size, so a = 1 and m = 1 forced — the Galois part does not exist there. So m > 1 is available exactly on p-characteristic blocks of proper prime-power size.
 
-**S1 is where it pays, and it pays enormously.** At n = c = 2^a with a a prime power ≥ 5, §2.2.2's criterion is met automatically: d = c − 1 = 2^a − 1 is odd, and 3 ∤ 2^a − 1 because a is odd, so gcd(d, 6) = 1 without further hypothesis.
+**S1 is where it pays, and it pays enormously.** At n = c = 2^a with gcd(a, 6) = 1 (a prime ≥ 5, say; not every prime power — a = 9 fails), §2.2.2's twist condition is met automatically: d = c − 1 = 2^a − 1 is odd, and 3 ∤ 2^a − 1 because a is odd, so gcd(d, 6) = 1 without further hypothesis.
 
 | n = 2^a | orb₃(c, c−1, 1) | **orb₃(c, c−1, a)** | C(n,3) | δ₃ |
 |---|---|---|---|---|
@@ -609,7 +609,7 @@ the k = 3 analogue of δ. (At k = 2, δ = m\*/C(n,2) ≈ 2m\*/n², so β₂ = δ
 
 **So it is a trade, and the congruence decides it.** With only q | r − 1 the foreign twist is generically t = q and the block contributes q·r, linear in n — the Galois gain on one part is paid for by crippling the other. With **q² | r − 1** the twist is q² and the trade comes out positive. §6.2 works the smallest case.
 
-**Count.** The matching side needs a coprime to 6 and admitting the split — a ∈ {5, 7, 11, 13, 25, 35, …} — so O(log n) block sizes below n; the foreign side needs a prime r ≡ 1 (mod q²) in the right window, which is a positive proportion of primes by Dirichlet. The binding constraint is the first, so this escape reaches **O(n/log n) values of n** — the same order as the k = 2 escapes, for a different reason.
+**Count.** To beat a class ceiling β·n² both parts must reach it. The Galois block's value is at most c²·a, so c ≫ n/√(log n); the foreign block's value is r·t/κ₃ ≤ n·t, so t ≥ β·n, i.e. r − 1 = u·q^e with bounded cofactor u ≤ 1/β and q | a, q ≤ log n. (r ≡ 1 (mod q²) alone gives t = q², a value linear in n — enough at n = 133, not asymptotically.) So the escape needs a ∈ {5, 7, 11, 13, 25, 35, …} (O(log x) choices), and r from a set with O((log x)²) members per bounded u. It reaches **O((log x)³) values of n ≤ x** — polylogarithmic, far thinner than the k = 2 escapes' O(x/log x), and it lives at small n like n = 133. *(Corrected 2026-11-28: the earlier count used r ≡ 1 (mod q²) with Dirichlet's positive proportion, which gives t = q², not t of order r.)*
 
 ### 6.2 The Galois escape, worked: n = 133
 
@@ -721,7 +721,7 @@ That rules out every sparse property — the same service BBKN's Ω(n log n) per
 | **Part D, D2** | D1's margin widens (F < F³ rather than F < F²). **D2 is a domination statement, not an exclusion**, and at k = 3 it **only partly transfers**: fused outside blocks at F ≥ 3 are dominated (same-position triples, O(n^{5/3})), but at **F = 2 they are not** and are scored as a census shape (§4.2's S9 row) |
 | **Part E** (value formula) | **replace orb by orb₃(c, d, m)** and add the 1+1+1 cross term Fᵢcᵢ·Fⱼcⱼ·F_lc_l. The within-class cross term splits into sub-cases by how the 3-set distributes across the F blocks; these have not been worked out, and by §4.1 none of them binds |
 | **Part E′, E″** (collapse) | **structure survives, but the fallback question gains a second axis** — Lemma C's strip, *and* the global-q coupling between per-block Galois gains (§5.8). The k = 2 SAFE cap does not transfer |
-| **Part F** (search is bounded) | **easier**: orb₃ ≤ c(c−1)/κ₃ caps each part harder than C(c,2) does, so the feasibility criterion tightens; the constant has not been re-derived |
+| **Part F** (search is bounded) | **easier**: orb₃ ≤ c(c−1)·m/κ₃ (with m ≤ a the Galois order; c(c−1)/κ₃ off the Galois blocks) caps each part harder than C(c,2) does, so the feasibility criterion tightens; the constant has not been re-derived |
 | **Part G** (nested towers) | **unchanged** |
 | **`aod` §3** (ceilings) | **partly transfers.** The *term-type* comparison does not (§4.1) and neither do the δ constants (§3). The ceilings by residue class (keyed mod 12), §5.6.3's mod-24 refinement of the cut cost, and the balance points all do — recomputed as §§5.6–5.7, with β₃ = m\*₃/n² replacing δ |
 | **`aod` §3.5–3.6** (supply) | **transfers intact.** Lemma B′ is k-independent, so a foreign block's twist is still a q-power divisor of r − 1 and the shifted-prime ladder still governs it (§4.4). The θ = 1 endpoint is still what Ω(n²) needs at general n. Nothing here needs re-deriving |
