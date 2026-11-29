@@ -1167,6 +1167,8 @@ The sharper combined statement keeps every class rather than the worst one: **un
 
 **Other ratios.** The same template applies wherever a variant has class-keyed ceilings: an unconditional ess lim sup, a supply hypothesis's ess lim or lim inf, and lim sup left to thin families. At k = 3 the normalisation must change first, since μ\*₃/C(n,3) → 0; whether the k = 3 constants of `three-uniform-note.md` are class-keyed in the same way has not been checked.
 
+**Lean.** The lower rows are `lean/EssLimits.lean`: `ess_liminf_ge` (ess lim inf δ ≥ C_i on S_i under (BCG-AA) at every ε), `liminf_ge` (lim inf under (BCG-AL)), and their across-class forms ≥ 7 − 4√3. Lean's (AA) filter has exceptional sets O(x/(log x)^A), which `densityOne_le_almostAll` shows are density zero; density is taken in ℕ, which is equivalent to density relative to S_i. The ess lim sup row is not formalised; it waits on items 1–2 below.
+
 **Owed before this section can be quoted as a theorem.**
 
 1. **Density zero of the escape routes, proved.** `arithmetic-of-density.md` §4.3 measures them and §6.6 bounds them as O(n/log n) or thinner. A short sieve-style proof should be written down, since the ess lim sup row rests on it.

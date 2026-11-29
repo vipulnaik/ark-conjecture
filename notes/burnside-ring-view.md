@@ -102,9 +102,9 @@ At n = 6 (`khier6.py`; `outputs/khier6.txt`), over the 39 p-by-cyclic classes:
 
 ### 7.2 The same hierarchy at the N level
 
-At level 1 each group has its own complex: an N(Γ)-invariant complex on the Γ-orbits of edges. Coupling can be done without any isomorphism-closure. Take a variable per **labelled** graph, so that a graph invariant under several chosen groups is one variable for all of them. Then impose, for each chosen group H:
+At level 1 each group has its own complex: an N\*(Γ)-invariant complex on the Γ-orbits of edges. Here N\*(Γ) is the group of permutations carrying every orbital of Γ onto an orbital (`threshold-beyond-mu.md` §1.4), which is N_{S_n}(Γ̂) for Γ̂ the permutations fixing every orbital. It contains the normaliser N(Γ) and can be much larger: AGL(1, q) on q points, q a prime power, is 2-transitive, so it has one orbital and N\* = S_q, while its normaliser is AΓL(1, q). Coupling can be done without any isomorphism-closure. Take a variable per **labelled** graph, so that a graph invariant under several chosen groups is one variable for all of them. Then impose, for each chosen group H:
 - down-closure inside H's complex;
-- invariance under N(H);
+- invariance under N\*(H). Imposing invariance under N(H) only is a relaxation: it drops constraints, so infeasibility under it is still a valid lower bound, but its one-group value can fall below m\*_N(H). Whether `nlevel_*.py` impose N(H) or N\*(H) has not been checked; either way their infeasibility results stand as lower bounds on M\*_OCR;
 - H's χ condition.
 
 Two facts make this a hierarchy from μ\*_N to M\*_OCR that bypasses μ\*_χ:
@@ -130,7 +130,7 @@ Two facts make this a hierarchy from μ\*_N to M\*_OCR that bypasses μ\*_χ:
 ### 7.4 What the N level cannot see
 
 The N-level system differs from the true one in two ways only:
-1. **Isomorphisms outside normalisers.** A graph invariant under H may be isomorphic, by a permutation outside N(H), to one invariant under K. The N level does not identify the two unless both are invariant under one chosen group.
+1. **Isomorphisms outside N\*.** A graph invariant under H may be isomorphic, by a permutation outside N\*(H), to one invariant under K. The N level does not identify the two unless both are invariant under one chosen group.
 2. **Embedding through graphs with no symmetry.** If G ⊂ G′ only through graphs invariant under no chosen group, the N level does not link them.
 
 Coupling therefore needs **coherent forcing**: one labelled copy of a forced graph that is invariant under the next group in the chain. Through a common subgroup H this is automatic, which is why stars work. Groups whose only common subgroup is trivial need either a chain of stars or the trivial group, and the trivial group is the whole χ level.
@@ -170,7 +170,7 @@ So A, O and M partition the C(2p, 2) = p(2p − 1) pairs. Fix λ, a primitive ro
 *Proof.* Suppose e_max(P) ≤ p² − 1. All three groups are p-by-cyclic, so χ(Δ_P^{K_i}) = 1 for each i. The vertices of Δ_P^{K_i} are K_i's orbitals that lie in P, and its faces are the sets of them whose union lies in P.
 1. **K₂ forces A.** K₂'s invariant graphs are A, K_{p,p} and K_n. K_{p,p} has p² edges, so only A can be a face. χ = 1 then forces A ∈ P.
 2. **K₃ forces M.** Δ_P^{K₃} is nonempty, so P contains a nonempty K₃-invariant graph G. G is a union of K₃-orbitals, and each of them contains a perfect matching: M is one, and C_δ contains (0, x)(1, x + δ). So G contains a copy of pK₂. P is closed under isomorphism and subgraphs, so M ∈ P.
-3. **K₁ is overloaded.** A, O and M lie in P or not; A and M do. Every union of two of them has p², p² or 2p(p − 1) ≥ p² edges, so Δ_P^{K₁} has no edges. Its vertices include A and M, so χ(Δ_P^{K₁}) is 2 or 3. That contradicts χ = 1. ∎
+3. **K₁ is overloaded.** A, O and M lie in P or not; A and M do. Every union of two of them has p², p² or 2p(p − 1) ≥ p² edges, so Δ_P^{K₁} has no edges. Its vertices include A and M, so χ(Δ_P^{K₁}) is 2 or 3. That contradicts χ = 1. ∎ *(Lean: the argument is `TwoPOCR.ocr_two_p`; with the Lemma's orbital computations for the explicit K₁, K₂, K₃ it is `TwoPK1.ocr_two_p_explicit`. That the K_i are p-by-cyclic is not formalised.)*
 
 This holds at every n = 2p with p ≡ 3 (mod 4): 6, 14, 22, 38, 46, 62, … Step 2 uses closure under isomorphism, so this proof is at the χ level. §7.6 gives the N-level version. **Where p ≡ 3 (mod 4) is used:** in K₁ being p-by-cyclic, and in A (and O) being single orbitals of K₁ and K₂. At p ≡ 1 (mod 4) the analogue of K₁ is not p-by-cyclic, and A splits into two orbitals in both K₁ and K₂. The checks at p = 5 and 13 show this (`outputs/two_p_groups.txt`), and the cyclic stars at n = 10 and 26 give nothing above μ\*.
 
@@ -194,7 +194,7 @@ So the obstruction needs all three groups, as at n = 6. At the N level, no pair 
 
 ### 7.6 The N-level version
 
-At the N level (§7.2) the three groups are coupled only through the labelled graphs A and M. Each group keeps its own complex, closed downward, invariant under its normaliser, with χ = 1 and faces of at most B ≤ p² − 1 edges. Steps 1 and 3 of the proof never used isomorphism-closure, so only step 2 needs replacing.
+At the N level (§7.2) the three groups are coupled only through the labelled graphs A and M. Each group keeps its own complex, closed downward, invariant under N\*(K_i) (§7.2), with χ = 1 and faces of at most B ≤ p² − 1 edges. Steps 1 and 3 of the proof never used isomorphism-closure, so only step 2 needs replacing.
 
 **K₃'s complex at the N level.** For u ∈ (ℤ/p)^×, the multiplier (e, x) ↦ (e, ux) normalises K₃ and carries C_δ to C_{uδ}. So (ℤ/p)^×/±1, which is cyclic of order k = (p − 1)/2, acts regularly on the k graphs C_δ, and k is odd. Suppose M is not in K₃'s complex. Then that complex lives on the C_δ's and is invariant under this C_k. A face of j of them has 4pj edges, so 4pj ≤ p² − 1, that is j ≤ (p − 3)/4 = (k − 1)/2. Define
 
@@ -203,13 +203,13 @@ At the N level (§7.2) the three groups are coupled only through the labelled gr
 > **Proposition.** Let p ≡ 3 (mod 4) and k = (p − 1)/2. The N-level system of K₁, K₂, K₃ is infeasible at every budget below p² **if and only if L(k) holds**. If L(k) holds, the N level alone proves M\*_OCR(2p) ≥ p².
 
 *Proof.* If L(k) holds, K₃'s complex must contain M, and steps 1 and 3 of §7.5 finish as before. Conversely, let X be a counterexample to L(k). Then the following is a feasible N-level system at budget p(p − 1) < p² (X's faces have at most (p − 3)/4 · 4p = p(p − 3) edges, and A has p(p − 1)):
-- K₃'s complex is X on the C_δ's, invariant under N(K₃), which acts on the C_δ's through (ℤ/p)^×/±1 alone;
+- K₃'s complex is X on the C_δ's, invariant under N(K₃), which acts on the C_δ's through (ℤ/p)^×/±1 alone. *This direction is proved for the system relaxed to normalisers. At the N level proper the complex must be N\*(K₃)-invariant, and whether N\*(K₃) acts on the C_δ's only through the multipliers has not been checked. Until it is, "only if" holds for the relaxed system; "if" holds for both.*
 - K₂'s complex is {A}, and K₁'s is {A}.
 
 No labelled graph is shared inconsistently: M and O lie in no complex. ∎
 
 **Where L(k) is proved.**
-1. **k a prime power ℓ^a.** No face is C_k-invariant, since that would need all k points. So every orbit of faces has size divisible by ℓ, and χ ≡ 0 (mod ℓ). This needs no bound on face size.
+1. **k a prime power ℓ^a.** No face is C_k-invariant, since that would need all k points. So every orbit of faces has size divisible by ℓ, and χ ≡ 0 (mod ℓ). This needs no bound on face size. *(Lean: `TwoPLk.Lk_primePower`.)*
 2. **By Smith reduction.** Let ℓ^a be the exact power of a prime ℓ dividing k, P the Sylow ℓ-subgroup and m = k/ℓ^a.
    - Faces not invariant under P come in orbits of size divisible by ℓ, so χ(X) ≡ χ(X^P) (mod ℓ).
    - X^P is the complex on the m cosets of P whose faces are the P-invariant faces of X. Its signs agree with those of X, since ℓ is odd. It is invariant under C_m acting regularly, and its faces have fewer than m/2 cosets.

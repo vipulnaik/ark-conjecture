@@ -128,7 +128,7 @@ the least budget at which some property passes Γ's own condition. It depends on
 
 ### 1.4 Three levels of what a group's fixed complex can use
 
-The Proposition of §3 below uses one fact about Δ_P^Γ beyond Oliver's congruence. Stated without any particular group: let **N\*(Γ)** be the permutations of [n] that carry every orbital of Γ onto an orbital (`orbital-evasiveness-notes.md` §9.7; it contains Γ and its normaliser, and need not normalise Γ). S_n itself does not act on the orbitals; N\* does. Because P is S_n-invariant, **Δ_P^Γ is an N\*-invariant complex on the set of orbitals.** Call the N\*-orbits of orbitals *types*.
+The Proposition of §3 below uses one fact about Δ_P^Γ beyond Oliver's congruence. Stated without any particular group: let **N\*(Γ)** be the permutations of [n] that carry every orbital of Γ onto an orbital (`orbital-evasiveness-notes.md` §9.7; it contains Γ and its normaliser, and need not normalise Γ). The gap can be large: AGL(1, q) on q points, q a prime power, is 2-transitive, so it has a single orbital and N\* = S_q, while its normaliser is only AΓL(1, q). S_n itself does not act on the orbitals; N\* does. Because P is S_n-invariant, **Δ_P^Γ is an N\*-invariant complex on the set of orbitals.** Call the N\*-orbits of orbitals *types*.
 
 There are three levels of what one may use about the fixed complex, and each gives a per-group quantity.
 
