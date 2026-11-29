@@ -389,3 +389,8 @@ General form: N ⊴ G (G finite) acting on X gives |G·x| = |N·x|·[G : N ⊔ G
 ### §51 `JohnsonPresentation.lean` — johnson-presentations Proposition 1
 Transitivity transfers along a G-equivariant bijection (`transOn_iff`); `prop1` with Oliver an arbitrary predicate on subgroups. Thin, as the note's proof is. restriction-game Theorem 1 / Lemma 2 and oen §7 bipartite congruences not started; both remain open.
 
+## Part 17
+
+### §52 `PatternCapGroup.lean` — oen Theorem 9.1, group step
+`exists_block`: T_v is a q-group of order qⁿ with n < N (T_v ≠ T), so `Sylow.exists_subgroup_card_pow_succ` gives H ≥ T_v of order qⁿ⁺¹ and `relIndex_mul_card` gives [H : T_v] = q. `block_card`: |H·v| = q. `block_regular`: Q ≤ Perm B, |B| = q, Q a transitive q-group ⇒ |Q| = q (|Q| divides q!, which q² does not; transitivity rules out |Q| = 1). Remaining: identifying the block with ZMod q. oen §7 congruences, the (BCG-AL) witness, Kantor + Huppert and restriction-game not started this part.
+
