@@ -65,6 +65,8 @@ One whole family of degrees is settled outright.
 > so **P·G_x = G** and the P-orbit of x has size [P : P ∩ G_x] = p^a — all of it. A p-group is Oliver with Γ₂ = itself and both quotients trivial, so Proposition 1 applies. ∎ *(Lean, `lean/SylowTransitive.lean`: a Sylow p-subgroup of a group acting transitively on p^a points acts transitively (`sylow_transitive`). No hypotheses.)*
 >
 > **At prime degree this is just Cauchy's theorem**: transitivity forces p | |G|, Cauchy gives an element of order p, and on p points such an element is a single p-cycle — regular, transitive, cyclic, Oliver. *Attribution*: the prime-power case is due to **Rivest and Vuillemin**, by exactly this Sylow counting. They had no need of Oliver groups: at a prime power the p-group layer alone is transitive, so the cyclic and q-layers that KSS added are not needed.
+>
+> *Lean* (`lean/MonotoneTransitive.lean`): Propositions 1 and 2 (`prop1`, `prop2`), given KSS with Oliver in its coordinate form (`HypKSSOliverX`); the Sylow step is `lean/SylowTransitive.lean`.
 
 So failures can only occur at composite non-prime-power degrees. In the S_n world μ\*(n) = C(n,2) exactly at prime powers, because AGL(1, p^a) is 2-homogeneous; here a Sylow subgroup is transitive exactly at prime powers. **Both settings measure how far a degree is from being a prime power**, one through orbitals on pairs and the other through orbits on coordinates.
 

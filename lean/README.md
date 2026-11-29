@@ -33,6 +33,8 @@ What is proved, by area:
 | AΓL(1, 2^p) free on 3-sets | `Mersenne` | for p prime ≥ 5, only the identity of AΓL(1, 2^p) stabilises a 3-set; the Mersenne condition is not needed |
 | k-set stabilisers, prime-power blocks | `KUniformPP` | over any finite field, a k-set stabiliser in the split affine group has order ≤ τ_k·θ_k(d), so orbits are ≥ q·d/(τ_k·θ_k(d)) |
 | cross orbits at k = 3 | `CrossOrbit` | the fibre bound #(G·S) ≥ #(G·(S ∩ A))·#(N·S) behind "only intra terms bind" |
+| exact families (`orbital-evasiveness-notes.md` §2) | `ExactFamilies` | **μ\*(2m) = m(m − 1)** for every odd prime power m (Theorem 2.1) and **μ\*(3m) = 3·C(m,2)** for m a power of a prime ≥ 5 (Theorem 2.2's exact case), given `HypHuppert`; Theorem 2.2's bound on SAFE for every non-prime-power n |
+| transitive Oliver subgroups force evasiveness | `MonotoneTransitive` | `monotone-transitive-note.md` Propositions 1–2 on a general coordinate set: a transitive Oliver subgroup of P's symmetry group makes P evasive, so every transitively symmetric property on p^a coordinates is (Rivest–Vuillemin), given the coordinate form of KSS–Oliver |
 | Sylow transitivity at prime-power degree | `SylowTransitive` | a Sylow p-subgroup of a transitive group of degree p^a is transitive (Rivest–Vuillemin) |
 | chiral and directed thresholds | `Chiral`, `Directed` | μ\*(n) ≤ 2·μ\*_chi(n) and μ\*(n) ≤ μ\*_dir(n) |
 | vertex-transitive Oliver-resistance | `VertexTransitive` | its threshold μ\*_vt(n) = n(q(n) − 1)/2 (lower half unconditional), and μ\*(n) ≥ it |
@@ -52,6 +54,11 @@ The per-file index, with the main theorem names, is the first section of `file-n
 - **Part E outside the realisable shapes**: configurations with a reduced twist (REFINED below SAFE), or with a foreign prime dividing some Fᵢ·(cᵢ − 1). No computed n needs them (every one is above 1/25, where `PartEMu.e6_real` applies); a statement below 1/25 would.
 - **The upper side's hypotheses** `HypStep2`, `HypStep2Block`, `HypStep5`.
 - **Phase 3 at more rows**: `Phase3Upper.isBsafe_of_check` applies at any n ≥ 614 that is not a prime power; each row costs a `decide +kernel` run of `Phase3Check`'s three checks (about 40 s at n ≈ 2759). Rows below 614 would also need D2 parts handled (`E6.d2_case`). Optional; the table's validators already cover the rows.
+- **`ladder-completeness.md` Proposition 3** (ladder(n) = B(n) under (BCG-AL), ε ≤ 0.129, above C(n,2)/25): an assembly of `prop1`, the strict S6/S11 ceilings and `Sigma`'s menu witness. Small to moderate.
+- **`solvable-relaxation.md` Propositions 1–2** (δ_solv(n) < 1/2 off prime powers; an orbit of size s scores s·(P(s) − 1)/2). Elementary, peripheral.
+- **`orbital-evasiveness-notes.md` Theorem 9.1** (pattern cap: a transitive q-group has a pair-orbital of clique number ≤ 3, all orbitals at 3 only for q = 3). Group theory Mathlib supports; moderate.
+- **`orbital-evasiveness-notes.md` §7's bipartite congruences** (B(n) mod p has period p − 1, so p ∣ B(n) when (p − 1) ∣ (n − 2)), which pending item A38(3) rests on. Power series and Stirling numbers; moderate.
+- **Smaller**: `three-uniform-note.md`'s fusion lemma; `johnson-presentations.md` Proposition 1; `restriction-game.md` Theorem 1 and Lemma 2 (needs a decision-tree model).
 - **Optionally, `HypHuppert`**: Mathlib has no "solvable primitive ⇒ affine", so this is a sizeable project.
 - **Out of scope:** deriving the chain from Oliver's theorem, KSS, and the analytic inputs ((BH-SW)/(BCG), the circle-method reduction in `bcp-to-floor.md`). They stay named hypotheses.
 

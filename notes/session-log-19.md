@@ -356,3 +356,16 @@ Pulled to `41a62fe`, clean. Vipul chose option (c): prove the covering statement
 
 ### §43 `leancheck.sh` false pass
 My §42 run of `leancheck.sh` was from a shell without `~/.elan/bin` on PATH. The script then printed "ok, 0 errors" for every file, with only a trailing "compiler exited 127" note, and a total of 0. That was my error of invocation, but the script also made it read as a pass. Fixed: it now finds `lake` on PATH or in `~/.elan/bin`, exits 2 with a message if neither, and marks a file FAIL when the compiler exits nonzero with no parsed error. README's Building paragraph says so. Tested both ways (clean env with elan present: runs; HOME without elan: exits 2). Rerun on the ten files changed in patches m–n: 0 errors, 0 other warnings, 0 sorry.
+
+---
+
+## Part 14 — formalisation review, and two new files
+
+### §44 Review of the notes against the Lean README
+Core three, then satellites: each labelled result checked against the README area table and the notes' "Lean:" pointers. Already formalised: ep's B, B′, C-adjacent D-lemmas, E.1–E.6, F.1–F.3, Part E, Theorem 3.1's chain core; oen 5.2′ and Theorem 2.3's upper half; aod §3.3 constants, (BCG), §4.3, §6; ladder-completeness 1–2; chiral 1; directed D1; monotone-transitive 2's Sylow step; the k-uniform laws. Not formalised and worth it, now in the README's open list: ladder-completeness Proposition 3; solvable-relaxation Propositions 1–2; oen Theorem 9.1; oen §7's bipartite congruences; smaller items. Not recommended: oen Theorems A/B, §7.12, Corollary 3.2; burnside-ring-view; conjecture-p-proof Theorem P (O'Nan–Scott); shparlinski-constants; threshold-beyond-mu (staging, A50). Skipped: aod §§3.3.1 and 3.3.4 proofs read by heading only; archived notes.
+
+### §45 `ExactFamilies.lean` — oen Theorems 2.1–2.2
+`safe_le_block`: SAFE ≤ max(p₁·C(m,2), C(⌊n/2⌋,2)) at every non-prime-power n = p₁·m — two or more parts give a part of size ≤ n/2; one part is a class (or D2 part) of F ≥ p₁ blocks of size ≤ m. `isBsafe_exact` at p₁ ∈ {2,3}; `thm21` μ\*(2m) = m(m − 1) (m an odd prime power), `thm22` μ\*(3m) = 3·C(m,2) (m a power of a prime ≥ 5), given `HypHuppert`, through `e6_mu`. The notes' valency-count route is not the one formalised (oen §2.2 now says so).
+
+### §46 `MonotoneTransitive.lean` — Rivest–Vuillemin
+`Evasive.lean`'s KSS hypothesis is for graph properties (coordinates = pairs of V), which does not fit Propositions 1–2's general coordinates; so a coordinate form `HypKSSOliverX` with `DownSetX`. `prop1`: a transitive Oliver subgroup leaves one orbit, the fixed complex is empty, χ = 0. `prop2`: Sylow transitivity plus `chain_of_pgroup`. Both files: `leancheck.sh` 0 errors, 0 warnings, 0 sorry; axioms Lean's three. README area rows and open list, `file-notes.md` rows, pointers in oen §2.2 and the monotone-transitive note.
