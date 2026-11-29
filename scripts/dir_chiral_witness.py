@@ -2,7 +2,7 @@
 """dir_chiral_witness.py -- an explicit witness for threshold-beyond-mu.md §§8.3 and 8.4.
 Gamma = (C_7 x| C_3) x (C_13 x| C_3) on 20 points (Oliver: P = C_7, H = C_7 x C_13, top q = 3).
 Computes, on unordered pairs, ordered pairs, and unordered pairs under N* intersected with A_n:
-the orbitals, the N*-types (nauty), and the level-1 value m*_N (least budget with an invariant
+the orbitals, the N*-types (nauty), and the level-1 value m*_N* (least budget with an invariant
 complex of chi = 1 mod 3; the full set of orbitals never fits the budgets reached)."""
 import itertools, pynauty
 from ortools.sat.python import cp_model
@@ -90,4 +90,4 @@ def level1(orbs, directed, chiral=False):
 for directed,chiral,name in [(False,False,'undirected'),(True,False,'directed'),(False,True,'chiral (N* ∩ A_n)')]:
     orbs=dirorbs if directed else undorbs
     B,tt=level1(orbs,directed,chiral)
-    print(f"{name}: least orbital {min(len(o) for o in orbs)}, type totals {tt}, level-1 m*_N = {B}")
+    print(f"{name}: least orbital {min(len(o) for o in orbs)}, type totals {tt}, level-1 m*_N* = {B}")

@@ -5,7 +5,7 @@ For each of the 50 Oliver subgroup classes of S_6 (outputs/tom6.txt) compute
   m*      the smallest orbital;
   m*_typ  the smallest total of an N*-orbit of orbitals (a "type"), N* being the
           permutations of [6] that carry every orbital onto an orbital;
-  m*_N    the least budget B at which some N*-invariant family of sets of
+  m*_N*    the least budget B at which some N*-invariant family of sets of
           orbitals, closed under subsets, not containing the set of all
           orbitals, every member of union size <= B, has Euler characteristic
           meeting the group's condition (level 1);
@@ -121,11 +121,11 @@ if __name__ == "__main__":
         exact = p[2] == "true"; qs = json.loads(p[3])
         orbs = [sum(1 << IDX[tuple(e)] for e in o) for o in json.loads(p[5])]
         rows.append((int(p[0]), p[1] == "true", exact, qs, orbs))
-    print("order trans exact  t types  m*  m*_typ  m*_N  m*_chi")
+    print("order trans exact  t types  m*  m*_typ  m*_N*  m*_chi")
     best = {}
     for order, tr, exact, qs, orbs in sorted(rows, key=lambda r: len(r[4])):
         t, nt, a, b, c, d = analyse(orbs, (exact, [] if exact else qs))
         print(f"{order:5d} {str(tr):5s} {str(exact):5s} {t:2d} {nt:5d} {a:4d} {b:6d} {str(c):>5s} {str(d):>6s}", flush=True)
-        for k, v in (("mu*", a), ("mu*_typ", b), ("mu*_N", c), ("mu*_chi", d)):
+        for k, v in (("mu*", a), ("mu*_typ", b), ("mu*_N*", c), ("mu*_chi", d)):
             if v is not None: best[k] = max(best.get(k, 0), v)
     print("maxima over the 50 classes:", best)

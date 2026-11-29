@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """fixed_points_scan.py -- do groups with fixed points ever beat the fixed-point-free maximum?  (threshold-beyond-mu.md
-§6.1, the link mu*_N^fpf <= mu*_N.)
+§6.1, the link mu*_N*^fpf <= mu*_N*.)
 
 Let Gamma be an Oliver group on n points fixing a >= 1 points and moving b = n - a.
   - Gamma' = Gamma on the moved points is the same abstract group (same Oliver readings), fixed-point-free on b points,
-    and N*(Gamma) restricted to the moved points lies in N*(Gamma'); so m*_N(Gamma) <= m*_N(Gamma') <= mu*_N^fpf(b).
+    and N*(Gamma) restricted to the moved points lies in N*(Gamma'); so m*_N*(Gamma) <= m*_N*(Gamma') <= mu*_N*^fpf(b).
   - The pairs inside the fixed set form types of at most C(a, 2) pairs (a >= 2); the pairs between the fixed set and
     the moved part form types of at most a*b pairs.
-So m*_N(Gamma) <= min(C(a, 2) [a >= 2], a*b, mu*_N^fpf(b)).  With T = mu*_cyc(n) <= mu*_N^fpf(n), groups with a fixed
-points cannot exceed mu*_N^fpf(n) unless C(a, 2) > T, a*b > T and mu*_N^fpf(b) > T.  For the last, the orbit-data bound
+So m*_N*(Gamma) <= min(C(a, 2) [a >= 2], a*b, mu*_N*^fpf(b)).  With T = mu*_cyc(n) <= mu*_N*^fpf(n), groups with a fixed
+points cannot exceed mu*_N*^fpf(n) unless C(a, 2) > T, a*b > T and mu*_N*^fpf(b) > T.  For the last, the orbit-data bound
 (fpf_upper_scan.py's credits: an orbit class (c, m), m orbits of size c merged, worth m*tau(c), tau(c) = c(q(c)-1)/2,
-C(c, 2) at prime powers; Conjecture P, conjecture-p-proof.md) says mu*_N^fpf(b) <= T unless b splits into orbit classes
+C(c, 2) at prime powers; Conjecture P, conjecture-p-proof.md) says mu*_N*^fpf(b) <= T unless b splits into orbit classes
 with distinct sizes, each worth more than T.  That is a subset-sum, done here exactly with bitsets (any number of
 classes).  The trivial group (a = n) is the separate term G*(n), not treated here.
 usage: python3 fixed_points_scan.py [NMAX=4000] -> ../outputs/fixed_points_scan.txt"""

@@ -2,7 +2,7 @@
 
 *Organisation: every quantity is defined before it is used (§1), the program is stated first (§§0, 2), and the technical development follows. Section numbers changed in a 2026-11-18 reorganisation; `session-log-17.md` Parts 45–47 give the old-to-new map, and references to this note in older session-log entries use the old numbering. The provenance and audit note follows.*
 
-*A finding of 2026-11-10, one sitting. **Second check (2026-11-14):** both Propositions reread; every listed script reviewed line by line and rerun, reproducing every figure quoted here; the k-table, k = 10 and the k = 12 witness, and G\*(6) recomputed by independent code. One bug was found, in `verify_global_chi.py`'s membership test for the (n/3)K₃ property; it was fixed, and the n = 18 property still passes. Details in `session-log-17.md` Part 6. Still not a referee reading of the arguments. Nothing here changes μ\*(n), B(n), the table or the classification. Scripts: `cyclic_chi_values.py`, `threshold_scan.py`, `cyc_floor_scan.py`, `cyc_certify.py`, `entangled_check.g`, `type_levels6.py`, `biclique_boost_scan.py`, `nstar_types.py`, `pgroup_levels.py`, `global_chi_min.py`, `global_chi_forced.py`, `verify_global_chi.py`, `kset_block_levels.py`, `cyc_witness_check.g`, `mu_cyc_bounds.py`, `cyclic_chi_small.py`, `cyclic_chi_product.py`, `cyclic_chi_recursive.py`, `cyclic_chi_witness_check.py`, `cyclic_chi_good_recheck.py`, `cyc_density_one.py`, `nstar_transitive_check.g`, `nstar_transitive_check.py`, `socle_2homog_check.g`, `chi_level10.py`, `pgroup_levels_explicit.py`, `smith_blocks.py`, `smith_families.py`, `smith_pgroups.g`, `smith_pgroups.py`, `fpf_separation_search.py`, `fpf_upper.py`, `fpf_upper_scan.py`, `ws_level1_filter.g`, `ws_level1_filter.py`, `dir_chiral_witness.py`, `ws_level2_battery.g`, `ws_level2_battery.py`, `ws_14t10_exhaust.py`, `ws_gapclose.py`, `ws_gaprows_kinds.py`, `ws_blockdata.g`, `ws_gapclose_pp.py`, `cyc_chi_one_cpsat.py`, `cyc_pullback_union.py`, `cyc_chi_one_construct.py`, `ws_budget_scan.py`, `ws_budget_exact.py`, `ws_budget_pp.py`, `nstar_t40_export.g`, `nstar_t40.py`, `lemma_c_check.py`, `lemma_c_data.py`, `gluing_check.py`, `crt_pure_check.py`, `core_gluing_check.py`, `room_check.py`, `pure_criterion_check.py`, `roomy_close.py`, `digits_explicit.py`, `join_close.py`, `pp_roomy_close.py`, `pp_roomy_pass2.py`, `case_1035.py`. **Lean (2026-11-25):** Proposition L's lower half is formalised in `lean/Threshold.lean` (`thr_realised`), conditional on KSS/Oliver as the named hypothesis `HypKSSOliver` and on the witness hypothesis `WT` under (AL) or (AA); the cyclic χ-facts for k = 1, 2, 3, 6 are `lean/CycGood.lean`. See `lean/README.md`. **Lean (2026-11-26):** toward Proposition U_typ, `lean/Upper.lean` defines m\*_N, m\*_typ and N\*, proves level 1 sound under KSS/Oliver, and proves §6.3's Step 1 and Step 3 (exactly, at every n), and proves Proposition U_typ given Step 2 and Conjecture P as named hypotheses (`Utyp_even`, `Utyp_odd`). Step 4 is proved, so the transitive case needs only Step 5 and Step 2 for blocks; E is counted, O(x/log x), both clauses, and `ceiling_density` gives μ\*_N^fpf(n) < δ_cyc(n)·C(n,2) outside O(x/log x) exceptions (`lean/UpperDensity.lean`). **This file is a staging area:** the finding is to be refined here before any of it is carried into the framework documents, and the short note is not to be changed on its account (decided 2026-11-10). Notation: every new quantity carries the star of μ\*, marking a max–min or min–max.*
+*A finding of 2026-11-10, one sitting. **Second check (2026-11-14):** both Propositions reread; every listed script reviewed line by line and rerun, reproducing every figure quoted here; the k-table, k = 10 and the k = 12 witness, and G\*(6) recomputed by independent code. One bug was found, in `verify_global_chi.py`'s membership test for the (n/3)K₃ property; it was fixed, and the n = 18 property still passes. Details in `session-log-17.md` Part 6. Still not a referee reading of the arguments. Nothing here changes μ\*(n), B(n), the table or the classification. Scripts: `cyclic_chi_values.py`, `threshold_scan.py`, `cyc_floor_scan.py`, `cyc_certify.py`, `entangled_check.g`, `type_levels6.py`, `biclique_boost_scan.py`, `nstar_types.py`, `pgroup_levels.py`, `global_chi_min.py`, `global_chi_forced.py`, `verify_global_chi.py`, `kset_block_levels.py`, `cyc_witness_check.g`, `mu_cyc_bounds.py`, `cyclic_chi_small.py`, `cyclic_chi_product.py`, `cyclic_chi_recursive.py`, `cyclic_chi_witness_check.py`, `cyclic_chi_good_recheck.py`, `cyc_density_one.py`, `nstar_transitive_check.g`, `nstar_transitive_check.py`, `socle_2homog_check.g`, `chi_level10.py`, `pgroup_levels_explicit.py`, `smith_blocks.py`, `smith_families.py`, `smith_pgroups.g`, `smith_pgroups.py`, `fpf_separation_search.py`, `fpf_upper.py`, `fpf_upper_scan.py`, `ws_level1_filter.g`, `ws_level1_filter.py`, `dir_chiral_witness.py`, `ws_level2_battery.g`, `ws_level2_battery.py`, `ws_14t10_exhaust.py`, `ws_gapclose.py`, `ws_gaprows_kinds.py`, `ws_blockdata.g`, `ws_gapclose_pp.py`, `cyc_chi_one_cpsat.py`, `cyc_pullback_union.py`, `cyc_chi_one_construct.py`, `ws_budget_scan.py`, `ws_budget_exact.py`, `ws_budget_pp.py`, `nstar_t40_export.g`, `nstar_t40.py`, `lemma_c_check.py`, `lemma_c_data.py`, `gluing_check.py`, `crt_pure_check.py`, `core_gluing_check.py`, `room_check.py`, `pure_criterion_check.py`, `roomy_close.py`, `digits_explicit.py`, `join_close.py`, `pp_roomy_close.py`, `pp_roomy_pass2.py`, `case_1035.py`. **Lean (2026-11-25):** Proposition L's lower half is formalised in `lean/Threshold.lean` (`thr_realised`), conditional on KSS/Oliver as the named hypothesis `HypKSSOliver` and on the witness hypothesis `WT` under (AL) or (AA); the cyclic χ-facts for k = 1, 2, 3, 6 are `lean/CycGood.lean`. See `lean/README.md`. **Lean (2026-11-26):** toward Proposition U_typ, `lean/Upper.lean` defines m\*_{N\*}, m\*_typ and N\*, proves level 1 sound under KSS/Oliver, and proves §6.3's Step 1 and Step 3 (exactly, at every n), and proves Proposition U_typ given Step 2 and Conjecture P as named hypotheses (`Utyp_even`, `Utyp_odd`). Step 4 is proved, so the transitive case needs only Step 5 and Step 2 for blocks; E is counted, O(x/log x), both clauses, and `ceiling_density` gives μ\*_{N\*}^fpf(n) < δ_cyc(n)·C(n,2) outside O(x/log x) exceptions (`lean/UpperDensity.lean`). **This file is a staging area:** the finding is to be refined here before any of it is carried into the framework documents, and the short note is not to be changed on its account (decided 2026-11-10). Notation: every new quantity carries the star of μ\*, marking a max–min or min–max.*
 
 ## 0. The program in brief
 
@@ -10,7 +10,9 @@
 
 **The hierarchy.** These projections, together with the max–min quantities built from single groups (§1.3–§1.6), form a chain of inequalities (§1.8):
 
-> μ\* = M\*_OR ≤ μ\*_cyc ≤ μ\*_N^fpf ≤ μ\*_N ≤ μ\*_χ ≤ M\*_OCR ≤ M\*_NE ≤ C(n,2),
+> μ\* = M\*_OR ≤ μ\*_cyc ≤ μ\*_N^fpf ≤ μ\*_{N\*}^fpf ≤ μ\*_{N\*} ≤ μ\*_χ ≤ M\*_OCR ≤ M\*_NE ≤ C(n,2),
+
+alongside μ\*_N^fpf ≤ μ\*_N ≤ μ\*_{N\*}. Here μ\*_N asks the fixed complex to be invariant under the normaliser N(Γ), and μ\*_{N\*} under the larger group N\*(Γ) of permutations carrying orbitals to orbitals (§1.4); μ\*_N and μ\*_{N\*}^fpf are not comparable in general.
 
 with ARK at n being M\*_NE(n) = C(n,2). μ\*, the bottom, is fully understood: exact, polynomial-time, Θ(n²) under (BCG-AL), with explicit mod-12 ceilings (`arithmetic-of-density.md`). The number-theoretic hypotheses (BCG-AL) and (BH-SW), about primes of special forms near the balance points of the orbit shapes, are stated in `arithmetic-of-density.md` and `bcp-to-floor.md`.
 
@@ -18,20 +20,20 @@ with ARK at n being M\*_NE(n) = C(n,2). μ\*, the bottom, is fully understood: e
 
 **What is established here:**
 - **μ\*_cyc > μ\* on a positive-density set** (§3, §4). One rescored "foreign block" (an orbit of prime size r, of a prime other than the group's own; §1.5) is credited at full capacity. The asymptotic ceilings rise to 1/4 (even n) and 3 − 2√2 (odd n) on a density-1 set, under (BH-SW) (Propositions L and U). This was the original finding. To 4000, μ\*_cyc is computed exactly relative to the classification (§4).
-- **The fixed-point-free N level matches μ\*_cyc, as far as checked** (§6):
-  - μ\*_N^fpf = μ\*_cyc at every non-prime-power n ≤ 46, unconditionally;
+- **The fixed-point-free N\* level matches μ\*_cyc, as far as checked** (§6):
+  - μ\*_{N\*}^fpf = μ\*_cyc at every non-prime-power n ≤ 46, unconditionally;
   - at 2,433 of 3,410 rows up to 4000 by an orbit-data bound, given Conjecture P. P is checked computationally to degree 1000 (so 668 of the 806 rows ≤ 1000 do not depend on the general proof) and now proved at every degree, pending an independent read of §6.3;
   - at 488 more rows, those whose witnesses are prime or prime-power blocks (seven of them with merged or three-class witnesses), at level 1 with the budget. For the rows with prime-power blocks this is within ΓL(1) twists, merged copies are taken independent, and prime blocks are assumed to have the cyclic N\* action on their classes.
   
   At density one both quantities are δ_cyc·C(n,2), conditionally (Proposition U_typ). A proof strategy for equality is in place for cyclic blocks (Lemmas F, R, G and the pure-piece criterion, §6). Of the 489 gap rows whose witnesses contain a non-prime-power block, 2 (n = 1395 and 3555) close within the non-prime-power model of §6.4; the other 487 are not yet modelled.
-- **Above the N level**, μ\*_χ = μ\* at n = 6, 10 and 12, while M\*_OCR(6) = 9 > 6 = μ\*_χ(6). The min–max and max–min quantities separate (§1.3). G\*, the trivial group's rung, is known at n = 6, 10, 12, 14, 15, 18 and 21 (§6).
+- **Above the N\* level**, μ\*_χ = μ\* at n = 6, 10 and 12, while M\*_OCR(6) = 9 > 6 = μ\*_χ(6). The min–max and max–min quantities separate (§1.3). G\*, the trivial group's rung, is known at n = 6, 10, 12, 14, 15, 18 and 21 (§6).
 
-**Where the obstacles sit.** Everything up to the N level is *orbit-local*. An informal barrier (§9.2) says orbit-local methods are capped at δ_cyc on a density-1 set. Going further needs coupling across orbits or groups: embedding (μ\*_χ), the trivial group (G\*), or simultaneity (M\*_OCR).
+**Where the obstacles sit.** Everything up to the N\* level is *orbit-local*. An informal barrier (§9.2) says orbit-local methods are capped at δ_cyc on a density-1 set. Going further needs coupling across orbits or groups: embedding (μ\*_χ), the trivial group (G\*), or simultaneity (M\*_OCR).
 
 **How this note is organised.** References to later sections are marked *below*; they point to where something is computed or proved, not to a missing definition.
 - §1 defines every quantity: first in the generality of monotone functions invariant under a group, then specialised to graphs. It ends with the map of inequalities.
 - §2 states the collapse questions precisely and records their status.
-- §§3–6 develop the results: the single good type, its consequences, the biclique form, and the N level.
+- §§3–6 develop the results: the single good type, its consequences, the biclique form, and the N\* level.
 - §7 relates them to the other notes.
 - §8 takes the generalisations beyond graph properties.
 - §9 collects the cost of computing each quantity and the barrier, which depend on all of the above.
@@ -49,7 +51,7 @@ with ARK at n being M\*_NE(n) = C(n,2). μ\*, the bottom, is fully understood: e
   - **m\*(Γ)**, the least orbit;
   - **N\*(Γ)**, the elements of G carrying Γ-orbits to Γ-orbits;
   - **types and m\*_typ**;
-  - **m\*_N**, level 1;
+  - **m\*_{N\*}**, level 1;
   - **m\*_χ**, level 2, where embedding becomes "some element of G carries one union of orbits into another".
 
   Their maxima over Oliver Γ ≤ G (μ\*_G, μ\*_{N,G}, μ\*_{χ,G}) are `monotone-transitive-note.md` §2's μ\*_Γ and its refinements.
@@ -77,7 +79,7 @@ The general setting can be much easier. If G contains a transitive Oliver subgro
 The min–max quantity is always at least the max–min one. They are equal when passing a group's condition is monotone in the property, because then the threshold property at the max–min budget passes every group. That holds for resistance (non-voidness), and it is why μ\* has both descriptions. It fails for the χ conditions, because adding members can change χ either way, so groups passed one at a time need not assemble into one property. This is the general reason the hierarchy splits at the χ rung (§1.3 below: 9 against 6 at n = 6), and it holds for any (N, G).
 
 **What each form needs.** The two forms do not apply to the same rungs.
-- **A max–min quantity needs a rung that is a conjunction of per-group conditions:** a metaproperty of properties obtained by letting the group range over Oliver group actions, such as "for every Oliver Γ, the fixed complex is non-void", or "… meets Γ's χ condition". Only then does "the least budget for one group" make sense: m\*(Γ), m\*_N(Γ) and m\*_χ(Γ) are its instances, and μ\*, μ\*_N and μ\*_χ are their maxima.
+- **A max–min quantity needs a rung that is a conjunction of per-group conditions:** a metaproperty of properties obtained by letting the group range over Oliver group actions, such as "for every Oliver Γ, the fixed complex is non-void", or "… meets Γ's χ condition". Only then does "the least budget for one group" make sense: m\*(Γ), m\*_{N\*}(Γ) and m\*_χ(Γ) are its instances, and μ\*, μ\*_{N\*} and μ\*_χ are their maxima.
 - **A min–max quantity is defined for any metaproperty R** of graph properties: M\*_R is just the least e_max of a property satisfying R (the numerical projection, defined next). So it can be formulated all the way up the ladder to non-evasiveness (M\*_NE), with no group in sight. It also applies at the intermediate topological layers between the Oliver conditions and non-evasiveness: Δ_P collapsible, contractible, ℤ-acyclic, or ℤ_p-acyclic for the relevant p. Non-evasive ⇒ collapsible ⇒ contractible ⇒ acyclic ⇒ Oliver-χ-resistant, so their projections sit in order between M\*_OCR and M\*_NE. This note does not compute or study those intermediate projections; they are natural rungs to add to the chain of §1.8.
 
 For a monotone graph property P on n vertices write **e_max(P)** for the largest number of edges of a member. Properties are as in `orbital-evasiveness-notes.md` §7.1: monotone decreasing with ∅ ∈ P, so the empty property is excluded by definition and the trivial property (K_n ∈ P, s = C(n,2)) is included. For a rung R of the ladder of `orbital-evasiveness-notes.md` §7.2, its **numerical projection** is
@@ -135,38 +137,41 @@ There are three levels of what one may use about the fixed complex, and each giv
 | level | what is used about Δ_P^Γ | per-group quantity |
 |---|---|---|
 | 0 | it is not void | m\*(Γ), the smallest orbital |
-| 1 | it is N\*-invariant, and meets Γ's χ condition | **m\*_N(Γ)**: the least B at which some N\*-invariant complex on the orbitals, with every face of total size at most B, meets the condition |
+| 1₀ | it is invariant under the normaliser N(Γ), and meets Γ's χ condition | **m\*_N(Γ)**: the least B at which some N(Γ)-invariant complex on the orbitals, with every face of total size at most B, meets the condition |
+| 1 | it is N\*-invariant, and meets Γ's χ condition | **m\*_{N\*}(Γ)**: the least B at which some N\*-invariant complex on the orbitals, with every face of total size at most B, meets the condition |
 | 2 | which unions of orbitals are isomorphic to, or embed in, which | m\*_χ(Γ) of §1.3 |
 
-The full simplex is admitted: it is the fixed complex of the trivial property, has χ = 1, and has a face of C(n,2) edges. So m\*_N(Γ) ≤ C(n,2) always, and **m\*_N(Γ) = C(n,2) is the collapse** in which nothing short of the trivial property passes Γ at level 1, as m\*_χ(Γ) = C(n,2) is at level 2. Each level's admissible complexes contain the next level's, so **m\*(Γ) ≤ m\*_N(Γ) ≤ m\*_χ(Γ)**, and with **μ\*_N(n) = max over Γ of m\*_N(Γ)**, μ\*(n) ≤ μ\*_N(n) ≤ μ\*_χ(n). The level-1 quantity depends only on the orbital set, the sizes and the N\*-action.
+The full simplex is admitted: it is the fixed complex of the trivial property, has χ = 1, and has a face of C(n,2) edges. So m\*_{N\*}(Γ) ≤ C(n,2) always, and **m\*_{N\*}(Γ) = C(n,2) is the collapse** in which nothing short of the trivial property passes Γ at level 1, as m\*_χ(Γ) = C(n,2) is at level 2. Each level's admissible complexes contain the next level's, so **m\*(Γ) ≤ m\*_{N\*}(Γ) ≤ m\*_χ(Γ)**, and with **μ\*_{N\*}(n) = max over Γ of m\*_{N\*}(Γ)**, μ\*(n) ≤ μ\*_{N\*}(n) ≤ μ\*_χ(n). The level-1 quantity depends only on the orbital set, the sizes and the N\*-action.
+
+**Two versions of level 1.** N\*(Γ) = N_{S_n}(Γ̂), Γ̂ the permutations fixing every orbital, contains N(Γ) and can be much larger: AGL(1, q) on q points, q a prime power, is 2-transitive, so it has one orbital and N\* = S_q, while N(AGL(1, q)) = AΓL(1, q). Level 1₀ imposes fewer constraints, so **m\*(Γ) ≤ m\*_N(Γ) ≤ m\*_{N\*}(Γ)** (Lean `Upper.mN_le_mNstar`), and every upper bound on m\*_{N\*} — Proposition U_typ included — holds for m\*_N. Both are sound evasiveness thresholds (`Upper.evasive_below_mN`, `evasive_below_mNstar`). Types, m\*_typ and ν\* stay N\*-quantities: they are devices for bounding level 1 from above. Every gain recorded in this note so far goes through the normaliser — AGL(1, r) on a foreign block (§3), multipliers (`burnside-ring-view.md` §7.6) — and whether the two levels ever separate is open.
 
 **What level 1 can give at most: one fusion per type.** Let **m\*_typ(Γ)** be the smallest total size of a type — the smallest orbital one would have if each type were fused into a single orbital. The full simplex on one type is N\*-invariant and has χ = 1, so
 
-> **m\*(Γ) ≤ m\*_N(Γ) ≤ m\*_typ(Γ).**
+> **m\*(Γ) ≤ m\*_{N\*}(Γ) ≤ m\*_typ(Γ).**
 
-Symmetry alone never buys more than fusing each type once. *m\*_typ is a ceiling for m\*_N group by group and is not worth maximising over groups: the trivial group has a single type, of total C(n,2).*
+Symmetry alone never buys more than fusing each type once. *m\*_typ is a ceiling for m\*_{N\*} group by group and is not worth maximising over groups: the trivial group has a single type, of total C(n,2).*
 
-**When the fusion is fully paid out, and when it is not.** If the orbitals that fit under the budget form a single type, and no invariant proper complex on that type meets the condition, then nothing passes until a whole type fits: m\*_N(Γ) = m\*_typ(Γ). The Proposition of §3 below is this case with a cyclic action on the type. With two or more types under the budget the argument fails in two ways. *Cancellation without mixing*: the values in the table of §3 below at k = 4 and k = 3 include −2 and 3, which sum to 1. *Mixed faces*: one orbital A and a swapped pair P₁, P₂ admit the path P₁–A–P₂, of Euler characteristic 1. It need not fail — two types with k = 2 and no mixed face give χ ∈ {0, 2, 4} — so in general m\*_N is a finite computation on the type structure. And one large type can fail by itself: the invariant complexes on it may include one with χ = 1 (k = 12 in §3 below).
+**When the fusion is fully paid out, and when it is not.** If the orbitals that fit under the budget form a single type, and no invariant proper complex on that type meets the condition, then nothing passes until a whole type fits: m\*_{N\*}(Γ) = m\*_typ(Γ). The Proposition of §3 below is this case with a cyclic action on the type. With two or more types under the budget the argument fails in two ways. *Cancellation without mixing*: the values in the table of §3 below at k = 4 and k = 3 include −2 and 3, which sum to 1. *Mixed faces*: one orbital A and a swapped pair P₁, P₂ admit the path P₁–A–P₂, of Euler characteristic 1. It need not fail — two types with k = 2 and no mixed face give χ ∈ {0, 2, 4} — so in general m\*_{N\*} is a finite computation on the type structure. And one large type can fail by itself: the invariant complexes on it may include one with χ = 1 (k = 12 in §3 below).
 
-**Level 2 can exceed the type total.** Embedding relations remove complexes that level 1 admits — the simplex on one type is not available when a smaller orbital embeds in that type's union (K_c inside K_r) — so m\*_χ(Γ) can be larger than m\*_typ(Γ). m\*_typ bounds m\*_N only.
+**Level 2 can exceed the type total.** Embedding relations remove complexes that level 1 admits — the simplex on one type is not available when a smaller orbital embeds in that type's union (K_c inside K_r) — so m\*_χ(Γ) can be larger than m\*_typ(Γ). m\*_typ bounds m\*_{N\*} only.
 
 **All of this at n = 6** (`type_levels6.py`, the 50 Oliver classes; feasibility by a constraint solver):
 
 | what happens | groups | example |
 |---|---|---|
 | all four quantities equal m\* | 34 | every two-orbital group |
-| one fusion, fully paid: m\* < m\*_N = m\*_typ | 11 | C₃ × C₃ on 3 + 3: orbitals K₃, K₃, K₃,₃ in two types; m\* = 3 and the other three are 6 |
-| level 2 above the type total: m\*_typ < m\*_χ | 6 | an order-4 group with 7 orbitals: m\*_typ = m\*_N = 1, m\*_χ = 3 |
-| cancellation inside one type: m\*_N < m\*_typ | 1 | the trivial group: one type of 15 edges, m\*_typ = 15, m\*_N = m\*_χ = 6 |
+| one fusion, fully paid: m\* < m\*_{N\*} = m\*_typ | 11 | C₃ × C₃ on 3 + 3: orbitals K₃, K₃, K₃,₃ in two types; m\* = 3 and the other three are 6 |
+| level 2 above the type total: m\*_typ < m\*_χ | 6 | an order-4 group with 7 orbitals: m\*_typ = m\*_{N\*} = 1, m\*_χ = 3 |
+| cancellation inside one type: m\*_{N\*} < m\*_typ | 1 | the trivial group: one type of 15 edges, m\*_typ = 15, m\*_{N\*} = m\*_χ = 6 |
 
-*(The second and third rows share 2 groups, of orders 3 and 6 with 7 orbitals, where m\* = 1, m\*_N = m\*_typ = 3 and m\*_χ = 6; so 34 + 11 + 6 + 1 − 2 = 50.)* The maxima are μ\*(6) = μ\*_N(6) = μ\*_χ(6) = 6: at this n the fusion gains appear in individual groups but not in the maximum, which the two-orbital group of order 18 already holds.
+*(The second and third rows share 2 groups, of orders 3 and 6 with 7 orbitals, where m\* = 1, m\*_{N\*} = m\*_typ = 3 and m\*_χ = 6; so 34 + 11 + 6 + 1 − 2 = 50.)* The maxima are μ\*(6) = μ\*_{N\*}(6) = μ\*_χ(6) = 6: at this n the fusion gains appear in individual groups but not in the maximum, which the two-orbital group of order 18 already holds.
 
-**At n = 10 the same: μ\*_χ(10) = μ\*_N(10) = μ\*(10) = 20** (`chi_level10.py`; `outputs/chi_level10.txt`).
+**At n = 10 the same: μ\*_χ(10) = μ\*_{N\*}(10) = μ\*(10) = 20** (`chi_level10.py`; `outputs/chi_level10.txt`).
 - **How it is checked.** For every one of the 1,294 Oliver classes of S₁₀ except the trivial group, a family that is closed under embedding meets the group's condition with every member having at most 20 edges, so m\*_χ ≤ 20. The trivial group's value is G\*(10) = 20 (G\* is defined in §1.6 below and computed in §6). The lower bound is μ\*(10) = 20.
 - **How the families are found.** Feasibility is monotone in the budget. The script tries the classes cheapest first at budget 20, and for the 82 classes with the most invariant graphs it climbs budgets b = 2, 4, … and stops at the first feasible one. The largest case is 2.8 million invariant graphs in 1,340 isomorphism classes, at b = 10, for the groups of order 3 and 6 that move 3 points and fix 7.
 - **Where level 2 lifts.** Three classes reach exactly 20 at level 2 from m\* = 1: ℤ/5, D₅ and the Frobenius group of order 20, each acting on 5 points and fixing the other 5. Level 2 lifts them to the maximum and no further, as at n = 6.
 
-**At n = 12 the same: μ\*_χ(12) = μ\*_N(12) = μ\*(12) = 18** (`outputs/chi_level12.txt`). Every one of the 8,572 Oliver classes of S₁₂ has m\*_χ ≤ 18, so μ\*_χ(12) ≤ 18, and μ\*_χ(12) ≥ μ\*_N(12) = 18.
+**At n = 12 the same: μ\*_χ(12) = μ\*_{N\*}(12) = μ\*(12) = 18** (`outputs/chi_level12.txt`). Every one of the 8,572 Oliver classes of S₁₂ has m\*_χ ≤ 18, so μ\*_χ(12) ≤ 18, and μ\*_χ(12) ≥ μ\*_{N\*}(12) = 18.
 - **8,559 classes** are decided by `chi_level10.py` (with `CHI_N=12`): 6,892 at B = 18 directly, and 1,667 more by a budget ladder, where feasibility at any b ≤ 18 is enough. Embedding relations are added lazily: the model is re-solved until the chosen family is closed under embedding, so a feasible verdict is exact.
 - **Ten** classes with many fixed points are decided by the ladder with a larger cap on invariant graphs (at b = 5 to 10).
 - **The trivial group** has m\*_χ = G\*(12) = 11 (§6).
@@ -183,9 +188,9 @@ Symmetry alone never buys more than fusing each type once. *m\*_typ is a ceiling
 >
 > - **Definition.** μ\*_cyc(n) is the largest value, over Oliver groups Γ on [n], of:
 >   - Γ's smallest orbital; or
->   - for one orbit R of Γ of prime size r on which the induced group ℤ/r ⋊ C_t has a **good** index k = C(r,2)/orb(r, t) for Γ's top prime, the value M = min(C(r,2), the least orbital of Γ outside R's own pairs). "Good" means that no C_k-invariant proper complex has χ ≡ 1 (mod q), or χ = 1 when the top is trivial.
+>   - for one orbit R of Γ of prime size r on which the induced group ℤ/r ⋊ C_t has a **good** index k = C(r,2)/orb(r, t) for Γ's top prime, the value M = min(C(r,2), the least orbital of Γ outside R's own pairs), **provided some element of the normaliser N(Γ) permutes R's k orbitals cyclically** (for instance a multiplier x ↦ gx on R, extended by the identity off R, when it normalises Γ). "Good" means that no C_k-invariant proper complex has χ ≡ 1 (mod q), or χ = 1 when the top is trivial.
 >
->   By the Proposition of §3 below, μ\*(n) ≤ μ\*_cyc(n) ≤ μ\*_N(n). Restricting to one orbit is a choice of definition: a group whose two orbits both carry good types lies outside it, though level 1 may still credit it.
+>   By the Proposition of §3 below, μ\*(n) ≤ μ\*_cyc(n) ≤ μ\*_N^fpf(n) (Γ is fixed-point-free in every shape used, and the proviso supplies the cycling element inside N(Γ)). **Status of the proviso.** For the direct shapes — the foreign block's translations and twist are generators acting only on R — the multiplier by a primitive root on R commutes with everything off R and normalises the translations and twist, so it normalises Γ; `cyc_witness_check.g` now prints this at its three witnesses. For the entangled shape (F = 1, r | c − 1, the foreign translation tied to the field multiplier) the bare multiplier on R need not normalise Γ, and whether another element of N(Γ) cycles R's orbitals has not been checked: `entangled_check.g` prints the bare-multiplier test at its two witnesses, to be run. Until that is settled, rows of the scans whose best shape is entangled are owed that check before their value can be placed below μ\*_N^fpf; §3's Proposition still places them below m\*_χ, since it works with the true fixed complex. Restricting to one orbit is a choice of definition: a group whose two orbits both carry good types lies outside it, though level 1 may still credit it.
 > - **The lower bound L(n)** (the first menu; the refined L′ and the matching upper bound B^ of §4 below supersede it, and make μ\*_cyc exact relative to the classification at every row to 4000) is the maximum of μ\*(n) and the best of a menu:
 >   - shapes n = F·c + r, with c a prime power of a prime other than r, full twist on the matching blocks, and gcd(F(c − 1), r) = 1;
 >   - the entangled case F = 1, r | c − 1 (`threshold_scan.py` only);
@@ -201,13 +206,13 @@ Symmetry alone never buys more than fusing each type once. *m\*_typ is a ceiling
 
 - **N\*(Γ) as a normaliser.** Let Γ̂ be the group of all permutations fixing every orbital of Γ. Then N\*(Γ) = N_{S_n}(Γ̂), and m\*_typ(Γ) is the smallest orbit of N\*(Γ) on pairs.
 - **ν\*(n)** is the largest m\*_typ(Γ) over nontrivial Oliver Γ. Only the trivial group has a single type at a non-prime-power n, so excluding it is what makes this maximum meaningful.
-- **G\*(n)** = m\*_N(1) = m\*_χ(1) is the least e_max(P) with χ(Δ_P) = 1: the projection of the rung χ(Δ_P) = 1, the trivial group's condition. For the trivial group, N\* = S_n and the invariant complexes are exactly the graph properties. In general (N, G) it is the least e_max of a G-invariant P with χ(Δ_P) = 1.
+- **G\*(n)** = m\*_{N\*}(1) = m\*_χ(1) is the least e_max(P) with χ(Δ_P) = 1: the projection of the rung χ(Δ_P) = 1, the trivial group's condition. For the trivial group, N\* = S_n and the invariant complexes are exactly the graph properties. In general (N, G) it is the least e_max of a G-invariant P with χ(Δ_P) = 1.
 - **The fixed-point-free part.**
-  - **μ\*_N^fpf(n)** is the largest m\*_N(Γ) over Oliver Γ on [n] with no fixed point.
+  - **μ\*_{N\*}^fpf(n)** is the largest m\*_{N\*}(Γ) over Oliver Γ on [n] with no fixed point.
   - **ν\*_fpf(n)** is the largest m\*_typ(Γ) over the same groups.
   
-  A group fixing a ≥ 2 points has m\*_N ≤ G\*(a), and one fixing exactly one point has a type of at most n − 1 pairs. So μ\*_N is the fixed-point-free part together with G\* at smaller degrees. "Fixed point" needs a vertex set (§1.7 below).
-- **Smith bounds.** For a p-subgroup Q, s_Q = m\*_N(Q) under Q's own condition: the least B at which some N\*(Q)-invariant complex on Q's orbitals, every face of total at most B, has χ ≡ 1 (mod p). **S(n)** is the maximum of s_Q over p-subgroups Q. Smith's theorem gives G\*(n) ≥ S(n). This is defined for any (N, G).
+  A group fixing a ≥ 2 points has m\*_{N\*} ≤ G\*(a), and one fixing exactly one point has a type of at most n − 1 pairs. So μ\*_{N\*} is the fixed-point-free part together with G\* at smaller degrees. "Fixed point" needs a vertex set (§1.7 below).
+- **Smith bounds.** For a p-subgroup Q, s_Q = m\*_{N\*}(Q) under Q's own condition: the least B at which some N\*(Q)-invariant complex on Q's orbitals, every face of total at most B, has χ ≡ 1 (mod p). **S(n)** is the maximum of s_Q over p-subgroups Q. Smith's theorem gives G\*(n) ≥ S(n). This is defined for any (N, G).
 - **The ceiling constant.** **δ_cyc(n)** is 1/4 at even n and 3 − 2√2 at odd n: the density-1 value of μ\*_cyc/C(n,2) (§4 below).
 
 ### 1.7 What depends on graphs, on pairs, and on the arity
@@ -227,7 +232,7 @@ Symmetry alone never buys more than fusing each type once. *m\*_typ is a ceiling
 
 **Needs a vertex set: the action on coordinates is induced from an action on [n].** This covers graphs, k-uniform hypergraphs, digraphs (§8.3 below) and chiral graphs (§8.4 below):
 - **Block structure.** Blocks, shapes, twists, the classification, the cap formula and the ceiling tables, and with them the number theory: (BH-SW), the balance points, Propositions L and U (§4 below).
-- **Fixed points.** The fixed-point-free split (§1.6; developed in §6 below), with fixed points meaning fixed vertices, and the bound m\*_N ≤ G\*(a) for a group fixing a points.
+- **Fixed points.** The fixed-point-free split (§1.6; developed in §6 below), with fixed points meaning fixed vertices, and the bound m\*_{N\*} ≤ G\*(a) for a group fixing a points.
 - **Required graphs.** The biclique form (§5 below).
 - **The barrier.** The barrier of §9.2 below, whose "orbit-local" counts are counts within vertex orbits.
 
@@ -241,9 +246,9 @@ In the general setting there is no orbit-shape space, so none of these has an an
 
 ### 1.8 The map of inequalities
 
-*The diagrams are drawn for graph properties. The part of the chain from μ\* to M\*_NE, with G\* below μ\*_N, holds for any (N, G) (§1.1). μ\*_cyc, U(n), ν\*, the fixed-point-free split and the biclique quantities need a vertex set.*
+*The diagrams are drawn for graph properties. The part of the chain from μ\* to M\*_NE, with G\* below μ\*_{N\*}, holds for any (N, G) (§1.1). μ\*_cyc, U(n), ν\*, the fixed-point-free split and the biclique quantities need a vertex set.*
 
-*Read A ---> B as A ≥ B: every arrowhead points at the smaller quantity. Definitions: M\*_R in §1.2; μ\*_χ and M\*_OCR in §1.3; the per-group levels and m\*_typ in §1.4; μ\*_cyc and U(n) in §1.5; ν\*, G\*, and the fixed-point-free parts ν\*_fpf and μ\*_N^fpf in §1.6; s(n) and s\*_N(n) in §5 below. §9.2 below argues, informally, that every quantity computable from orbit data is capped at δ_cyc on a set of density 1. §1.1 sorts the definitions by the generality they need; §8.3 and §8.4 below take the directed and chiral variants.*
+*Read A ---> B as A ≥ B: every arrowhead points at the smaller quantity. Definitions: M\*_R in §1.2; μ\*_χ and M\*_OCR in §1.3; the per-group levels and m\*_typ in §1.4; μ\*_cyc and U(n) in §1.5; ν\*, G\*, and the fixed-point-free parts ν\*_fpf and μ\*_{N\*}^fpf in §1.6; s(n) and s\*_N(n) in §5 below. §9.2 below argues, informally, that every quantity computable from orbit data is capped at δ_cyc on a set of density 1. §1.1 sorts the definitions by the generality they need; §8.3 and §8.4 below take the directed and chiral variants.*
 
 ```
                           C(n,2)
@@ -262,14 +267,18 @@ In the general setting there is no orbit-shape space, so none of these has an an
                             ||
                             ||
                             \/
-  max(nu*, G*)  ------->  mu*_N  ----------------->  G* = m*_N(1) = m*_chi(1)
-                            ||                       the trivial group;
-                            ||                       the rung chi = 1
-                            \/
-       nu*_fpf  ------->  mu*_N^fpf                  no fixed point; above it,
-                            ||                       mu*_N <= max(mu*_N^fpf,
-                            ||                       n - 1, G*(a) for a <= n)
-                            \/
+  max(nu*, G*)  ------->  mu*_N*  ----------------->  G* = m*_N*(1) = m*_N(1)
+                         //      \\                     = m*_chi(1): the trivial
+                        //        \\                    group; the rung chi = 1
+                       \/          \/
+  nu*_fpf  ---->  mu*_N*^fpf      mu*_N               N* (orbital-preserving)
+                       \\          //                 on the left, normaliser
+                        \\        //                  only on the right; the
+                         \/      \/                   two middle quantities are
+                        mu*_N^fpf                     not comparable
+                            ||                        above the fpf parts:
+                            ||                        mu*_N* <= max(mu*_N*^fpf,
+                            \/                         n - 1, G*(a) for a <= n)
           U(n)  ------->  mu*_cyc
                             ||
                             ||
@@ -283,9 +292,9 @@ In the general setting there is no orbit-shape space, so none of these has an an
 
   (n/2) * floor((n-1)/2)  ------>  nu*        the left side is mu*(n) when
                                               n = 2 * (prime power), so there
-                                              mu*_N = max(mu*, G*)
+                                              mu*_N = mu*_N* = max(mu*, G*)
 
-  nu*  ------>  nu*_fpf                       at density 1, mu*_N^fpf and
+  nu*  ------>  nu*_fpf                       at density 1, mu*_N^fpf, mu*_N*^fpf and
                                               nu*_fpf are delta_cyc(n) C(n,2),
                                               under (BH-SW) and Conjecture P
 
@@ -293,7 +302,7 @@ In the general setting there is no orbit-shape space, so none of these has an an
                                               G* = mu* at n = 6, 10, 14
 ```
 
-*Per group.* Each μ\*_X(n) is the maximum over Oliver groups Γ of the m\*_X(Γ) below it; ν\*(n) is the maximum of m\*_typ over Γ ≠ 1, and ν\*_fpf(n) and μ\*_N^fpf(n) are the maxima of m\*_typ and m\*_N over fixed-point-free Γ.
+*Per group.* Each μ\*_X(n) is the maximum over Oliver groups Γ of the m\*_X(Γ) below it; ν\*(n) is the maximum of m\*_typ over Γ ≠ 1, and ν\*_fpf(n) and μ\*_{N\*}^fpf(n) are the maxima of m\*_typ and m\*_{N\*} over fixed-point-free Γ.
 
 ```
         m*_chi(G)                 m*_typ(G)
@@ -301,17 +310,17 @@ In the general setting there is no orbit-shape space, so none of these has an an
             ||                      //
             ||                     //
             \/                    //
-         m*_N(G)  <==============+
+         m*_N*(G)  <==============+
             ||
             ||
             \/
           m*(G)
 
-     max over G:    mu*_chi          mu*_N          mu*
+     max over G:    mu*_chi          mu*_N*          mu*
                     (level 2)        (level 1)      (level 0)
 
      max over G
-     without a fixed point:          mu*_N^fpf      (m*_typ: nu*_fpf)
+     without a fixed point:          mu*_N*^fpf      (m*_typ: nu*_fpf)
 ```
 
 *Required bicliques.* A non-evasive property contains K_{a,b} whenever a + b is at most the quantity shown.
@@ -345,28 +354,29 @@ The chain of §1.8 breaks into links. For each link, the question is whether it 
 |---|---|---|
 | μ\* = M\*_OR = M\*_BR | **equal**, all n; M\*_BR = M\*_OR is graph-specific (it fails for 12T162) | §1.2, §1.7 |
 | μ\* ≤ μ\*_cyc | **separates** on a set of positive density (first at n = 56); density-1 ceilings 1/4 and 3 − 2√2 against μ\*'s six mod-12 constants, under (BH-SW) | §§3–4 |
-| μ\*_cyc ≤ μ\*_N^fpf | **equal** at every non-prime-power n ≤ 46; at 668 of the 806 rows to 1000 unconditionally, and at 2,433 of 3,410 rows to 4000 given Conjecture P, now proved at every degree, pending an independent read of §6.3; at 490 further rows at level 1 with the budget (prime-power rows within ΓL(1) twists; merged copies independent; n = 1395 and 3555 within the non-prime-power model of §6.4); 487 rows not yet modelled (a non-prime-power block); equal at density 1 conditionally | §6 |
-| μ\*_N^fpf ≤ μ\*_N | equal at density 1 if S(n) = O(n) and G\* is Smith-tight; otherwise G\* at smaller degrees decides | §6 |
-| μ\*_N ≤ μ\*_χ | equal at n = 6, 10 and 12; level 2 lifts individual groups but not the maximum there | §1.4, §6 |
+| μ\*_cyc ≤ μ\*_N^fpf ≤ μ\*_{N\*}^fpf | **equal** (the outer two, hence all three) at every non-prime-power n ≤ 46; at 668 of the 806 rows to 1000 unconditionally, and at 2,433 of 3,410 rows to 4000 given Conjecture P, now proved at every degree, pending an independent read of §6.3; at 490 further rows at level 1 with the budget (prime-power rows within ΓL(1) twists; merged copies independent; n = 1395 and 3555 within the non-prime-power model of §6.4); 487 rows not yet modelled (a non-prime-power block); equal at density 1 conditionally | §6 |
+| μ\*_{N\*}^fpf ≤ μ\*_{N\*} | equal at density 1 if S(n) = O(n) and G\* is Smith-tight; otherwise G\* at smaller degrees decides | §6 |
+| μ\*_N ≤ μ\*_{N\*} | no separation known; both equal max(μ\*, G\*) at n = 2·(prime power) (§6.1) | §1.4 |
+| μ\*_{N\*} ≤ μ\*_χ | equal at n = 6, 10 and 12; level 2 lifts individual groups but not the maximum there | §1.4, §6 |
 | μ\*_χ ≤ M\*_OCR | **separates** at n = 6 (6 against 9) | §1.3 |
 | M\*_OCR ≤ M\*_NE ≤ C(n,2) | the ARK question itself | — |
 
 **The most collapsed picture consistent with what is known.** Every equality below is either verified wherever it has been computed, or proved at density 1 under the stated hypotheses. Nothing known rules out all of them holding together:
 
-> **μ\* ≤ μ\*_cyc = μ\*_N^fpf = μ\*_N = μ\*_χ < M\*_OCR ≤ M\*_NE**, with **G\*(n) ≤ μ\*_N^fpf(n)** for all large n.
+> **μ\* ≤ μ\*_cyc = μ\*_N^fpf = μ\*_{N\*}^fpf = μ\*_N = μ\*_{N\*} = μ\*_χ < M\*_OCR ≤ M\*_NE**, with **G\*(n) ≤ μ\*_{N\*}^fpf(n)** for all large n.
 
 In that picture the whole max–min part above μ\*_cyc collapses onto μ\*_cyc, and with it onto the arithmetic of §§3–4. Everything beyond the max–min world (embedding, simultaneity, and ARK itself) lives at M\*_OCR and above. The individual equalities, with what supports each and what would be needed:
 
-- **μ\*_cyc = μ\*_N^fpf**, the link being worked on (§6.4, §6.5). Equal wherever decided. The tools for a proof on cyclic blocks are in place; prime-power and merged blocks are not, and non-prime-power blocks are not yet modelled even row by row.
-- **μ\*_N^fpf = μ\*_N**, that is, fixed points never win. This would follow, for all large n, from two hypotheses: **S(n) = O(n)** (Propositions B–B″ prove it for block translations), and **Smith-tightness of G\*** (true at all seven n where G\* is known). It is equal at every n computed (§6.1). It is not being attacked now.
-- **μ\*_N = μ\*_χ**, that is, embedding relations among unions of orbitals never raise the maximum, although they raise individual groups (§1.4). Equal at n = 6, 10 and 12. The obstacle to an upper bound is that the natural type-total bound fails for m\*_χ, because smaller orbitals can embed in a type's union (§10). It is not being attacked now.
-- **ν\*_fpf = μ\*_N^fpf**, that is, the type ceiling is attained. This is equal at density 1 under (BH-SW) and Conjecture P (both are δ_cyc·C(n,2)), and at every n ≤ 46. It is the upper end of the same squeeze as the first item: on the rows where the orbit-data bound already meets μ\*_cyc, both equalities hold at once.
+- **μ\*_cyc = μ\*_{N\*}^fpf**, the link being worked on (§6.4, §6.5). Equal wherever decided. The tools for a proof on cyclic blocks are in place; prime-power and merged blocks are not, and non-prime-power blocks are not yet modelled even row by row.
+- **μ\*_{N\*}^fpf = μ\*_{N\*}**, that is, fixed points never win. This would follow, for all large n, from two hypotheses: **S(n) = O(n)** (Propositions B–B″ prove it for block translations), and **Smith-tightness of G\*** (true at all seven n where G\* is known). It is equal at every n computed (§6.1). It is not being attacked now.
+- **μ\*_{N\*} = μ\*_χ**, that is, embedding relations among unions of orbitals never raise the maximum, although they raise individual groups (§1.4). Equal at n = 6, 10 and 12. The obstacle to an upper bound is that the natural type-total bound fails for m\*_χ, because smaller orbitals can embed in a type's union (§10). It is not being attacked now.
+- **ν\*_fpf = μ\*_{N\*}^fpf**, that is, the type ceiling is attained. This is equal at density 1 under (BH-SW) and Conjecture P (both are δ_cyc·C(n,2)), and at every n ≤ 46. It is the upper end of the same squeeze as the first item: on the rows where the orbit-data bound already meets μ\*_cyc, both equalities hold at once.
 - **Exactness at every n, not just density 1.** The density-1 statements leave the exceptional set E (§4) and the gap rows. Each link above can be asked in both forms.
 - **The strict inequality μ\*_χ < M\*_OCR** holds at n = 6 (6 against 9) and at n = 10 (20 against at least 22: `burnside-ring-view.md` §5). It holds at n = 12 too: μ\*_χ(12) = 18 against M\*_OCR(12) ≥ 29 (`burnside-ring-view.md` §6). At n = 14, M\*_OCR(14) ≥ 49 against μ\*(14) = 42, with μ\*_χ(14) unknown. At every n = 2p with p ≡ 3 (mod 4), M\*_OCR(2p) ≥ p² = μ\*(2p) + p, by a three-group proof (`burnside-ring-view.md` §7.5); for example M\*_OCR(22) ≥ 121 against μ\*(22) = 110. The same mechanism with three blocks gives M\*_OCR(3p) ≥ μ\*(3p) + 3p for every prime p ≥ 5, subject to a cyclic-complex condition proved for every p up to 59 (§7.7 there). How it grows is open, and M\*_OCR(10) has no upper bound yet.
 
 If all the equalities hold, every max–min quantity above μ\*_cyc would be computable in polynomial time and would have μ\*_cyc's asymptotics. Today only the quantities up to U(n) are polynomial, and everything from ν\* upward needs a super-exponential enumeration. §9.1 below records what each quantity costs and what its asymptotics rest on, so a collapse can be read off there as a quantity moving across the cliff. All the remaining strength of the topological method would then lie in the min–max quantity M\*_OCR. The full list of open questions is §10 below.
 
-**The current program** is the link μ\*_cyc ≤ μ\*_N^fpf. If it is an equality, the whole fixed-point-free N level becomes as computable as μ\*_cyc. A proof needs two things for every fixed-point-free Oliver Γ:
+**The current program** is the link μ\*_cyc ≤ μ\*_{N\*}^fpf. If it is an equality, the whole fixed-point-free N\* level becomes as computable as μ\*_cyc. A proof needs two things for every fixed-point-free Oliver Γ:
 1. **an orbit-data bound,** which handles most n;
 2. **at the remaining "gap rows", a complex within budget that meets Γ's condition,** wherever Γ's configuration is not one of μ\*_cyc's good shapes.
 
@@ -376,7 +386,7 @@ For cyclic actions on classes, step 2 reduces to arithmetic. §6 develops this: 
 
 *The* ***device*** *of this note is the Proposition below applied to a foreign block: crediting the block at C(r,2) when its index k is good for the group's top prime, instead of at the size of one of its orbitals.*
 
-> **Proposition.** Let Γ ≤ S_n be an Oliver group with top prime q (or trivial top), one of whose orbits is a block of prime size r on which Γ induces ℤ/r ⋊ C_t. Let k = C(r,2)/orb(r, t) be the number of pair-orbitals inside the block, and suppose that **no C_k-invariant simplicial complex on k points, other than the full simplex, has Euler characteristic ≡ 1 (mod q)** (= 1, if the top is trivial). Let M be the smaller of C(r,2) and the least orbital of Γ outside the block's own pairs. Then **m\*_N(Γ) ≥ M**, hence m\*_χ(Γ) ≥ M: no nontrivial monotone graph property with e_max(P) < M is Γ-χ-resistant.
+> **Proposition.** Let Γ ≤ S_n be an Oliver group with top prime q (or trivial top), one of whose orbits is a block of prime size r on which Γ induces ℤ/r ⋊ C_t. Let k = C(r,2)/orb(r, t) be the number of pair-orbitals inside the block, and suppose that **no C_k-invariant simplicial complex on k points, other than the full simplex, has Euler characteristic ≡ 1 (mod q)** (= 1, if the top is trivial). Let M be the smaller of C(r,2) and the least orbital of Γ outside the block's own pairs. Then **m\*_{N\*}(Γ) ≥ M**, hence m\*_χ(Γ) ≥ M: no nontrivial monotone graph property with e_max(P) < M is Γ-χ-resistant.
 
 *Proof.* Let e_max(P) < M. Every orbital outside the block has at least M edges, so no invariant graph in P contains one: the faces of Δ_P^Γ are sets of the block's own k orbitals whose union lies in P. Those orbitals are the circulants Cay(ℤ/r, ±aH), H the twist subgroup, and the multiplier x ↦ gx on the block — extended by the identity elsewhere — is a permutation of [n] that cycles them. P is invariant under every permutation of [n], so Δ_P^Γ is invariant under that cycle: a C_k-invariant complex on k points. It is not the full simplex, because the union of all k orbitals has C(r,2) ≥ M edges. By hypothesis its Euler characteristic is not 1 modulo q. ∎
 
@@ -397,11 +407,11 @@ For k = 8, 9, 10, 11 and 13 a constraint solver finds χ = 1 unattainable; since
 
 **Prime-power indices are good for every large q.** If k = ℓ^a (prime k included), every proper C_k-invariant complex has χ ≡ 0 (mod ℓ), so χ ≠ 1. Since |χ − 1| < 2^k, the congruence χ ≡ 1 (mod q) then fails for every q ≥ 2^k. So the index, and with it the cofactor d = 2k, may grow like log q, but no faster by this argument. At a cofactor that is a power of r, which is all the unconditional shifted-prime results supply, the device gives nothing. This also covers k = 8, 9, 11 and 13 without the solver; k = 10 and 12 are confirmed independently of `cyclic_chi_values.py`. At k = 10 an exhaustive enumeration of all 292,592,828 invariant proper complexes has χ ∈ [−125, 127] and never 1. At k = 12 the solver's witness, 3,943 faces, was rechecked directly: it is closed, invariant, proper, and has χ = 1.
 
-So a foreign block with **r − 1 = 2kq^e, k ≤ 11 or k = 13, and q outside a finite set depending on k**, counts as C(r,2) — efficiency 1, whatever the framework's η = 1/k (η is a block's efficiency, `arithmetic-of-density.md` §3). The proof uses only N\*-invariance, so it is a level-1 statement: the block's own orbitals are one type, and M ≤ m\*_N(Γ). Write **μ\*_cyc(n)** for the resulting lower bound: μ\*(n) recomputed with every qualifying foreign block scored at C(r,2).
+So a foreign block with **r − 1 = 2kq^e, k ≤ 11 or k = 13, and q outside a finite set depending on k**, counts as C(r,2) — efficiency 1, whatever the framework's η = 1/k (η is a block's efficiency, `arithmetic-of-density.md` §3). The proof itself uses the true fixed complex, so it holds as stated. Read at level 1 it needs the cycling multiplier to preserve the orbital partition; §1.5's definition of μ\*_cyc asks for more, that it normalise Γ, so that M ≤ m\*_N(Γ) ≤ m\*_{N\*}(Γ). Write **μ\*_cyc(n)** for the resulting lower bound: μ\*(n) recomputed with every qualifying foreign block scored at C(r,2).
 
-> μ\*(n) = M\*_OR(n) ≤ μ\*_cyc(n) ≤ μ\*_N^fpf(n) ≤ μ\*_N(n) ≤ μ\*_χ(n) ≤ M\*_OCR(n) ≤ M\*_NE(n).
+> μ\*(n) = M\*_OR(n) ≤ μ\*_cyc(n) ≤ μ\*_{N\*}^fpf(n) ≤ μ\*_{N\*}(n) ≤ μ\*_χ(n) ≤ M\*_OCR(n) ≤ M\*_NE(n).
 
-The step μ\*_cyc ≤ μ\*_N^fpf (see also §6 below) holds because a group with a fixed point has an orbital of at most n − 1 pairs. Since μ\*_cyc(n) ≥ μ\*(n) ≥ n at every row of the table (n ≥ 6), the witness of μ\*_cyc(n) has no fixed point.
+The step μ\*_cyc ≤ μ\*_{N\*}^fpf (see also §6 below) holds because a group with a fixed point has an orbital of at most n − 1 pairs. Since μ\*_cyc(n) ≥ μ\*(n) ≥ n at every row of the table (n ≥ 6), the witness of μ\*_cyc(n) has no fixed point.
 
 ## 4. Consequences
 
@@ -433,7 +443,7 @@ The step μ\*_cyc ≤ μ\*_N^fpf (see also §6 below) holds because a group with
 
 **Ceilings.** With every qualifying foreign block at efficiency 1 only the parity of n enters. Both columns are cap_F(η) = η/(1 + √(Fη))²; the μ\* column takes the η = 2/d the class allows (`arithmetic-of-density.md` §3.3.5), the other takes η = 1.
 
-| n mod 12 | μ\*(n)/C(n,2) ceiling | attained by | μ\*_cyc(n)/C(n,2) ceiling — a **lower bound** for μ\*_N^fpf, μ\*_N and μ\*_χ, and at density 1 the value of μ\*_N^fpf (§6 below, conditional) | attained by |
+| n mod 12 | μ\*(n)/C(n,2) ceiling | attained by | μ\*_cyc(n)/C(n,2) ceiling — a **lower bound** for μ\*_{N\*}^fpf, μ\*_{N\*} and μ\*_χ, and at density 1 the value of μ\*_{N\*}^fpf (§6 below, conditional) | attained by |
 |---|---|---|---|---|
 | 0, 4, 6, 10 | 1/4 = 0.2500 | F = 1, η = 1 | 1/4 = 0.2500 | the same shape (d = 2) |
 | 2, 8 | (2 − √3)/2 = 0.1340 | F = 1, η = 1/3 | **1/4 = 0.2500** | F = 1, d = 6 (k = 3) |
@@ -567,9 +577,9 @@ At the balanced point a = b the constant moves from 1/26 to 1/6 at the worst cla
 
 The boosted medians sit at the predicted 1/2 and 1/3. The minima do not yet: class 11 has minimum 0.232 on that range, since supply rarely hits c = r. The admitted block has k = 2 through 8 at the improved rows (k = 3 most often, at 1,782; k = 8 at 29, which rest on the crude rule q > 2^k). Two rows come from entangled groups (§4): n = 63, from 17 to 31, and n = 15 = 8 + 7, from 5 to 7. At n = 15 the block has k = 1 — AΓL(1, 8) on 8 + 7 points has orbitals K₇, K₈ and K₈,₇ — so the group is structured in `orbital-evasiveness-notes.md` §9.7's own sense and s(15) = 7: `biclique_table.py` now enumerates the F = 1 entangled shape, and to 10⁴ it changes only n = 15 (5 → 7). Entangled shapes with F > 1 are not enumerated.
 
-## 6. Where the N level is decided: types, the trivial group, and the fixed-point-free part
+## 6. Where the N\* level is decided: types, the trivial group, and the fixed-point-free part
 
-*Reading guide.* §6.1 shows that the N level is carried by two numbers, ν\* (nontrivial groups) and G\* (the trivial group), and computes them at small n. §6.2 bounds G\* from below by Smith congruences. §6.3 separates out the fixed-point-free part and proves its density-1 asymptotics (Proposition U_typ, with Conjecture P). §6.4 decides μ\*_N^fpf = μ\*_cyc row by row: unconditionally for n ≤ 46, by an orbit-data bound at most rows to 4000, and at the remaining *gap rows* by exhibiting closing complexes within the edge budget. §6.5 develops the general tools behind those closures for cyclic actions on classes, the start of a proof.
+*Reading guide.* §6.1 shows that the N\* level is carried by two numbers, ν\* (nontrivial groups) and G\* (the trivial group), and computes them at small n. §6.2 bounds G\* from below by Smith congruences. §6.3 separates out the fixed-point-free part and proves its density-1 asymptotics (Proposition U_typ, with Conjecture P). §6.4 decides μ\*_{N\*}^fpf = μ\*_cyc row by row: unconditionally for n ≤ 46, by an orbit-data bound at most rows to 4000, and at the remaining *gap rows* by exhibiting closing complexes within the edge budget. §6.5 develops the general tools behind those closures for cyclic actions on classes, the start of a proof.
 
 ### 6.1 Types, ν\*, and the trivial group G\*
 
@@ -577,16 +587,16 @@ The boosted medians sit at the predicted 1/2 and 1/3. The minima do not yet: cla
 
 **Only the trivial group has a single type**, at every non-prime-power n. If N\*(Γ) is transitive on pairs it is 2-transitive and almost simple, and Γ̂ ≠ 1 is a normal subgroup, so it contains the socle. The socle is transitive on pairs (the one exception, PSL(2,8) on 28 points, has three pair-orbits of 126 and no soluble subgroup with the same orbits), so Γ has a single orbital, and an Oliver group with one orbital lives in prime-power degree.
 
-Two numbers therefore carry the N level:
+Two numbers therefore carry the N\* level:
 
 - **ν\*(n) = the largest m\*_typ(Γ) over nontrivial Oliver Γ** — the maximum that §1.4 declined to take over all groups, taken where it means something;
-- **G\*(n) = m\*_N(1) = m\*_χ(1) = the least e_max(P) with χ(Δ_P) = 1.** For the trivial group the orbitals are the edges, N\* = S_n, and the invariant complexes are exactly the graph properties. G\* is the numerical projection, in the sense of §1.2, of the rung χ(Δ_P) = 1.
+- **G\*(n) = m\*_{N\*}(1) = m\*_χ(1) = the least e_max(P) with χ(Δ_P) = 1.** For the trivial group the orbitals are the edges, N\* = S_n, and the invariant complexes are exactly the graph properties. G\* is the numerical projection, in the sense of §1.2, of the rung χ(Δ_P) = 1.
 
-> **max( μ\*_cyc(n), G\*(n) ) ≤ μ\*_N(n) ≤ max( ν\*(n), G\*(n) )**, and **ν\*(n) ≤ (n/2)·⌊(n − 1)/2⌋**.
+> **max( μ\*_cyc(n), G\*(n) ) ≤ μ\*_{N\*}(n) ≤ max( ν\*(n), G\*(n) )**, and **ν\*(n) ≤ (n/2)·⌊(n − 1)/2⌋**.
 
 *The bound on ν\*.* N\*(Γ) has at least two orbits on pairs. If it is transitive on points they are regular graphs whose valencies sum to n − 1, so the smallest has valency at most ⌊(n − 1)/2⌋. If not, some orbit on points has at most n/2 points, and the pairs inside it, or the pairs at a fixed point, are fewer still.
 
-> **Corollary.** For n = 2m with m a prime power, ν\*(n) ≤ m(m − 1) = μ\*(n), so **μ\*_N(n) = max( μ\*(n), G\*(n) )**: at these n the N level is decided by the trivial group alone.
+> **Corollary.** For n = 2m with m a prime power, ν\*(n) ≤ m(m − 1) = μ\*(n), so **μ\*_{N\*}(n) = max( μ\*(n), G\*(n) )**: at these n the N\* level is decided by the trivial group alone. The same holds for μ\*_N: it lies between max(μ\*, G\*) (the trivial group's normaliser is S_n, so G\* is the same at both levels) and μ\*_{N\*}.
 
 *Consistent with §4:* μ\*_cyc(n) = μ\*(n) at all 323 such n to 4000.
 
@@ -594,7 +604,7 @@ Two numbers therefore carry the N level:
 
 **What bounds it from above.** A property found by search (`global_chi_forced.py`): all subgraphs of the graph the p-group forces, together with a family D of graphs of at most E edges, closed under deletion, with Σ ± n!/|Aut| = 1 solved modulo primes. Each property is rechecked by `verify_global_chi.py`: closure, χ recomputed with the classes listed another way, and Smith's congruence at every p-group with few orbitals, which uses membership only. At n = 6 the same pipeline is checked against a brute-force χ over all 2¹⁵ graphs.
 
-| n | μ\*(n) | ν\*(n) | ν\*_fpf(n) = μ\*_N^fpf(n) | G\*(n) | μ\*_N(n) | how |
+| n | μ\*(n) | ν\*(n) | ν\*_fpf(n) = μ\*_{N\*}^fpf(n) | G\*(n) | μ\*_{N\*}(n) | how |
 |---|---|---|---|---|---|---|
 | 6 | 6 | 6 | 6 | 6 | **6** | all 50 classes; G\* by exhaustion (`global_chi_min.py`) |
 | 10 | 20 | 20 | 20 | 20 | **20** | all 1,294 classes; G\* ≥ 20 from ℤ/5, ≤ 20 by a property: subgraphs of 2K₅ and 2,121 classes of at most 10 edges; Smith checked at 366 p-groups |
@@ -605,29 +615,29 @@ Two numbers therefore carry the N level:
 | 21 | 63 | not known | 63 (§6.4) | 14 | ≥ 63; G\* is not the deciding term | G\* ≥ 11 by exhaustion and ≥ 14 from the translations of three blocks of 7. G\* ≤ 14 by a property: the subgraphs of C₇(1,2) and of 2C₇, together with 147 classes of at most 10 edges (`global_chi_forced.py circ`). Smith is checked at 7 hand-picked p-groups |
 | 22, 26, 34, 38, 46, 50 | m(m − 1) | ≤ m(m − 1) | m(m − 1) | not known | max(μ\*, G\*) | Corollary |
 
-So **μ\*_N = μ\* at n = 6, 10, 12, 14 and 18**, and the N level adds nothing there. The fixed-point-free column is squeezed: μ\* ≤ μ\*_cyc ≤ μ\*_N^fpf ≤ ν\*_fpf ≤ ν\*, and ν\* = μ\* at every row, so μ\*_N^fpf = ν\*_fpf = μ\* at all of them, n = 22 to 50 included. Wherever G\* is unknown, μ\*_N is therefore decided by fixed points alone. G\* is below μ\* at 12 and 18 and equal to it at 6, 10, 14: the rung χ = 1 and Oliver-resistance are not comparable, and their projections cross. *The search needs the right forced graph and enough room in D:* at n = 14 with D of at most 10 edges, and at n = 18 with the star alone forced, the congruence modulo 9 has no solution.
+So **μ\*_{N\*} = μ\* at n = 6, 10, 12, 14 and 18**, and the N\* level adds nothing there. The fixed-point-free column is squeezed: μ\* ≤ μ\*_cyc ≤ μ\*_{N\*}^fpf ≤ ν\*_fpf ≤ ν\*, and ν\* = μ\* at every row, so μ\*_{N\*}^fpf = ν\*_fpf = μ\* at all of them, n = 22 to 50 included. Wherever G\* is unknown, μ\*_{N\*} is therefore decided by fixed points alone. G\* is below μ\* at 12 and 18 and equal to it at 6, 10, 14: the rung χ = 1 and Oliver-resistance are not comparable, and their projections cross. *The search needs the right forced graph and enough room in D:* at n = 14 with D of at most 10 edges, and at n = 18 with the star alone forced, the congruence modulo 9 has no solution.
 
 **At odd n, G\* is far below μ\*.** G\*(15) = 7 against μ\*(15) = 30, and G\*(21) = 14 against μ\*(21) = 63, so at both n the trivial group is nowhere near the deciding term. The Smith constraints are weak at odd n. A cyclic p-group's orbitals come in types whose counts are easily ≡ 1 (mod p): for ℤ/5 on three 5-cycles, the six intra-block 5-cycles already give χ = 6 ≡ 1 (mod 5) at budget 5. So the binding groups are elementary abelian groups of translations on blocks.
 - At n = 21, ℤ/7³ forces a property to contain both C₇(1,2) and 2C₇. Its Smith complex needs all 9 intra-block 7-cycles and all 36 pairs of them, giving χ = 9 − 36 ≡ 1 (mod 7), and nothing larger.
 - At n = 33, ℤ/11³ gives G\*(33) ≥ 33 (against μ\*(33) = 165), forcing C₁₁(1,2) + C₁₁ and C₁₁(1,3) + C₁₁. The matching upper-bound search did not finish: listing the subgraphs of those 33-edge forced graphs took more than half an hour.
 
-> **Observation (Smith-tightness of G\*).** At every n where G\* is known (6, 10, 12, 14, 15, 18 and 21), G\*(n) equals the largest Smith bound over its p-subgroups. If that holds in general, then G\*(n) ≤ max(μ\*_N^fpf(n), n − 1, G\*(a) for a < n). Each Smith bound s_Q is m\*_N(Q) for a p-group Q, which is at most μ\*_N^fpf(n) when Q has no fixed point and at most G\*(a) when Q fixes a ≥ 2 points. **That is not enough to conclude, and an induction on n does not close it.** μ\*_N^fpf(n) is far from monotone in n. It follows μ\*'s parity and escape fluctuations: μ\*(14) = 42 but μ\*(15) = 30. So G\*(a) at a good degree a < n can exceed μ\*_N^fpf(n) at a worse n.
+> **Observation (Smith-tightness of G\*).** At every n where G\* is known (6, 10, 12, 14, 15, 18 and 21), G\*(n) equals the largest Smith bound over its p-subgroups. If that holds in general, then G\*(n) ≤ max(μ\*_{N\*}^fpf(n), n − 1, G\*(a) for a < n). Each Smith bound s_Q is m\*_{N\*}(Q) for a p-group Q, which is at most μ\*_{N\*}^fpf(n) when Q has no fixed point and at most G\*(a) when Q fixes a ≥ 2 points. **That is not enough to conclude, and an induction on n does not close it.** μ\*_{N\*}^fpf(n) is far from monotone in n. It follows μ\*'s parity and escape fluctuations: μ\*(14) = 42 but μ\*(15) = 30. So G\*(a) at a good degree a < n can exceed μ\*_{N\*}^fpf(n) at a worse n.
 
-What would close it is a bound that uses the moved points as well: for Γ fixing a ≥ 2 points, m\*_N(Γ) ≤ max(μ\*_N^fpf(n), n − 1). Two constraints bear on this, besides G\*(a):
+What would close it is a bound that uses the moved points as well: for Γ fixing a ≥ 2 points, m\*_{N\*}(Γ) ≤ max(μ\*_{N\*}^fpf(n), n − 1). Two constraints bear on this, besides G\*(a):
 - the fixed block has share a/n, and its own types are capped by G\*(a);
 - the pairs inside the moved part, and between it and the fixed block, form their own types.
 
-That is the Σ√F bookkeeping of Proposition U with the fixed block as one part, and it has not been worked out. Only with it in hand would Smith-tightness, Conjecture P and (BH-SW) give **μ\*_N μ\*_cyc's asymptotics outright**. This is an observation from seven values, not a conjecture with a mechanism behind it. The upper-bound side would need a general construction of χ = 1 properties sitting exactly at the Smith bound.
+That is the Σ√F bookkeeping of Proposition U with the fixed block as one part, and it has not been worked out. Only with it in hand would Smith-tightness, Conjecture P and (BH-SW) give **μ\*_{N\*} μ\*_cyc's asymptotics outright**. This is an observation from seven values, not a conjecture with a mechanism behind it. The upper-bound side would need a general construction of χ = 1 properties sitting exactly at the Smith bound.
 
 **Fixed points beyond the trivial group: what is needed** (`fixed_points_scan.py`; `outputs/fixed_points_scan.txt`). Let Γ fix a ≥ 1 points and move b = n − a.
-- The moved part Γ' is the same abstract group (so it has the same Oliver readings) and is fixed-point-free on b points. N\*(Γ) restricted to the moved points lies in N\*(Γ'), as in `conjecture-p-proof.md` F5. So m\*_N(Γ) ≤ μ\*_N^fpf(b).
+- The moved part Γ' is the same abstract group (so it has the same Oliver readings) and is fixed-point-free on b points. N\*(Γ) restricted to the moved points lies in N\*(Γ'), as in `conjecture-p-proof.md` F5. So m\*_{N\*}(Γ) ≤ μ\*_{N\*}^fpf(b).
 - The pairs inside the fixed set form types of at most C(a, 2) pairs, and the fixed–moved pairs types of at most a·b.
-- So m\*_N(Γ) ≤ min(C(a, 2), a·b, μ\*_N^fpf(b)), and also ≤ G\*(a) via a χ = 1 property on the fixed set. With T = μ\*_cyc(n), the orbit-data bound for μ\*_N^fpf(b) (Conjecture P) and an exact subset-sum over orbit classes, the first three terms alone leave some fixed-point configuration open at 2,449 of the 3,410 rows to 4000. Typical cases have a ≈ n/2, e.g. n = 30 with (a, b) = (14, 16), where C(14, 2) = 91 > 78.
+- So m\*_{N\*}(Γ) ≤ min(C(a, 2), a·b, μ\*_{N\*}^fpf(b)), and also ≤ G\*(a) via a χ = 1 property on the fixed set. With T = μ\*_cyc(n), the orbit-data bound for μ\*_{N\*}^fpf(b) (Conjecture P) and an exact subset-sum over orbit classes, the first three terms alone leave some fixed-point configuration open at 2,449 of the 3,410 rows to 4000. Typical cases have a ≈ n/2, e.g. n = 30 with (a, b) = (14, 16), where C(14, 2) = 91 > 78.
 - The fixed block does more than C(a, 2) suggests:
   - for a mod-q reading, the "at most j edges" property on the fixed set has χ = 1 − (−1)^j C(C(a, 2) − 1, j), and Lucas's theorem makes this ≡ 1 (mod q) at small j;
   - for an exact reading the fixed set needs a χ = 1 property, i.e. G\*(a). G\*(14) = 42 and G\*(18) = 18 close the cases above.
   
-  **So the link μ\*_N^fpf ≤ μ\*_N turns on upper bounds for G\***: G\*(n) for the trivial group, and G\*(a) for a fixed block of about half the points.
+  **So the link μ\*_{N\*}^fpf ≤ μ\*_{N\*} turns on upper bounds for G\***: G\*(n) for the trivial group, and G\*(a) for a fixed block of about half the points.
 - **Component-closed properties, an exact test** (`gstar_component_families.py`; `outputs/gstar_component_families.txt`). If 𝒞 is a family of connected graphs closed under taking components of subgraphs, "every component lies in 𝒞" is a graph property with e_max linear in a when 𝒞's graphs are bounded. By the exponential formula, its χ is 1 − a!·[x^a] exp(W), with W = Σ_v w_v x^v/v! and w_v the signed count of v-vertex connected members. So **χ = 1 iff a!·[x^a] exp(W) = 0**. All connected graphs give W = log(1 + x), the trivial property.
   - Searched: connected graphs with at most r vertices and at most E edges (r ≤ 7, a ≤ 40), and the same with stars and paths of any length added (r ≤ 5, a ≤ 30).
   - The coefficient vanishes only at a = 6, with e_max 6 = G\*(6) (components on at most 3 vertices, and stars).
@@ -635,7 +645,7 @@ That is the Σ√F bookkeeping of Proposition U with the fixed block as one part
 
 ### 6.2 Smith bounds
 
-**The Smith bound, and its size for translations of blocks.** For a p-subgroup Q ≤ S_n, let s_Q be the least B at which some N\*(Q)-invariant complex on Q's orbitals, every face of total at most B, has χ ≡ 1 (mod p). In other words, s_Q = m\*_N(Q) under Q's own condition. Write **S(n) = max over p-subgroups Q of s_Q**. Smith's theorem gives **G\*(n) ≥ S(n)**, and the observation above says equality has held at every n computed.
+**The Smith bound, and its size for translations of blocks.** For a p-subgroup Q ≤ S_n, let s_Q be the least B at which some N\*(Q)-invariant complex on Q's orbitals, every face of total at most B, has χ ≡ 1 (mod p). In other words, s_Q = m\*_{N\*}(Q) under Q's own condition. Write **S(n) = max over p-subgroups Q of s_Q**. Smith's theorem gives **G\*(n) ≥ S(n)**, and the observation above says equality has held at every n computed.
 
 *The class complex.* Let Q = (ℤ/p)^k translate k blocks of p points independently, p ≥ 5 prime, and write h = (p − 1)/2.
 - **Orbitals.** Q has h difference classes in each block, of p pairs each, and one cross orbital of p² pairs for each pair of blocks.
@@ -668,7 +678,7 @@ The p = 3 column runs the class-complex model at p = 3, where the proof's N\*(Q)
 
 **So for p ≥ 11 every entry has j ≤ 3, and these groups give a Smith bound of at most 3p ≤ 3n/k.** That is linear in n, against μ\* ~ n².
 - **Where the quadratic values come from.** They are the small-prime cases (p ≤ 7, two blocks): there are too few classes to correct the residue below the top of the skeleton.
-- **What this does not cover.** Other p-subgroups: iterated-wreath Sylow subgroups, mixed block sizes, groups with fixed points. Their s_Q is bounded only by μ\*_N(n).
+- **What this does not cover.** Other p-subgroups: iterated-wreath Sylow subgroups, mixed block sizes, groups with fixed points. Their s_Q is bounded only by μ\*_{N\*}(n).
 
 > **Proposition B′ (any number of blocks, large p).** Let Q = (ℤ/p)^k translate k ≥ 2 blocks of a prime p ≥ 37 with p ∤ k. Then **p ≤ s_Q ≤ 3p**, and s_Q = p exactly when k ≡ −2 (mod p).
 >
@@ -723,26 +733,26 @@ The findings:
 
 **This supports S(n) = O(n) beyond the translation families, but only weakly.** The random groups are biased toward few orbitals, which means large groups, and the Sylow list is one group per (n, p). No family seen grows faster than linearly.
 
-> **If S(n) = O(n) and G\* is Smith-tight,** the monotonicity gap above disappears for large n. Each group fixing a ≥ 2 points has m\*_N ≤ G\*(a) = O(n), far below δ_cyc(n)·C(n,2), and one fixed point gives at most n − 1. So μ\*_N = μ\*_N^fpf for all large n, and with Conjecture P and (BH-SW), μ\*_N has μ\*_cyc's asymptotics. Both hypotheses are open. For the first, Propositions B and B′ prove s_Q ≤ 3p ≤ 3n/2 for the translations of blocks of a prime p ≥ 37 with p ∤ k. Proposition B″ extends this to every p ≥ 3 with p ∤ k, at s_Q ≤ 6p ≤ 3n. Still open for it: p | k, and every other p-subgroup.
+> **If S(n) = O(n) and G\* is Smith-tight,** the monotonicity gap above disappears for large n. Each group fixing a ≥ 2 points has m\*_{N\*} ≤ G\*(a) = O(n), far below δ_cyc(n)·C(n,2), and one fixed point gives at most n − 1. So μ\*_{N\*} = μ\*_{N\*}^fpf for all large n, and with Conjecture P and (BH-SW), μ\*_{N\*} has μ\*_cyc's asymptotics. Both hypotheses are open. For the first, Propositions B and B′ prove s_Q ≤ 3p ≤ 3n/2 for the translations of blocks of a prime p ≥ 37 with p ∤ k. Proposition B″ extends this to every p ≥ 3 with p ∤ k, at s_Q ≤ 6p ≤ 3n. Still open for it: p | k, and every other p-subgroup.
 
 ### 6.3 The fixed-point-free part, and Proposition U_typ
 
-**ν\* is not μ\* in general.** At n = 30 take AGL(1, 16) on 16 points, fixing the other 14. Its types are the 91 single edges among the fixed points, K₁₆ (120) and the 14 stars (224), so m\*_typ = 91 > μ\*(30) = 78. But the first type carries all of S₁₄, and the invariant complexes on it are the graph properties on 14 vertices: m\*_N of this group is at most G\*(14). In general **m\*_N(Γ) ≤ G\*(a) when Γ fixes a ≥ 2 points**, so the N level at n feeds on G\* at smaller degrees, and ν\* overstates it.
+**ν\* is not μ\* in general.** At n = 30 take AGL(1, 16) on 16 points, fixing the other 14. Its types are the 91 single edges among the fixed points, K₁₆ (120) and the 14 stars (224), so m\*_typ = 91 > μ\*(30) = 78. But the first type carries all of S₁₄, and the invariant complexes on it are the graph properties on 14 vertices: m\*_{N\*} of this group is at most G\*(14). In general **m\*_{N\*}(Γ) ≤ G\*(a) when Γ fixes a ≥ 2 points**, so the N\* level at n feeds on G\* at smaller degrees, and ν\* overstates it.
 
-**The fixed-point-free part.** ν\* mixes two things: groups with fixed points, whose excess is G\* at a smaller degree, and the gap between m\*_typ and m\*_N. Separate the first:
+**The fixed-point-free part.** ν\* mixes two things: groups with fixed points, whose excess is G\* at a smaller degree, and the gap between m\*_typ and m\*_{N\*}. Separate the first:
 
-- **μ\*_N^fpf(n)** = the largest m\*_N(Γ) over Oliver groups Γ on [n] with no fixed point.
+- **μ\*_{N\*}^fpf(n)** = the largest m\*_{N\*}(Γ) over Oliver groups Γ on [n] with no fixed point.
 - **ν\*_fpf(n)** = the largest m\*_typ(Γ) over the same groups.
 
 Then
 
-> **μ\*_cyc(n) ≤ μ\*_N^fpf(n) ≤ ν\*_fpf(n) ≤ ν\*(n)**, and **μ\*_N(n) = max( μ\*_N^fpf(n), the largest m\*_N(Γ) over Γ with a fixed point )**.
+> **μ\*_cyc(n) ≤ μ\*_{N\*}^fpf(n) ≤ ν\*_fpf(n) ≤ ν\*(n)**, and **μ\*_{N\*}(n) = max( μ\*_{N\*}^fpf(n), the largest m\*_{N\*}(Γ) over Γ with a fixed point )**.
 
 The first inequality holds because the witnesses of μ\*_cyc, the shapes F·c + r, have no fixed point. In the second term, a group fixing a ≥ 2 points contributes at most G\*(a). A group fixing exactly one point x has its pairs at x forming a union of orbitals, and N\* permutes its fixed points, so it has a type of at most n − 1 pairs. So:
 
-> **μ\*_N(n) ≤ max( μ\*_N^fpf(n), n − 1, max over 2 ≤ a ≤ n of G\*(a) )**,
+> **μ\*_{N\*}(n) ≤ max( μ\*_{N\*}^fpf(n), n − 1, max over 2 ≤ a ≤ n of G\*(a) )**,
 
-and everything about μ\*_N beyond the fixed-point-free part is G\* at some degree. *(`nstar_types.py`: ν\*_fpf = ν\* = μ\* at n = 6 and 10, over 33 and 851 fixed-point-free classes.)*
+and everything about μ\*_{N\*} beyond the fixed-point-free part is G\* at some degree. *(`nstar_types.py`: ν\*_fpf = ν\* = μ\* at n = 6 and 10, over 33 and 851 fixed-point-free classes.)*
 
 **What the ceiling argument gives at the type level.** Write δ_cyc(n) = 1/4 at even n and 3 − 2√2 at odd n, and let E be the exceptional set of §4's Proposition U.
 
@@ -866,27 +876,27 @@ and everything about μ\*_N beyond the fixed-point-free part is G\* at some degr
 
 > **Proposition U\_typ (unconditional for intransitive Γ and for transitive Γ with N\* imprimitive; for the rest, conditional on Conjecture P or on Step 5 at δ_cyc, both now proved, pending an independent read of §6.3).** For n ∉ E, ν\*_fpf(n) < δ_cyc(n)·C(n,2).
 
-> **Corollary (conditional on (BH-SW) and Proposition U\_typ).** μ\*_N^fpf(n)/C(n,2) and ν\*_fpf(n)/C(n,2) tend to 1/4 along even n and 3 − 2√2 along odd n on a set of density 1. The lower bound is Proposition L through μ\*_cyc ≤ μ\*_N^fpf.
+> **Corollary (conditional on (BH-SW) and Proposition U\_typ).** μ\*_{N\*}^fpf(n)/C(n,2) and ν\*_fpf(n)/C(n,2) tend to 1/4 along even n and 3 − 2√2 along odd n on a set of density 1. The lower bound is Proposition L through μ\*_cyc ≤ μ\*_{N\*}^fpf.
 >
-> **So the N level splits cleanly.** Its fixed-point-free part has the asymptotics of μ\*_cyc, though computing it still needs every subgroup of S_n. Any asymptotic excess of μ\*_N over μ\*_cyc comes from groups with fixed points, that is, from G\* at degrees up to n.
+> **So the N\* level splits cleanly.** Its fixed-point-free part has the asymptotics of μ\*_cyc, though computing it still needs every subgroup of S_n. Any asymptotic excess of μ\*_{N\*} over μ\*_cyc comes from groups with fixed points, that is, from G\* at degrees up to n.
 
-### 6.4 μ\*_N^fpf = μ\*_cyc row by row: small n, the gap rows to 4000, and the budget
+### 6.4 μ\*_{N\*}^fpf = μ\*_cyc row by row: small n, the gap rows to 4000, and the budget
 
-**Small n: no separation, μ\*_N^fpf = ν\*_fpf = μ\*_cyc.** An upper bound read off orbit data alone settles every non-prime-power n ≤ 46 (`fpf_upper.py`; for n = 40, `nstar_t40_export.g` and `nstar_t40.py`).
+**Small n: no separation, μ\*_{N\*}^fpf = ν\*_fpf = μ\*_cyc.** An upper bound read off orbit data alone settles every non-prime-power n ≤ 46 (`fpf_upper.py`; for n = 40, `nstar_t40_export.g` and `nstar_t40.py`).
 - **The bound.** Take a fixed-point-free Oliver group Γ and an orbit O of size a. Elements of N\*(Γ) that fix O carry Γ^O's orbitals to orbitals, so on O they lie in N\*(Γ^O). Hence Γ's types inside O are refined by N\*(Γ^O)'s orbits on pairs, and some type has at most F·τ(a) pairs. Here F is the number of orbits in O's N\*-class, and τ(a) is C(a,2) for a prime power a, otherwise the largest m\*_typ over soluble transitive groups of degree a. Γ^O is soluble and transitive, so this applies.
-- **The maximum.** Maximising over orbit shapes, with equal sizes merged into one class (the best case), gives U_fpf(n) ≥ ν\*_fpf(n) ≥ μ\*_N^fpf(n) ≥ μ\*_cyc(n).
+- **The maximum.** Maximising over orbit shapes, with equal sizes merged into one class (the best case), gives U_fpf(n) ≥ ν\*_fpf(n) ≥ μ\*_{N\*}^fpf(n) ≥ μ\*_cyc(n).
 - **The τ values** come from `nstar_transitive_check.py` over every soluble transitive group of degree 6 to 46 that is not a prime power. That is 7,315 groups to degree 30 except 24, 24,193 at degree 24, 118,027 at degree 36, 16,737 at the other degrees from 33 to 46 except 40, and 291,598 at degree 40. Degree 40 is handled by `nstar_t40.py`. N\* maps orbitals only to orbitals of the same size, so the orbitals of one size form a union of types. A group with a size class of total at most 140 therefore has m\*_typ ≤ 140, and nauty is run on the rest, whose largest m\*_typ is 60. In every degree, τ(a) equals fact 8's a(q(a) − 1)/2, so Conjecture P holds there too. Where a τ(a) with a < n is missing, the trivial bound C(a,2) stands in.
-- **The result.** U_fpf(n) = μ\*_cyc(n) at n = 6, 10, 12, 14, 15, 18, 20, 21, 22, 24, 26, 28, 30, 33, 34, 35, 36, 38, 39, 42, 44, 45 and 46. The same holds at n = 40, where U_fpf(40) = μ\*_cyc(40) = 140 is attained by the shape 8 + 8 + 8 + 8 + 8 and τ(40) ≤ 140. The bound is attained by the transitive groups at most of these n, and by the μ\* shapes 17 + 13, 19 + 16 and 23 + 19 at n = 30, 35 and 42, and the shape 18 + 18 at n = 36. So there **μ\*_N^fpf = ν\*_fpf = μ\*_cyc** (= μ\* at all of them).
+- **The result.** U_fpf(n) = μ\*_cyc(n) at n = 6, 10, 12, 14, 15, 18, 20, 21, 22, 24, 26, 28, 30, 33, 34, 35, 36, 38, 39, 42, 44, 45 and 46. The same holds at n = 40, where U_fpf(40) = μ\*_cyc(40) = 140 is attained by the shape 8 + 8 + 8 + 8 + 8 and τ(40) ≤ 140. The bound is attained by the transitive groups at most of these n, and by the μ\* shapes 17 + 13, 19 + 16 and 23 + 19 at n = 30, 35 and 42, and the shape 18 + 18 at n = 36. So there **μ\*_{N\*}^fpf = ν\*_fpf = μ\*_cyc** (= μ\* at all of them).
 
-So **no n ≤ 46 separates μ\*_N^fpf from μ\*_cyc**, and at those n the type level adds nothing over μ\*. The separations μ\*_cyc > μ\* begin at n = 56, beyond this range.
+So **no n ≤ 46 separates μ\*_{N\*}^fpf from μ\*_cyc**, and at those n the type level adds nothing over μ\*. The separations μ\*_cyc > μ\* begin at n = 56, beyond this range.
 
-**To n = 4000, given Conjecture P** (`fpf_upper_scan.py`; `outputs/fpf_upper_scan.txt`). The same bound with τ(a) = a(q(a) − 1)/2 at every non-prime-power degree a, which is Conjecture P, leaves **977 of the 3,410 rows** where U_fpf > μ\*_cyc. The other 2,433 rows have μ\*_N^fpf = ν\*_fpf = μ\*_cyc, given Conjecture P. The first gap row is n = 110.
-- **Unconditional to 1000** (`fpf_upper_scan.py 4000 1000`; `outputs/fpf_upper_scan_P1000.txt`). P is proved at every degree ≤ 1000 (§6.3). With τ(a) = a(q(a) − 1)/2 only for a ≤ 1000 and C(a, 2) above, the gap rows ≤ 1000 are the same 138, so the other **668 rows ≤ 1000 have μ\*_N^fpf = ν\*_fpf = μ\*_cyc unconditionally**. Above 1000 the trivial bound adds 1,611 gap rows, so those rows still need P beyond 1000. The level-1 gap-row closures below likewise drop P for n ≤ 1000, keeping their other assumptions (ΓL(1) twists, the cyclic N\* action on prime blocks, independent merged copies).
+**To n = 4000, given Conjecture P** (`fpf_upper_scan.py`; `outputs/fpf_upper_scan.txt`). The same bound with τ(a) = a(q(a) − 1)/2 at every non-prime-power degree a, which is Conjecture P, leaves **977 of the 3,410 rows** where U_fpf > μ\*_cyc. The other 2,433 rows have μ\*_{N\*}^fpf = ν\*_fpf = μ\*_cyc, given Conjecture P. The first gap row is n = 110.
+- **Unconditional to 1000** (`fpf_upper_scan.py 4000 1000`; `outputs/fpf_upper_scan_P1000.txt`). P is proved at every degree ≤ 1000 (§6.3). With τ(a) = a(q(a) − 1)/2 only for a ≤ 1000 and C(a, 2) above, the gap rows ≤ 1000 are the same 138, so the other **668 rows ≤ 1000 have μ\*_{N\*}^fpf = ν\*_fpf = μ\*_cyc unconditionally**. Above 1000 the trivial bound adds 1,611 gap rows, so those rows still need P beyond 1000. The level-1 gap-row closures below likewise drop P for n ≤ 1000, keeping their other assumptions (ΓL(1) twists, the cyclic N\* action on prime blocks, independent merged copies).
 - **The witnesses are multi-class shapes:** almost all have two orbit classes, each credited at its full intra-pair count (a few have three; the sorting by kind is below). Typical are two prime-power or prime blocks near the balance point, such as 49 + 61 at n = 110 or 113 + 127 at n = 240. The transitive term never exceeds μ\*_cyc.
 - **What the bound ignores.** It counts orbits only. It ignores the Oliver structure, which forces a common top prime q, and goodness. μ\*_cyc already covers 2-homogeneous blocks with one rescored prime orbit, so a gap row can separate only through a two-class configuration μ\*_cyc does not cover: two rescored blocks that are jointly good, or a rescored prime-power block. The two-block searches recorded in §10 below found no such configuration to 4000.
 - **What it takes to settle the 977 rows:** a level-1 analysis of the witnessing shapes, with the Oliver structure P ⊴ H ⊴ Γ imposed on both constituents and the edge budget respected. The rest of this subsection carries it out for the 481 rows whose witnesses are prime or prime-power blocks.
 
-**At the other n.** For the fifteen remaining n ≤ 50 (15, 20, 21, 24, 28, …), μ\*_N^fpf is known (above, except at 48), so μ\*_N is bounded by max(μ\*_N^fpf, n − 1, G\*(a) for a ≤ n) of §6.3, with G\* unknown at most a. At the rows where μ\*_cyc leaves μ\*, what is proved is the displayed inequality with the crude bound on ν\*: at n = 56, 351 ≤ μ\*_N ≤ max(756, G\*(56)); at n = 63, 465 ≤ μ\*_N ≤ max(976, G\*(63)) (the bound (n/2)·⌊(n − 1)/2⌋ = 976.5, rounded down since μ\*_N is an integer). Nothing bounds G\* above at these n except C(n,2).
+**At the other n.** For the fifteen remaining n ≤ 50 (15, 20, 21, 24, 28, …), μ\*_{N\*}^fpf is known (above, except at 48), so μ\*_{N\*} is bounded by max(μ\*_{N\*}^fpf, n − 1, G\*(a) for a ≤ n) of §6.3, with G\* unknown at most a. At the rows where μ\*_cyc leaves μ\*, what is proved is the displayed inequality with the crude bound on ν\*: at n = 56, 351 ≤ μ\*_{N\*} ≤ max(756, G\*(56)); at n = 63, 465 ≤ μ\*_{N\*} ≤ max(976, G\*(63)) (the bound (n/2)·⌊(n − 1)/2⌋ = 976.5, rounded down since μ\*_{N\*} is an integer). Nothing bounds G\* above at these n except C(n,2).
 
 **Two-class shapes at level 1: the prime+prime rows** (`ws_gapclose.py`, `outputs/ws_gapclose.txt`; `ws_gaprows_kinds.py`, `outputs/ws_gaprows_kinds.txt`).
 - **Kinds of gap row.** Sorted by the kinds of witness they carry, the 977 gap rows fall into these groups:
@@ -905,7 +915,7 @@ So **no n ≤ 46 separates μ\*_N^fpf from μ\*_cyc**, and at those n the type l
   - **What each family contributes:** requiring χ = 1 exactly with skeleta only closes no pairs. Adding the readings mod q closes 240. Layered complexes and disjoint unions bring it to 487. Joins close the last 2 (n = 1632 and 3586).
   - **Readings, complete:** an orientation (X, Y) also gives a reading when p_Y divides |M_X| and M_Y = 1: take C = (p_Y′-part of M_X) × T_Y, and the reading is mod p_Y. Every pair of twists is enumerated, and a configuration with no reading is not Oliver.
 - **What this rests on, and what is not shown:**
-  - *Level 1* means Γ's own readings only. Subgroups' readings (the battery, §1.1) could only add constraints. So this settles the level-1 question, not μ\*_N^fpf itself. The level-1 criterion also asks for invariance under N\*_Γ(H); here that is the normaliser in AΓL(1, A) × AΓL(1, B), which acts on each block's classes as a cyclic group of order k.
+  - *Level 1* means Γ's own readings only. Subgroups' readings (the battery, §1.1) could only add constraints. So this settles the level-1 question, not μ\*_{N\*}^fpf itself. The level-1 criterion also asks for invariance under N\*_Γ(H); here that is the normaliser in AΓL(1, A) × AΓL(1, B), which acts on each block's classes as a cyclic group of order k.
   - The pull-back step keeps χ and invariance, as for the cyclic types elsewhere in this note.
   - Prime-power blocks are treated next, under *pp+pp rows*. The 496 rows with merged or non-prime-power classes follow, after the budget.
 
@@ -976,9 +986,9 @@ So **no n ≤ 46 separates μ\*_N^fpf from μ\*_cyc**, and at those n the type l
   - the budget is set aside, as elsewhere in §6: each face's edge count against T is not checked;
   - only Γ's own readings are used;
   - N\* acts on a prime block's classes as C_k.
-**The budget.** m\*_N(Γ) asks for a complex with *every face of at most B edges* (§1.4). The closures above do not check face sizes, so by themselves they do not show m\*_N(Γ) ≤ μ\*_cyc(n). This subsection redoes them with the budget. A configuration in which every complex meeting the readings has a face of more than T = μ\*_cyc(n) edges would be a separation.
+**The budget.** m\*_{N\*}(Γ) asks for a complex with *every face of at most B edges* (§1.4). The closures above do not check face sizes, so by themselves they do not show m\*_{N\*}(Γ) ≤ μ\*_cyc(n). This subsection redoes them with the budget. A configuration in which every complex meeting the readings has a face of more than T = μ\*_cyc(n) edges would be a separation.
 - **Where the budget bites:** only on heavy classes. A prime block with twist d has k classes of p·c/2 edges each (c = d or 2d), and a class of a prime-power block with direction set D has a·|D|/2 edges. A class heavier than T is in no face, and the cross orbital (a·b edges) never fits.
-- **Prime+prime, exact where few classes fit** (`ws_budget_exact.py`; `outputs/ws_budget_exact.txt`). This is CP-SAT over every C_kA × C_kB-invariant complex whose faces fit the budget. N\* contains that group, so finding no complex would prove m\*_N(Γ) > T.
+- **Prime+prime, exact where few classes fit** (`ws_budget_exact.py`; `outputs/ws_budget_exact.txt`). This is CP-SAT over every C_kA × C_kB-invariant complex whose faces fit the budget. N\* contains that group, so finding no complex would prove m\*_{N\*}(Γ) > T.
   - 1,312 configurations are small enough to decide. **Every one has a complex.** Seven needed a longer run with χ fixed to each admissible value, for example χ = 220 at n = 3216.
   - The other 84,663 have too many usable sets to search.
 - **Prime+prime, by construction families with the budget** (`ws_budget_scan.py`; `outputs/ws_budget_scan.txt`). These are layered complexes, unions, and the split construction of `cyc_chi_one_construct.py`, each face checked against T.
@@ -1008,7 +1018,7 @@ So **no n ≤ 46 separates μ\*_N^fpf from μ\*_cyc**, and at those n the type l
 
 ### 6.5 Toward a proof for cyclic blocks: Lemma C and its parts
 
-**Toward a proof of μ\*_N^fpf = μ\*_cyc: Lemma C** (`lemma_c_check.py`, `lemma_c_data.py`; `outputs/lemma_c_check.txt`, `outputs/lemma_c_data.txt`). A proof must give every fixed-point-free Oliver Γ a complex within budget that meets its condition. Most closures in §6.4 come from cyclic actions on the classes of a prime block (the rest use weight-threshold complexes on prime-power blocks, which need no knowledge of N\*). So the engine is a description of which χ values a cyclic action admits within a cap on face sizes.
+**Toward a proof of μ\*_{N\*}^fpf = μ\*_cyc: Lemma C** (`lemma_c_check.py`, `lemma_c_data.py`; `outputs/lemma_c_check.txt`, `outputs/lemma_c_data.txt`). A proof must give every fixed-point-free Oliver Γ a complex within budget that meets its condition. Most closures in §6.4 come from cyclic actions on the classes of a prime block (the rest use weight-threshold complexes on prime-power blocks, which need no knowledge of N\*). So the engine is a description of which χ values a cyclic action admits within a cap on face sizes.
 
 
 **The question, and what is true for small k.**
@@ -1161,7 +1171,7 @@ So **no n ≤ 46 separates μ\*_N^fpf from μ\*_cyc**, and at those n the type l
 - *The feasibility criterion Σ√F_i ≤ 1/√δ₀ carries over unchanged.* It uses only that each part's capacity is at most its size squared, and a rescored foreign block still needs a share of at least √δ₀. So the counts N(δ₀) of `arithmetic-of-density.md` §6.1 and `arithmetic-of-density.md` §6.4, and their growth as δ₀ falls, are the same on both tracks.
 - *At the new constants the covering set is small.* 3 − 2√2 = 1/(1 + √2)², so just below the odd ceiling the only feasible shape of odd parity with a foreign part is n = 2c + r, and just below 1/4 the feasible shapes are n = c + r and n = r₁ + r₂. The collapse of `arithmetic-of-density.md` §6.6 to one shape comes without a margin argument. What is left is a disjunction over the cofactor d, which the admissible-d table cuts to one or two per class: d = 12 alone at class 11.
 - *The bounded cofactor of `arithmetic-of-density.md` §6.7 changes character.* For μ\* a floor forces (r − 1)/Q ≤ D(δ₀) = 2(1 − √δ₀)²/δ₀, which loosens as δ₀ falls. For a rescored block the cofactor is bounded by which indices are good, whatever δ₀ is: d = 2k with k good for the top prime. Which k are good is decided in §3 (small k, and prime powers for large q), §4 (the update on goodness) and §6.5 (a criterion for χ = 1 on cyclic actions, proved when at most one prime divides k to a higher power). The bound is a fact about cyclic complexes, not about the groups.
-- *The converse does not reach μ\*_N or μ\*_χ, but its type-level form reaches μ\*_N^fpf* (§6, Proposition U\_typ, with Conjecture P for one case). Its first step is that the score is a minimum over orbitals, so every part clears δ₀ on its own. At level 1 that fails. The trivial group has no parts and its value is G\*(n) (§6), which is governed by congruences on Σ ± n!/|Aut| and by no shifted prime; a group fixing a points is governed by G\*(a). So "a high value forces one of finitely many prime systems to be soluble" holds for μ\* and for μ\*_cyc and is conditional on G\* above them. At n = 6, 10, 12, 14, 18, G\* ≤ μ\*, and nothing has broken.
+- *The converse does not reach μ\*_{N\*} or μ\*_χ, but its type-level form reaches μ\*_{N\*}^fpf* (§6, Proposition U\_typ, with Conjecture P for one case). Its first step is that the score is a minimum over orbitals, so every part clears δ₀ on its own. At level 1 that fails. The trivial group has no parts and its value is G\*(n) (§6), which is governed by congruences on Σ ± n!/|Aut| and by no shifted prime; a group fixing a points is governed by G\*(a). So "a high value forces one of finitely many prime systems to be soluble" holds for μ\* and for μ\*_cyc and is conditional on G\* above them. At n = 6, 10, 12, 14, 18, G\* ≤ μ\*, and nothing has broken.
 - *The round trip of `arithmetic-of-density.md` §6.7 does not close on this track, and cannot.* Forward, (BCG) gives a larger evasiveness constant. Backward, a high evasiveness threshold forces no arithmetic: if ARK holds, the top projection is C(n,2) at every n with no hypothesis at all. The converse is a property of the low rungs, where the projection is a maximum over groups of a minimum over orbitals.
 - *`ladder-completeness.md` Proposition 1*, which cuts the covering set to 13 and 13 above 1/25, is proved for μ\* scoring. On this track §4's bound U(n) does part of that work without a menu; the proposition itself would need redoing.
 
@@ -1190,7 +1200,7 @@ So **both degree-14 groups are settled by these methods**. That agrees with the 
 
 *A reading of `three-uniform-note.md` and `general-k-note.md` against §§1–6; neither is edited.*
 
-**What transfers.** Everything stated without reference to pairs: the projections of §1.2, the three levels of §1.4, the Proposition of §3 (its proof never uses that the orbits are of pairs), the reduction of §6 to types and the trivial group, the cyclic-action calculus of §6.5 (Lemmas F, R and G and the χ = 1 criterion, which are about complexes on classes and never use pairs), and §6's split of the N level into its fixed-point-free part and groups with fixed points, the latter bounded by G\*_k at the number of fixed points. The fixed complex is indexed by orbits on k-subsets, as `three-uniform-note.md` §1 says of the criterion itself.
+**What transfers.** Everything stated without reference to pairs: the projections of §1.2, the three levels of §1.4, the Proposition of §3 (its proof never uses that the orbits are of pairs), the reduction of §6 to types and the trivial group, the cyclic-action calculus of §6.5 (Lemmas F, R and G and the χ = 1 criterion, which are about complexes on classes and never use pairs), and §6's split of the N\* level into its fixed-point-free part and groups with fixed points, the latter bounded by G\*_k at the number of fixed points. The fixed complex is indexed by orbits on k-subsets, as `three-uniform-note.md` §1 says of the criterion itself.
 
 **What the device needed, and k = 2 supplied without being asked.** The Proposition wants every orbit under the budget to lie in *one* type. At k = 2 a foreign block's pair-orbits are a single orbit of the normaliser: AGL(1, r) is transitive on pairs. μ\* spends the 2-homogeneity of the group; the device spends the 2-homogeneity of its **normaliser**, which costs the group nothing. `aod` §4 calls the first a group-theoretic accident. The second is the same accident, one level up.
 
@@ -1249,7 +1259,7 @@ At n ≡ 11 (mod 12) the undirected device uses k = 6. Directed, the same cell n
 *An explicit witness* (`dir_chiral_witness.py`; `outputs/dir_chiral_witness.txt`). Γ = (C₇ ⋊ C₃) × (C₁₃ ⋊ C₃) on 20 points is Oliver, with top q = 3.
 - **Undirected.** The 7-block is 2-homogeneous, a single orbital of 21 pairs. The 13-block has k = 2 classes of 39.
 - **Directed.** Both twists are odd, so every orbital splits: 21 + 21, four classes of 39, and 91 + 91 across.
-- **What the device does.** N\* merges the two ordered 7-block classes into a type of 42, and the four 13-block classes into a type of 156. The level-1 value is m\*_N = 39, against the least ordered orbital 21. So the device undoes the halving on the 7-block, where k = 2 is good. It does not credit the 13-block, where k = 4 is bad at q = 3 (4 ≡ 1), so a 13-block class of 39 is what binds. Both effects are as predicted.
+- **What the device does.** N\* merges the two ordered 7-block classes into a type of 42, and the four 13-block classes into a type of 156. The level-1 value is m\*_{N\*} = 39, against the least ordered orbital 21. So the device undoes the halving on the 7-block, where k = 2 is good. It does not credit the 13-block, where k = 4 is bad at q = 3 (4 ≡ 1), so a 13-block class of 39 is what binds. Both effects are as predicted.
 - **Not checked.** A witness at the generic cells with large q, where k = 6 is needed, has not been built. That goodness rests on §3.
 
 **The class-11 gap, more closely.**
@@ -1292,11 +1302,11 @@ So, on the same density-1 set and under the same hypotheses as Proposition L, th
 | **μ\*_cyc**, lower bound L(n) | `threshold_scan.py`, `cyc_floor_scan.py`: the μ\* shapes, rescored (§1.5) | N = 4000 in about 10 s; floor scan 10⁵ in 5 s, 10⁶ in about 5 min (thresholded rows) | polynomial, as μ\* | conditional on (BCG-AL); limits 1/4 and 3 − 2√2 (§4); unconditionally no better than μ\* |
 | **U(n)**, upper bound for μ\*_cyc | `cyc_certify.py`: one pass over primes r < n, reading the μ\* table | seconds for 3,410 rows | polynomial: O(n/log n) per n, given the table | meets L(n) at 2,385 of 3,410 rows to 4000 |
 | **B^(n)** and **L′(n)**, exact μ\*_cyc relative to the classification | `mu_cyc_bounds.py` over the shape space, with goodness from `cyclic_chi_recursive.py` and `outputs/cyclic_chi_modq.txt` | 3,410 rows in minutes | polynomial per row, given the goodness tables | L′ = B^ at all 3,410 rows to 4000 (§4) |
-| **U_fpf(n)**, orbit-data upper bound for μ\*_N^fpf | `fpf_upper.py`, `fpf_upper_scan.py`: orbit shapes credited F·τ(a) | seconds to 4000 | polynomial, given τ; τ(a) = a(q(a) − 1)/2 under Conjecture P (else one transitive-group census per degree) | meets μ\*_cyc at 2,433 of 3,410 rows (§6.4) |
+| **U_fpf(n)**, orbit-data upper bound for μ\*_{N\*}^fpf | `fpf_upper.py`, `fpf_upper_scan.py`: orbit shapes credited F·τ(a) | seconds to 4000 | polynomial, given τ; τ(a) = a(q(a) − 1)/2 under Conjecture P (else one transitive-group census per degree) | meets μ\*_cyc at 2,433 of 3,410 rows (§6.4) |
 | **gap-row closures** at level 1 with the budget | `ws_budget_*.py`, `roomy_close.py`, `pp_roomy_close.py`, `merged_threshold_close.py`: per witness and twist configuration, constructions (§6.5), else CP-SAT | about 2.5·10⁵ configurations in about an hour; the merged and three-class witnesses, about 1.3·10⁶ configurations (mostly discarded as not Oliver) in about 1.5 hours | polynomial per configuration when a construction applies; CP-SAT is exponential in the usable classes but they are few when tight | all 488 prime and prime-power rows close (§6.4) |
 | **ν\*** | `nstar_types.py`: per Oliver class, nauty on points–pairs–orbitals | S₁₂, all 8,572 classes, about 5 min | polynomial per group in practice; **super-exponential** over all classes | at most (n/2)⌊(n − 1)/2⌋ |
-| **ν\*_fpf**, **μ\*_N^fpf** | `nstar_types.py` (fixed-point-free classes), `nstar_transitive_check.py` | as ν\* and μ\*_N | as ν\* and μ\*_N | μ\*_cyc ≤ μ\*_N^fpf ≤ ν\*_fpf ≤ ν\*; δ_cyc at density 1 under (BH-SW) and Proposition U\_typ (§6) |
-| **μ\*_N** (level 1) | `pgroup_levels.py`, `type_levels6.py`: per group, CP-SAT over N\*-orbits of sets of orbitals | 399 p-groups with t ≤ 14 at n = 10: about 2 min; n = 6, all 50 classes: 1 min | per group 2^t (t ≤ C(n,2)); over all groups **doubly exponential** | max(μ\*_cyc, G\*) ≤ μ\*_N ≤ max(ν\*, G\*) |
+| **ν\*_fpf**, **μ\*_{N\*}^fpf** | `nstar_types.py` (fixed-point-free classes), `nstar_transitive_check.py` | as ν\* and μ\*_{N\*} | as ν\* and μ\*_{N\*} | μ\*_cyc ≤ μ\*_{N\*}^fpf ≤ ν\*_fpf ≤ ν\*; δ_cyc at density 1 under (BH-SW) and Proposition U\_typ (§6) |
+| **μ\*_{N\*}** (level 1) | `pgroup_levels.py`, `type_levels6.py`: per group, CP-SAT over N\*-orbits of sets of orbitals | 399 p-groups with t ≤ 14 at n = 10: about 2 min; n = 6, all 50 classes: 1 min | per group 2^t (t ≤ C(n,2)); over all groups **doubly exponential** | max(μ\*_cyc, G\*) ≤ μ\*_{N\*} ≤ max(ν\*, G\*) |
 | **μ\*_χ** (level 2) | `type_levels6.py`, with embedding among unions of orbitals; `chi_level10.py` (nauty certificates, `emb.c`) | n = 6 in a minute; n = 10, all 1,294 classes, about 45 min; n = 12, all 8,572 classes, a few hours | per group 2^t subgraph-isomorphism tests; **doubly exponential** | known at n = 6, 10 and 12, where it equals μ\* |
 | **G\*** | `global_chi_min.py` (exhaustive up to s edges), `global_chi_forced.py` and `verify_global_chi.py` (a forced graph plus a congruence solve) | n = 6 in seconds; n = 12 infeasible to 10 edges in minutes; n = 14 on 544,727 subgraph classes, minutes; n = 18 fast given the forced graph | classes up to s edges ≈ C(C(n,2), s)/n!, so 2^{Θ(n²)} at s ~ n²; properties are subsets: **doubly exponential** | known at n = 6, 10, 12, 14, 15, 18, 21; asymptotics unknown; no number theory |
 | **M\*_OCR** | the n = 10 CSP (`small-degree-computation.md`): one property passing a battery | V = 3,782 classes at t ≤ 12; stage 3 projected at about 27 h on 8 cores; n = 12 projected at weeks | classes ≈ 2^{C(n,2)}/n! (about 1.2·10⁷ at n = 10); properties are down-sets: **doubly exponential** | known only at n = 6 (9) |
@@ -1305,7 +1315,7 @@ So, on the same density-1 set and under the same hypotheses as Proposition L, th
 **Two features of this table matter.**
 
 - **The cliff is between U(n) and ν\*.** Up to there everything is polynomial and has been run to 10⁵ or 10⁶. From ν\* on, every quantity needs all subgroups of S_n or all graph classes, 2^{Θ(n²)} either way, and a solver over subsets of those. There is no intermediate tier. The data beyond the cliff reaches n = 18 at best, and only by pruning (orbital caps, a forced graph), which does not change the class.
-- **The program of §2 moves quantities across the cliff.** μ\*_cyc crossed it through the classification (L′ = B^). μ\*_N^fpf is being moved across row by row: U_fpf, and the gap-row closures with their constructions, are polynomial per row. If μ\*_N^fpf = μ\*_cyc is proved, the fixed-point-free N level is polynomial, whatever its definition costs.
+- **The program of §2 moves quantities across the cliff.** μ\*_cyc crossed it through the classification (L′ = B^). μ\*_{N\*}^fpf is being moved across row by row: U_fpf, and the gap-row closures with their constructions, are polynomial per row. If μ\*_{N\*}^fpf = μ\*_cyc is proved, the fixed-point-free N\* level is polynomial, whatever its definition costs.
 - **What makes μ\* polynomial is the framework, not number theory.** From its definition μ\* is a 2^{Θ(n²)} group enumeration; the classification and the collapse theorem reduce it to a near-linear scan per n. Number theory enters the cost only through constants: near-optimal shapes are dense, so the scans find their witnesses early.
 
 **Beyond graph properties.** The table is for graphs.
@@ -1321,7 +1331,7 @@ So, on the same density-1 set and under the same hypotheses as Proposition L, th
 1. It certifies evasiveness through one Oliver group Γ, or a family of them taken one at a time.
 2. It reads that certificate from data attached to Γ's orbits: orbital sizes; the grouping of orbitals into types under N\*(Γ); and congruences on fixed complexes whose χ is a signed count of face-orbits, read modulo primes.
 
-μ\*, μ\*_cyc, ν\*_fpf, the level-1 values m\*_N of fixed-point-free groups, and the Smith bounds S(n) are all orbit-local.
+μ\*, μ\*_cyc, ν\*_fpf, the level-1 values m\*_{N\*} of fixed-point-free groups, and the Smith bounds S(n) are all orbit-local.
 
 > **The barrier (informal).** On a set of n of density 1, no orbit-local method certifies evasiveness of every property with e_max below δ_cyc(n)·C(n,2), where δ_cyc(n) is 1/4 at even n and 3 − 2√2 at odd n.
 
@@ -1364,8 +1374,8 @@ These are also the quantities that are doubly exponential to compute and have no
 - **A matching upper bound on the biclique side.** §5 gives a sufficient region. Whether a + b ≤ s\*_N(n) is all the χ rung requires, and whether a group with two good types or a good type on a fused class does better, is not examined; nor are required graphs other than bipartite ones.
 - **μ\*_cyc beyond 4000.** To 4000, μ\*_cyc is exact relative to the classification (L′ = B^ at every row, §4); the 14 undecided trivial-top k below 4000 decide no row. Beyond 4000 there are only floor scans (to 10⁵, partly to 10⁶).
 - **Conjecture P (§6):** a soluble transitive Oliver group of non-prime-power degree has m\*_typ ≤ n(q(n) − 1)/2. **Proved at every degree ≤ 1000** (§6.3), without the Oliver hypothesis. At every degree it reduces, by the induction through Step 4 and the primitivity lemma, to N\* primitive with an imprimitive minimal normal subgroup. To degree 1000 there is no counterexample. **At every degree it now holds**, given CFSG and the results cited in §6.3. The cited statements and the computational inputs have been checked (§6.3); an independent cold read is outstanding. Twisted wreath type is settled by a direct bound, and the other O'Nan–Scott types by the lemmas of §6.3. Almost simple groups with an imprimitive socle are settled through Li–Xia.
-- **Is the right-hand column the asymptotic value of μ\*_N?** Its fixed-point-free part, yes, conditionally (§6.3). The rest is whether groups with fixed points, through G\*(a) for a ≤ n, can beat δ_cyc(n)·C(n,2) on a set of positive density.
-- **Does μ\*_N^fpf ever exceed μ\*_cyc?** No separation is known. The two are equal at every non-prime-power n ≤ 46 (§6.4, *Small n*), and, given Conjecture P, at 2,433 of the 3,410 rows to 4000 by the orbit-data bound. Of the 977 gap rows, the 488 whose witnesses are prime or prime-power blocks (merged or not) close at level 1 with the budget (§6.4), and so do n = 1395 and 3555, within the model of `nonpp_close2.py`. The 146 of these with prime-power blocks are covered only within ΓL(1) twists, and prime blocks are assumed to have the cyclic N\* action on their classes. Searches for two rescored blocks to n = 4000 (`fpf_separation_search.py`) found none that beats μ\*_cyc: the 2r + r′ shape has 1,009 triples that would, if the types were good, but the small common top primes (q = 3, 5, 7) defeat joint goodness. Open:
+- **Is the right-hand column the asymptotic value of μ\*_{N\*}?** Its fixed-point-free part, yes, conditionally (§6.3). The rest is whether groups with fixed points, through G\*(a) for a ≤ n, can beat δ_cyc(n)·C(n,2) on a set of positive density.
+- **Does μ\*_{N\*}^fpf ever exceed μ\*_cyc?** No separation is known. The two are equal at every non-prime-power n ≤ 46 (§6.4, *Small n*), and, given Conjecture P, at 2,433 of the 3,410 rows to 4000 by the orbit-data bound. Of the 977 gap rows, the 488 whose witnesses are prime or prime-power blocks (merged or not) close at level 1 with the budget (§6.4), and so do n = 1395 and 3555, within the model of `nonpp_close2.py`. The 146 of these with prime-power blocks are covered only within ΓL(1) twists, and prime blocks are assumed to have the cyclic N\* action on their classes. Searches for two rescored blocks to n = 4000 (`fpf_separation_search.py`) found none that beats μ\*_cyc: the 2r + r′ shape has 1,009 triples that would, if the types were good, but the small common top primes (q = 3, 5, 7) defeat joint goodness. Open:
   - the 487 gap rows with a non-prime-power witness (§6.4, *Merged and three-class witnesses*); and, for the merged witnesses that do close, copies linked through a subdirect product;
   - affine twists outside ΓL(1) on prime-power blocks;
   - whether N\* can act on a prime block's classes through more than the cyclic group C_k (fewer invariant complexes; a closure could then fail);
@@ -1375,5 +1385,5 @@ These are also the quantities that are doubly exponential to compute and have no
   - p | k, where s_Q ≥ p² and the guess is O(p²);
   - all other p-subgroups: a survey of 28 Sylow subgroups and 429 random p-subgroups (n ≤ 96) finds s_Q ≤ 3n throughout, but there is no proof.
 - **Smith-tightness of G\*** (§6): is G\*(n) always the largest Smith bound over its p-subgroups? It holds at all seven known n, two of them odd. A general construction would settle the fixed-point question.
-- **G\*(n) at further n**, known so far at n = 6, 10, 12, 14, 15, 18 and 21, and with it μ\*_N at n = 22, 26, 34, 38, 46, 50: a property with χ = 1 and at most m(m − 1) edges, or a proof there is none. The method of §6 should reach 22 and 26 with the 4-regular circulants on 11 and 13 points as the forced graphs; not attempted. **ν\*(n) away from n = 2m**, or better a bound that uses m\*_N(Γ) ≤ G\*(a) for groups with fixed points, which would decide whether μ\*_N ever exceeds μ\*_N^fpf (§2).
+- **G\*(n) at further n**, known so far at n = 6, 10, 12, 14, 15, 18 and 21, and with it μ\*_{N\*} at n = 22, 26, 34, 38, 46, 50: a property with χ = 1 and at most m(m − 1) edges, or a proof there is none. The method of §6 should reach 22 and 26 with the 4-regular circulants on 11 and 13 points as the forced graphs; not attempted. **ν\*(n) away from n = 2m**, or better a bound that uses m\*_{N\*}(Γ) ≤ G\*(a) for groups with fixed points, which would decide whether μ\*_{N\*} ever exceeds μ\*_{N\*}^fpf (§2).
 - **Audit owed.** Both Propositions have had a second reading; `cyclic_chi_values.py` is checked by independent code; §5's boosted column and every scan figure are reproduced by rerun, which is not an independent reimplementation. Still owed: the device inside the exact enumerator, for μ\*_cyc over [6, 10⁶]; the right-hand column rescanned class by class. `pending-checks.md` A49.

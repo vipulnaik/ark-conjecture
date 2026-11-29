@@ -644,9 +644,9 @@ Arguments: the largest orbital count t to check, and a wall-clock budget in seco
 3. The class-by-class ceilings rescanned at efficiency 1.
 4. Certification gaps from `cyc_certify.py`: the matching-prime reading with a partial twist at the rows still open (110, 154, 171 were done by hand), and seven rows of the foreign reading.
 5. Whether entangled shapes with F > 1 matter for s(n). (`biclique_table.py` now enumerates the F = 1 entangled shape; to 10⁴ it changes only s(15), 5 → 7.)
-6. G\* at n = 22, 26, 34, 38, 46, 50 (all that is missing to certify μ\*_N = μ\* there; certified at 6, 10, 12, 14, 18). `tom12.txt` is not committed; `oliver_tom.g` regenerates it.
+6. G\* at n = 22, 26, 34, 38, 46, 50 (all that is missing to certify μ\*_{N\*} = μ\* there, and with it μ\*_N = μ\*; certified at 6, 10, 12, 14, 18). `tom12.txt` is not committed; `oliver_tom.g` regenerates it.
 
-**Open:** whether 1/4 and 3 − 2√2 are the asymptotic values of μ\*_χ, not only lower bounds; μ\*_N and μ\*_χ at n = 10 (needs a real isomorphism routine); the gap between μ\*_χ and M\*_OCR beyond the n = 2p and 3p families; which k admit a cyclically symmetric complex of Euler characteristic 1; the device on partial-twist matching blocks, fused cross classes and unfused blocks; the chiral case; ν\* at other n and any n with μ\*_N > μ\*_cyc; G\*_k against μ\*_k at k ≥ 3; a second computation for the s\*_N biclique region.
+**Open:** whether 1/4 and 3 − 2√2 are the asymptotic values of μ\*_χ, not only lower bounds; μ\*_{N\*} and μ\*_χ at n = 10 (needs a real isomorphism routine); the gap between μ\*_χ and M\*_OCR beyond the n = 2p and 3p families; which k admit a cyclically symmetric complex of Euler characteristic 1; the device on partial-twist matching blocks, fused cross classes and unfused blocks; the chiral case; ν\* at other n and any n with μ\*_N > μ\*_cyc; G\*_k against μ\*_k at k ≥ 3; a second computation for the s\*_N biclique region.
 
 ### A50. Integrate `threshold-beyond-mu.md` into the framework
 

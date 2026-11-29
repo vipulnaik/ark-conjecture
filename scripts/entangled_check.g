@@ -6,7 +6,7 @@
 # cyclic although r divides c - 1.
 # Prints the Oliver chain and the orbital sizes.   Run: gap -q entangled_check.g
 Check:=function(c,r)
-  local F,els,w,p,pos,ext,id,gens,g,u,G,P,H,orbs,n,e;
+  local F,els,w,p,pos,ext,id,gens,g,u,G,P,H,orbs,n,e,mR;
   F:=GF(c); els:=Elements(F); w:=PrimitiveElement(F); p:=Characteristic(F); n:=c+r;
   e:=(c-1)/r;
   pos:=x->Position(els,x);
@@ -24,5 +24,9 @@ Check:=function(c,r)
         "; H/P cyclic of order ",Size(H)/Size(P)," (",IsCyclic(H/P),"), H normal ",IsNormal(G,H),
         "; G/H order ",Index(G,H),"\n   orbital sizes ",SortedList(List(orbs,Length)),
         "; inside the ",r," points: ",SortedList(List(Filtered(orbs,o->o[1][1]>c),Length)),"\n");
+  # threshold-beyond-mu.md §1.5: does the multiplier on the r points, extended by the identity,
+  # normalise G?  (Here the foreign translations are entangled with the field multiplier.)
+  mR:=ext(id,y->(PrimitiveRootMod(r)*y) mod r);
+  Print("   foreign multiplier normalises G: ",ForAll(GeneratorsOfGroup(G),x->x^mR in G),"\n");
 end;;
 Check(8,7); Check(32,31);

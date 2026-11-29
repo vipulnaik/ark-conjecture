@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""fpf_separation_search.py -- search for n <= 4000 with mu*_N^fpf(n) > mu*_cyc(n) (session-log-17 Part 21).
+"""fpf_separation_search.py -- search for n <= 4000 with mu*_N*^fpf(n) > mu*_cyc(n) (session-log-17 Part 21).
 Two constructions, each a level-1 lower bound once its joint goodness check passes:
   two_foreign: n = r1 + r2, G = (C_r1 x| C_{q^e1}) x (C_r2 x| C_{q^e2}), both blocks rescored (value C(min r, 2));
   two_r:       n = 2r + r\x27, G = (C_r x| C_{q^e})^2 x (C_r\x27 x| C_{q^e\x27}), the two r-blocks merged by N* (value

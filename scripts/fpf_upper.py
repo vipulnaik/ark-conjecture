@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""fpf_upper.py -- an upper bound U_fpf(n) for nu*_fpf(n), hence for mu*_N^fpf(n), from orbit
+"""fpf_upper.py -- an upper bound U_fpf(n) for nu*_fpf(n), hence for mu*_N*^fpf(n), from orbit
 data alone (threshold-beyond-mu.md §6.4, "Small n: no separation").
 
 For a fixed-point-free Oliver group Gamma and an orbit O of size a, the types of Gamma inside O
@@ -13,7 +13,7 @@ best case, so
     nu*_fpf(n) <= U_fpf(n) = max( tau(n), max over orbit shapes with >= 2 orbits, all of
                                   size >= 2, of min over sizes a of mult(a) * tau(a) ).
 Compared with mu*_cyc(n) (outputs/mu_cyc_bounds_4000.csv), which is a lower bound for
-mu*_N^fpf(n): equality U_fpf = mu*_cyc decides mu*_N^fpf(n).
+mu*_N*^fpf(n): equality U_fpf = mu*_cyc decides mu*_N*^fpf(n).
 
 usage: python3 fpf_upper.py [NMAX=30]
 """
@@ -54,5 +54,5 @@ for n in range(6, NMAX + 1):
     # only a missing tau(n) (the transitive groups) leaves n undecided
     if best > L[n]: verdict = 'open'
     elif n in missing: verdict = f'undecided: tau({n}) not computed'
-    else: verdict = 'mu*_N^fpf = nu*_fpf = mu*_cyc'
+    else: verdict = 'mu*_N*^fpf = nu*_fpf = mu*_cyc'
     print(f"n = {n}: mu*_cyc = {L[n]}, U_fpf = {best} (from {arg}); {verdict}")

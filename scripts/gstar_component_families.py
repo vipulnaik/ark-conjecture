@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """gstar_component_families.py -- upper bounds on G*(a) from component-closed graph properties
-(threshold-beyond-mu.md §6.1, the link mu*_N^fpf <= mu*_N).
+(threshold-beyond-mu.md §6.1, the link mu*_N*^fpf <= mu*_N*).
 
 Let C(r, E) be the connected graphs with at most r vertices and at most E edges, optionally together with the stars
 K_{1,s} for r <= s <= S and the paths on r < v <= Pl vertices; it is closed under taking components

@@ -4,7 +4,7 @@
 Points: the classes of block A (Z_kA, weight wA each) and of block B (Z_kB, weight wB); the cross orbital
 (a b edges) never fits.  Group: C_kA x C_kB (each shifts its block's classes).  N* contains it, so an
 N*-invariant complex is invariant under it: if NO C_kA x C_kB-invariant complex with every face of weight <= T
-meets the condition, none is N*-invariant either, and m*_N(Gamma) > T -- a separation at n.
+meets the condition, none is N*-invariant either, and m*_N*(Gamma) > T -- a separation at n.
 Faces: all subsets of weight <= T (each is proper).  CP-SAT over orbits: closure, and chi = 1 (exact reading)
 or chi = 1 mod Q.  usage: python3 ws_budget_exact.py [maxsets]  -> ../outputs/ws_budget_exact.txt"""
 import csv, sys, itertools

@@ -54,7 +54,7 @@ What is proved, by area:
 | L(k) at prime-power k (`burnside-ring-view.md` §7.6) | `TwoPLk` | `Lk_primePower`: a C_{ℓ^a}-invariant complex (`CycGood.InvCx`) has χ ≡ 0 (mod ℓ) (`chi_dvd`), so χ ≠ 1, with no face-size bound. |
 | M\*_OCR(2p) ≥ p², the explicit groups (`burnside-ring-view.md` §7.5 Lemma) | `TwoPGroups`, `TwoPK2`, `TwoPK1` | on {0,1} × ℤ/p with u a primitive root (`goodMult_exists`, p ≡ 3 (mod 4)): K₁'s orbitals are exactly A, O, M (`k1_orbitals`), any two of them together have ≥ p² pairs (`k1_big`); K₂'s are A and the p² cross pairs (`k2_orbitals`, `card_cross`); every K₃-orbital contains a copy of M (`k3_copy`). **`ocr_two_p_explicit`**: no graph property with e_max < p² has χ(Δ_P^{K_i}) = 1 for all three. That the K_i are p-by-cyclic (so that these are Oliver conditions) is not formalised. |
 | covering statement (§6 ⇒) | `Cover`, `CoverDensity` | a floor δ ≥ 1/25 — the line itself included — forces Proposition 1's systems, O(x/log x) exceptions |
-| upper side | `Upper`, `UpperDensity` | the ceiling on μ\*_N^fpf, outside O(x/log x) exceptions |
+| upper side | `Upper`, `UpperDensity` | the ceiling on μ\*_{N\*}^fpf, outside O(x/log x) exceptions; it bounds the normaliser level μ\*_N^fpf too (`mN_le_mNstar`) |
 | Part 0 | `Part0`, `Part0Fr`, `Part0Fo`, `Part0Main`, `Part0Mu` | μ\*(n) ≤ B_safe(n); the covering statement restated on μ\* |
 | table rows (phase 3) | `Phase3`, `Phase3Check`, `Phase3Upper` | a row's witness bounds μ\* below unconditionally; a kernel-checked family check bounds B_safe above. **μ\*(2759) = 175813** and μ\*(2183) = 114413, given `HypHuppert` |
 

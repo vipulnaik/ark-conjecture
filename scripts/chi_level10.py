@@ -11,7 +11,7 @@ networkx monomorphism tests replace that.
 
 Feasibility is monotone in B, so one CP-SAT call at B = 20 decides whether
 m*_chi(Gamma) <= 20.  A class with no feasible family at B = 20 has m*_chi > 20 =
-mu*(10) and would make mu*_chi(10) > mu*_N(10).
+mu*(10) and would make mu*_chi(10) > mu*_N*(10).
 
 Classes whose invariant graphs with at most 20 edges number more than CAP are
 skipped and listed.

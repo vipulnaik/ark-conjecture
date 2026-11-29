@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """ws_budget_scan.py -- the prime+prime gap configurations of ws_gapclose.py WITH the budget.
 
-m*_N(Gamma) is the least B at which some N*-invariant complex on Gamma's orbitals, every face of total size
-<= B, meets Gamma's condition (section 3).  A configuration separates mu*_N^fpf from mu*_cyc at n when no
+m*_N*(Gamma) is the least B at which some N*-invariant complex on Gamma's orbitals, every face of total size
+<= B, meets Gamma's condition (section 3).  A configuration separates mu*_N*^fpf from mu*_cyc at n when no
 complex with every face <= T = mu*_cyc(n) meets the condition.  ws_gapclose.py ignored the budget.
 
 Classes: a prime block p with twist of order d has k = (p-1)/c classes, c = d (d even) or 2d, each of

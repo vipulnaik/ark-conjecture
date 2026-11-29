@@ -17,7 +17,7 @@ Let P be a graph property on [n], with complex Δ_P. Its vertices are the edges 
 - **μ\*_χ(n)** is the same with one subgroup at a time, maximised over the subgroup.
 - **The lower rungs read the same marks with less information:**
   - level 0 (μ\*) only uses that the mark is 0 when every H-orbit of edges exceeds e_max, since then Δ_P^H is empty;
-  - level 1 (μ\*_N) uses the N\*(H)-invariance of the fixed complex;
+  - level 1 uses the invariance of the fixed complex: under the normaliser N(H) for μ\*_N, under the larger N\*(H) of orbital-preserving permutations for μ\*_{N\*};
   - level 2 (μ\*_χ) uses the full fixed complex of one H.
 - **Dress's congruences** describe which mark vectors come from B(G). For H ⊴ K with K/H cyclic of order p, they give φ_H ≡ φ_K (mod p), the Smith–Oliver relations. So "orbit-local" methods (§9.2 of `threshold-beyond-mu.md`) are, in this language, methods that read one mark at a time, with congruences along chains of subgroups.
 
@@ -102,9 +102,9 @@ At n = 6 (`khier6.py`; `outputs/khier6.txt`), over the 39 p-by-cyclic classes:
 
 ### 7.2 The same hierarchy at the N level
 
-At level 1 each group has its own complex: an N\*(Γ)-invariant complex on the Γ-orbits of edges. Here N\*(Γ) is the group of permutations carrying every orbital of Γ onto an orbital (`threshold-beyond-mu.md` §1.4), which is N_{S_n}(Γ̂) for Γ̂ the permutations fixing every orbital. It contains the normaliser N(Γ) and can be much larger: AGL(1, q) on q points, q a prime power, is 2-transitive, so it has one orbital and N\* = S_q, while its normaliser is AΓL(1, q). Coupling can be done without any isomorphism-closure. Take a variable per **labelled** graph, so that a graph invariant under several chosen groups is one variable for all of them. Then impose, for each chosen group H:
+At level 1 each group has its own complex on the Γ-orbits of edges, invariant under the normaliser N(Γ) (level 1₀, μ\*_N) or under N\*(Γ) (level 1, μ\*_{N\*}). N\*(Γ) is the group of permutations carrying every orbital of Γ onto an orbital (`threshold-beyond-mu.md` §1.4), which is N_{S_n}(Γ̂) for Γ̂ the permutations fixing every orbital. It contains N(Γ) and can be much larger: AGL(1, q) on q points, q a prime power, is 2-transitive, so it has one orbital and N\* = S_q, while its normaliser is AΓL(1, q). **The coupled system here is set at the normaliser level**, which is what `nlevel_star.py` and `nlevel_coupled6*.py` impose. Imposing N\*(H) instead adds constraints and can only raise the values; every infeasibility below is a valid lower bound on M\*_OCR either way. Coupling can be done without any isomorphism-closure. Take a variable per **labelled** graph, so that a graph invariant under several chosen groups is one variable for all of them. Then impose, for each chosen group H:
 - down-closure inside H's complex;
-- invariance under N\*(H). Imposing invariance under N(H) only is a relaxation: it drops constraints, so infeasibility under it is still a valid lower bound, but its one-group value can fall below m\*_N(H). Whether `nlevel_*.py` impose N(H) or N\*(H) has not been checked; either way their infeasibility results stand as lower bounds on M\*_OCR;
+- invariance under N(H);
 - H's χ condition.
 
 Two facts make this a hierarchy from μ\*_N to M\*_OCR that bypasses μ\*_χ:
@@ -130,7 +130,7 @@ Two facts make this a hierarchy from μ\*_N to M\*_OCR that bypasses μ\*_χ:
 ### 7.4 What the N level cannot see
 
 The N-level system differs from the true one in two ways only:
-1. **Isomorphisms outside N\*.** A graph invariant under H may be isomorphic, by a permutation outside N\*(H), to one invariant under K. The N level does not identify the two unless both are invariant under one chosen group.
+1. **Isomorphisms outside normalisers.** A graph invariant under H may be isomorphic, by a permutation outside N(H), to one invariant under K. The N level does not identify the two unless both are invariant under one chosen group.
 2. **Embedding through graphs with no symmetry.** If G ⊂ G′ only through graphs invariant under no chosen group, the N level does not link them.
 
 Coupling therefore needs **coherent forcing**: one labelled copy of a forced graph that is invariant under the next group in the chain. Through a common subgroup H this is automatic, which is why stars work. Groups whose only common subgroup is trivial need either a chain of stars or the trivial group, and the trivial group is the whole χ level.
@@ -194,7 +194,7 @@ So the obstruction needs all three groups, as at n = 6. At the N level, no pair 
 
 ### 7.6 The N-level version
 
-At the N level (§7.2) the three groups are coupled only through the labelled graphs A and M. Each group keeps its own complex, closed downward, invariant under N\*(K_i) (§7.2), with χ = 1 and faces of at most B ≤ p² − 1 edges. Steps 1 and 3 of the proof never used isomorphism-closure, so only step 2 needs replacing.
+At the N level (§7.2) the three groups are coupled only through the labelled graphs A and M. Each group keeps its own complex, closed downward, invariant under N(K_i) (§7.2), with χ = 1 and faces of at most B ≤ p² − 1 edges. Steps 1 and 3 of the proof never used isomorphism-closure, so only step 2 needs replacing.
 
 **K₃'s complex at the N level.** For u ∈ (ℤ/p)^×, the multiplier (e, x) ↦ (e, ux) normalises K₃ and carries C_δ to C_{uδ}. So (ℤ/p)^×/±1, which is cyclic of order k = (p − 1)/2, acts regularly on the k graphs C_δ, and k is odd. Suppose M is not in K₃'s complex. Then that complex lives on the C_δ's and is invariant under this C_k. A face of j of them has 4pj edges, so 4pj ≤ p² − 1, that is j ≤ (p − 3)/4 = (k − 1)/2. Define
 
@@ -203,7 +203,7 @@ At the N level (§7.2) the three groups are coupled only through the labelled gr
 > **Proposition.** Let p ≡ 3 (mod 4) and k = (p − 1)/2. The N-level system of K₁, K₂, K₃ is infeasible at every budget below p² **if and only if L(k) holds**. If L(k) holds, the N level alone proves M\*_OCR(2p) ≥ p².
 
 *Proof.* If L(k) holds, K₃'s complex must contain M, and steps 1 and 3 of §7.5 finish as before. Conversely, let X be a counterexample to L(k). Then the following is a feasible N-level system at budget p(p − 1) < p² (X's faces have at most (p − 3)/4 · 4p = p(p − 3) edges, and A has p(p − 1)):
-- K₃'s complex is X on the C_δ's, invariant under N(K₃), which acts on the C_δ's through (ℤ/p)^×/±1 alone. *This direction is proved for the system relaxed to normalisers. At the N level proper the complex must be N\*(K₃)-invariant, and whether N\*(K₃) acts on the C_δ's only through the multipliers has not been checked. Until it is, "only if" holds for the relaxed system; "if" holds for both.*
+- K₃'s complex is X on the C_δ's, invariant under N(K₃), which acts on the C_δ's through (ℤ/p)^×/±1 alone. *Both directions hold at the normaliser level of §7.2. At the N\* level the "if" direction still holds, since N\*-invariance only adds constraints; "only if" there needs X to be N\*(K₃)-invariant, and whether N\*(K₃) acts on the C_δ's only through the multipliers has not been checked.*
 - K₂'s complex is {A}, and K₁'s is {A}.
 
 No labelled graph is shared inconsistently: M and O lie in no complex. ∎

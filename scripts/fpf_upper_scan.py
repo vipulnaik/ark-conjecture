@@ -8,7 +8,7 @@ here are conditional on Conjecture P.
 For each n it decides whether some orbit shape has every class above T = mu*_cyc(n):
 a class is (a, m), m orbits of size a merged, worth m * tau(a).  Such a shape (or the
 transitive tau(n) > T) is a GAP ROW: there U_fpf > mu*_cyc and orbit data alone cannot rule
-out a separation.  Elsewhere mu*_N^fpf = nu*_fpf = mu*_cyc, given Conjecture P.
+out a separation.  Elsewhere mu*_N*^fpf = nu*_fpf = mu*_cyc, given Conjecture P.
 
 With a second argument PMAX, Conjecture P is used only at degrees a <= PMAX (where it is proved, §6.3: Step 5 to
 degree 1000 and the induction through Step 4), and the trivial tau(a) = C(a, 2) stands in above PMAX.

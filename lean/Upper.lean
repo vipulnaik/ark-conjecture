@@ -1,40 +1,43 @@
 /-
-# `Upper.lean` — the level-1 quantities, toward the upper bound on μ\*_N^fpf
+# `Upper.lean` — the level-1 quantities, toward the upper bound on μ\*_{N\*}^fpf
 
 `threshold-beyond-mu.md` §1.4 and §6.3, set up for the ceiling side (Proposition U_typ).
 
 * `Nstar Γ` — the permutations carrying every orbital of Γ onto an orbital (§1.4's N\*(Γ)).
-* `NCx Γ K` — an N\*-invariant complex on Γ's orbitals; `OliverCond Γ K` — it meets Γ's χ
+* `NstarCx Γ K` — an N\*-invariant complex on Γ's orbitals; `OliverCond Γ K` — it meets Γ's χ
   condition (χ ≡ 1 mod q for every Oliver chain of Γ, as in `Evasive.HypKSSOliver`).
-* `mN Γ` — **m\*_N(Γ), level 1**: the least B such that some N\*-invariant complex with every face
+* `mNstar Γ` — **m\*_{N\*}(Γ), level 1**: the least B such that some N\*-invariant complex with every face
   of total ≤ B meets the condition.  `mtyp Γ` — **m\*_typ(Γ)**: the least total of a nonempty
   N\*-invariant set of orbitals (attained by a type).
-* `evasive_below_mN` — the soundness of level 1: under the KSS–Oliver input, an Oliver Γ makes
-  every property with e_max < m\*_N(Γ) evasive.  So μ\*_N^fpf(n) = max of m\*_N over
+* `NormCx`, `mN` — **m\*_N(Γ)**, the normaliser level: invariance under N(Γ) only.
+  `normalizer_sub_Nstar`, `mN_le_mNstar` (so every upper bound on m\*_{N\*} bounds m\*_N),
+  `evasive_below_mN`.
+* `evasive_below_mNstar` — the soundness of level 1: under the KSS–Oliver input, an Oliver Γ makes
+  every property with e_max < m\*_{N\*}(Γ) evasive.  So μ\*_{N\*}^fpf(n) = max of m\*_{N\*} over
   fixed-point-free Oliver Γ is a certified evasiveness threshold, and the ceiling question is an
-  upper bound on m\*_N.
-* `mN_le_total` — **m\*_N(Γ) ≤ the total of any nonempty N\*-invariant set of orbitals** (the full
-  simplex on it has χ = 1); in particular `mN_le_mtyp`.
+  upper bound on m\*_{N\*}.
+* `mNstar_le_total` — **m\*_{N\*}(Γ) ≤ the total of any nonempty N\*-invariant set of orbitals** (the full
+  simplex on it has χ = 1); in particular `mNstar_le_mtyp`.
 * **Step 1** (`Nstar_orb`): for fixed-point-free Γ, σ ∈ N\* carries orb(x) onto orb(σx); N\* is a
   group (`Nstar_mul`, `Nstar_inv`) containing Γ.
 * **Step 3** (Γ intransitive).  The pairs inside one N\*-class are N\*-invariant, so
-  m\*_N ≤ F·C(a, 2) (`mN_le_class`).  With W(Γ) = Σ over classes of √F (`W_eq`):
-  2·m\*_N·W² < n(n − 1) at every n (`mN_lt_intrans`).  Hence m\*_N ≥ C(n,2)/4 forces a single class
-  of F ≤ 3 orbits (`intrans_quarter`), and m\*_N ≥ (3 − 2√2)·C(n,2) a single class of F ≤ 5 or two
+  m\*_{N\*} ≤ F·C(a, 2) (`mNstar_le_class`).  With W(Γ) = Σ over classes of √F (`W_eq`):
+  2·m\*_{N\*}·W² < n(n − 1) at every n (`mNstar_lt_intrans`).  Hence m\*_{N\*} ≥ C(n,2)/4 forces a single class
+  of F ≤ 3 orbits (`intrans_quarter`), and m\*_{N\*} ≥ (3 − 2√2)·C(n,2) a single class of F ≤ 5 or two
   classes, each one orbit (`intrans_silver`).
 
-* **Splitting** (`mN_half`): if the orbitals inside an N\*-invariant pair set are not a single type,
-  2·m\*_N ≤ its size.
+* **Splitting** (`mNstar_half`): if the orbitals inside an N\*-invariant pair set are not a single type,
+  2·m\*_{N\*} ≤ its size.
 * **Step 2 and Conjecture P as named hypotheses** (`HypStep2`, `HypConjP`; structures, not axioms).
-* `intrans_even`, `intrans_odd` — the intransitive case, given Step 2: m\*_N ≥ δ_cyc·C(n,2) forces
+* `intrans_even`, `intrans_odd` — the intransitive case, given Step 2: m\*_{N\*} ≥ δ_cyc·C(n,2) forces
   n into E (first clause, or at odd n the second).  The two-orbit boundary is strict
   (`two_orbit_strict`, `silver_irr`).
 * **Proposition U_typ** (`Utyp_even`, `Utyp_odd`), given Step 2 and Conjecture P: for
   fixed-point-free Oliver Γ on n points, n not a prime power and n ∉ E,
-  m\*_N(Γ) < δ_cyc(n)·C(n,2) — so μ\*_N^fpf(n) < δ_cyc(n)·C(n,2).
+  m\*_{N\*}(Γ) < δ_cyc(n)·C(n,2) — so μ\*_{N\*}^fpf(n) < δ_cyc(n)·C(n,2).
 
-* **Step 4** (`step4`, `mN_le_blocks`): Γ transitive with an N\*-block system of m ≥ 2 blocks of
-  size b: the intra-block pairs give m\*_N ≤ m·C(b,2); if they split, the bound halves and falls
+* **Step 4** (`step4`, `mNstar_le_blocks`): Γ transitive with an N\*-block system of m ≥ 2 blocks of
+  size b: the intra-block pairs give m\*_{N\*} ≤ m·C(b,2); if they split, the bound halves and falls
   below δ_cyc; if not, b is a prime power (`HypStep2Block`) and n lies in E's first clause.  With
   Step 5 as `HypStep5` (N\* primitive), `Utyp_even_steps`, `Utyp_odd_steps` restate U_typ with
   Conjecture P replaced by its open part.
@@ -62,7 +65,7 @@ def NInv (Γ : Subgroup (Perm V)) (T : Finset (Finset (Sym2 V))) : Prop :=
   ∀ σ ∈ Nstar Γ, ∀ o ∈ T, img σ o ∈ T
 
 /-- An N\*-invariant simplicial complex on Γ's orbitals (faces: nonempty sets of orbitals). -/
-structure NCx (Γ : Subgroup (Perm V)) (K : Finset (Finset (Finset (Sym2 V)))) : Prop where
+structure NstarCx (Γ : Subgroup (Perm V)) (K : Finset (Finset (Finset (Sym2 V)))) : Prop where
   sub : ∀ S ∈ K, S ⊆ orbitals Γ
   ne : ∀ S ∈ K, S.Nonempty
   down : ∀ S ∈ K, ∀ T ⊆ S, T.Nonempty → T ∈ K
@@ -79,9 +82,9 @@ def OliverCond (Γ : Subgroup (Perm V)) (K : Finset (Finset (Finset (Sym2 V)))) 
 def Fits (K : Finset (Finset (Finset (Sym2 V)))) (B : ℕ) : Prop :=
   ∀ S ∈ K, (S.biUnion id).card ≤ B
 
-/-- **m\*_N(Γ)**, level 1. -/
-noncomputable def mN (Γ : Subgroup (Perm V)) : ℕ :=
-  sInf {B | ∃ K, NCx Γ K ∧ OliverCond Γ K ∧ Fits K B}
+/-- **m\*_{N\*}(Γ)**, level 1. -/
+noncomputable def mNstar (Γ : Subgroup (Perm V)) : ℕ :=
+  sInf {B | ∃ K, NstarCx Γ K ∧ OliverCond Γ K ∧ Fits K B}
 
 /-- **m\*_typ(Γ)**: the least total of a nonempty N\*-invariant set of orbitals. -/
 noncomputable def mtyp (Γ : Subgroup (Perm V)) : ℕ :=
@@ -91,7 +94,7 @@ noncomputable def mtyp (Γ : Subgroup (Perm V)) : ℕ :=
 
 /-- The fixed complex of a property is an N\*-invariant complex. -/
 theorem fix_NCx (Γ : Subgroup (Perm V)) (P : DownProp V) :
-    NCx Γ ((orbitals Γ).powerset.filter (fun S => S.Nonempty ∧ P.mem (S.biUnion id))) := by
+    NstarCx Γ ((orbitals Γ).powerset.filter (fun S => S.Nonempty ∧ P.mem (S.biUnion id))) := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro S hS; exact mem_powerset.mp (mem_filter.mp hS).1
   · intro S hS; exact (mem_filter.mp hS).2.1
@@ -107,14 +110,86 @@ theorem fix_NCx (Γ : Subgroup (Perm V)) (P : DownProp V) :
         rw [biUnion_image, image_biUnion]; rfl
       rw [this]; exact P.inv σ _ hS.2.2
 
-/-- **Level 1 is sound.**  Under the KSS–Oliver input, every property with e_max < m\*_N(Γ) is
+/-- **Level 1 is sound.**  Under the KSS–Oliver input, every property with e_max < m\*_{N\*}(Γ) is
 evasive.  (For Γ with no Oliver chain the condition is vacuous, the empty complex meets it, and
-m\*_N(Γ) = 0: the statement is empty there.) -/
+m\*_{N\*}(Γ) = 0: the statement is empty there.) -/
+theorem evasive_below_mNstar (Ev : DownProp V → Prop) (H : HypKSSOliver Ev) (Γ : Subgroup (Perm V))
+    (P : DownProp V) (hP : EmaxLt P (mNstar Γ)) : Ev P := by
+  by_contra hne
+  set K := (orbitals Γ).powerset.filter (fun S => S.Nonempty ∧ P.mem (S.biUnion id))
+  -- the largest face total is below m*_{N*}
+  obtain ⟨B, hB, hfit⟩ : ∃ B, B < mNstar Γ ∧ Fits K B := by
+    refine ⟨mNstar Γ - 1, ?_, ?_⟩
+    · have : 0 < mNstar Γ := by
+        have := hP ∅ P.empty; simp at this; omega
+      omega
+    · intro S hS
+      have := hP _ (mem_filter.mp hS).2.2
+      omega
+  have hcond : OliverCond Γ K := by
+    intro p' q' hp' hq' hch'
+    exact H.congr Γ p' q' hp' hq' hch' P hne
+  have : mNstar Γ ≤ B := Nat.sInf_le ⟨K, fix_NCx Γ P, hcond, hfit⟩
+  omega
+
+/-! ## The normaliser level m\*_N ≤ m\*_{N\*}
+
+`threshold-beyond-mu.md` §1.4: **m\*_N(Γ)** asks only for invariance under the normaliser
+N(Γ), which lies inside N\*(Γ) (`normalizer_sub_Nstar`) and can be much smaller (AGL(1, q):
+N\* = S_q, N = AΓL(1, q)). Fewer constraints, so m\*_N ≤ m\*_{N\*} (`mN_le_mNstar`), and every
+upper bound on m\*_{N\*} holds for m\*_N. Soundness is the same argument (`evasive_below_mN`). -/
+
+/-- A normaliser-invariant complex on Γ's orbitals. -/
+structure NormCx (Γ : Subgroup (Perm V)) (K : Finset (Finset (Finset (Sym2 V)))) : Prop where
+  sub : ∀ S ∈ K, S ⊆ orbitals Γ
+  ne : ∀ S ∈ K, S.Nonempty
+  down : ∀ S ∈ K, ∀ T ⊆ S, T.Nonempty → T ∈ K
+  inv : ∀ σ ∈ Subgroup.normalizer (Γ : Set (Perm V)), ∀ S ∈ K, S.image (img σ) ∈ K
+
+/-- **m\*_N(Γ)**, the normaliser level. -/
+noncomputable def mN (Γ : Subgroup (Perm V)) : ℕ :=
+  sInf {B | ∃ K, NormCx Γ K ∧ OliverCond Γ K ∧ Fits K B}
+
+theorem img_orbit2 {Γ : Subgroup (Perm V)} {σ : Perm V}
+    (hσ : σ ∈ Subgroup.normalizer (Γ : Set (Perm V))) (e : Sym2 V) :
+    img σ (D2.orbit2 Γ e) = D2.orbit2 Γ (Sym2.map σ e) := by
+  ext f
+  simp only [img, D2.orbit2, mem_image, mem_filter, mem_univ, true_and]
+  constructor
+  · rintro ⟨_, ⟨g, hg, rfl⟩, rfl⟩
+    refine ⟨σ * g * σ⁻¹, (Subgroup.mem_normalizer_iff.mp hσ g).mp hg, ?_⟩
+    rw [Sym2.map_map, Sym2.map_map]; congr 1; funext x; simp
+  · rintro ⟨g, hg, rfl⟩
+    have hg' : σ⁻¹ * g * σ ∈ Γ := by
+      have := (Subgroup.mem_normalizer_iff.mp hσ (σ⁻¹ * g * σ)).mpr
+      apply this; simpa [mul_assoc] using hg
+    refine ⟨Sym2.map (σ⁻¹ * g * σ) e, ⟨_, hg', rfl⟩, ?_⟩
+    rw [Sym2.map_map, Sym2.map_map]; congr 1; funext x; simp
+
+/-- The normaliser carries orbitals onto orbitals. -/
+theorem normalizer_sub_Nstar (Γ : Subgroup (Perm V)) :
+    (Subgroup.normalizer (Γ : Set (Perm V)) : Set (Perm V)) ⊆ Nstar Γ := by
+  intro σ hσ o ho
+  simp only [orbitals, mem_image, mem_filter, mem_univ, true_and] at ho ⊢
+  obtain ⟨e, hnd, rfl⟩ := ho
+  refine ⟨Sym2.map σ e, ?_, (img_orbit2 hσ e).symm⟩
+  rwa [Sym2.isDiag_map σ.injective]
+
+theorem NstarCx.toNorm {Γ : Subgroup (Perm V)} {K : Finset (Finset (Finset (Sym2 V)))}
+    (h : NstarCx Γ K) : NormCx Γ K :=
+  ⟨h.sub, h.ne, h.down, fun σ hσ => h.inv σ (normalizer_sub_Nstar Γ hσ)⟩
+
+/-- **m\*_N ≤ m\*_{N\*}** (when the N\*-level problem has a solution at all). -/
+theorem mN_le_mNstar (Γ : Subgroup (Perm V))
+    (hne : {B | ∃ K, NstarCx Γ K ∧ OliverCond Γ K ∧ Fits K B}.Nonempty) : mN Γ ≤ mNstar Γ := by
+  obtain ⟨K, hK, hc, hf⟩ := Nat.sInf_mem hne
+  exact Nat.sInf_le ⟨K, hK.toNorm, hc, hf⟩
+
+/-- **The normaliser level is sound.** -/
 theorem evasive_below_mN (Ev : DownProp V → Prop) (H : HypKSSOliver Ev) (Γ : Subgroup (Perm V))
     (P : DownProp V) (hP : EmaxLt P (mN Γ)) : Ev P := by
   by_contra hne
   set K := (orbitals Γ).powerset.filter (fun S => S.Nonempty ∧ P.mem (S.biUnion id))
-  -- the largest face total is below m*_N
   obtain ⟨B, hB, hfit⟩ : ∃ B, B < mN Γ ∧ Fits K B := by
     refine ⟨mN Γ - 1, ?_, ?_⟩
     · have : 0 < mN Γ := by
@@ -126,10 +201,10 @@ theorem evasive_below_mN (Ev : DownProp V → Prop) (H : HypKSSOliver Ev) (Γ : 
   have hcond : OliverCond Γ K := by
     intro p' q' hp' hq' hch'
     exact H.congr Γ p' q' hp' hq' hch' P hne
-  have : mN Γ ≤ B := Nat.sInf_le ⟨K, fix_NCx Γ P, hcond, hfit⟩
+  have : mN Γ ≤ B := Nat.sInf_le ⟨K, (fix_NCx Γ P).toNorm, hcond, hfit⟩
   omega
 
-/-! ## m\*_N ≤ the total of an N\*-invariant set -/
+/-! ## m\*_{N\*} ≤ the total of an N\*-invariant set -/
 
 /-- χ of the full simplex on a nonempty vertex set is 1. -/
 theorem chi_simplex {T : Finset (Finset (Sym2 V))} (hT : T.Nonempty) :
@@ -147,10 +222,10 @@ theorem chi_simplex {T : Finset (Finset (Sym2 V))} (hT : T.Nonempty) :
   rw [sum_congr rfl e, sum_add_distrib, sum_neg_distrib, h]
   simp
 
-/-- **m\*_N(Γ) is at most the total of any nonempty N\*-invariant set of orbitals.** -/
-theorem mN_le_total (Γ : Subgroup (Perm V)) {T : Finset (Finset (Sym2 V))}
+/-- **m\*_{N\*}(Γ) is at most the total of any nonempty N\*-invariant set of orbitals.** -/
+theorem mNstar_le_total (Γ : Subgroup (Perm V)) {T : Finset (Finset (Sym2 V))}
     (hT : T ⊆ orbitals Γ) (hne : T.Nonempty) (hinv : NInv Γ T) :
-    mN Γ ≤ (T.biUnion id).card := by
+    mNstar Γ ≤ (T.biUnion id).card := by
   apply Nat.sInf_le
   refine ⟨T.powerset.filter (fun S => S.Nonempty), ⟨?_, ?_, ?_, ?_⟩, ?_, ?_⟩
   · intro S hS; exact (mem_powerset.mp (mem_filter.mp hS).1).trans hT
@@ -168,7 +243,7 @@ theorem mN_le_total (Γ : Subgroup (Perm V)) {T : Finset (Finset (Sym2 V))}
   · intro S hS
     exact card_le_card (biUnion_subset_biUnion_of_subset_left _ (mem_powerset.mp (mem_filter.mp hS).1))
 
-theorem mN_le_mtyp (Γ : Subgroup (Perm V)) (hV : 2 ≤ Fintype.card V) : mN Γ ≤ mtyp Γ := by
+theorem mNstar_le_mtyp (Γ : Subgroup (Perm V)) (hV : 2 ≤ Fintype.card V) : mNstar Γ ≤ mtyp Γ := by
   -- the set defining mtyp is nonempty: all orbitals form an N*-invariant set
   have hne : (orbitals Γ).Nonempty := by
     obtain ⟨x, y, hxy⟩ := Fintype.exists_pair_of_one_lt_card (α := V) (by omega)
@@ -178,7 +253,7 @@ theorem mN_le_mtyp (Γ : Subgroup (Perm V)) (hV : 2 ≤ Fintype.card V) : mN Γ 
     NInv Γ T ∧ (T.biUnion id).card = m})
     ⟨_, orbitals Γ, subset_refl _, hne, fun σ hσ o ho => hσ o ho, rfl⟩
   unfold mtyp; rw [← hm]
-  exact mN_le_total Γ hT hTne hinv
+  exact mNstar_le_total Γ hT hTne hinv
 
 /-! ## Step 1: for fixed-point-free Γ, N\* permutes Γ's orbits -/
 
@@ -315,7 +390,7 @@ theorem Nstar_orb {Γ : Subgroup (Perm V)} (hfp : FPF Γ) {σ : Perm V} (hσ : �
     refine ⟨σ⁻¹ (g (σ x)), ⟨g', hg', ?_⟩, by simp⟩
     rw [he]; simp
 
-/-! ## Step 3's per-class bound: m\*_N ≤ F·C(a, 2) -/
+/-! ## Step 3's per-class bound: m\*_{N\*} ≤ F·C(a, 2) -/
 
 /-- The pairs inside a set of points. -/
 noncomputable def pairsIn (O : Finset V) : Finset (Sym2 V) := O.offDiag.image Sym2.mk.uncurry
@@ -363,10 +438,10 @@ theorem map_Pin {Γ : Subgroup (Perm V)} (hfp : FPF Γ) {x : V} {τ : Perm V} (h
   · have := map_mem_pairsIn heO τ
     rwa [Nstar_orb hfp hτ] at this
 
-/-- **The per-class bound.**  For fixed-point-free Γ, m\*_N(Γ) ≤ F·C(a, 2), where a is the size of
+/-- **The per-class bound.**  For fixed-point-free Γ, m\*_{N\*}(Γ) ≤ F·C(a, 2), where a is the size of
 x's orbit and F the number of orbits in its N\*-class. -/
-theorem mN_le_class {Γ : Subgroup (Perm V)} (hfp : FPF Γ) (x : V) :
-    mN Γ ≤ (cls Γ x).card * (orb Γ x).card.choose 2 := by
+theorem mNstar_le_class {Γ : Subgroup (Perm V)} (hfp : FPF Γ) (x : V) :
+    mNstar Γ ≤ (cls Γ x).card * (orb Γ x).card.choose 2 := by
   set T := (orbitals Γ).filter (· ⊆ Pin Γ x)
   -- every orbital meeting Pin lies in it
   have hsub : ∀ e ∈ Pin Γ x, D2.orbit2 Γ e ⊆ Pin Γ x := by
@@ -388,7 +463,7 @@ theorem mN_le_class {Γ : Subgroup (Perm V)} (hfp : FPF Γ) (x : V) :
     intro e he
     obtain ⟨e', he', rfl⟩ := mem_image.mp he
     exact map_Pin hfp hτ (ho2 he')
-  calc mN Γ ≤ (T.biUnion id).card := mN_le_total Γ (filter_subset _ _) hTne hinv
+  calc mNstar Γ ≤ (T.biUnion id).card := mNstar_le_total Γ (filter_subset _ _) hTne hinv
     _ ≤ (Pin Γ x).card := card_le_card (biUnion_subset.mpr (fun o ho => (mem_filter.mp ho).2))
     _ ≤ _ := card_Pin_le hfp x
 
@@ -405,35 +480,35 @@ theorem Fc_pos (Γ : Subgroup (Perm V)) (x : V) : 0 < Fc Γ x :=
 noncomputable def W (Γ : Subgroup (Perm V)) : ℝ :=
   ∑ x, 1 / (Real.sqrt (Fc Γ x) * (orb Γ x).card)
 
-/-- **Step 3's bound.**  For fixed-point-free Γ, √(2·m\*_N(Γ))·W(Γ) ≤ n — so
-m\*_N(Γ) ≤ n²/(2 W²), i.e. at most about 1/W² of C(n,2). -/
-theorem mN_sqrt_bound {Γ : Subgroup (Perm V)} (hfp : FPF Γ) :
-    Real.sqrt (2 * mN Γ) * W Γ ≤ Fintype.card V := by
+/-- **Step 3's bound.**  For fixed-point-free Γ, √(2·m\*_{N\*}(Γ))·W(Γ) ≤ n — so
+m\*_{N\*}(Γ) ≤ n²/(2 W²), i.e. at most about 1/W² of C(n,2). -/
+theorem mNstar_sqrt_bound {Γ : Subgroup (Perm V)} (hfp : FPF Γ) :
+    Real.sqrt (2 * mNstar Γ) * W Γ ≤ Fintype.card V := by
   unfold W
   rw [mul_sum]
-  have : ∀ x : V, Real.sqrt (2 * mN Γ) * (1 / (Real.sqrt (Fc Γ x) * (orb Γ x).card)) ≤ 1 := by
+  have : ∀ x : V, Real.sqrt (2 * mNstar Γ) * (1 / (Real.sqrt (Fc Γ x) * (orb Γ x).card)) ≤ 1 := by
     intro x
     have hF : (0 : ℝ) < Fc Γ x := by exact_mod_cast Fc_pos Γ x
     have ha : (0 : ℝ) < (orb Γ x).card := by exact_mod_cast card_pos.mpr ⟨x, self_mem_orb Γ x⟩
-    have hb := mN_le_class hfp x
-    have hb' : (2 * mN Γ : ℝ) ≤ Fc Γ x * (orb Γ x).card ^ 2 := by
+    have hb := mNstar_le_class hfp x
+    have hb' : (2 * mNstar Γ : ℝ) ≤ Fc Γ x * (orb Γ x).card ^ 2 := by
       have h2 : 2 * ((orb Γ x).card.choose 2) ≤ (orb Γ x).card ^ 2 := by
         rw [Nat.choose_two_right]
         have := Nat.div_mul_le_self ((orb Γ x).card * ((orb Γ x).card - 1)) 2
         have : (orb Γ x).card * ((orb Γ x).card - 1) ≤ (orb Γ x).card ^ 2 := by
           rw [sq]; exact Nat.mul_le_mul_left _ (Nat.sub_le _ _)
         omega
-      have : 2 * mN Γ ≤ Fc Γ x * (orb Γ x).card ^ 2 := by
-        calc 2 * mN Γ ≤ 2 * (Fc Γ x * (orb Γ x).card.choose 2) := by unfold Fc; omega
+      have : 2 * mNstar Γ ≤ Fc Γ x * (orb Γ x).card ^ 2 := by
+        calc 2 * mNstar Γ ≤ 2 * (Fc Γ x * (orb Γ x).card.choose 2) := by unfold Fc; omega
           _ = Fc Γ x * (2 * (orb Γ x).card.choose 2) := by ring
           _ ≤ Fc Γ x * (orb Γ x).card ^ 2 := Nat.mul_le_mul_left _ h2
       exact_mod_cast this
-    have hs : Real.sqrt (2 * mN Γ) ≤ Real.sqrt (Fc Γ x) * (orb Γ x).card := by
+    have hs : Real.sqrt (2 * mNstar Γ) ≤ Real.sqrt (Fc Γ x) * (orb Γ x).card := by
       rw [← Real.sqrt_sq ha.le, ← Real.sqrt_mul hF.le]
       exact Real.sqrt_le_sqrt hb'
     have hpos : 0 < Real.sqrt (Fc Γ x) * (orb Γ x).card := mul_pos (Real.sqrt_pos.mpr hF) ha
     rw [mul_one_div, div_le_one hpos]; exact hs
-  calc ∑ x, Real.sqrt (2 * mN Γ) * (1 / (Real.sqrt (Fc Γ x) * (orb Γ x).card))
+  calc ∑ x, Real.sqrt (2 * mNstar Γ) * (1 / (Real.sqrt (Fc Γ x) * (orb Γ x).card))
       ≤ ∑ _x : V, (1 : ℝ) := sum_le_sum (fun x _ => this x)
     _ = Fintype.card V := by simp
 
@@ -526,7 +601,7 @@ theorem W_eq {Γ : Subgroup (Perm V)} (hfp : FPF Γ) :
     field_simp
     nlinarith [Real.sqrt_pos.mpr hF]
 
-/-! ## Step 3, exactly: m\*_N < C(n,2)/W² for intransitive Γ -/
+/-! ## Step 3, exactly: m\*_{N\*} < C(n,2)/W² for intransitive Γ -/
 
 theorem sum_orb_inv (Γ : Subgroup (Perm V)) (x : V) :
     ∑ z ∈ orb Γ x, (1 : ℝ) / (orb Γ z).card = 1 := by
@@ -537,10 +612,10 @@ theorem sum_orb_inv (Γ : Subgroup (Perm V)) (x : V) :
   field_simp
 
 /-- **Step 3, exact form.**  For fixed-point-free Γ with at least two orbits,
-2·m\*_N(Γ)·W(Γ)² < n(n − 1): m\*_N(Γ) < C(n,2)/W² at every n, not only asymptotically. -/
-theorem mN_lt_intrans {Γ : Subgroup (Perm V)} (hfp : FPF Γ) {x y : V} (hxy : orb Γ x ≠ orb Γ y) :
-    2 * (mN Γ : ℝ) * W Γ ^ 2 < (Fintype.card V : ℝ) * (Fintype.card V - 1) := by
-  set X := (mN Γ : ℝ)
+2·m\*_{N\*}(Γ)·W(Γ)² < n(n − 1): m\*_{N\*}(Γ) < C(n,2)/W² at every n, not only asymptotically. -/
+theorem mNstar_lt_intrans {Γ : Subgroup (Perm V)} (hfp : FPF Γ) {x y : V} (hxy : orb Γ x ≠ orb Γ y) :
+    2 * (mNstar Γ : ℝ) * W Γ ^ 2 < (Fintype.card V : ℝ) * (Fintype.card V - 1) := by
+  set X := (mNstar Γ : ℝ)
   set n := (Fintype.card V : ℝ)
   have hX0 : 0 ≤ X := by positivity
   -- per point: √(2X)/(√F a) ≤ 1 − 1/(2a)
@@ -551,11 +626,11 @@ theorem mN_lt_intrans {Γ : Subgroup (Perm V)} (hfp : FPF Γ) {x y : V} (hxy : o
     have ha1 : 1 ≤ (orb Γ z).card := card_pos.mpr ⟨z, self_mem_orb Γ z⟩
     have ha : (1 : ℝ) ≤ (orb Γ z).card := by exact_mod_cast ha1
     set a : ℝ := ((orb Γ z).card : ℝ) with ha_def
-    have hb := mN_le_class hfp z
+    have hb := mNstar_le_class hfp z
     have hb' : 2 * X ≤ Fc Γ z * (a - 1 / 2) ^ 2 := by
       have h2 : (2 * ((orb Γ z).card.choose 2) : ℝ) = a * (a - 1) := by
         rw [Nat.cast_choose_two]; ring
-      have : (2 * mN Γ : ℝ) ≤ 2 * (Fc Γ z * (orb Γ z).card.choose 2) := by
+      have : (2 * mNstar Γ : ℝ) ≤ 2 * (Fc Γ z * (orb Γ z).card.choose 2) := by
         unfold Fc; exact_mod_cast Nat.mul_le_mul_left 2 hb
       have hF0 : (0 : ℝ) ≤ Fc Γ z := hF.le
       nlinarith
@@ -623,16 +698,16 @@ theorem W_ge_sum {Γ : Subgroup (Perm V)} (hfp : FPF Γ) (S : Finset V)
 theorem sqrt_Fc_ge_one (Γ : Subgroup (Perm V)) (x : V) : 1 ≤ Real.sqrt (Fc Γ x) := by
   rw [Real.one_le_sqrt]; exact_mod_cast Fc_pos Γ x
 
-/-- **Step 3 at even n.**  A fixed-point-free intransitive Γ with m\*_N(Γ) ≥ C(n,2)/4 has a single
+/-- **Step 3 at even n.**  A fixed-point-free intransitive Γ with m\*_{N\*}(Γ) ≥ C(n,2)/4 has a single
 N\*-class, of F ≤ 3 orbits. -/
 theorem intrans_quarter {Γ : Subgroup (Perm V)} (hfp : FPF Γ) {x y : V} (hxy : orb Γ x ≠ orb Γ y)
-    (h : (Fintype.card V : ℝ) * (Fintype.card V - 1) ≤ 8 * mN Γ) :
+    (h : (Fintype.card V : ℝ) * (Fintype.card V - 1) ≤ 8 * mNstar Γ) :
     (∀ z, clsPts Γ z = clsPts Γ x) ∧ Fc Γ x ≤ 3 := by
-  have hlt := mN_lt_intrans hfp hxy
+  have hlt := mNstar_lt_intrans hfp hxy
   have hW0 : 0 ≤ W Γ := sum_nonneg (fun _ _ => by positivity)
-  have hX : (0 : ℝ) < mN Γ := by
+  have hX : (0 : ℝ) < mNstar Γ := by
     by_contra h0; push Not at h0
-    have : (mN Γ : ℝ) = 0 := le_antisymm h0 (by positivity)
+    have : (mNstar Γ : ℝ) = 0 := le_antisymm h0 (by positivity)
     rw [this] at hlt h; nlinarith
   have hW2 : W Γ < 2 := by
     by_contra hc; push Not at hc
@@ -660,23 +735,23 @@ theorem intrans_quarter {Γ : Subgroup (Perm V)} (hfp : FPF Γ) {x y : V} (hxy :
       exact Real.sqrt_le_sqrt (by exact_mod_cast hc)
     linarith
 
-/-- **Step 3 at odd n.**  A fixed-point-free intransitive Γ with m\*_N(Γ) ≥ (3 − 2√2)·C(n,2) has
+/-- **Step 3 at odd n.**  A fixed-point-free intransitive Γ with m\*_{N\*}(Γ) ≥ (3 − 2√2)·C(n,2) has
 either a single N\*-class of F ≤ 5 orbits, or exactly two classes, each a single orbit. -/
 theorem intrans_silver {Γ : Subgroup (Perm V)} (hfp : FPF Γ) {x y : V} (hxy : orb Γ x ≠ orb Γ y)
-    (h : (3 - 2 * Real.sqrt 2) * ((Fintype.card V : ℝ) * (Fintype.card V - 1)) ≤ 2 * mN Γ) :
+    (h : (3 - 2 * Real.sqrt 2) * ((Fintype.card V : ℝ) * (Fintype.card V - 1)) ≤ 2 * mNstar Γ) :
     ((∀ z, clsPts Γ z = clsPts Γ x) ∧ Fc Γ x ≤ 5) ∨
     (∃ w, clsPts Γ w ≠ clsPts Γ x ∧ Fc Γ x = 1 ∧ Fc Γ w = 1 ∧
       ∀ z, clsPts Γ z = clsPts Γ x ∨ clsPts Γ z = clsPts Γ w) := by
-  have hlt := mN_lt_intrans hfp hxy
+  have hlt := mNstar_lt_intrans hfp hxy
   have hW0 : 0 ≤ W Γ := sum_nonneg (fun _ _ => by positivity)
   have s2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
   have s2b : Real.sqrt 2 < 1.415 := by
     rw [Real.sqrt_lt' (by norm_num)]; norm_num
   have s2a : 1.4 < Real.sqrt 2 := by
     rw [Real.lt_sqrt (by norm_num)]; norm_num
-  have hX : (0 : ℝ) < mN Γ := by
+  have hX : (0 : ℝ) < mNstar Γ := by
     by_contra h0; push Not at h0
-    have : (mN Γ : ℝ) = 0 := le_antisymm h0 (by positivity)
+    have : (mNstar Γ : ℝ) = 0 := le_antisymm h0 (by positivity)
     rw [this] at hlt h
     have : (0 : ℝ) < (Fintype.card V : ℝ) * (Fintype.card V - 1) := by nlinarith
     nlinarith
@@ -686,12 +761,12 @@ theorem intrans_silver {Γ : Subgroup (Perm V)} (hfp : FPF Γ) {x y : V} (hxy : 
     have h1 : (1 + Real.sqrt 2) ^ 2 ≤ W Γ ^ 2 := pow_le_pow_left₀ (by positivity) hc 2
     have h2 : (3 - 2 * Real.sqrt 2) * (1 + Real.sqrt 2) ^ 2 = 1 := by nlinarith
     have h3 : 0 < 3 - 2 * Real.sqrt 2 := by nlinarith
-    have : (Fintype.card V : ℝ) * (Fintype.card V - 1) ≤ 2 * mN Γ * W Γ ^ 2 := by
+    have : (Fintype.card V : ℝ) * (Fintype.card V - 1) ≤ 2 * mNstar Γ * W Γ ^ 2 := by
       calc (Fintype.card V : ℝ) * (Fintype.card V - 1)
           = (3 - 2 * Real.sqrt 2) * (1 + Real.sqrt 2) ^ 2 *
             ((Fintype.card V : ℝ) * (Fintype.card V - 1)) := by rw [h2, one_mul]
-        _ ≤ 2 * mN Γ * (1 + Real.sqrt 2) ^ 2 := by nlinarith
-        _ ≤ 2 * mN Γ * W Γ ^ 2 := by nlinarith
+        _ ≤ 2 * mNstar Γ * (1 + Real.sqrt 2) ^ 2 := by nlinarith
+        _ ≤ 2 * mNstar Γ * W Γ ^ 2 := by nlinarith
     linarith
   have two : ∀ a b : V, clsPts Γ a ≠ clsPts Γ b →
       Real.sqrt (Fc Γ a) + Real.sqrt (Fc Γ b) ≤ W Γ := by
@@ -769,9 +844,9 @@ theorem NInv_compl {Γ : Subgroup (Perm V)} {A T : Finset (Finset (Sym2 V))}
   rwa [← img_mul, inv_mul_cancel, img_one] at this
 
 /-- **Splitting halves it.**  If S is a set of pairs whose orbitals form an N\*-invariant set that is
-not a single type, then 2·m\*_N(Γ) ≤ |S|. -/
-theorem mN_half {Γ : Subgroup (Perm V)} {S : Finset (Sym2 V)} (hinv : NInv Γ (orbitalsIn Γ S))
-    (hsplit : ¬ SingleType Γ S) : 2 * mN Γ ≤ S.card := by
+not a single type, then 2·m\*_{N\*}(Γ) ≤ |S|. -/
+theorem mNstar_half {Γ : Subgroup (Perm V)} {S : Finset (Sym2 V)} (hinv : NInv Γ (orbitalsIn Γ S))
+    (hsplit : ¬ SingleType Γ S) : 2 * mNstar Γ ≤ S.card := by
   unfold SingleType at hsplit
   push Not at hsplit
   obtain ⟨T, hTsub, hTne, hTinv, hTne'⟩ := hsplit
@@ -780,8 +855,8 @@ theorem mN_half {Γ : Subgroup (Perm V)} {S : Finset (Sym2 V)} (hinv : NInv Γ (
   have hT2ne : T2.Nonempty := by
     rw [sdiff_nonempty]; intro h; exact hTne' (subset_antisymm hTsub h)
   have hT2inv : NInv Γ T2 := NInv_compl hinv hTinv
-  have h1 := mN_le_total Γ (hTsub.trans hA) hTne hTinv
-  have h2 : mN Γ ≤ (T2.biUnion id).card := mN_le_total Γ (sdiff_subset.trans hA) hT2ne hT2inv
+  have h1 := mNstar_le_total Γ (hTsub.trans hA) hTne hTinv
+  have h2 : mNstar Γ ≤ (T2.biUnion id).card := mNstar_le_total Γ (sdiff_subset.trans hA) hT2ne hT2inv
   -- the two unions are disjoint and lie in S
   have hdisj : Disjoint (T.biUnion id) (T2.biUnion id) := by
     rw [disjoint_biUnion_left]; intro o ho
@@ -838,12 +913,12 @@ theorem single_class {Γ : Subgroup (Perm V)} (hfp : FPF Γ) {x y : V} (hxy : or
   rw [card_pair hxy] at this; exact this
 
 /-- **The intransitive ceiling at even n.**  A fixed-point-free intransitive Oliver Γ with
-m\*_N(Γ) ≥ C(n,2)/4 forces n into E's first clause: a prime-power a ∣ n, a < n, with
+m\*_{N\*}(Γ) ≥ C(n,2)/4 forces n into E's first clause: a prime-power a ∣ n, a < n, with
 (a − 1)/(n − 1) ≥ 1/4.  (Given Step 2.) -/
 theorem intrans_even (H2 : HypStep2 V) {Γ : Subgroup (Perm V)} (hfp : FPF Γ)
     (hOl : ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ Nonempty (Chain.OliverChain Γ p q))
     {x y : V} (hxy : orb Γ x ≠ orb Γ y)
-    (h : (Fintype.card V : ℝ) * (Fintype.card V - 1) ≤ 8 * mN Γ) :
+    (h : (Fintype.card V : ℝ) * (Fintype.card V - 1) ≤ 8 * mNstar Γ) :
     ∃ a, IsPrimePow a ∧ a ∣ Fintype.card V ∧ a < Fintype.card V ∧
       Fintype.card V - 1 ≤ 4 * (a - 1) := by
   obtain ⟨hall, hF3⟩ := intrans_quarter hfp hxy h
@@ -860,7 +935,7 @@ theorem intrans_even (H2 : HypStep2 V) {Γ : Subgroup (Perm V)} (hfp : FPF Γ)
   · have hpp := H2.prime_pow Γ hfp hOl x hst
     refine ⟨a, hpp, ⟨F, by rw [hn, mul_comm]⟩, ?_, ?_⟩
     · rw [hn]; nlinarith
-    · have hb : (mN Γ : ℝ) ≤ F * a.choose 2 := by exact_mod_cast mN_le_class hfp x
+    · have hb : (mNstar Γ : ℝ) ≤ F * a.choose 2 := by exact_mod_cast mNstar_le_class hfp x
       rw [hnR] at h
       have : (F * a : ℝ) * (F * a - 1) ≤ 4 * (F * a) * (a - 1) := by nlinarith
       have hpos : (0 : ℝ) < F * a := by positivity
@@ -871,8 +946,8 @@ theorem intrans_even (H2 : HypStep2 V) {Γ : Subgroup (Perm V)} (hfp : FPF Γ)
         rw [Nat.cast_mul, Nat.cast_sub ha1]; simp
       exact_mod_cast (show ((Fintype.card V - 1 : ℕ) : ℝ) ≤ ((4 * (a - 1) : ℕ) : ℝ) by rw [e, e2]; exact this)
   · exfalso
-    have hh := mN_half (NInv_Pin hfp x) hst
-    have : (2 * mN Γ : ℝ) ≤ F * a.choose 2 := by exact_mod_cast le_trans hh hPin
+    have hh := mNstar_half (NInv_Pin hfp x) hst
+    have : (2 * mNstar Γ : ℝ) ≤ F * a.choose 2 := by exact_mod_cast le_trans hh hPin
     rw [hnR] at h
     have k : (F * a : ℝ) * (F * a - 1) ≤ (F * a) * (2 * (a - 1)) := by nlinarith
     have hpos : (0 : ℝ) < F * a := by positivity
@@ -922,13 +997,13 @@ theorem two_orbit_strict {a b : ℕ} {X : ℝ} (hX : 0 < X) (ha : 4 * X ≤ a * 
   nlinarith
 
 /-- **The intransitive ceiling at odd n.**  A fixed-point-free intransitive Oliver Γ on an odd
-number n of points with m\*_N(Γ) ≥ (3 − 2√2)·C(n,2) forces n into E: either a prime-power a ∣ n,
+number n of points with m\*_{N\*}(Γ) ≥ (3 − 2√2)·C(n,2) forces n into E: either a prime-power a ∣ n,
 a < n, with (a − 1)/(n − 1) ≥ 3 − 2√2 (first clause), or n = a + b with a, b prime powers and
 both C(a,2), C(b,2) above (3 − 2√2)·C(n,2) (second clause).  (Given Step 2.) -/
 theorem intrans_odd (H2 : HypStep2 V) {Γ : Subgroup (Perm V)} (hfp : FPF Γ)
     (hOl : ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ Nonempty (Chain.OliverChain Γ p q))
     (hodd : Fintype.card V % 2 = 1) {x y : V} (hxy : orb Γ x ≠ orb Γ y)
-    (h : (3 - 2 * Real.sqrt 2) * ((Fintype.card V : ℝ) * (Fintype.card V - 1)) ≤ 2 * mN Γ) :
+    (h : (3 - 2 * Real.sqrt 2) * ((Fintype.card V : ℝ) * (Fintype.card V - 1)) ≤ 2 * mNstar Γ) :
     (∃ a, IsPrimePow a ∧ a ∣ Fintype.card V ∧ a < Fintype.card V ∧
       (3 - 2 * Real.sqrt 2) * ((Fintype.card V : ℝ) - 1) ≤ (a : ℝ) - 1) ∨
     (∃ a b, IsPrimePow a ∧ IsPrimePow b ∧ a + b = Fintype.card V ∧
@@ -958,14 +1033,14 @@ theorem intrans_odd (H2 : HypStep2 V) {Γ : Subgroup (Perm V)} (hfp : FPF Γ)
     by_cases hst : SingleType Γ (Pin Γ x)
     · left
       refine ⟨a, H2.prime_pow Γ hfp hOl x hst, ⟨F, by rw [hn, mul_comm]⟩, by rw [hn]; nlinarith, ?_⟩
-      have hb : (mN Γ : ℝ) ≤ F * a.choose 2 := by exact_mod_cast mN_le_class hfp x
+      have hb : (mNstar Γ : ℝ) ≤ F * a.choose 2 := by exact_mod_cast mNstar_le_class hfp x
       have := hca a
       rw [hnR] at h ⊢
       have k : (F * a : ℝ) * (δ * (F * a - 1)) ≤ (F * a) * (a - 1) := by nlinarith
       exact le_of_mul_le_mul_left k hpos
     · exfalso
-      have hh := mN_half (NInv_Pin hfp x) hst
-      have : (2 * mN Γ : ℝ) ≤ F * a.choose 2 := by
+      have hh := mNstar_half (NInv_Pin hfp x) hst
+      have : (2 * mNstar Γ : ℝ) ≤ F * a.choose 2 := by
         exact_mod_cast le_trans hh (card_Pin_le hfp x)
       have := hca a
       rw [hnR] at h
@@ -986,10 +1061,10 @@ theorem intrans_odd (H2 : HypStep2 V) {Γ : Subgroup (Perm V)} (hfp : FPF Γ)
     have hn : a + b = Fintype.card V := by
       rw [← card_univ, ← hcover, card_union_of_disjoint hdisj, card_clsPts hfp, card_clsPts hfp,
         hFx, hFw, one_mul, one_mul]
-    have hax : mN Γ ≤ a.choose 2 := by
-      have := mN_le_class hfp x; rwa [show (cls Γ x).card = 1 from hFx, one_mul] at this
-    have hbw : mN Γ ≤ b.choose 2 := by
-      have := mN_le_class hfp w; rwa [show (cls Γ w).card = 1 from hFw, one_mul] at this
+    have hax : mNstar Γ ≤ a.choose 2 := by
+      have := mNstar_le_class hfp x; rwa [show (cls Γ x).card = 1 from hFx, one_mul] at this
+    have hbw : mNstar Γ ≤ b.choose 2 := by
+      have := mNstar_le_class hfp w; rwa [show (cls Γ w).card = 1 from hFw, one_mul] at this
     have hPx : (Pin Γ x).card ≤ a.choose 2 := by
       have := card_Pin_le hfp x; rwa [show (cls Γ x).card = 1 from hFx, one_mul] at this
     have hPw : (Pin Γ w).card ≤ b.choose 2 := by
@@ -1002,7 +1077,7 @@ theorem intrans_odd (H2 : HypStep2 V) {Γ : Subgroup (Perm V)} (hfp : FPF Γ)
     have hNpos : (0 : ℝ) < (Fintype.card V : ℝ) * (Fintype.card V - 1) := by
       have : (2 : ℝ) ≤ Fintype.card V := by exact_mod_cast hn2
       nlinarith
-    have hX : (0 : ℝ) < mN Γ := by nlinarith
+    have hX : (0 : ℝ) < mNstar Γ := by nlinarith
     have ea := hca a
     have eb := hca b
     have key := three_sub_two_sqrt_two
@@ -1010,7 +1085,7 @@ theorem intrans_odd (H2 : HypStep2 V) {Γ : Subgroup (Perm V)} (hfp : FPF Γ)
     · by_cases hsw : SingleType Γ (Pin Γ w)
       · right
         refine ⟨a, b, H2.prime_pow Γ hfp hOl x hsx, H2.prime_pow Γ hfp hOl w hsw, hn, ?_, ?_⟩
-        · have h1 : (2 * mN Γ : ℝ) ≤ 2 * a.choose 2 := by exact_mod_cast Nat.mul_le_mul_left 2 hax
+        · have h1 : (2 * mNstar Γ : ℝ) ≤ 2 * a.choose 2 := by exact_mod_cast Nat.mul_le_mul_left 2 hax
           have hle : δ * ((Fintype.card V : ℝ) * (Fintype.card V - 1)) ≤ a * ((a : ℝ) - 1) := by
             linarith
           refine lt_of_le_of_ne hle ?_
@@ -1020,7 +1095,7 @@ theorem intrans_odd (H2 : HypStep2 V) {Γ : Subgroup (Perm V)} (hfp : FPF Γ)
             positivity
           apply silver_irr hN0 (M := 2 * a.choose 2)
           rw [Nat.cast_mul, Nat.cast_sub (by omega)]; push_cast; rw [heq, ← ea]
-        · have h1 : (2 * mN Γ : ℝ) ≤ 2 * b.choose 2 := by exact_mod_cast Nat.mul_le_mul_left 2 hbw
+        · have h1 : (2 * mNstar Γ : ℝ) ≤ 2 * b.choose 2 := by exact_mod_cast Nat.mul_le_mul_left 2 hbw
           have hle : δ * ((Fintype.card V : ℝ) * (Fintype.card V - 1)) ≤ b * ((b : ℝ) - 1) := by
             linarith
           refine lt_of_le_of_ne hle ?_
@@ -1031,23 +1106,23 @@ theorem intrans_odd (H2 : HypStep2 V) {Γ : Subgroup (Perm V)} (hfp : FPF Γ)
           apply silver_irr hN0 (M := 2 * b.choose 2)
           rw [Nat.cast_mul, Nat.cast_sub (by omega)]; push_cast; rw [heq, ← eb]
       · exfalso
-        have hh := le_trans (mN_half (NInv_Pin hfp w) hsw) hPw
-        have h4 : 4 * (mN Γ : ℝ) ≤ b * ((b : ℝ) - 1) := by
-          have : (2 * mN Γ : ℝ) ≤ b.choose 2 := by exact_mod_cast hh
+        have hh := le_trans (mNstar_half (NInv_Pin hfp w) hsw) hPw
+        have h4 : 4 * (mNstar Γ : ℝ) ≤ b * ((b : ℝ) - 1) := by
+          have : (2 * mNstar Γ : ℝ) ≤ b.choose 2 := by exact_mod_cast hh
           linarith
-        have h2' : 2 * (mN Γ : ℝ) ≤ a * ((a : ℝ) - 1) := by
-          have : (mN Γ : ℝ) ≤ a.choose 2 := by exact_mod_cast hax
+        have h2' : 2 * (mNstar Γ : ℝ) ≤ a * ((a : ℝ) - 1) := by
+          have : (mNstar Γ : ℝ) ≤ a.choose 2 := by exact_mod_cast hax
           linarith
         have := two_orbit_strict hX h4 h2'
         rw [add_comm b a, ← hnR] at this
         nlinarith
     · exfalso
-      have hh := le_trans (mN_half (NInv_Pin hfp x) hsx) hPx
-      have h4 : 4 * (mN Γ : ℝ) ≤ a * ((a : ℝ) - 1) := by
-        have : (2 * mN Γ : ℝ) ≤ a.choose 2 := by exact_mod_cast hh
+      have hh := le_trans (mNstar_half (NInv_Pin hfp x) hsx) hPx
+      have h4 : 4 * (mNstar Γ : ℝ) ≤ a * ((a : ℝ) - 1) := by
+        have : (2 * mNstar Γ : ℝ) ≤ a.choose 2 := by exact_mod_cast hh
         linarith
-      have h2' : 2 * (mN Γ : ℝ) ≤ b * ((b : ℝ) - 1) := by
-        have : (mN Γ : ℝ) ≤ b.choose 2 := by exact_mod_cast hbw
+      have h2' : 2 * (mNstar Γ : ℝ) ≤ b * ((b : ℝ) - 1) := by
+        have : (mNstar Γ : ℝ) ≤ b.choose 2 := by exact_mod_cast hbw
         linarith
       have := two_orbit_strict hX h4 h2'
       rw [← hnR] at this
@@ -1080,13 +1155,13 @@ def E2 (δ : ℝ) (n : ℕ) : Prop :=
 theorem trans_E1 (HP : HypConjP V) {Γ : Subgroup (Perm V)} (ht : Trans Γ)
     (hOl : ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ Nonempty (Chain.OliverChain Γ p q))
     (hnp : ¬ IsPrimePow (Fintype.card V)) (hn2 : 2 ≤ Fintype.card V) {δ : ℝ}
-    (h : δ * ((Fintype.card V : ℝ) * (Fintype.card V - 1)) ≤ 2 * mN Γ) : E1 δ (Fintype.card V) := by
+    (h : δ * ((Fintype.card V : ℝ) * (Fintype.card V - 1)) ≤ 2 * mNstar Γ) : E1 δ (Fintype.card V) := by
   obtain ⟨a, hpp, hdvd, hb⟩ := HP.bound Γ ht hOl hnp
-  have hle := mN_le_mtyp Γ hn2
+  have hle := mNstar_le_mtyp Γ hn2
   have ha1 : 1 ≤ a := hpp.one_lt.le
   refine ⟨a, hpp, hdvd, lt_of_le_of_ne (Nat.le_of_dvd (by omega) hdvd) (fun e => hnp (e ▸ hpp)), ?_⟩
-  have hb' : (2 * mN Γ : ℝ) ≤ (Fintype.card V : ℝ) * ((a : ℝ) - 1) := by
-    have : 2 * mN Γ ≤ Fintype.card V * (a - 1) := le_trans (Nat.mul_le_mul_left 2 hle) hb
+  have hb' : (2 * mNstar Γ : ℝ) ≤ (Fintype.card V : ℝ) * ((a : ℝ) - 1) := by
+    have : 2 * mNstar Γ ≤ Fintype.card V * (a - 1) := le_trans (Nat.mul_le_mul_left 2 hle) hb
     have e : ((Fintype.card V * (a - 1) : ℕ) : ℝ) = (Fintype.card V : ℝ) * ((a : ℝ) - 1) := by
       rw [Nat.cast_mul, Nat.cast_sub ha1]; simp
     rw [← e]; exact_mod_cast this
@@ -1096,12 +1171,12 @@ theorem trans_E1 (HP : HypConjP V) {Γ : Subgroup (Perm V)} (ht : Trans Γ)
   exact le_of_mul_le_mul_left k hpos
 
 /-- **Proposition U_typ at even n** (given Step 2 and Conjecture P): a fixed-point-free Oliver Γ
-on n points, n not a prime power, has m\*_N(Γ) < C(n,2)/4 unless n is in E's first clause. -/
+on n points, n not a prime power, has m\*_{N\*}(Γ) < C(n,2)/4 unless n is in E's first clause. -/
 theorem Utyp_even (H2 : HypStep2 V) (HP : HypConjP V) {Γ : Subgroup (Perm V)} (hfp : FPF Γ)
     (hOl : ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ Nonempty (Chain.OliverChain Γ p q))
     (hnp : ¬ IsPrimePow (Fintype.card V)) (hn2 : 2 ≤ Fintype.card V)
     (hnE : ¬ E1 (1 / 4) (Fintype.card V)) :
-    8 * (mN Γ : ℝ) < (Fintype.card V : ℝ) * (Fintype.card V - 1) := by
+    8 * (mNstar Γ : ℝ) < (Fintype.card V : ℝ) * (Fintype.card V - 1) := by
   by_contra hc; push Not at hc
   by_cases ht : Trans Γ
   · exact hnE (trans_E1 HP ht hOl hnp hn2 (by linarith))
@@ -1121,13 +1196,13 @@ theorem Utyp_even (H2 : HypStep2 V) (HP : HypConjP V) {Γ : Subgroup (Perm V)} (
     push_cast at this; linarith
 
 /-- **Proposition U_typ at odd n** (given Step 2 and Conjecture P): a fixed-point-free Oliver Γ on
-an odd number n of points, n not a prime power, has m\*_N(Γ) < (3 − 2√2)·C(n,2) unless n ∈ E. -/
+an odd number n of points, n not a prime power, has m\*_{N\*}(Γ) < (3 − 2√2)·C(n,2) unless n ∈ E. -/
 theorem Utyp_odd (H2 : HypStep2 V) (HP : HypConjP V) {Γ : Subgroup (Perm V)} (hfp : FPF Γ)
     (hOl : ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ Nonempty (Chain.OliverChain Γ p q))
     (hnp : ¬ IsPrimePow (Fintype.card V)) (hn2 : 2 ≤ Fintype.card V)
     (hodd : Fintype.card V % 2 = 1)
     (hnE : ¬ E1 (3 - 2 * Real.sqrt 2) (Fintype.card V) ∧ ¬ E2 (3 - 2 * Real.sqrt 2) (Fintype.card V)) :
-    2 * (mN Γ : ℝ) < (3 - 2 * Real.sqrt 2) * ((Fintype.card V : ℝ) * (Fintype.card V - 1)) := by
+    2 * (mNstar Γ : ℝ) < (3 - 2 * Real.sqrt 2) * ((Fintype.card V : ℝ) * (Fintype.card V - 1)) := by
   by_contra hc; push Not at hc
   by_cases ht : Trans Γ
   · exact hnE.1 (trans_E1 HP ht hOl hnp hn2 hc)
@@ -1154,17 +1229,17 @@ theorem NInv_of_inv {Γ : Subgroup (Perm V)} {S : Finset (Sym2 V)}
   obtain ⟨e', he', rfl⟩ := mem_image.mp he
   exact hS τ hτ _ (ho2 he')
 
-theorem mN_le_inv {Γ : Subgroup (Perm V)} {S : Finset (Sym2 V)}
+theorem mNstar_le_inv {Γ : Subgroup (Perm V)} {S : Finset (Sym2 V)}
     (hS : ∀ σ ∈ Nstar Γ, ∀ e ∈ S, Sym2.map σ e ∈ S) {e : Sym2 V} (he : e ∈ S) (hd : ¬ e.IsDiag) :
-    mN Γ ≤ S.card := by
+    mNstar Γ ≤ S.card := by
   have hsub : D2.orbit2 Γ e ⊆ S := by
     intro z hz
     obtain ⟨g, hg, rfl⟩ := mem_orbit2.mp hz
     exact hS g (mem_Nstar_of_mem hg) e he
   have hne : (orbitalsIn Γ S).Nonempty :=
     ⟨D2.orbit2 Γ e, mem_filter.mpr ⟨mem_image.mpr ⟨e, by simp [hd], rfl⟩, hsub⟩⟩
-  calc mN Γ ≤ ((orbitalsIn Γ S).biUnion id).card :=
-        mN_le_total Γ (filter_subset _ _) hne (NInv_of_inv hS)
+  calc mNstar Γ ≤ ((orbitalsIn Γ S).biUnion id).card :=
+        mNstar_le_total Γ (filter_subset _ _) hne (NInv_of_inv hS)
     _ ≤ S.card := card_le_card (biUnion_subset.mpr (fun o ho => (mem_filter.mp ho).2))
 
 /-- **A block system of N\***: a partition of the points into blocks of one size b ≥ 2, carried
@@ -1204,11 +1279,11 @@ theorem PB_nondiag {Γ : Subgroup (Perm V)} {B : Finset (Finset V)} {b : ℕ} (h
   obtain ⟨u, hu, v, hv, huv⟩ := Finset.one_lt_card.mp this
   exact ⟨s(u, v), mem_biUnion.mpr ⟨X, hX, mk_mem_pairsIn hu hv huv⟩, by simp [huv]⟩
 
-/-- **The intra-block bound**: m\*_N ≤ m·C(b,2) = n(b − 1)/2. -/
-theorem mN_le_blocks {Γ : Subgroup (Perm V)} {B : Finset (Finset V)} {b : ℕ} (h : BlockSys Γ B b)
-    (hB : B.Nonempty) : mN Γ ≤ B.card * b.choose 2 := by
+/-- **The intra-block bound**: m\*_{N\*} ≤ m·C(b,2) = n(b − 1)/2. -/
+theorem mNstar_le_blocks {Γ : Subgroup (Perm V)} {B : Finset (Finset V)} {b : ℕ} (h : BlockSys Γ B b)
+    (hB : B.Nonempty) : mNstar Γ ≤ B.card * b.choose 2 := by
   obtain ⟨e, he, hd⟩ := PB_nondiag h hB
-  exact le_trans (mN_le_inv (PB_inv h) he hd) (card_PB_le h)
+  exact le_trans (mNstar_le_inv (PB_inv h) he hd) (card_PB_le h)
 
 /-- **Step 2 for blocks, as a hypothesis**: for a transitive Oliver Γ and an N\*-block system whose
 intra-block pairs form a single type, the block size is a prime power.  (The text: "Step 2 runs
@@ -1230,13 +1305,13 @@ structure HypStep5 (V : Type*) [Fintype V] [DecidableEq V] : Prop where
     ∃ a, IsPrimePow a ∧ a ∣ Fintype.card V ∧ 2 * mtyp Γ ≤ Fintype.card V * (a - 1)
 
 /-- **Step 4** at the δ_cyc level: for transitive Oliver Γ with a nontrivial N\*-block system
-(m blocks of size b, m ≥ 2), m\*_N(Γ) ≥ δ·C(n,2) with δ ∈ {1/4 at even n, 3 − 2√2 at odd n} forces
+(m blocks of size b, m ≥ 2), m\*_{N\*}(Γ) ≥ δ·C(n,2) with δ ∈ {1/4 at even n, 3 − 2√2 at odd n} forces
 b a prime power with (b − 1)/(n − 1) ≥ δ — E's first clause.  (Given Step 2 for blocks.) -/
 theorem step4 (H2B : HypStep2Block V) {Γ : Subgroup (Perm V)} (ht : Trans Γ)
     (hOl : ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ Nonempty (Chain.OliverChain Γ p q))
     {B : Finset (Finset V)} {b : ℕ} (h : BlockSys Γ B b) (hb : b < Fintype.card V) {δ : ℝ}
     (hδ : δ = 1 / 4 ∧ Fintype.card V % 2 = 0 ∨ δ = 3 - 2 * Real.sqrt 2 ∧ Fintype.card V % 2 = 1)
-    (hfl : δ * ((Fintype.card V : ℝ) * (Fintype.card V - 1)) ≤ 2 * mN Γ) :
+    (hfl : δ * ((Fintype.card V : ℝ) * (Fintype.card V - 1)) ≤ 2 * mNstar Γ) :
     E1 δ (Fintype.card V) := by
   have s2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
   have s2b : Real.sqrt 2 < 1.415 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
@@ -1255,7 +1330,7 @@ theorem step4 (H2B : HypStep2Block V) {Γ : Subgroup (Perm V)} (ht : Trans Γ)
   have mR : (2 : ℝ) ≤ m := by exact_mod_cast hm2
   have bR : (2 : ℝ) ≤ b := by exact_mod_cast hb2
   have hpos : (0 : ℝ) < m * b := by positivity
-  have hle : (mN Γ : ℝ) ≤ m * b.choose 2 := by exact_mod_cast mN_le_blocks h hB
+  have hle : (mNstar Γ : ℝ) ≤ m * b.choose 2 := by exact_mod_cast mNstar_le_blocks h hB
   have hδ0 : (1 : ℝ) / 6 ≤ δ := by
     rcases hδ with ⟨rfl, -⟩ | ⟨rfl, -⟩ <;> [norm_num; linarith]
   by_cases hst : SingleType Γ (PB B)
@@ -1265,10 +1340,10 @@ theorem step4 (H2B : HypStep2Block V) {Γ : Subgroup (Perm V)} (ht : Trans Γ)
     have k : (m * b : ℝ) * (δ * (m * b - 1)) ≤ (m * b) * (b - 1) := by nlinarith
     exact le_of_mul_le_mul_left k hpos
   · exfalso
-    have hh := le_trans (mN_half (NInv_of_inv (PB_inv h)) hst) (card_PB_le h)
-    have h2 : (2 * mN Γ : ℝ) ≤ m * b.choose 2 := by exact_mod_cast hh
+    have hh := le_trans (mNstar_half (NInv_of_inv (PB_inv h)) hst) (card_PB_le h)
+    have h2 : (2 * mNstar Γ : ℝ) ≤ m * b.choose 2 := by exact_mod_cast hh
     rw [hnR] at hfl
-    -- δ·mb(mb − 1) ≤ 2 m*_N ≤ m·b(b − 1)/2, so 2δ(mb − 1) ≤ b − 1
+    -- δ·mb(mb − 1) ≤ 2 m*_{N*} ≤ m·b(b − 1)/2, so 2δ(mb − 1) ≤ b − 1
     have k : (m * b : ℝ) * (2 * δ * (m * b - 1)) ≤ (m * b) * (b - 1) := by nlinarith
     have k2 : 2 * δ * ((m : ℝ) * b - 1) ≤ b - 1 := le_of_mul_le_mul_left k hpos
     rcases hδ with ⟨rfl, hev⟩ | ⟨rfl, hodd⟩
@@ -1288,15 +1363,15 @@ theorem trans_E1_steps (H2B : HypStep2Block V) (H5 : HypStep5 V) {Γ : Subgroup 
     (ht : Trans Γ) (hOl : ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ Nonempty (Chain.OliverChain Γ p q))
     (hnp : ¬ IsPrimePow (Fintype.card V)) (hn2 : 2 ≤ Fintype.card V) {δ : ℝ}
     (hδ : δ = 1 / 4 ∧ Fintype.card V % 2 = 0 ∨ δ = 3 - 2 * Real.sqrt 2 ∧ Fintype.card V % 2 = 1)
-    (h : δ * ((Fintype.card V : ℝ) * (Fintype.card V - 1)) ≤ 2 * mN Γ) : E1 δ (Fintype.card V) := by
+    (h : δ * ((Fintype.card V : ℝ) * (Fintype.card V - 1)) ≤ 2 * mNstar Γ) : E1 δ (Fintype.card V) := by
   by_cases hp : NPrim Γ
   · -- Step 5, then as in `trans_E1`
     obtain ⟨a, hpp, hdvd, hb⟩ := H5.bound Γ ht hOl hp hnp
-    have hle := mN_le_mtyp Γ hn2
+    have hle := mNstar_le_mtyp Γ hn2
     have ha1 : 1 ≤ a := hpp.one_lt.le
     refine ⟨a, hpp, hdvd, lt_of_le_of_ne (Nat.le_of_dvd (by omega) hdvd) (fun e => hnp (e ▸ hpp)), ?_⟩
-    have hb' : (2 * mN Γ : ℝ) ≤ (Fintype.card V : ℝ) * ((a : ℝ) - 1) := by
-      have : 2 * mN Γ ≤ Fintype.card V * (a - 1) := le_trans (Nat.mul_le_mul_left 2 hle) hb
+    have hb' : (2 * mNstar Γ : ℝ) ≤ (Fintype.card V : ℝ) * ((a : ℝ) - 1) := by
+      have : 2 * mNstar Γ ≤ Fintype.card V * (a - 1) := le_trans (Nat.mul_le_mul_left 2 hle) hb
       have e : ((Fintype.card V * (a - 1) : ℕ) : ℝ) = (Fintype.card V : ℝ) * ((a : ℝ) - 1) := by
         rw [Nat.cast_mul, Nat.cast_sub ha1]; simp
       rw [← e]; exact_mod_cast this
@@ -1323,7 +1398,7 @@ theorem Utyp_even_steps (H2 : HypStep2 V) (H2B : HypStep2Block V) (H5 : HypStep5
     (hOl : ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ Nonempty (Chain.OliverChain Γ p q))
     (hnp : ¬ IsPrimePow (Fintype.card V)) (hn2 : 2 ≤ Fintype.card V) (hev : Fintype.card V % 2 = 0)
     (hnE : ¬ E1 (1 / 4) (Fintype.card V)) :
-    8 * (mN Γ : ℝ) < (Fintype.card V : ℝ) * (Fintype.card V - 1) := by
+    8 * (mNstar Γ : ℝ) < (Fintype.card V : ℝ) * (Fintype.card V - 1) := by
   by_contra hc; push Not at hc
   by_cases ht : Trans Γ
   · exact hnE (trans_E1_steps H2B H5 ht hOl hnp hn2 (Or.inl ⟨rfl, hev⟩) (by linarith))
@@ -1349,7 +1424,7 @@ theorem Utyp_odd_steps (H2 : HypStep2 V) (H2B : HypStep2Block V) (H5 : HypStep5 
     (hnp : ¬ IsPrimePow (Fintype.card V)) (hn2 : 2 ≤ Fintype.card V)
     (hodd : Fintype.card V % 2 = 1)
     (hnE : ¬ E1 (3 - 2 * Real.sqrt 2) (Fintype.card V) ∧ ¬ E2 (3 - 2 * Real.sqrt 2) (Fintype.card V)) :
-    2 * (mN Γ : ℝ) < (3 - 2 * Real.sqrt 2) * ((Fintype.card V : ℝ) * (Fintype.card V - 1)) := by
+    2 * (mNstar Γ : ℝ) < (3 - 2 * Real.sqrt 2) * ((Fintype.card V : ℝ) * (Fintype.card V - 1)) := by
   by_contra hc; push Not at hc
   by_cases ht : Trans Γ
   · exact hnE.1 (trans_E1_steps H2B H5 ht hOl hnp hn2 (Or.inr ⟨rfl, hodd⟩) hc)

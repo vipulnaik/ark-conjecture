@@ -9,7 +9,7 @@ and m ≤ 2^(j+2) (`E2_odd_sub`); summing the prime-power counts over j (`geom_s
 O(x/log x) too (`E2_count`).  So E is O(x/log x), as §6.3 claims.
 
 **`ceiling_density`**: given Step 2 (orbits, blocks) and Step 5 as named hypotheses at every
-degree, μ\*_N^fpf(n) < δ_cyc(n)·C(n,2) (`Ceiling n`) for all n outside O(x/log x) exceptions.
+degree, μ\*_{N\*}^fpf(n) < δ_cyc(n)·C(n,2) (`Ceiling n`) for all n outside O(x/log x) exceptions.
 -/
 import Upper
 import CoverDensity
@@ -216,14 +216,14 @@ theorem E2_count {δ : ℝ} (hδ : 1 / 6 ≤ δ) : ∃ C : ℝ, ∀ x : ℕ,
 
 /-! ## The ceiling holds outside O(x/log x) exceptions -/
 
-/-- The ceiling at n: every fixed-point-free Oliver Γ on n points has m\*_N(Γ) < δ_cyc(n)·C(n,2)
-(1/4 at even n, 3 − 2√2 at odd n), i.e. μ\*_N^fpf(n) < δ_cyc(n)·C(n,2). -/
+/-- The ceiling at n: every fixed-point-free Oliver Γ on n points has m\*_{N\*}(Γ) < δ_cyc(n)·C(n,2)
+(1/4 at even n, 3 − 2√2 at odd n), i.e. μ\*_{N\*}^fpf(n) < δ_cyc(n)·C(n,2). -/
 def Ceiling (n : ℕ) : Prop :=
   ∀ (V : Type) [Fintype V] [DecidableEq V], Fintype.card V = n →
     ∀ Γ : Subgroup (Equiv.Perm V), FPF Γ →
       (∃ p q : ℕ, p.Prime ∧ q.Prime ∧ Nonempty (Chain.OliverChain Γ p q)) →
-      if n % 2 = 0 then 8 * (mN Γ : ℝ) < (n : ℝ) * (n - 1)
-      else 2 * (mN Γ : ℝ) < (3 - 2 * Real.sqrt 2) * ((n : ℝ) * (n - 1))
+      if n % 2 = 0 then 8 * (mNstar Γ : ℝ) < (n : ℝ) * (n - 1)
+      else 2 * (mNstar Γ : ℝ) < (3 - 2 * Real.sqrt 2) * ((n : ℝ) * (n - 1))
 
 theorem ceiling_of {n : ℕ}
     (H : ∀ (V : Type) [Fintype V] [DecidableEq V], HypStep2 V ∧ HypStep2Block V ∧ HypStep5 V)
@@ -245,7 +245,7 @@ theorem ceiling_of {n : ℕ}
     rwa [hV] at this
 
 /-- **The upper side, at density one.**  Given Step 2 (for orbits and for blocks) and Step 5 as
-named hypotheses, μ\*_N^fpf(n) < δ_cyc(n)·C(n,2) for all n outside O(x/log x) exceptions. -/
+named hypotheses, μ\*_{N\*}^fpf(n) < δ_cyc(n)·C(n,2) for all n outside O(x/log x) exceptions. -/
 theorem ceiling_density
     (H : ∀ (V : Type) [Fintype V] [DecidableEq V], HypStep2 V ∧ HypStep2Block V ∧ HypStep5 V) :
     BCG.ExcBound {n | Ceiling n} 1 := by

@@ -23,12 +23,16 @@ Build := function(F, c, r, q, g, h)   # c prime here; F copies fused by an entan
   return Group(gens);
 end;
 Check := function(F, c, r, q)
-  local g, h, G, o, n;
+  local g, h, G, o, n, mult;
   g := PrimitiveRootMod(c); h := PowerModInt(PrimitiveRootMod(r), (r-1)/q^PValuation(r-1,q), r);
   G := Build(F, c, r, q, g, h); n := F*c + r;
   o := List(OrbitsDomain(G, Combinations([1..n], 2), OnSets), Length);
   Print("n = ", n, " = ", F, "x", c, " + ", r, "*, q = ", q, ": |G| = ", Size(G), ", Oliver: ", OliverData(G) <> fail,
         ", orbital sizes ", Collected(o), ", min ", Minimum(o), "\n");
+  # threshold-beyond-mu.md §1.5: the multiplier by a primitive root on the foreign block,
+  # extended by the identity, must normalise G for the block to count in mu*_cyc
+  mult := PermList(Concatenation([1..F*c], List([0..r-1], y -> F*c + ((PrimitiveRootMod(r)*y) mod r) + 1)));
+  Print("   foreign multiplier normalises G: ", ForAll(GeneratorsOfGroup(G), x -> x^mult in G), "\n");
 end;
 Check(1, 43, 41, 5);
 Check(2, 23, 31, 5);
