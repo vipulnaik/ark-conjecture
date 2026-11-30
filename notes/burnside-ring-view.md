@@ -187,8 +187,8 @@ So no set of groups containing a 2p-cycle forces more than p², at any p. With t
 
 **The ladder below three.** Each pair of K₁, K₂, K₃ is passed at the budget μ\*(2p) = p(p − 1):
 - {K₁, K₂} by Sub(2K_p). K₂'s complex is {A}, and K₁'s is {A}, since 2K_p, with p odd, contains neither M nor O. *(Lean: `TwoPLadder.pair12`.)*
-- {K₁, K₃} by Sub(pK₂). Both complexes are {M}.
-- {K₂, K₃} by Sub(2K_p) ∪ Sub(pK₂). K₂'s complex is {A}. K₃'s is {M}, since C_δ is connected on 2p vertices and so lies in neither family.
+- {K₁, K₃} by Sub(pK₂). Both complexes are {M}. *(Lean: `TwoPLadder3.pair13`.)*
+- {K₂, K₃} by Sub(2K_p) ∪ Sub(pK₂). K₂'s complex is {A}. K₃'s is {M}, since C_δ is connected on 2p vertices and so lies in neither family. *(Lean: `TwoPLadder3.pair23`.)*
 
 So the obstruction needs all three groups, as at n = 6. At the N level, no pair of groups in the cyclic star is infeasible, either at p(p − 1) or at p² − 1, for p = 3, 5, 7, 11, 13 (`outputs/two_p_pairs.txt`).
 
