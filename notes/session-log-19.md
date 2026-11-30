@@ -587,3 +587,15 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - **Min–max at the intermediate levels**: M\*_L(𝒢), the coupled system of burnside §7.2 for a family 𝒢 at level L. It is monotone in the level and in 𝒢, and it is at least the per-group maximum. It collapses to M\*_OCR when the trivial group is in 𝒢. Open: whether excluding the trivial group stops the collapse.
   - **What separates, and what does not**: every known separation between intermediate levels is per group. No separation of the maxima is known, for graphs (§2, §6.4) or for general (N, G) (§8.1). The separations of global quantities are all max–min against min–max: 6 < 9 at n = 6, PSL(2,13), and 12T162. The N-level Proposition at 2p is the example of a min–max gap between levels at a fixed family.
 - §1.8 gets a matching note: the min–max column, which is constant at M\*_OCR for the full family and not drawn, and the per-group status of the drawn separations.
+
+### §83 `TwoPNLevel.lean`: the N-level Proposition at 2p, "if" direction
+- **The model.** An N-level system is one predicate F on edge sets. Each group reads it through unions of its orbitals (`NCx`: down-closure, normaliser invariance, χ = 1), and `Fits F B` bounds every graph.
+- **The headline.** `nlevel_if`: L(k) ⇒ no system on K₁, K₂, K₃ fits a budget below p². `nlevel_primePower` makes this unconditional at prime-power k = (p − 1)/2, through `TwoPLk.Lk_primePower`.
+- **The proof.**
+  - `step1N` and `step3N` are the N-level Steps 1 and 3.
+  - `k3_forces_M` covers K₃: its non-M orbitals C_δ, with C_{−δ} = C_δ, are indexed by ℤ/k through a generator g with g^k = −1.
+  - The multiplier (e, x) ↦ (e, gx) normalises K₃ and acts as the shift.
+  - |C_δ| ≥ 4p bounds the faces by (k − 1)/2.
+  - Without M, the complex transports to an `InvCx` on ℤ/k with the same χ.
+- **Checks.** The full build passes, leancheck reports 0/0/0, and the axioms are the standard three.
+- **Not formalised.** The "only if" direction, and Smith-reduction L(k).

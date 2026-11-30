@@ -208,6 +208,8 @@ At the N level (§7.2) the three groups are coupled only through the labelled gr
 
 No labelled graph is shared inconsistently: M and O lie in no complex. ∎
 
+*(Lean: the "if" direction is `TwoPNLevel.nlevel_if`, with the system modelled as one family of labelled graphs read by each group; `TwoPNLevel.nlevel_primePower` makes it unconditional when k is a prime power. The "only if" direction is not formalised.)*
+
 **Where L(k) is proved.**
 1. **k a prime power ℓ^a.** No face is C_k-invariant, since that would need all k points. So every orbit of faces has size divisible by ℓ, and χ ≡ 0 (mod ℓ). This needs no bound on face size. *(Lean: `TwoPLk.Lk_primePower`.)*
 2. **By Smith reduction.** Let ℓ^a be the exact power of a prime ℓ dividing k, P the Sylow ℓ-subgroup and m = k/ℓ^a.

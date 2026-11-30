@@ -205,7 +205,7 @@ No separation of the **maxima** is known. The link table of §2 records μ\*_N =
 - PSL(2,13), settled by the battery but by no single subgroup (§8.1);
 - 12T162's μ\*_G = 6 < 12 = M\*_BR (§1.7).
 
-The gap at a fixed family between levels of the min–max is what the N-level Proposition at 2p measures: M\*_{1₀}({K₁, K₂, K₃}) against M\*_2 = p², decided by L(k) (`burnside-ring-view.md` §7.6).
+The gap at a fixed family between levels of the min–max is what the N-level Proposition at 2p measures: M\*_{1₀}({K₁, K₂, K₃}) against M\*_2 = p², decided by L(k) (`burnside-ring-view.md` §7.6). In Lean (`TwoPNLevel.nlevel_if`): L(k) ⇒ M\*_{1₀}({K₁, K₂, K₃}) ≥ p², unconditionally when k is a prime power.
 
 ### 1.5 μ\*_cyc and its bounds
 
