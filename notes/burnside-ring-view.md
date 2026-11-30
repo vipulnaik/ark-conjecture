@@ -208,7 +208,7 @@ At the N level (§7.2) the three groups are coupled only through the labelled gr
 
 No labelled graph is shared inconsistently: M and O lie in no complex. ∎
 
-*(Lean: the "if" direction is `TwoPNLevel.nlevel_if`, with the system modelled as one family of labelled graphs read by each group; `TwoPNLevel.nlevel_primePower` makes it unconditional when k is a prime power. The "only if" direction is not formalised.)*
+*(Lean: both directions, `TwoPNLevel.nlevel_iff`, with the system modelled as one family of labelled graphs read by each group. `nlevel_primePower` makes the "if" direction unconditional when k is a prime power. The "only if" construction needs N(K₃) to act on the C_δ only through multipliers, and that is proved: `TwoPNLevel.norm_C`. σ ∈ N(K₃) fixes M, the only orbital of size p, so σ permutes the blocks. Conjugating the translation by σ gives an element of K₃, which shifts blocks by a constant, so the block map is affine. The N\*-level question in the note's caveat remains unchecked.)*
 
 **Where L(k) is proved.**
 1. **k a prime power ℓ^a.** No face is C_k-invariant, since that would need all k points. So every orbit of faces has size divisible by ℓ, and χ ≡ 0 (mod ℓ). This needs no bound on face size. *(Lean: `TwoPLk.Lk_primePower`.)*

@@ -599,3 +599,13 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - Without M, the complex transports to an `InvCx` on ℤ/k with the same χ.
 - **Checks.** The full build passes, leancheck reports 0/0/0, and the axioms are the standard three.
 - **Not formalised.** The "only if" direction, and Smith-reduction L(k).
+
+### §84 `TwoPNLevelOnly.lean`: the "only if" direction, and the iff
+- **The construction.** A counterexample 𝓧 to L(k) gives the system F = {A} ∪ {⋃_{j∈T} C_{g^j} : T ∈ 𝓧} at budget p(p − 1). K₁ and K₂ see only {A}, and K₃ sees 𝓧.
+- **The group-theoretic input**, `norm_C`: N(K₃) acts on the C_δ by multipliers. σ fixes M, the only orbital of size p. The block map τ satisfies τ(z + 1) = τ(z) + c, by `k3_shift` applied to σ·tr 1·σ⁻¹, so it is affine, and σ(C_δ) = C_{cδ}. This settles the normaliser half of §7.6's caveat; the N\* half is unchecked.
+- **Why the faces are right:**
+  - A union of C's is a union of K₁- or K₂-orbitals only if it contains A, which forces T = univ, excluded by properness.
+  - A is not a union of K₃-orbitals, since each contains a cross pair.
+  - The normaliser fixes A, since no σ carries A into X (odd cycle).
+- **Headline.** `nlevel_iff`: L(k) ⟺ no N-level system on K₁, K₂, K₃ below p².
+- **Checks.** The full build passes, leancheck reports 0/0/0, and the axioms are the standard three.
