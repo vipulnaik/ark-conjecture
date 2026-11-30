@@ -536,3 +536,18 @@ Rewritten with it:
 `capF_le_of` and `capF_le_inv`, the decimal tools, are removed. A side observation: cap_F(1/d) is symmetric in F and d, which is why (3, 1) attains the ceiling of classes 2 and 8 alongside (1, 3).
 
 Checks: the full `lake build` passes, leancheck reports 0/0/0 on all three files, and the axioms are the standard three.
+
+### §78 `EscCount.lean`: Step 5 proved, so the ess lim row is complete in Lean
+`HypEscThin` is now a theorem (`EscCount.hypEscThin`), and Brun–Titchmarsh was never needed. In every pinned clause the free block lies in [0, 21·g], so Chebyshev's count of prime powers up to 21·g (`CoverDensity.esc_count`) already gives O(g/log g).
+
+The proof:
+- `fam_thin`: a pinned family P with 2^k ≤ P(k) and 2·P(k) ≤ P(k + 1) + 1 is thin. Split at P(k) = √x. The small members contribute (log₂x + 1)(21√x + 1); for the large ones, log(21·P(k)) ≥ (log x)/2, and `fam_sum` gives Σ P(k) ≤ 2x + log₂x + 1.
+- The families: 2^k and 3^k (pinned matching block); 2^k·u + 1 with 1 ≤ u ≤ 9, and 2^v·3^k + 1 with v ≤ 4 (pinned foreign prime).
+- `esc_sub` covers `Esc` by `CoverDensity.Escape` together with these families, for F ≤ 7.
+- `EssLimits.densityOne_of_excBound1` is factored out of `densityOne_le_almostAll`, so that O(x/log x) suffices for density one.
+
+Headlines:
+- `EscCount.ess_limsup_le'`: ess lim sup δ ≤ C_i under `HypHuppert` alone.
+- `EscCount.ess_lim'`: ess lim δ = C_i under `HypHuppert` and (BCG-AA).
+
+aod §4.6's counting lemma is rewritten to use Chebyshev, not Brun–Titchmarsh. Checks: the full build passes, leancheck reports 0/0/0, and the axioms are the standard three.

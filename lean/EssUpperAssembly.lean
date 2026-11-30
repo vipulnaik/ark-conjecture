@@ -18,8 +18,8 @@ connects them to μ\*:
   `ess lim sup δ ≤ C_i` on every class.
 
 `Esc` is §4.6's exceptional set, with the share conditions that its counting
-lemma uses written in. `HypEscThin` is Step 5. Its proof is the counting lemma
-(Brun–Titchmarsh) and is not formalised.
+lemma uses written in. `HypEscThin` is Step 5. It is proved, unconditionally, in
+`EscCount` (`hypEscThin`).
 -/
 
 namespace EssUpperA
@@ -43,7 +43,7 @@ def Esc (n : ℕ) : Prop :=
   (∃ F c r, 1 ≤ F ∧ F ≤ 7 ∧ IsPrimePow c ∧ r.Prime ∧ PinR r ∧ n = F * c + r ∧ n ≤ 4 * r)
 
 /-- **Step 5, as a hypothesis**: the escape set has density zero. §4.6 proves it
-from Brun–Titchmarsh by one counting lemma. -/
+by one counting lemma, from Chebyshev's bound; proved in `EscCount.hypEscThin`. -/
 def HypEscThin : Prop := ∀ᶠ n in EssLimits.densityOne, ¬ Esc n
 
 /-! ## Arithmetic for the foreign term -/

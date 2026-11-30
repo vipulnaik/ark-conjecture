@@ -64,10 +64,9 @@ theorem densityOne_le_atTop : densityOne ≤ atTop := by
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim
     (fun x => by positivity) (fun x => div_le_div_of_nonneg_right (hb x) (by positivity))
 
-/-- **(AA) ⇒ density one.** -/
-theorem densityOne_le_almostAll : densityOne ≤ almostAll := by
-  intro s hs
-  obtain ⟨C, hC⟩ := hs 1
+/-- **O(x/log x) exceptions ⇒ density one.** -/
+theorem densityOne_of_excBound1 {s : Set ℕ} (hs : ExcBound s 1) : s ∈ densityOne := by
+  obtain ⟨C, hC⟩ := hs
   set K := max C 0
   have hK : 0 ≤ K := le_max_right _ _
   have hbound : ∀ x : ℕ, 2 ≤ x → (exc s x : ℝ) / (x + 1) ≤ K / Real.log x + K / (x + 1) := by
@@ -98,6 +97,10 @@ theorem densityOne_le_almostAll : densityOne ≤ almostAll := by
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hsum
     (Eventually.of_forall fun x => by positivity) ?_
   filter_upwards [eventually_ge_atTop 2] with x hx using hbound x hx
+
+/-- **(AA) ⇒ density one.** -/
+theorem densityOne_le_almostAll : densityOne ≤ almostAll := fun _ hs =>
+  densityOne_of_excBound1 (hs 1)
 
 /-! ## The limit predicates -/
 

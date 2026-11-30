@@ -987,7 +987,11 @@ These are §4.3's routes, with the bound on u and on v stated explicitly. Each o
 
 > **Counting lemma.** Let G ⊂ ℕ with #(G ∩ [X, 2X]) ≤ K for every X. Let α ∈ (0, 1), and let F range over a finite set. Then the number of n ≤ N of the form n = Fg + p or n = g + Fp, where g ∈ G, p is a prime power, and g ≥ αn, is O_{K,α,F}(N/log N).
 
-*Proof.* For fixed g and F the other block lies in an interval of length at most g/α. By Brun–Titchmarsh, plus O(√g) for the prime powers that are not primes, that interval contains O(g/log g) admissible values. Sum over g ≤ N in G: each dyadic range contributes O(K·2^k/k), and Σ_{k ≤ log₂N} 2^k/k = O(N/log N), as in §4.3's split at m = ⌈log₂A⌉. ∎
+*Proof.* For fixed g and F the other block lies in [0, g/α], an interval that starts at 0. So Chebyshev's bound on prime powers up to g/α is enough: there are O(g/log g) admissible values, and Brun–Titchmarsh is not needed. Then sum over g ≤ N in G:
+- the g ≤ √N contribute O(√N·log N) in all;
+- for g > √N, log g ≥ (log N)/2, so they contribute O(Σ_{g ≤ N} g/log N) = O(N/log N), because the sum of a geometric family's members up to N is O(N). ∎
+
+(In Lean, `EscCount.fam_thin`. A family is given by an index function P with 2^k ≤ P(k) and 2·P(k) ≤ P(k + 1) + 1, and `fam_sum` bounds the sum of its members up to x by 2x + log₂x + 1.)
 
 Each family has a bounded number of members per dyadic range:
 - powers of 2 and of 3: one or two;
@@ -1007,8 +1011,8 @@ The share condition g ≥ αn holds as follows:
 | (I2) Proposition 2 | Lean (`TwoForeign`) |
 | (I3) η(r) | §3.3.2, and exact. In SAFE the foreign term is orb(r, t) = min(r·t/2 if t is even, else r·t; C(r,2)) (Lean `Basic.orb`), where t is the order of the top-prime twist, a q-power dividing r − 1. For q odd, t ≤ L is odd, so orb ≤ r·L = η-branch·C(r,2), with the η-branch equal to L/(2^{v−1}u). For q = 2, t ≤ 2^v, so orb ≤ r·2^{v−1} = C(r,2)/u. So orb(r, t) ≤ η(r)·C(r,2) holds exactly. |
 | Steps 1–4 | Lean `EssUpper` (`cap_pointwise`, `capF_ge8`, `eta_le`, `table`); Step 4 is also `ceiling_upper_check.py`, and its logic is the hand derivation of §3.3.4a. `EssUpper.config_bound` applies Steps 1–4 to a single configuration. |
-| assembly | Lean `EssUpperAssembly`: `mu_upper` (the theorem, under `HypHuppert`) and `ess_limsup_le`. Step 5 enters as `HypEscThin` (density zero of `Esc`), which is not formalised. Lean's `Esc` uses share 1/4 for both pinned blocks and F ≤ 7, which is coarser than the 0.26 and 0.1 of Step 5 but the same counting lemma covers it. |
-| Step 5 | Brun–Titchmarsh and Chebyshev only, so unconditional |
+| assembly | Lean `EssUpperAssembly`: `mu_upper` (the theorem, under `HypHuppert`) and `ess_limsup_le`. Step 5 is `EscCount.esc_thin` and `hypEscThin`, so the ess lim sup row needs only `HypHuppert` (`EscCount.ess_limsup_le'`). Lean's `Esc` uses share 1/4 for both pinned blocks and F ≤ 7, which is coarser than the 0.26 and 0.1 of Step 5 but the same counting lemma covers it. |
+| Step 5 | Chebyshev only (Mathlib's `Chebyshev.pi_le_log4_mul_div`, through `CoverDensity.esc_count`), so unconditional; Lean `EscCount` |
 
 **What this does not say.** It is an upper bound only. That the ceilings are approached on a density-one set is the lower half, which needs (BCG-AA). The upper bound needs no supply hypothesis because an upper bound never has to exhibit a configuration. It also says nothing about lim sup, which E carries. The O(N/log N) is a rate for E, not a claim about how fast δ approaches C_i from below; that is `approach-rate-note.md`.
 
