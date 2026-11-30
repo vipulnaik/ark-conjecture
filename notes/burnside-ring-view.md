@@ -217,6 +217,7 @@ No labelled graph is shared inconsistently: M and O lie in no complex. ∎
    - X^P is the complex on the m cosets of P whose faces are the P-invariant faces of X. Its signs agree with those of X, since ℓ is odd. It is invariant under C_m acting regularly, and its faces have fewer than m/2 cosets.
    - So χ(X^P) lies in **V(m)**, the set of χ values of such complexes on m points.
    - If no element of V(m) is ≡ 1 (mod ℓ), then L(k) holds.
+   - *(Lean: `TwoPLkSmith.Lk_smith`, without the face bound, so with V(m) taken over all invariant proper complexes on ℤ/m. That set is {0, 3} at m = 3 and {−5, 0, 5} at m = 5, giving `Lk_smith3` (k = 3ℓ^a) and `Lk_smith5` (k = 5ℓ^a, ℓ ≠ 3); `nlevel_smith` feeds these into the N-level Proposition. Larger m use the face bound and stay unformalised.)*
    - `cyclic_small_face_chis.py` computes V(3) = {0, 3}, V(5) = {0, ±5}, V(7) = {−14, −7, 0, 7, 14, 21}, and V(9) (28 values). V(11) consists of multiples of 11, and is taken as all of them in its range, which only makes the test more conservative.
 3. **Directly.** `cyclic_chi_one_small_faces.py` gives L(k) for k = 3, 5, 9, 15 and 21. At k = 15 it holds even with faces of up to 14 points.
 

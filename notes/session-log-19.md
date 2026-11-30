@@ -609,3 +609,11 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - The normaliser fixes A, since no σ carries A into X (odd cycle).
 - **Headline.** `nlevel_iff`: L(k) ⟺ no N-level system on K₁, K₂, K₃ below p².
 - **Checks.** The full build passes, leancheck reports 0/0/0, and the axioms are the standard three.
+
+### §85 `TwoPLkSmith.lean`: L(k) by Smith reduction
+- **Setup.** k = ℓ^a·m with ℓ an odd prime, and P = ⟨m⟩ ≤ ℤ/k of order ℓ^a.
+- **Congruence.** Faces not fixed by P fall into P-orbits of size divisible by ℓ, separately for each parity of |S|, so χ(𝓕) ≡ χ(𝓕^P) (mod ℓ).
+- **Descent.** A P-fixed face is the preimage of its image `down S` ⊆ ℤ/m, with |S| = ℓ^a·|down S|. Since ℓ^a is odd, the signs agree. The images form an invariant proper complex on ℤ/m with the same χ.
+- **Headline.** `Lk_smith`: Good m ℓ ⇒ L(k). No face bound is used, so V(m) is taken over all invariant proper complexes. V(3) = {0, 3} and V(5) = {−5, 0, 5} give `Lk_smith3` (k = 3ℓ^a) and `Lk_smith5` (k = 5ℓ^a, ℓ ≠ 3). `nlevel_smith` gives the N-level Proposition at those k.
+- **Checks.** The full build passes and the axioms are the standard three. leancheck on the new file reports 0/0/0.
+- **Not formalised.** Smith reduction at m ≥ 7, which needs the face bound; V(7), V(9), V(11) are out of reach of `decide`.
