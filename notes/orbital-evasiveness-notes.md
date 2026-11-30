@@ -1153,7 +1153,7 @@ Each of these is O(n/log n) or thinner (§6.6's caveat list there). So the lim s
 
 **Inputs, by row.**
 
-- *Upper bound.* It is the enumeration theorem μ\*(n) = B(n) (`enumeration-proof.md`; in Lean `PartEMu.e6_mu`, whose upper half uses the named hypothesis `HypHuppert`), together with the shape-share analysis of `arithmetic-of-density.md` §4: off the density-zero families, B(n) ≤ (C_i + o(1))·C(n,2).
+- *Upper bound.* It is the enumeration theorem μ\*(n) = B(n) (`enumeration-proof.md`; in Lean `PartEMu.e6_mu`, whose upper half uses the named hypothesis `HypHuppert`), together with `arithmetic-of-density.md` §4.6, Theorem 4.6: outside an explicit set of O(N/log N), δ(n) ≤ C_i·n/(n − 1), so the o(1) is C_i/(n − 1) and is uniform. Its inputs are Propositions 1–2 of `ladder-completeness.md`, a finite congruence check, and Brun–Titchmarsh. No supply hypothesis is used.
 - *Lower bounds.* Each is Proposition 5.2′, the unconditional construction, fed by the named supply hypothesis. The (AL)/(AA) distinction is `arithmetic-of-density.md` §3.5.3. The implication (BH-SW) ⟹ (BCG-AA), with the (F, d) assignment agreeing with clause 3 at all six cells, is §6.9(b), (e) there, which has one independent reader and has not been refereed.
 
 **Across classes.** Taking the worst class:
@@ -1167,12 +1167,12 @@ The sharper combined statement keeps every class rather than the worst one: **un
 
 **Other ratios.** The same template applies wherever a variant has class-keyed ceilings: an unconditional ess lim sup, a supply hypothesis's ess lim or lim inf, and lim sup left to thin families. At k = 3 the normalisation must change first, since μ\*₃/C(n,3) → 0; whether the k = 3 constants of `three-uniform-note.md` are class-keyed in the same way has not been checked.
 
-**Lean.** The lower rows are `lean/EssLimits.lean`: `ess_liminf_ge` (ess lim inf δ ≥ C_i on S_i under (BCG-AA) at every ε), `liminf_ge` (lim inf under (BCG-AL)), and their across-class forms ≥ 7 − 4√3. Lean's (AA) filter has exceptional sets O(x/(log x)^A), which `densityOne_le_almostAll` shows are density zero; density is taken in ℕ, which is equivalent to density relative to S_i. The ess lim sup row is not formalised; it waits on items 1–2 below.
+**Lean.** The lower rows are `lean/EssLimits.lean`: `ess_liminf_ge` (ess lim inf δ ≥ C_i on S_i under (BCG-AA) at every ε), `liminf_ge` (lim inf under (BCG-AL)), and their across-class forms ≥ 7 − 4√3. Lean's (AA) filter has exceptional sets O(x/(log x)^A), which `densityOne_le_almostAll` shows are density zero; density is taken in ℕ, which is equivalent to density relative to S_i. The ess lim sup row is not formalised. Its mathematics is now `arithmetic-of-density.md` §4.6, so formalising it is a Lean task rather than an open question.
 
 **Owed before this section can be quoted as a theorem.**
 
-1. **Density zero of the escape routes, proved.** `arithmetic-of-density.md` §4.3 measures them and §6.6 bounds them as O(n/log n) or thinner. A short sieve-style proof should be written down, since the ess lim sup row rests on it.
-2. **The upper-bound step as a uniform statement.** The ess lim sup ≤ C_i row needs "B(n) ≤ (C_i + o(1))·C(n,2) off the exceptional families" with the o(1) uniform over the class. `arithmetic-of-density.md` §4 argues this shape by shape across the census, and it should be checked as a single statement.
+1. **Density zero of the escape routes, proved.** *Discharged (2026-11):* `arithmetic-of-density.md` §4.6 Step 5 lists the exceptional set explicitly and counts it as O(N/log N) by one Brun–Titchmarsh lemma. It is unread by anyone but its author.
+2. **The upper-bound step as a uniform statement.** *Discharged (2026-11), with one input still to check:* `arithmetic-of-density.md` §4.6, Theorem 4.6. The remaining check is whether the foreign term is at most η(r)·r²/2 exactly in the SAFE count, or only up to 1 + O(1/r). Either way the o(1) stays uniform.
 3. **The status of (BH-SW) ⟹ (BCG-AA)**, as above. It decides whether the ess lim row is conditional on a fixed prime-tuple conjecture or only on (BCG-AA) itself.
 
 ## Appendix A. The invariant table for small n

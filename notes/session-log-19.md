@@ -461,3 +461,13 @@ ess lim: the upper rows still need oen §12's owed items 1–2 as mathematics (a
 ### §69 `TwoPLadder3.lean` — the ladder below three, complete
 K₃'s orbitals without listing them: M is one (`k3_orbit_M`, by `orbit2_eq` with "same position" preserved by the shift); any other is the orbit of a pair at difference δ ≠ 0 and contains every {(a, z), (b, z + δ)} (`k3_all`: block swaps fix the two classes, a translation moves the position), so it forces one class under an embedding into 2K_p (`k3_other_notA`, δ generates ℤ/p) and has ≥ 2p edges (`k3_other_notM`). `pair13` (Sub(pK₂)) and `pair23` (Sub(2K_p) ∪ Sub(pK₂)) join `pair12`: each pair of K₁, K₂, K₃ is passed at budget p(p − 1), as §7.5 says.
 
+
+### §70 ess lim upper row: the mathematics (`arithmetic-of-density.md` §4.6)
+Split agreed: the heavy lifting goes in aod, and oen §12 keeps the statement and its interpretation. New aod §4.6, Theorem 4.6: off an explicit E with #E ∩ [1, N] = O(N/log N), δ(n) ≤ C_i·n/(n − 1). The proof has five steps:
+- Prop1/Prop2 reduce the problem to one class plus one foreign part.
+- The pointwise bound value ≤ cap_F(η(r))·n²/2 holds at every configuration.
+- F ≥ 8 is excluded by cap_8(1) < 7 − 4√3.
+- η(r) ≤ max(η̄(r), 1/11), except when u ≤ 9, or u is a 3-power with v ≤ 4.
+- A congruence table over n, c mod 48 (`scripts/ceiling_upper_check.py`). Its maximum equals C_i exactly at all twelve classes.
+
+The escapes are counted by one Brun–Titchmarsh lemma. oen §12's owed items 1–2 are marked discharged. One input is flagged: whether the foreign term is at most η·r²/2 exactly in SAFE. Not formalised.

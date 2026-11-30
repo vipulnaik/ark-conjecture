@@ -931,6 +931,86 @@ The live shares sum to 1: **1/2 to S3** (the six even classes) and **5/12 to S7 
 
 Since the multiplicative engine vanishes in density, the asymptotic behaviour of μ\*(n) for almost all n is set by the additive families, whose ceilings are the mod-12 table of §3.3 and whose availability is a Bateman–Horn question. In particular the ladder constants of §5 of the notes — the §3.3 constants — are the right asymptotic quantities, and the fused family's 1/2 and 1/3 are not, however dominant they look in the table.
 
+
+### 4.6 The upper bound as one theorem: δ(n) ≤ C_i·n/(n − 1) off a set of O(N/log N)
+
+*§§3.3–4.5 argue the ceilings shape by shape. This section puts them together into one statement, with the error term uniform over the class, because the ess lim sup row of `orbital-evasiveness-notes.md` §12 needs exactly that. It uses no supply hypothesis. Every input is one of the following: a result proved elsewhere and cited; a finite congruence check (`scripts/ceiling_upper_check.py`); or a counting argument written out here.*
+
+> **Theorem 4.6.** For each residue i (mod 12) let C_i be the ceiling of §3.3.5. There is an explicit set E ⊂ ℕ with #(E ∩ [1, N]) = O(N/log N) such that every n ≡ i (mod 12) with n ∉ E satisfies
+>
+> **B(n) ≤ C_i·n²/2, i.e. δ(n) ≤ C_i·n/(n − 1).**
+>
+> Hence, given the enumeration theorem μ\* = B, **ess lim sup δ ≤ C_i on S_i**, with o(1) = C_i/(n − 1) independent of everything except n.
+
+**Inputs.**
+
+- **(I1) The optimum above 1/25 lies in the census list.** This is Proposition 1 of `ladder-completeness.md`, proved, with its fallback-freeness from `enumeration-proof.md` Theorem E.5. When B(n) > C(n,2)/25, some optimum is one of the following: S2; S3, S4, S5 or S7 with F ≤ 16 (one matching class of F blocks of a prime power c, beside one foreign prime r); S6; or S11. Every C_i is at least 7 − 4√3 > 1/25, so (I1) applies at every n we need to bound.
+- **(I2) The two-foreign shapes are below every relevant ceiling.** Proposition 2 there, Lean-checked (`TwoForeign.s6_ceiling`, `s11_ceiling`), gives S6 ≤ C(n,2)/9 with n even, and S11 ≤ C(n,2)/16. Every even-class ceiling is at least (2 − √3)/2 > 1/9, and every ceiling is at least 7 − 4√3 > 1/16.
+- **(I3) The foreign efficiency.** This is §3.3.2. Write r − 1 = 2^v·u with u odd, and let L be the largest prime power dividing u. The best top prime gives η(r) = max(1/u, L/(2^{v−1}u)), and the foreign term of the configuration is at most η(r)·r²/2.
+
+**Step 1: a one-class shape is bounded by a cap, pointwise.** Take a configuration n = Fc + r and let s = Fc/n be the class share. Its value is a minimum over several terms. Keep only two of them: the intra term F·C(c,2) ≤ (s²/F)·n²/2 and the foreign term ≤ η(r)(1 − s)²·n²/2. Then
+
+> value ≤ (n²/2)·max_s min(s²/F, η(1 − s)²) = cap_F(η(r))·n²/2,
+
+because the two branches cross at s = √(Fη)/(1 + √(Fη)), where both equal η/(1 + √(Fη))². This holds at every configuration, not only near the balance point, and the only loss is the factor n²/(n(n − 1)). S4 (two unfused classes of c with r = n − 2c) gives cap_4(η) ≤ cap_2(η), by the same computation with intra c²/2 = (s/2)²·n²/2. S5 is F = 2 read with q = 2, so it falls under the 1/u branch of η(r). So every shape of (I1) except S6 and S11 is bounded by cap_F(η(r))·n²/2.
+
+**Step 2: F ≥ 8 never reaches a ceiling.** cap_F(η) ≤ cap_F(1) = 1/(1 + √F)², and cap_8(1) = 0.068227 < 7 − 4√3 = 0.071797. Only F ≤ 7 remains, at either parity. (This extends §3.3.5's odd-n remark to even n.)
+
+**Step 3: outside two small families, η(r) is limited by congruences on r.** Put η̄(r) = 2^{1−v}·(1/3 if 3 | r − 1, else 1). Then
+
+> **η(r) ≤ max(η̄(r), 1/11)**, unless (a) u ≤ 9, or (b) u is a power of 3 and v ≤ 4.
+
+*Proof.* If u ≥ 11 then 1/u ≤ 1/11. For the second branch there are four cases:
+- u a prime power not divisible by 3: L = u, and the branch is 2^{1−v} = η̄.
+- u a power of 3: the branch is 2^{1−v}, which is at most 1/16 once v ≥ 5. Otherwise this is case (b).
+- 3 | u and u not a prime power: L ≤ u/3, so the branch is at most η̄.
+- 3 ∤ u: then η̄ = 2^{1−v} ≥ the branch, since L ≤ u.
+
+∎
+
+The floor 1/11 is harmless, because cap_1(1/11) = 0.0537 < 7 − 4√3, so it cannot raise any cap above a ceiling. Since η̄ is decreasing in v, it is enough to know a lower bound for v. Reading r mod 16 gives v exactly for v ≤ 3 and v ≥ 4 otherwise.
+
+**Step 4: the congruence table.** Assume both blocks are generic, meaning c is a prime power coprime to 6 (not a power of 2 or 3) and r falls under neither (a) nor (b). In any configuration above the ceiling both blocks are large: the foreign term forces r/n = 1 − s > √(C_i/η) ≥ √C_i > 0.26, so r > 3 and gcd(r, 6) = 1. Then r ≡ n − Fc (mod 48) with c ranging over the units mod 48, and η̄(r) is a function of r mod 48. `scripts/ceiling_upper_check.py` takes the maximum of cap_F(max(η̄, 1/11)) over every n mod 48 in the class, every F ≤ 7 and every unit c mod 48 with r coprime to 6. **At every one of the twelve classes the maximum equals C_i exactly**, and it is attained at the (F, η) of §3.3.5. So the congruence derivation of §3.3.4a is also an upper bound over all F ≤ 7 and both parities, not just a statement about the balanced shape.
+
+**Step 5: the exceptional set.** E is the union of the following:
+
+| piece | why it can exceed C_i | count up to N |
+|---|---|---|
+| prime powers (S1) | δ = 1 | O(N/log N) |
+| n = F·c with c a prime power and F ≤ 13 (S2 beating a ceiling: δ < 1/F, so F < 1/C_i ≤ 14) | the multiplicative engine | ≤ 13·#{prime powers ≤ N} = O(N/log N) |
+| n = Fc + r with F ≤ 7 and **c a power of 2 or of 3** | Step 4 assumed gcd(c, 6) = 1 | O(N/log N) |
+| n = Fc + r with F ≤ 7 and **r − 1 = 2^v·u, u ≤ 9** (Fermat primes, S5's route) | Step 3 (a) | O(N/log N) |
+| n = Fc + r with F ≤ 7 and **r − 1 = 2^v·3^e, v ≤ 4** (the "(r − 1)/2 a power of 3" route of §4.3, widened to v ≤ 4) | Step 3 (b) | O(N/log N) |
+| n < 30 | edge cases of (I2) | O(1) |
+
+These are §4.3's routes, with the bound on u and on v stated explicitly. Each of the three middle rows uses one counting lemma.
+
+> **Counting lemma.** Let G ⊂ ℕ with #(G ∩ [X, 2X]) ≤ K for every X. Let α ∈ (0, 1), and let F range over a finite set. Then the number of n ≤ N of the form n = Fg + p or n = g + Fp, where g ∈ G, p is a prime power, and g ≥ αn, is O_{K,α,F}(N/log N).
+
+*Proof.* For fixed g and F the other block lies in an interval of length at most g/α. By Brun–Titchmarsh, plus O(√g) for the prime powers that are not primes, that interval contains O(g/log g) admissible values. Sum over g ≤ N in G: each dyadic range contributes O(K·2^k/k), and Σ_{k ≤ log₂N} 2^k/k = O(N/log N), as in §4.3's split at m = ⌈log₂A⌉. ∎
+
+Each family has a bounded number of members per dyadic range:
+- powers of 2 and of 3: one or two;
+- 2^v·u + 1 with u ≤ 9: five;
+- 2^v·3^e + 1 with v ≤ 4: four.
+
+The share condition g ≥ αn holds as follows:
+- for a pinned foreign block, α = 0.26, from Step 4;
+- for a pinned matching block, s²/F > C_i forces c/n > √(C_i/F) ≥ √(0.0718/7) > 0.1.
+
+**What is used, and its standing.**
+
+| input | standing |
+|---|---|
+| μ\* = B (lower and upper halves) | `enumeration-proof.md`; Lean `PartEMu.e6_mu`, upper half under `HypHuppert` |
+| (I1) Proposition 1, Theorem E.5 | proved (`ladder-completeness.md` §2; `Prop1Final.prop1`), one reading |
+| (I2) Proposition 2 | Lean (`TwoForeign`) |
+| (I3) η(r) | §3.3.2; **to check:** that the foreign term is at most η(r)·r²/2 in the exact SAFE orbit count, and not only asymptotically. If it holds only up to (1 + O(1/r)), the theorem's error term becomes O(1/n), which is still uniform. |
+| Step 4 | finite check (`ceiling_upper_check.py`); its logic is the hand derivation of §3.3.4a |
+| Step 5 | Brun–Titchmarsh and Chebyshev only, so unconditional |
+
+**What this does not say.** It is an upper bound only. That the ceilings are approached on a density-one set is the lower half, which needs (BCG-AA). The upper bound needs no supply hypothesis because an upper bound never has to exhibit a configuration. It also says nothing about lim sup, which E carries. The O(N/log N) is a rate for E, not a claim about how fast δ approaches C_i from below; that is `approach-rate-note.md`.
+
 ---
 
 ## 5. A single global lower bound
