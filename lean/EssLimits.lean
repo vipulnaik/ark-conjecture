@@ -17,8 +17,8 @@ import PartEMu
 * `ess_liminf_ge_all`, `liminf_ge_all` — across classes, ≥ min_i C_i, with
   `capCol_min` = 7 − 4√3 ≤ every C_i.
 
-The upper rows (ess lim sup δ ≤ C_i, hence ess lim δ = C_i) need §12's owed items 1–2
-(density zero of the escape routes; the uniform upper bound off them) and are not here.
+The upper rows (ess lim sup δ ≤ C_i, hence ess lim δ = C_i) are in `EssUpperAssembly`
+(`ess_limsup_le`, `ess_lim`), under `HypHuppert` and `HypEscThin`.
 -/
 
 namespace EssLimits

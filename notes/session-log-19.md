@@ -498,3 +498,24 @@ Remaining: Step 5 (Brun–Titchmarsh) and the assembly with `Prop1Final.prop1` a
 - §1.4: a level-1⁺ row, the chain m\*_{N\*} ≤ m\*_iso ≤ m\*_χ, the separating examples, and the cone bound replacing the type ceiling at 1⁺.
 - §1.8: μ\*_iso placed between μ\*_χ and μ\*_{N\*} in both diagrams, with 2·m\*_typ ≥ m\*_iso in the per-group one.
 - §6.3a's "not yet carried into §§1.4 or 1.8" line is replaced by pointers to those sections.
+
+### §75 `EssUpperAssembly.lean`: the ess lim sup row in Lean
+`mu_upper` proves 2μ\*(n) ≤ C_{n mod 12}·n² for n ≥ 30 off `Esc`, under `HypHuppert`. The route:
+- take the SAFE optimum as an `sSup`, which gives `IsBsafe`;
+- reach a D2-free optimum through `E6.d2_case`;
+- apply `Prop1Final.prop1`;
+- apply `cfg_bound`, a case split on `PartEMu.split_parts`.
+
+The cases of `cfg_bound`:
+- S1 and S2 escape, or have F ≥ 14, giving 1/14 < 0.0717.
+- One class with one foreign prime goes through `core_bound`, which uses `orb_le_eta` and `Lof_facts`, then `capF_ge8` or `EssUpper.config_bound`.
+- S6 uses `s6_ceiling`. At even n, 1/9 is below the even ceilings; at odd n one prime is 2, so SAFE ≤ 1.
+- S11 uses `s11_ceiling`.
+
+From there `delta_upper` gives δ ≤ C_i·n/(n − 1), `ess_limsup_le` holds under `HypEscThin`, and `ess_lim` pairs it with `EssLimits.ess_liminf_ge`.
+
+Checks: axioms are the standard three, and leancheck reports 0/0/0.
+
+Open: `HypEscThin` (Step 5's Brun–Titchmarsh count). Lean's `Esc` puts its share conditions at 1/4.
+
+One correction was made along the way. `capCol_ge` was first stated with 0.0718, which is false: 7 − 4√3 = 0.07180 is only just above it, and the bound actually used, 7 − 4·1.732051, is below it. It is now 0.0717. The S2 case with F ≥ 14 uses 1/14 ≈ 0.0714, so it sits below that bound with a margin of only 0.0003.
