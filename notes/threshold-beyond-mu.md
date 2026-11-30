@@ -318,10 +318,14 @@ In the general setting there is no orbit-shape space, so none of these has an an
             ||
             ||
             \/
-        m*_iso(G)  <---------  2 * m*_typ(G)   (cone bound; strictly above
-            ||                                  m*_N*(G) for C_2 x C_2 on
-            ||                    m*_typ(G)     2 + 2 + 2, §6.3a)
+        m*_iso(G)  <---------  2 * m*_typ(G)   (cone bound; m*_iso is strictly
+            ||                       ||         above m*_N*(G) for C_2 x C_2
+            ||                       ||         on 2 + 2 + 2, §6.3a)
+            ||                       \/
+            ||                    m*_typ(G)
             ||                       //
+            ||                      //
+            ||                     //
             \/                    //
          m*_N*(G)  <==============+
             ||
