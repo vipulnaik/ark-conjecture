@@ -1167,13 +1167,9 @@ The sharper combined statement keeps every class rather than the worst one: **un
 
 **Other ratios.** The same template applies wherever a variant has class-keyed ceilings: an unconditional ess lim sup, a supply hypothesis's ess lim or lim inf, and lim sup left to thin families. At k = 3 the normalisation must change first, since μ\*₃/C(n,3) → 0; whether the k = 3 constants of `three-uniform-note.md` are class-keyed in the same way has not been checked.
 
-**Lean.** The lower rows are `lean/EssLimits.lean`: `ess_liminf_ge` (ess lim inf δ ≥ C_i on S_i under (BCG-AA) at every ε), `liminf_ge` (lim inf under (BCG-AL)), and their across-class forms ≥ 7 − 4√3. Lean's (AA) filter has exceptional sets O(x/(log x)^A), which `densityOne_le_almostAll` shows are density zero; density is taken in ℕ, which is equivalent to density relative to S_i. The ess lim sup row is not formalised. Its mathematics is now `arithmetic-of-density.md` §4.6, so formalising it is a Lean task rather than an open question.
+**Lean.** The lower rows are `lean/EssLimits.lean`: `ess_liminf_ge` (ess lim inf δ ≥ C_i on S_i under (BCG-AA) at every ε), `liminf_ge` (lim inf under (BCG-AL)), and their across-class forms ≥ 7 − 4√3. Lean's (AA) filter has exceptional sets O(x/(log x)^A), which `densityOne_le_almostAll` shows are density zero; density is taken in ℕ, which is equivalent to density relative to S_i. The ess lim sup row's proof is `arithmetic-of-density.md` §4.6. Its Steps 1–4 are `lean/EssUpper.lean`. The counting step (Brun–Titchmarsh) and the final assembly are not formalised.
 
-**Owed before this section can be quoted as a theorem.**
-
-1. **Density zero of the escape routes, proved.** *Discharged (2026-11):* `arithmetic-of-density.md` §4.6 Step 5 lists the exceptional set explicitly and counts it as O(N/log N) by one Brun–Titchmarsh lemma. It is unread by anyone but its author.
-2. **The upper-bound step as a uniform statement.** *Discharged (2026-11):* `arithmetic-of-density.md` §4.6, Theorem 4.6. The foreign-term input holds exactly, since orb(r, t) ≤ η(r)·C(r,2) from the definition of orb.
-3. **The status of (BH-SW) ⟹ (BCG-AA)**, as above. It decides whether the ess lim row is conditional on a fixed prime-tuple conjecture or only on (BCG-AA) itself.
+**Owed before this section can be quoted as a theorem.** The status of (BH-SW) ⟹ (BCG-AA), as above. It decides whether the ess lim row is conditional on a fixed prime-tuple conjecture or only on (BCG-AA) itself. The upper row needs nothing further. Its proof (`arithmetic-of-density.md` §4.6) has had one reading, its author's.
 
 ## Appendix A. The invariant table for small n
 

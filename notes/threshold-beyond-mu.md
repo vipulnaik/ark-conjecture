@@ -128,7 +128,7 @@ the least budget at which some property passes Γ's own condition. It depends on
 
 *A Burnside-ring formulation of these rungs, with the n = 6 forcing chain that separates 6 from 9, is in `burnside-ring-view.md`.*
 
-### 1.4 Three levels of what a group's fixed complex can use (level 1 in two versions)
+### 1.4 Three levels of what a group's fixed complex can use (level 1 in three versions)
 
 The Proposition of §3 below uses one fact about Δ_P^Γ beyond Oliver's congruence. Stated without any particular group: let **N\*(Γ)** be the permutations of [n] that carry every orbital of Γ onto an orbital (`orbital-evasiveness-notes.md` §9.7; it contains Γ and its normaliser, and need not normalise Γ). The gap can be large: AGL(1, q) on q points, q a prime power, is 2-transitive, so it has a single orbital and N\* = S_q, while its normaliser is only AΓL(1, q). S_n itself does not act on the orbitals; N\* does. Because P is S_n-invariant, **Δ_P^Γ is an N\*-invariant complex on the set of orbitals.** Call the N\*-orbits of orbitals *types*.
 
@@ -139,6 +139,7 @@ There are three levels of what one may use about the fixed complex, and each giv
 | 0 | it is not void | m\*(Γ), the smallest orbital |
 | 1₀ | it is invariant under the normaliser N(Γ), and meets Γ's χ condition | **m\*_N(Γ)**: the least B at which some N(Γ)-invariant complex on the orbitals, with every face of total size at most B, meets the condition |
 | 1 | it is N\*-invariant, and meets Γ's χ condition | **m\*_{N\*}(Γ)**: the least B at which some N\*-invariant complex on the orbitals, with every face of total size at most B, meets the condition |
+| 1⁺ | it is N\*-invariant, its vertex set is a union of isomorphism classes of single orbitals, and it meets Γ's χ condition | **m\*_iso(Γ)**: the least such B (§6.3a) |
 | 2 | which unions of orbitals are isomorphic to, or embed in, which | m\*_χ(Γ) of §1.3 |
 
 The full simplex is admitted: it is the fixed complex of the trivial property, has χ = 1, and has a face of C(n,2) edges. So m\*_{N\*}(Γ) ≤ C(n,2) always, and **m\*_{N\*}(Γ) = C(n,2) is the collapse** in which nothing short of the trivial property passes Γ at level 1, as m\*_χ(Γ) = C(n,2) is at level 2. Each level's admissible complexes contain the next level's, so **m\*(Γ) ≤ m\*_{N\*}(Γ) ≤ m\*_χ(Γ)**, and with **μ\*_{N\*}(n) = max over Γ of m\*_{N\*}(Γ)**, μ\*(n) ≤ μ\*_{N\*}(n) ≤ μ\*_χ(n). The level-1 quantity depends only on the orbital set, the sizes and the N\*-action.
@@ -146,6 +147,8 @@ The full simplex is admitted: it is the fixed complex of the trivial property, h
 **Two versions of level 1.** N\*(Γ) = N_{S_n}(Γ̂), Γ̂ the permutations fixing every orbital, contains N(Γ) and can be much larger: AGL(1, q) on q points, q a prime power, is 2-transitive, so it has one orbital and N\* = S_q, while N(AGL(1, q)) = AΓL(1, q). Level 1₀ imposes fewer constraints, so **m\*(Γ) ≤ m\*_N(Γ) ≤ m\*_{N\*}(Γ)** (Lean `Upper.mN_le_mNstar`), and every upper bound on m\*_{N\*} — Proposition U_typ included — holds for m\*_N. Both are sound evasiveness thresholds (`Upper.evasive_below_mN`, `evasive_below_mNstar`). Types, m\*_typ and ν\* stay N\*-quantities: they are devices for bounding level 1 from above. Every gain recorded in this note so far goes through the normaliser — AGL(1, r) on a foreign block (§3), multipliers (`burnside-ring-view.md` §7.6) — and whether the two levels ever separate at the maximum, μ\*_N(n) < μ\*_{N\*}(n), is open.
 
 **They do separate group by group.** The smallest example found is Γ = S₃ × C₃ on two blocks of 3, S₃ on one and C₃ on the other (p-by-cyclic: P = C₃ × C₃, cyclic quotient C₂, trivial top, so the condition is χ = 1). Its orbitals are the two triangles T₁, T₂ and the K₃,₃ between them. The block swap carries every orbital onto an orbital, so it lies in N\*(Γ) and exchanges T₁ and T₂; no element of N(Γ) does, since it would conjugate the S₃ constituent onto the C₃ one. So **m\*_N(Γ) = 3** (the complex {T₁}) while **m\*_{N\*}(Γ) = 6** (the edge {T₁, T₂}). A transitive version is the product action of the same group on ℤ/3 × ℤ/3, S₃ on the first coordinate and C₃ translating the second: orbitals R (same first coordinate, three triangles), C (same second coordinate, three triangles), each of 9 edges, and the remaining 18 pairs as one orbital. The coordinate swap exchanges R and C and lies in N\*; N(Γ) cannot exchange the two block systems, on which Γ acts as C₃ and as S₃. So m\*_N(Γ) = 9 and m\*_{N\*}(Γ) = 18, and here m\*_χ(Γ) = 18 too: R and C are isomorphic, so any graph property containing one contains the other. The mechanism is general — two orbitals that are isomorphic graphs but come from constituents, or block systems, on which Γ acts differently (S₃ and C₃ have the same single orbit on the pairs of a 3-set, as do AGL(1, q) and AΓL(1, q)). It is exactly the "isomorphism by a permutation outside N(Γ)" of `burnside-ring-view.md` §7.4, already seen by N\* here. `n_vs_nstar_search.py` (`outputs/n_vs_nstar_search.txt`) verifies both examples over all of S_n, and a sampled search (all 30 subgroups of S₄, 153 of S₅'s 156, 1,194 of S₆'s 1,455) finds no other separating class at n ≤ 6. Neither example moves μ\*: n = 9 is a prime power, and at n = 6 the value 6 = μ\*(6) is reached by other groups.
+
+**Level 1⁺: isomorphism of single orbitals.** P is S_n-invariant, so if one orbital is a vertex of Δ_P^Γ then so is every orbital isomorphic to it as a graph. Level 1⁺ adds just this to level 1. Every level-2 complex satisfies it, so **m\*_{N\*}(Γ) ≤ m\*_iso(Γ) ≤ m\*_χ(Γ)** (Lean `IsoLevel.mNstar_le_mIso`), and μ\*_iso(n) is the maximum over Γ. Isomorphic orbitals need not be N\*-equivalent, so the first inequality can be strict. 2 + 2 + 2 under C₂ × C₂ goes from 1 to 2, and 3 + 3 + 3 under C₃ × C₃ from 3 to 6 (§6.3a). The type ceiling below therefore does not hold at level 1⁺ as stated. Its replacement is the cone bound **m\*_iso(Γ) ≤ total(T) + |O| ≤ 2·m\*_typ(Γ)** (Lean `IsoLevel.mIso_le_cone`).
 
 **What level 1 can give at most: one fusion per type.** Let **m\*_typ(Γ)** be the smallest total size of a type — the smallest orbital one would have if each type were fused into a single orbital. The full simplex on one type is N\*-invariant and has χ = 1, so
 
@@ -250,7 +253,7 @@ In the general setting there is no orbit-shape space, so none of these has an an
 
 *The diagrams are drawn for graph properties. The part of the chain from μ\* to M\*_NE, with G\* below μ\*_{N\*}, holds for any (N, G) (§1.1). μ\*_cyc, U(n), ν\*, the fixed-point-free split and the biclique quantities need a vertex set.*
 
-*Read A ---> B as A ≥ B: every arrowhead points at the smaller quantity. Definitions: M\*_R in §1.2; μ\*_χ and M\*_OCR in §1.3; the per-group levels and m\*_typ in §1.4; μ\*_cyc and U(n) in §1.5; ν\*, G\*, and the fixed-point-free parts ν\*_fpf and μ\*_{N\*}^fpf in §1.6; s(n) and s\*_N(n) in §5 below. §9.2 below argues, informally, that every quantity computable from orbit data is capped at δ_cyc on a set of density 1. §1.1 sorts the definitions by the generality they need; §8.3 and §8.4 below take the directed and chiral variants.*
+*Read A ---> B as A ≥ B: every arrowhead points at the smaller quantity. Definitions: M\*_R in §1.2; μ\*_χ and M\*_OCR in §1.3; the per-group levels (including level 1⁺, μ\*_iso) and m\*_typ in §1.4; μ\*_cyc and U(n) in §1.5; ν\*, G\*, and the fixed-point-free parts ν\*_fpf and μ\*_{N\*}^fpf in §1.6; s(n) and s\*_N(n) in §5 below. §9.2 below argues, informally, that every quantity computable from orbit data is capped at δ_cyc on a set of density 1. §1.1 sorts the definitions by the generality they need; §8.3 and §8.4 below take the directed and chiral variants.*
 
 ```
                           C(n,2)
@@ -267,6 +270,10 @@ In the general setting there is no orbit-shape space, so none of these has an an
                             \/
                           mu*_chi                    = mu* at n = 6 and 10
                             ||
+                            ||
+                            \/
+                          mu*_iso                    level 1+: single-orbital
+                            ||                       isomorphism (§6.3a)
                             ||
                             \/
   max(nu*, G*)  ------->  mu*_N*  ----------------->  G* = m*_N*(1) = m*_N(1)
@@ -307,10 +314,14 @@ In the general setting there is no orbit-shape space, so none of these has an an
 *Per group.* Each μ\*_X(n) is the maximum over Oliver groups Γ of the m\*_X(Γ) below it; ν\*(n) is the maximum of m\*_typ over Γ ≠ 1, and ν\*_fpf(n), μ\*_{N\*}^fpf(n) and μ\*_N^fpf(n) are the maxima of m\*_typ, m\*_{N\*} and m\*_N over fixed-point-free Γ.
 
 ```
-        m*_chi(G)                 m*_typ(G)
+        m*_chi(G)
+            ||
+            ||
+            \/
+        m*_iso(G)  <---------  2 * m*_typ(G)   (cone bound; strictly above
+            ||                                  m*_N*(G) for C_2 x C_2 on
+            ||                    m*_typ(G)     2 + 2 + 2, §6.3a)
             ||                       //
-            ||                      //
-            ||                     //
             \/                    //
          m*_N*(G)  <==============+
             ||
@@ -322,8 +333,8 @@ In the general setting there is no orbit-shape space, so none of these has an an
             \/
           m*(G)
 
-     max over G:    mu*_chi    mu*_N*     mu*_N      mu*
-                    (level 2)  (level 1)  (level 1_0) (level 0)
+     max over G:    mu*_chi    mu*_iso    mu*_N*     mu*_N      mu*
+                    (level 2)  (level 1+) (level 1)  (level 1_0) (level 0)
 
      max over G
      without a fixed point:    mu*_N*^fpf mu*_N^fpf  (m*_typ: nu*_fpf)
@@ -888,7 +899,7 @@ and everything about μ\*_{N\*} beyond the fixed-point-free part is G\* at some 
 
 ### 6.3a Level 1⁺: isomorphism of single orbitals
 
-*Exploratory, 2026-11-29; not yet carried into §§1.4 or 1.8.*
+*The definition and the chain m\*_{N\*} ≤ m\*_iso ≤ m\*_χ are in §1.4, and the level's place in the map is in §1.8. This section has the examples, the bounds and where U_typ stands.*
 
 **The level.** Between level 1 (N\*-invariance) and level 2 (isomorphism and embedding among unions of orbitals) sits the use of isomorphism between **single** orbitals: since P is S_n-invariant, if one orbital is a vertex of Δ_P^Γ, so is every orbital isomorphic to it as a graph (in the monotone-transitive setting, in the same G-orbit). Write **m\*_iso(Γ)** for the least budget at which some N\*-invariant complex on the orbitals, whose vertex set is a union of isomorphism classes of orbitals and whose faces have total at most B, meets Γ's condition, and μ\*_iso(n) for the maximum. The fixed complex qualifies, so **m\*_{N\*}(Γ) ≤ m\*_iso(Γ) ≤ m\*_χ(Γ)**, and μ\*_iso is a sound evasiveness threshold between μ\*_{N\*} and μ\*_χ. At n = 6, 10 and 12 it is pinned (μ\*_{N\*} = μ\*_χ there).
 
@@ -1336,6 +1347,7 @@ So, on the same density-1 set and under the same hypotheses as Proposition L, th
 | **ν\*** | `nstar_types.py`: per Oliver class, nauty on points–pairs–orbitals | S₁₂, all 8,572 classes, about 5 min | polynomial per group in practice; **super-exponential** over all classes | at most (n/2)⌊(n − 1)/2⌋ |
 | **ν\*_fpf**, **μ\*_{N\*}^fpf** | `nstar_types.py` (fixed-point-free classes), `nstar_transitive_check.py` | as ν\* and μ\*_{N\*} | as ν\* and μ\*_{N\*} | μ\*_cyc ≤ μ\*_{N\*}^fpf ≤ ν\*_fpf ≤ ν\*; δ_cyc at density 1 under (BH-SW) and Proposition U\_typ (§6) |
 | **μ\*_{N\*}** (level 1; μ\*_N is the same computation with N(Γ) in place of N\*(Γ), as in `nlevel_*.py`) | `pgroup_levels.py`, `type_levels6.py`: per group, CP-SAT over N\*-orbits of sets of orbitals | 399 p-groups with t ≤ 14 at n = 10: about 2 min; n = 6, all 50 classes: 1 min | per group 2^t (t ≤ C(n,2)); over all groups **doubly exponential** | max(μ\*_cyc, G\*) ≤ μ\*_{N\*} ≤ max(ν\*, G\*) |
+| **μ\*_iso** (level 1⁺, §6.3a) | `iso1plus_iso_level.py`: per group, the μ\*_{N\*} search with the vertex set restricted to unions of isomorphism classes of orbitals; the classes come from pairwise graph-isomorphism tests between single orbitals | sampled only: 69 groups at n = 6 and 188 at n = 7, plus a C₄ × C₄ instance at n = 12; timings not recorded, but no slower than μ\*_{N\*} on the same groups | per group as μ\*_{N\*}, plus at most C(t,2) isomorphism tests on n-vertex graphs (cheap next to the 2^t search); over all groups **doubly exponential** | μ\*_{N\*} ≤ μ\*_iso ≤ μ\*_χ; per group m\*_iso ≤ total(T) + \|O\| ≤ 2·m\*_typ (cone bound); not computed over all classes at any n |
 | **μ\*_χ** (level 2) | `type_levels6.py`, with embedding among unions of orbitals; `chi_level10.py` (nauty certificates, `emb.c`) | n = 6 in a minute; n = 10, all 1,294 classes, about 45 min; n = 12, all 8,572 classes, a few hours | per group 2^t subgraph-isomorphism tests; **doubly exponential** | known at n = 6, 10 and 12, where it equals μ\* |
 | **G\*** | `global_chi_min.py` (exhaustive up to s edges), `global_chi_forced.py` and `verify_global_chi.py` (a forced graph plus a congruence solve) | n = 6 in seconds; n = 12 infeasible to 10 edges in minutes; n = 14 on 544,727 subgraph classes, minutes; n = 18 fast given the forced graph | classes up to s edges ≈ C(C(n,2), s)/n!, so 2^{Θ(n²)} at s ~ n²; properties are subsets: **doubly exponential** | known at n = 6, 10, 12, 14, 15, 18, 21; asymptotics unknown; no number theory |
 | **M\*_OCR** | the n = 10 CSP (`small-degree-computation.md`): one property passing a battery | V = 3,782 classes at t ≤ 12; stage 3 projected at about 27 h on 8 cores; n = 12 projected at weeks | classes ≈ 2^{C(n,2)}/n! (about 1.2·10⁷ at n = 10); properties are down-sets: **doubly exponential** | known only at n = 6 (9) |

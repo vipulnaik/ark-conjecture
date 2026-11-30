@@ -1006,7 +1006,7 @@ The share condition g ≥ αn holds as follows:
 | (I1) Proposition 1, Theorem E.5 | proved (`ladder-completeness.md` §2; `Prop1Final.prop1`), one reading |
 | (I2) Proposition 2 | Lean (`TwoForeign`) |
 | (I3) η(r) | §3.3.2, and exact. In SAFE the foreign term is orb(r, t) = min(r·t/2 if t is even, else r·t; C(r,2)) (Lean `Basic.orb`), where t is the order of the top-prime twist, a q-power dividing r − 1. For q odd, t ≤ L is odd, so orb ≤ r·L = η-branch·C(r,2), with the η-branch equal to L/(2^{v−1}u). For q = 2, t ≤ 2^v, so orb ≤ r·2^{v−1} = C(r,2)/u. So orb(r, t) ≤ η(r)·C(r,2) holds exactly. |
-| Step 4 | finite check (`ceiling_upper_check.py`); its logic is the hand derivation of §3.3.4a |
+| Steps 1–4 | Lean `EssUpper` (`cap_pointwise`, `capF_ge8`, `eta_le`, `table`); Step 4 is also `ceiling_upper_check.py`, and its logic is the hand derivation of §3.3.4a. `EssUpper.config_bound` applies Steps 1–4 to a single configuration. Not formalised: Step 5, and the assembly with Propositions 1–2. |
 | Step 5 | Brun–Titchmarsh and Chebyshev only, so unconditional |
 
 **What this does not say.** It is an upper bound only. That the ceilings are approached on a density-one set is the lower half, which needs (BCG-AA). The upper bound needs no supply hypothesis because an upper bound never has to exhibit a configuration. It also says nothing about lim sup, which E carries. The O(N/log N) is a rate for E, not a claim about how fast δ approaches C_i from below; that is `approach-rate-note.md`.

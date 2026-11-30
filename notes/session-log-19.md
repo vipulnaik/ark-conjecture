@@ -474,3 +474,27 @@ The escapes are counted by one Brun–Titchmarsh lemma. oen §12's owed items 1�
 
 ### §71 §4.6's flagged input closed
 orb(r, t) = min(r·t/2 [t even] or r·t, C(r,2)), with t a q-power dividing r − 1. This gives orb ≤ η(r)·C(r,2) exactly: r·L at odd q, and r·2^{v−1} = C(r,2)/u at q = 2. aod §4.6's standing table and oen §12 item 2 are updated to match.
+
+### §72 `EssUpper.lean` — aod §4.6 Steps 1–4
+- `cap_pointwise`: the cap bounds min(s²/F, η(1 − s)²) at every s, by a case split at s(1 + k) = k with k = √(Fη).
+- `capF_mono`: cap_F(η) = (u/(1 + u))²/F with u = √(Fη).
+- `capF_ge8`: by s = 14/5.
+- `eta_le`: Step 3 in abstract form.
+- `table`: a `decide` over n, c < 48 and F ≤ 7 tags every case. Three tags are dominations: by (F0, η0), by (3, 1) at classes 2 and 8, and by 1/F at the 1/4 classes. The other seven tags are exceptions, each closed by a rational root bound.
+
+The first version of `tag` omitted the second attainer (3, 1) at classes 2 and 8; `decide` caught it. Axioms are the standard three, and leancheck reports 0/0/0. Not formalised: the link from v₂(r − 1) to r mod 16, the Brun–Titchmarsh count, and the assembly with Prop1/Prop2.
+
+### §73 `EssUpper`: from v₂ to one configuration
+- `vlb_dvd`: 2^vlb(r) ∣ r − 1, by `decide` on r − 1 mod 16.
+- `ηbar_le_dOf`: since η̄ decreases in v, the table's 1/dOf bounds the true v's efficiency.
+- `config_bound`: for n = F·c + r with c, r coprime to 6, F ≤ 7, and r − 1 = 2^v·u with u outside the escape families, min(F·c², η·r²) ≤ C_{n mod 12}·n². It chains `eta_le`, `ηbar_le_dOf`, `table` at the residues mod 48, `capF_mono` and `cap_pointwise`.
+
+A side note: `omega` produced an ill-typed proof term in a large context (one containing `Exists.choose`). Moving those goals into small helper lemmas fixed it.
+
+Remaining: Step 5 (Brun–Titchmarsh) and the assembly with `Prop1Final.prop1` and `TwoForeign`.
+
+### §74 μ\*_iso carried into threshold-beyond-mu §§1.4, 1.8, 9.1
+- §9.1: a cost row. The search is the μ\*_{N\*} search with iso-closed vertex sets, and it is doubly exponential over all groups.
+- §1.4: a level-1⁺ row, the chain m\*_{N\*} ≤ m\*_iso ≤ m\*_χ, the separating examples, and the cone bound replacing the type ceiling at 1⁺.
+- §1.8: μ\*_iso placed between μ\*_χ and μ\*_{N\*} in both diagrams, with 2·m\*_typ ≥ m\*_iso in the per-group one.
+- §6.3a's "not yet carried into §§1.4 or 1.8" line is replaced by pointers to those sections.
