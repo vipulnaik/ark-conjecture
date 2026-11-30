@@ -951,8 +951,7 @@ and everything about μ\*_{N\*} beyond the fixed-point-free part is G\* at some 
 - Lemma L in the solvable case: proved in Lean modulo `HypRegular` and `HypIsaacs`.
 - Huppert's theorem that a solvable 2-homogeneous group has prime-power degree. At level 1 this is part of `HypStep2`'s role, and it is the open item `solvable-relaxation.md` Proposition 1.
 
-*For Lean*, beyond `IsoStep3`, the remaining pieces are:
-- (1) as a lemma: isomorphism-closed implies N\*-invariant;
+*For Lean.* Part 1 is `IsoStep3.NInv_of_isoClosed`. Case B is `IsoStep3.caseB`, in a stronger form: any orbit of size ≥ 2a₁ suffices, so part 2 is not needed for it. The remaining pieces, all for Case A, are:
 - (2): the regularity argument for cl(S_a);
 - the level-1 counting (`Upper.mNstar_lt_intrans`, `intrans_quarter`, `intrans_silver`), restated for an arbitrary partition of the orbits into equal-size groups;
 - Γ^O as a permutation group on O, for Lemma L and Huppert.

@@ -183,7 +183,7 @@ This holds at every n = 2p with p ≡ 3 (mod 4): 6, 14, 22, 38, 46, 62, … Step
 - **The fixed complex is a simplex.** Δ^K is therefore the full simplex on the K-orbitals made of odd distances, and χ = 1 provided there is one.
 - **There is one.** Let K/O_q(K) be cyclic. If O_q(K) = 1, then K is cyclic and transitive, so K = ℤ/2p, whose distance-1 orbital is odd. Otherwise the orbits of O_q(K) form a block system with blocks of size a power of q dividing 2p, and greater than 1. So the blocks have size p or 2. Blocks of size p are the parity classes, the only such block system of ℤ/2p. Then every orbital is all-odd or all-even, and the cross pairs are all-odd. Blocks of size 2 are the antipodal pairs {x, x + p}. Then the within-block pairs, all at distance p, are a union of K-orbitals. ∎
 
-So no set of groups containing a 2p-cycle forces more than p², at any p. With the Theorem, the value of the cyclic-star system at p ≡ 3 (mod 4) is exactly p².
+So no set of groups containing a 2p-cycle forces more than p², at any p. With the Theorem, the value of the cyclic-star system at p ≡ 3 (mod 4) is exactly p². *(Lean, for the cyclic star itself: `TwoPKpp.kpp_cyclic_star`. There the fixed complexes are the simplices on {O, M}, {X} and {M}, and every other orbital contains a p-cycle inside one class. The Proposition for every p-by-cyclic group with a 2p-cycle is not formalised.)*
 
 **The ladder below three.** Each pair of K₁, K₂, K₃ is passed at the budget μ\*(2p) = p(p − 1):
 - {K₁, K₂} by Sub(2K_p). K₂'s complex is {A}, and K₁'s is {A}, since 2K_p, with p odd, contains neither M nor O. *(Lean: `TwoPLadder.pair12`.)*

@@ -15,8 +15,13 @@ set_option linter.unusedSectionVars false
 * `mIso_le_least` — **m\*_iso ≤ F·C(a, 2)** for a the least orbit size and F the number of orbits
   of that size (fixed-point-free Γ).
 
-This is the size-class replacement for `Upper.mNstar_le_class`. The Σ√F counting of Step 3 over
-size classes, and Lemma L's use in the no-split case, are not yet assembled here.
+This is the size-class replacement for `Upper.mNstar_le_class`.
+* `NInv_of_isoClosed` — an isomorphism-closed set of orbitals is N\*-invariant (Step 3, part 1).
+* `card_sizeClass`, `caseB` — **Case B**: an orbit of size ≥ 2a beside the least size a gives
+  16·m\*_iso ≤ (n − 2)².
+
+Case A (the Σ√F counting over size classes, Lemma L and Huppert in the no-split case) is not yet
+assembled here.
 -/
 
 namespace IsoStep3
@@ -225,5 +230,59 @@ theorem least_bookkeeping (F a n : ℕ) (h : F * a + 2 * a ≤ n) :
     _ ≤ 8 * (m - 2 * t) * t := by gcongr
     _ = 8 * (t * (m - 2 * t)) := by ring
     _ ≤ m ^ 2 := key
+
+/-! ## Isomorphism-closed sets are N\*-invariant, and Case B of Step 3 -/
+
+/-- **(§6.3a, Step 3 part 1.)** A set of orbitals closed under isomorphism is N\*-invariant:
+σ(o) is an orbital, and σ is an isomorphism o ≅ σ(o). -/
+theorem NInv_of_isoClosed {Γ : Subgroup (Perm V)} {T : Finset (Finset (Sym2 V))}
+    (hT : T ⊆ orbitals Γ) (hiso : IsoClosed Γ T) : NInv Γ T :=
+  fun σ hσ o ho => hiso o ho _ (hσ o (hT ho)) ⟨σ, rfl⟩
+
+/-- The points in orbits of size a number (orbits of size a)·a. -/
+theorem card_sizeClass (Γ : Subgroup (Perm V)) (a : ℕ) :
+    (univ.filter (fun z => (orb Γ z).card = a)).card = (orbsSz Γ a).card * a := by
+  have hU : univ.filter (fun z => (orb Γ z).card = a) = (orbsSz Γ a).biUnion id := by
+    ext z
+    simp only [mem_filter, mem_univ, true_and, mem_biUnion, orbsSz, mem_image, id]
+    constructor
+    · intro hz; exact ⟨orb Γ z, ⟨z, hz, rfl⟩, self_mem_orb Γ z⟩
+    · rintro ⟨O, ⟨y, hy, rfl⟩, hz⟩; rw [orb_eq_of_mem hz]; exact hy
+  rw [hU, card_biUnion]
+  · rw [← smul_eq_mul, ← sum_const]
+    apply sum_congr rfl
+    intro O hO
+    obtain ⟨y, hy, rfl⟩ := mem_image.mp hO
+    exact (mem_filter.mp hy).2
+  · intro O hO O' hO' hne
+    obtain ⟨y, -, rfl⟩ := mem_image.mp hO
+    obtain ⟨y', -, rfl⟩ := mem_image.mp hO'
+    rw [Function.onFun, disjoint_left]
+    intro z hz hz'
+    exact hne ((orb_eq_of_mem hz).symm.trans (orb_eq_of_mem hz'))
+
+/-- **Case B of Step 3 at level 1⁺.** For fixed-point-free Γ with least orbit size a, if
+some orbit has size at least 2a (as happens whenever an isomorphism closure of a size class
+picks up cross orbitals), then 16·m\*_iso ≤ (n − 2)², below C(n,2)/8 and so below δ_cyc. -/
+theorem caseB {Γ : Subgroup (Perm V)} (hfp : FPF Γ) {x₀ y : V}
+    (hleast : ∀ z, (orb Γ x₀).card ≤ (orb Γ z).card)
+    (hbig : 2 * (orb Γ x₀).card ≤ (orb Γ y).card) :
+    16 * mIso Γ ≤ (Fintype.card V - 2) ^ 2 := by
+  set a := (orb Γ x₀).card
+  have h1 := mIso_le_least hfp hleast
+  have hdisj : Disjoint (univ.filter (fun z => (orb Γ z).card = a)) (orb Γ y) := by
+    rw [disjoint_left]
+    intro z hz hzy
+    simp only [mem_filter, mem_univ, true_and] at hz
+    rw [orb_eq_of_mem hzy] at hz
+    have ha : 1 ≤ a := card_pos.mpr ⟨x₀, self_mem_orb Γ x₀⟩
+    omega
+  have hcard := card_union_of_disjoint hdisj
+  have hle : (univ.filter (fun z => (orb Γ z).card = a) ∪ orb Γ y).card ≤ Fintype.card V :=
+    card_le_univ _
+  rw [hcard, card_sizeClass] at hle
+  have := least_bookkeeping (orbsSz Γ a).card a (Fintype.card V) (by omega)
+  calc 16 * mIso Γ ≤ 16 * ((orbsSz Γ a).card * a.choose 2) := by gcongr
+    _ ≤ _ := this
 
 end IsoStep3

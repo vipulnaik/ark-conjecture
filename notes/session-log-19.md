@@ -560,3 +560,13 @@ The Step 3 bullet now points to a full argument, **Step 3 at level 1⁺, in full
 4. Case B, some S_a not closed: the least class alone gives m\*_iso ≤ (n − 2)²/16 < C(n,2)/8.
 
 The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneous ⇒ prime-power degree). The remaining Lean pieces are listed.
+
+### §80 `TwoPKpp.lean`, and Case B of level-1⁺ Step 3
+- **`TwoPKpp.kpp_cyclic_star`**: Sub(K_{p,p}) has e_max = p² and χ = 1 at K₁, K₂ and K₃, so the cyclic star's value at 2p is exactly p², with `ocr_two_p_explicit`.
+  - The one mechanism is `cycle_not`: the p-cycle (0, kδ) — (0, (k + 1)δ) is not embeddable in K_{p,p}, because an embedding 2-colours it through the class of the image and p is odd. It needs no δ ≠ 0.
+  - The orbitals A and D_δ contain that cycle, and the cross orbitals lie in X.
+  - `chiFix_simplex` (χ = 1 on a full simplex) is general and reusable.
+  - The general Proposition (every p-by-cyclic group with a 2p-cycle) is not formalised.
+- **`IsoStep3.caseB`**: an orbit of size ≥ 2a₁ beside the least size a₁ gives 16·m\*_iso ≤ (n − 2)². This is stronger than the note's Case B, since it needs no regularity lemma.
+- **`NInv_of_isoClosed`** (Step 3, part 1) and **`card_sizeClass`**.
+- Checks: the full build passes, leancheck reports 0/0/0, and the axioms are the standard three. Case A remains.
