@@ -570,3 +570,14 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **`IsoStep3.caseB`**: an orbit of size ≥ 2a₁ beside the least size a₁ gives 16·m\*_iso ≤ (n − 2)². This is stronger than the note's Case B, since it needs no regularity lemma.
 - **`NInv_of_isoClosed`** (Step 3, part 1) and **`card_sizeClass`**.
 - Checks: the full build passes, leancheck reports 0/0/0, and the axioms are the standard three. Case A remains.
+
+### §81 `IsoStep3A.lean`: Step 3 at level 1⁺ in Lean
+- `iso_intrans_even` and `iso_intrans_odd` are the level-1⁺ versions of `Upper.intrans_even` and `intrans_odd`, given `HypIsoStep2`.
+- The split is by orbit size, not by closure:
+  - if some orbit has size ≥ 2a₁, `caseB` gives 16·m ≤ (n − 2)², which contradicts the ceiling because 8δ > 1;
+  - otherwise every size class is closed (`isoClosed_PinSz_gen`). An isomorphic orbital covers the image of the a-orbit, and that image lies inside one orbit. So the regularity lemma (part 2) is never needed.
+- The Σ√F count (`iso_lt_intrans`), quarter and silver are re-proved on size classes.
+- `pp_or_half`: a closed size class has prime-power size (by `HypIsoStep2`) or halves the bound (`mIso_half`, applied to an isomorphism class).
+- The odd-n comparisons are exact, with no decimals: 8δ > 1 (529 > 512), 6δ > 1 (289 > 288), and 1 + √2 < √6 (8 < 9).
+- Checks: the full build passes, leancheck reports 0/0/0, and the axioms are the standard three.
+- Remaining at level 1⁺: `HypIsoStep2` from Lemma L and Huppert, via Γ^O; and Step 4 on paper.

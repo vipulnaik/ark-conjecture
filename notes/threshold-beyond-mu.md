@@ -951,10 +951,11 @@ and everything about μ\*_{N\*} beyond the fixed-point-free part is G\* at some 
 - Lemma L in the solvable case: proved in Lean modulo `HypRegular` and `HypIsaacs`.
 - Huppert's theorem that a solvable 2-homogeneous group has prime-power degree. At level 1 this is part of `HypStep2`'s role, and it is the open item `solvable-relaxation.md` Proposition 1.
 
-*For Lean.* Part 1 is `IsoStep3.NInv_of_isoClosed`. Case B is `IsoStep3.caseB`, in a stronger form: any orbit of size ≥ 2a₁ suffices, so part 2 is not needed for it. The remaining pieces, all for Case A, are:
-- (2): the regularity argument for cl(S_a);
-- the level-1 counting (`Upper.mNstar_lt_intrans`, `intrans_quarter`, `intrans_silver`), restated for an arbitrary partition of the orbits into equal-size groups;
-- Γ^O as a permutation group on O, for Lemma L and Huppert.
+*For Lean.* Step 3 at level 1⁺ is `IsoStep3A.iso_intrans_even` and `iso_intrans_odd`, given `HypIsoStep2` (the orbitals inside the a-orbits pairwise isomorphic ⇒ a a prime power). The Lean proof splits on orbit sizes rather than on closure:
+- Case B, an orbit of size ≥ 2a₁, is `IsoStep3.caseB`;
+- otherwise any two orbits together exceed every orbit size, and each size class is closed (`isoClosed_PinSz_gen`). The reason is that an orbital isomorphic to one inside an a-orbit covers a set of a points that lies inside the orbits of its generating pair, so those orbits are one orbit.
+
+Part 2's regularity argument is therefore not needed. Part 1 is `IsoStep3.NInv_of_isoClosed`. What remains is `HypIsoStep2` itself: Lemma L and Huppert applied to Γ^O, which needs Γ^O as a permutation group on O.
 
 **Numerics behind the above.** Orbits whose intra orbitals are pairwise isomorphic but not N\*-equivalent: 13 at n = 6 (all on 4-point orbits, a Klein four group pinned by its cross orbitals), none at n = 7 or 8 (`iso1plus_halving.py`). No transitive group with all orbitals isomorphic among 2,569 sampled transitive subgroups of AGL(1, b) ≀ AGL(1, m) at degrees 6 to 21 (`iso1plus_solv.py`), as Lemma L requires. Transitive groups with pairwise-isomorphic intra-block orbitals not N\*-equivalent: 5 of 94 sampled at n ≤ 15, all with b = 4; at n = 12 m\*_{N\*} = 6 and m\*_iso = 12 = the cone bound, 0.18 of C(12,2) (`iso1plus_step4.py`).
 
