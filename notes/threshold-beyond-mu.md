@@ -183,6 +183,30 @@ Symmetry alone never buys more than fusing each type once. *m\*_typ is a ceiling
 - **⟨(1 2 3)⟩ and Sym{1, 2, 3}, each fixing nine points**, have too many invariant graphs to list. Both have the same invariant graphs: a graph H on the fixed points, a set S of fixed points joined to all of 1, 2, 3, and possibly the triangle 123. `chi12_fix9.py` takes H from nauty's `geng` and weights each by 9!/|Aut H|. It decides the problem exactly with HiGHS over the cover relations of the embedding order: **infeasible at b = 6 and 8, feasible at b = 9**, with a family of 46 classes and nine maximal members. CP-SAT stalls on the subset-sum equality, whose coefficients reach 9!. `chi12_fix9_check.py` recomputes χ = 1 for the family and finds no class outside it that embeds in a maximal member (networkx monomorphism, independent of `emb.c`).
 - **Checks.** Run with CHI_N=6, the same script, with nauty certificates and `emb.c`'s embedding test in place of brute force over S₆, reproduces `type_levels6.py`'s m\*_χ for all 50 classes of S₆. The embedding test agrees with networkx's VF2 monomorphism on 6,000 random pairs. For the seven classes with m\* = 20, and for the three just listed, the exact value 20 is confirmed by budgets climbing in steps of 1.
 
+**Min–max at the intermediate levels.** §1.2 separates max–min from min–max. The levels above give max–min quantities (μ\*_N, μ\*_{N\*}, μ\*_iso, μ\*_χ), each the maximum over Γ of a per-group value. Each also has a min–max version. Below level 2 there is no single property whose fixed complexes all the groups share. The natural object is instead the **coupled system** of `burnside-ring-view.md` §7.2. For a family 𝒢 of Oliver groups it is one family of labelled graphs, which each Γ ∈ 𝒢 reads through its Γ-invariant graphs. For each Γ, those graphs must be down-closed, must be invariant under Γ's level-L symmetry, and must meet Γ's χ condition:
+- at level 1₀ the symmetry is N(Γ);
+- at level 1 it is N\*(Γ);
+- at level 1⁺ it is N\*(Γ) together with closure under isomorphism of single orbitals.
+
+Two groups that both see a graph agree on it. Let **M\*_L(𝒢)** be the least budget at which such a system exists. It has three properties:
+- It is monotone in the level and in 𝒢.
+- It is at least max over Γ ∈ 𝒢 of m\*_L(Γ), since coupling only adds constraints.
+- **It collapses when 1 ∈ 𝒢.** The trivial group's graphs then form an S_n-invariant family, a graph property, and every other complex is its fixed complex. So M\*_L(all Oliver groups) = M\*_OCR at every level L from 1₀ to 2.
+
+So the min–max column distinguishes levels only for restricted families: stars (`burnside-ring-view.md` §7.2), the three groups at n = 2p (§§7.5–7.6), and possibly the fixed-point-free groups. *Open:* whether leaving out the trivial group is enough to stop the collapse. The fixed-point-free groups' normalisers may already force near-S_n-invariance.
+
+**What separates, and what does not.** Every separation known between intermediate levels is **per group**:
+- N vs N\*: S₃ × C₃, above.
+- N\* vs iso: 2 + 2 + 2 under C₂ × C₂, 3 + 3 + 3, and C₄ × C₄ (§6.3a).
+- Level 2 lifting individual groups but not the maximum: §2, link μ\*_{N\*} ≤ μ\*_χ.
+
+No separation of the **maxima** is known. The link table of §2 records μ\*_N = μ\*_{N\*} wherever both are known, and μ\*_{N\*} = μ\*_χ at n = 6, 10 and 12. The fixed-point-free comparison of §6.4 finds no separation up to n = 46. The same holds for general (N, G) (§8.1): 12T162's levels differ by subgroup class but not in the group's value. The separations of global quantities found so far are all **max–min against min–max**:
+- μ\*_χ(6) = 6 < 9 = M\*_OCR(6) (§1.3);
+- PSL(2,13), settled by the battery but by no single subgroup (§8.1);
+- 12T162's μ\*_G = 6 < 12 = M\*_BR (§1.7).
+
+The gap at a fixed family between levels of the min–max is what the N-level Proposition at 2p measures: M\*_{1₀}({K₁, K₂, K₃}) against M\*_2 = p², decided by L(k) (`burnside-ring-view.md` §7.6).
+
 ### 1.5 μ\*_cyc and its bounds
 
 *The quantity that the single-good-type Proposition produces. It is defined here; the Proposition is in §3 below, and the computation and status of μ\*_cyc, L and U are in §4 below.*
@@ -312,6 +336,8 @@ In the general setting there is no orbit-shape space, so none of these has an an
 ```
 
 *Per group.* Each μ\*_X(n) is the maximum over Oliver groups Γ of the m\*_X(Γ) below it; ν\*(n) is the maximum of m\*_typ over Γ ≠ 1, and ν\*_fpf(n), μ\*_{N\*}^fpf(n) and μ\*_N^fpf(n) are the maxima of m\*_typ, m\*_{N\*} and m\*_N over fixed-point-free Γ.
+
+*Min–max at the intermediate levels.* Each level L has a coupled min–max M\*_L(𝒢) for a family 𝒢 of groups (§1.4, end), satisfying M\*_{1₀}(𝒢) ≤ M\*_1(𝒢) ≤ M\*_{1⁺}(𝒢) ≤ M\*_2(𝒢) ≤ M\*_OCR, with each M\*_L(𝒢) ≥ max over Γ ∈ 𝒢 of m\*_L(Γ). For the family of all Oliver groups the column is constant, equal to M\*_OCR, so the diagram does not draw it. The separations shown in this map between max–min levels are per group. No separation of the maxima is known (§2, §6.4, §8.1).
 
 ```
         m*_chi(G)
