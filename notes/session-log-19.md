@@ -551,3 +551,12 @@ Headlines:
 - `EscCount.ess_lim'`: ess lim δ = C_i under `HypHuppert` and (BCG-AA).
 
 aod §4.6's counting lemma is rewritten to use Chebyshev, not Brun–Titchmarsh. Checks: the full build passes, leancheck reports 0/0/0, and the axioms are the standard three.
+
+### §79 threshold-beyond-mu §6.3a: Step 3 at level 1⁺ written out
+The Step 3 bullet now points to a full argument, **Step 3 at level 1⁺, in full**, which has four parts:
+1. A set of orbitals closed under isomorphism is automatically N\*-invariant, since σ(o) ≅ o.
+2. cl(S_a) = S_a ∪ C_a, where C_a consists of cross orbitals between two orbits of size a/2. The reason: an intra-orbit orbital is regular on its whole orbit, and a regular cross orbital must have equal sides.
+3. Case A, every S_a closed: the level-1 counting runs on size classes, and the survivors split into a prime power, Huppert's case (a 2-homogeneous constituent), or a halving by Lemma L.
+4. Case B, some S_a not closed: the least class alone gives m\*_iso ≤ (n − 2)²/16 < C(n,2)/8.
+
+The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneous ⇒ prime-power degree). The remaining Lean pieces are listed.
