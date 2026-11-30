@@ -471,3 +471,6 @@ Split agreed: the heavy lifting goes in aod, and oen §12 keeps the statement an
 - A congruence table over n, c mod 48 (`scripts/ceiling_upper_check.py`). Its maximum equals C_i exactly at all twelve classes.
 
 The escapes are counted by one Brun–Titchmarsh lemma. oen §12's owed items 1–2 are marked discharged. One input is flagged: whether the foreign term is at most η·r²/2 exactly in SAFE. Not formalised.
+
+### §71 §4.6's flagged input closed
+orb(r, t) = min(r·t/2 [t even] or r·t, C(r,2)), with t a q-power dividing r − 1. This gives orb ≤ η(r)·C(r,2) exactly: r·L at odd q, and r·2^{v−1} = C(r,2)/u at q = 2. aod §4.6's standing table and oen §12 item 2 are updated to match.

@@ -1005,7 +1005,7 @@ The share condition g ≥ αn holds as follows:
 | μ\* = B (lower and upper halves) | `enumeration-proof.md`; Lean `PartEMu.e6_mu`, upper half under `HypHuppert` |
 | (I1) Proposition 1, Theorem E.5 | proved (`ladder-completeness.md` §2; `Prop1Final.prop1`), one reading |
 | (I2) Proposition 2 | Lean (`TwoForeign`) |
-| (I3) η(r) | §3.3.2; **to check:** that the foreign term is at most η(r)·r²/2 in the exact SAFE orbit count, and not only asymptotically. If it holds only up to (1 + O(1/r)), the theorem's error term becomes O(1/n), which is still uniform. |
+| (I3) η(r) | §3.3.2, and exact. In SAFE the foreign term is orb(r, t) = min(r·t/2 if t is even, else r·t; C(r,2)) (Lean `Basic.orb`), where t is the order of the top-prime twist, a q-power dividing r − 1. For q odd, t ≤ L is odd, so orb ≤ r·L = η-branch·C(r,2), with the η-branch equal to L/(2^{v−1}u). For q = 2, t ≤ 2^v, so orb ≤ r·2^{v−1} = C(r,2)/u. So orb(r, t) ≤ η(r)·C(r,2) holds exactly. |
 | Step 4 | finite check (`ceiling_upper_check.py`); its logic is the hand derivation of §3.3.4a |
 | Step 5 | Brun–Titchmarsh and Chebyshev only, so unconditional |
 

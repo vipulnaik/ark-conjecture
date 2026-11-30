@@ -1172,7 +1172,7 @@ The sharper combined statement keeps every class rather than the worst one: **un
 **Owed before this section can be quoted as a theorem.**
 
 1. **Density zero of the escape routes, proved.** *Discharged (2026-11):* `arithmetic-of-density.md` §4.6 Step 5 lists the exceptional set explicitly and counts it as O(N/log N) by one Brun–Titchmarsh lemma. It is unread by anyone but its author.
-2. **The upper-bound step as a uniform statement.** *Discharged (2026-11), with one input still to check:* `arithmetic-of-density.md` §4.6, Theorem 4.6. The remaining check is whether the foreign term is at most η(r)·r²/2 exactly in the SAFE count, or only up to 1 + O(1/r). Either way the o(1) stays uniform.
+2. **The upper-bound step as a uniform statement.** *Discharged (2026-11):* `arithmetic-of-density.md` §4.6, Theorem 4.6. The foreign-term input holds exactly, since orb(r, t) ≤ η(r)·C(r,2) from the definition of orb.
 3. **The status of (BH-SW) ⟹ (BCG-AA)**, as above. It decides whether the ess lim row is conditional on a fixed prime-tuple conjecture or only on (BCG-AA) itself.
 
 ## Appendix A. The invariant table for small n
