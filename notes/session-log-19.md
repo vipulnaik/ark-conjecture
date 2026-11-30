@@ -519,3 +519,20 @@ Checks: axioms are the standard three, and leancheck reports 0/0/0.
 Open: `HypEscThin` (Step 5's Brun–Titchmarsh count). Lean's `Esc` puts its share conditions at 1/4.
 
 One correction was made along the way. `capCol_ge` was first stated with 0.0718, which is false: 7 − 4√3 = 0.07180 is only just above it, and the bound actually used, 7 − 4·1.732051, is below it. It is now 0.0717. The S2 case with F ≥ 14 uses 1/14 ≈ 0.0714, so it sits below that bound with a margin of only 0.0003.
+
+### §76 `capCol_ge` without decimals
+`EssUpperAssembly.capCol_ge` now states 1/14 ≤ C_i. It is proved from `capCol_min` (7 − 4√3 ≤ C_i) together with √3 ≤ 97/56, which holds exactly because 97² = 9409 ≥ 3·56² = 9408. This replaces the decimal 0.0717. 1/14 is the threshold the S2 case actually needs, and the 1/16 and 1/25 cases follow from it. Elsewhere, decimals still appear only as rational bounds on √2, √3 and √6 inside `EssUpper` (`capF_ge8`, `tagged`), each checked by `norm_num`.
+
+### §77 Decimal-free ceiling comparisons
+The identity cap_F(1/d) = 1/(√d + √F)² (`EssLimits.capF_inv`) turns every comparison of caps into a comparison of sums of square roots. `sqrt_add_le` settles those exactly: √a + √b ≤ √c + √e whenever a + b ≤ c + e and ab ≤ ce. `capF_le_capF` packages the two.
+
+Rewritten with it:
+- `capCol_min`: every class's (d0/2, F0) has sum ≤ 3 + 4 and product ≤ 3·4.
+- `EssUpper.tagged`: the 1/4 classes go by sum ≥ 2 and product ≥ 1, and the seven exceptions by the sum and product test against their class.
+- `capF_ge8`: 2 + √3 < 1 + √8, because (1 + √3)² = 4 + 2√3 < 8, because √3 < 2.
+- `capCol_ge`: (2 + √3)² = 7 + 4√3 ≤ 14, because 48 ≤ 49.
+- `capCol_even`: 1/9 = cap_4(1) and the even classes have sum ≤ 5 and product ≤ 4.
+
+`capF_le_of` and `capF_le_inv`, the decimal tools, are removed. A side observation: cap_F(1/d) is symmetric in F and d, which is why (3, 1) attains the ceiling of classes 2 and 8 alongside (1, 3).
+
+Checks: the full `lake build` passes, leancheck reports 0/0/0 on all three files, and the axioms are the standard three.

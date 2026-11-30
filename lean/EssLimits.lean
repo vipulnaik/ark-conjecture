@@ -183,13 +183,69 @@ theorem liminf_ge (H : ∀ ε : ℝ, 0 < ε → ε < 1 → BCG.Hyp (SigmaHalf.W0
 
 /-! ## Across classes -/
 
-/-- 7 − 4√3 is the least ceiling. -/
+/-! ## Caps as 1/(√d + √F)², and exact comparisons
+
+At efficiency 1/d the cap is cap_F(1/d) = 1/(√d + √F)². So comparing two caps
+amounts to comparing two sums of square roots, and `sqrt_add_le` does that
+exactly: √a + √b ≤ √c + √e whenever a + b ≤ c + e and a·b ≤ c·e (compare the
+squares). Every ceiling comparison below goes this way, with no decimals. -/
+
+theorem capF_inv (F : ℕ) (d : ℝ) (hd : 0 < d) :
+    Ark.capF F (1 / d) = 1 / (√d + √(F : ℝ)) ^ 2 := by
+  have hsd : 0 < √d := Real.sqrt_pos.mpr hd
+  have h2 : (√(F : ℝ) / √d) ^ 2 = F * (1 / d) := by
+    rw [div_pow, Real.sq_sqrt (by positivity), Real.sq_sqrt hd.le]; ring
+  rw [Ark.capF_of_sqrt F (1 / d) (√(F : ℝ) / √d) (by positivity) h2]
+  have e : 1 + √(F : ℝ) / √d = (√d + √(F : ℝ)) / √d := by field_simp
+  rw [e, div_pow, Real.sq_sqrt hd.le]
+  field_simp
+
+/-- √a + √b ≤ √c + √e when a + b ≤ c + e and a·b ≤ c·e. -/
+theorem sqrt_add_le {a b c e : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (he : 0 ≤ e)
+    (h1 : a + b ≤ c + e) (h2 : a * b ≤ c * e) : √a + √b ≤ √c + √e := by
+  have k1 : (√a + √b) ^ 2 = a + b + 2 * √(a * b) := by
+    rw [Real.sqrt_mul ha]; nlinarith [Real.sq_sqrt ha, Real.sq_sqrt hb]
+  have k2 : (√c + √e) ^ 2 = c + e + 2 * √(c * e) := by
+    rw [Real.sqrt_mul hc]; nlinarith [Real.sq_sqrt hc, Real.sq_sqrt he]
+  have k3 : √(a * b) ≤ √(c * e) := Real.sqrt_le_sqrt h2
+  have : (√a + √b) ^ 2 ≤ (√c + √e) ^ 2 := by rw [k1, k2]; linarith
+  exact (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).mp this
+
+/-- 1/x² ≤ 1/y² when 0 < y ≤ x. -/
+theorem inv_sq_le {x y : ℝ} (hy : 0 < y) (h : y ≤ x) : 1 / x ^ 2 ≤ 1 / y ^ 2 := by
+  gcongr
+
+/-- **Comparing caps exactly**: cap_F(1/d) ≤ cap_{F'}(1/d') whenever d' + F' ≤ d + F
+and d'·F' ≤ d·F. -/
+theorem capF_le_capF (F F' : ℕ) (d d' : ℝ) (hd : 0 < d) (hd' : 0 < d')
+    (h1 : d' + F' ≤ d + F) (h2 : d' * F' ≤ d * F) :
+    Ark.capF F (1 / d) ≤ Ark.capF F' (1 / d') := by
+  rw [capF_inv F d hd, capF_inv F' d' hd']
+  exact inv_sq_le (by positivity)
+    (sqrt_add_le hd'.le (by positivity) hd.le (by positivity) h1 h2)
+
+/-- Each ceiling is a cap at efficiency 1/(d0/2): C_i = 1/(√(d0/2) + √F0)². -/
+theorem capCol_eq (a : Fin 12) :
+    Sigma.capCol a = Ark.capF (Sigma.F0 a) (1 / ((Sigma.d0 a : ℝ) / 2)) := by
+  rw [← Sigma.cap_table]; congr 1; unfold Sigma.eta0; field_simp
+
+/-- 7 − 4√3 = C_11 = 1/(√3 + 2)². -/
+theorem capCol_11 : Sigma.capCol 11 = 7 - 4 * √3 := by simp [Sigma.capCol]
+
+/-- Each class's (d0/2, F0): positive, with sum at most 3 + 4 and product at most 3·4. -/
+theorem class_sumprod (i : Fin 12) : 0 < (Sigma.d0 i : ℝ) / 2 ∧
+    (Sigma.d0 i : ℝ) / 2 + Sigma.F0 i ≤ 3 + 4 ∧ (Sigma.d0 i : ℝ) / 2 * Sigma.F0 i ≤ 3 * 4 := by
+  fin_cases i <;> simp [Sigma.F0, Sigma.d0] <;> norm_num
+
+/-- **7 − 4√3 is the least ceiling.** C_11 = cap_4(1/3) = 1/(√3 + √4)², and every
+class's (d0/2, F0) has sum at most 3 + 4 and product at most 3·4, so its root sum is
+at most √3 + √4. -/
 theorem capCol_min (i : Fin 12) : 7 - 4 * √3 ≤ Sigma.capCol i := by
-  have s2 : √2 < 1.41422 := (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
-  have s3 : 1.732 < √3 := (Real.lt_sqrt (by norm_num)).mpr (by norm_num)
-  have s3' : √3 < 1.732051 := (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
-  have s6 : √6 < 2.449490 := (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
-  fin_cases i <;> simp only [Sigma.capCol] <;> norm_num <;> nlinarith
+  have h11 : Sigma.capCol 11 = Ark.capF 4 (1 / 3) := by
+    rw [capCol_eq]; simp [Sigma.F0, Sigma.d0]; norm_num
+  obtain ⟨h0, h1, h2⟩ := class_sumprod i
+  rw [← capCol_11, h11, capCol_eq]
+  exact capF_le_capF 4 _ 3 _ (by norm_num) h0 (by push_cast; linarith) (by push_cast; linarith)
 
 theorem classes_cover (n : ℕ) (hn : 6 ≤ n) : n ∈ cls (SigmaHalf.cls n) := ⟨hn, rfl⟩
 

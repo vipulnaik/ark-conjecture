@@ -178,10 +178,21 @@ theorem scaled (F c r : ℕ) (hF : 1 ≤ F) (η : ℝ) (hη0 : 0 ≤ η) (hn : 1
         rw [min_mul_of_nonneg _ _ (by positivity), e1, e2]
     _ ≤ Ark.capF F η * N ^ 2 := by gcongr
 
-theorem capCol_ge (i : Fin 12) : (0.0717 : ℝ) ≤ Sigma.capCol i := by
-  have s3 : √3 < 1.732051 := (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
+/-- Every ceiling is at least 1/14: C_i ≥ 7 − 4√3 = 1/(2 + √3)² (`capCol_min`), and
+(2 + √3)² = 7 + 4√3 ≤ 14 because 4√3 ≤ 7, i.e. 48 ≤ 49. -/
+theorem capCol_ge (i : Fin 12) : (1 / 14 : ℝ) ≤ Sigma.capCol i := by
+  have hs : 4 * √3 ≤ 7 := by
+    have : √3 ≤ 7 / 4 := by rw [Real.sqrt_le_left (by norm_num)]; norm_num
+    linarith
+  have h3 := Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
+  have h0 := Real.sqrt_nonneg 3
+  have e : 7 - 4 * √3 = 1 / (2 + √3) ^ 2 := by
+    field_simp; nlinarith
   have := EssLimits.capCol_min i
-  linarith
+  rw [e] at this
+  refine le_trans ?_ this
+  apply one_div_le_one_div_of_le (by positivity)
+  nlinarith
 
 /-- **One class and one foreign prime.** -/
 theorem core_bound (F c r t B p b q f : ℕ) (hF1 : 1 ≤ F) (hF15 : F ≤ 15) (hp : p.Prime)
@@ -291,10 +302,19 @@ theorem core_bound (F c r t B p b q f : ℕ) (hF1 : 1 ≤ F) (hF15 : F ≤ 15) (
     h3 hpow3
   exact hmin.trans hcb
 
+/-- At even n every ceiling is at least 1/9 = cap_4(1/1) = 1/(1 + 2)²: the even classes'
+(d0/2, F0) are (1, 1) and (3, 1), with sum at most 1 + 4 and product at most 1·4. -/
 theorem capCol_even (k : ℕ) (hk : k < 12) (h : k % 2 = 0) :
     (1 / 9 : ℝ) ≤ Sigma.capCol ⟨k, hk⟩ := by
-  have s3 : √3 < 1.7321 := (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
-  interval_cases k <;> simp_all [Sigma.capCol] <;> norm_num <;> linarith
+  have e9 : Ark.capF 4 (1 / 1) = 1 / 9 := by
+    rw [EssLimits.capF_inv 4 1 one_pos]; push_cast
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num), Real.sqrt_one]; norm_num
+  rw [← e9, EssLimits.capCol_eq]
+  have hs : 0 < (Sigma.d0 ⟨k, hk⟩ : ℝ) / 2 ∧ (Sigma.d0 ⟨k, hk⟩ : ℝ) / 2 + Sigma.F0 ⟨k, hk⟩ ≤ 1 + 4 ∧
+      (Sigma.d0 ⟨k, hk⟩ : ℝ) / 2 * Sigma.F0 ⟨k, hk⟩ ≤ 1 * 4 := by
+    interval_cases k <;> simp_all [Sigma.F0, Sigma.d0] <;> norm_num
+  exact EssLimits.capF_le_capF 4 _ 1 _ one_pos hs.1 (by push_cast; linarith)
+    (by push_cast; linarith)
 
 theorem n_of_perm {C : Config} {l : List CPart} (h : C.parts.Perm l) :
     C.n = (l.map CPart.sizeC).sum := (h.map _).sum_eq

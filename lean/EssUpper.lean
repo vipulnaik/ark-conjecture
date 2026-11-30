@@ -18,8 +18,9 @@ proves the four steps that are not counting arguments.
   and `r ≡ n − F·c` coprime to 6, `capF F (1/dOf r) ≤ capCol (n mod 12)`. Here
   `1/dOf r = max (ηbar v t) (1/11)`, with `v` read from `r mod 16` (and capped at 4)
   and `t = [3 ∣ r − 1]`. The proof is a `decide` that every case is either
-  dominated by the class's own `(F0, η0)` or one of nine explicit exceptions,
-  followed by one surd estimate per exception.
+  dominated by the class's own `(F0, η0)` or one of nine explicit exceptions.
+  Each exception closes by `EssLimits.capF_le_capF`: cap_F(1/d) = 1/(√d + √F)², and
+  its (d, F) has sum and product at least its class's. No decimals are used.
 
 Not here:
 * the link between `v₂(r − 1)` and `r mod 16`, which is that `dOf` caps `v` at 4;
@@ -78,31 +79,6 @@ theorem capF_mono (F F' : ℕ) (hF' : 0 < F') (hFF : F' ≤ F) (η η' : ℝ) (h
   calc (u / (1 + u)) ^ 2 / F ≤ (u' / (1 + u')) ^ 2 / F := by gcongr
     _ ≤ (u' / (1 + u')) ^ 2 / F' := by gcongr
 
-theorem capF_le_of (F : ℕ) (η s : ℝ) (hs : 0 ≤ s) (h : s ^ 2 ≤ F * η) :
-    Ark.capF F η ≤ η / (1 + s) ^ 2 := by
-  unfold Ark.capF
-  have : s ≤ √((F : ℝ) * η) := Real.le_sqrt_of_sq_le h
-  rcases le_or_gt 0 η with hη | hη
-  · gcongr
-  · have : (0:ℝ) < (1 + s) ^ 2 := by positivity
-    have : (0:ℝ) < (1 + √((F : ℝ) * η)) ^ 2 := by positivity
-    -- η < 0 forces s² ≤ F·η < 0 unless F = 0; either way both sides compare directly
-    have hFη : (F : ℝ) * η ≤ 0 := by
-      have : (0:ℝ) ≤ F := by positivity
-      nlinarith
-    have hs0 : s = 0 := by nlinarith [sq_nonneg s]
-    rw [hs0, Real.sqrt_eq_zero'.mpr hFη]
-
-theorem capF_le_inv (F : ℕ) (hF : 0 < F) (η : ℝ) (hη : 0 ≤ η) :
-    Ark.capF F η ≤ 1 / F := by
-  unfold Ark.capF
-  have hFr : (0 : ℝ) < F := by exact_mod_cast hF
-  set k := √((F : ℝ) * η)
-  have hk : 0 ≤ k := sqrt_nonneg _
-  have hk2 : k ^ 2 = F * η := sq_sqrt (by positivity)
-  rw [div_le_div_iff₀ (by positivity) hFr]
-  nlinarith
-
 /-! ## Step 2: fusion counts F ≥ 8 never reach a ceiling -/
 
 theorem capF_ge8 (F : ℕ) (hF : 8 ≤ F) (η : ℝ) (hη : 0 ≤ η) (hη1 : η ≤ 1)
@@ -112,11 +88,28 @@ theorem capF_ge8 (F : ℕ) (hF : 8 ≤ F) (η : ℝ) (hη : 0 ≤ η) (hη1 : η
     capF_mono F F (by omega) le_rfl η 1 hη zero_le_one (by
       have : (0:ℝ) ≤ F := by positivity
       nlinarith)
-  have h2 : Ark.capF F 1 ≤ 1 / (1 + 14/5) ^ 2 :=
-    capF_le_of F 1 (14/5) (by norm_num) (by nlinarith)
-  have s3 : √3 < 1.732051 := (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
+  -- cap_F(1) ≤ cap_8(1) = 1/(1 + √8)², and 2 + √3 < 1 + √8, since
+  -- (1 + √3)² = 4 + 2√3 < 8 ⟸ √3 < 2 ⟸ 3 < 4
+  have h2 : Ark.capF F (1 / 1) ≤ Ark.capF 8 (1 / 1) :=
+    EssLimits.capF_le_capF F 8 1 1 one_pos one_pos (by push_cast; linarith)
+      (by push_cast; linarith)
+  have hs3 : √3 < 2 := by rw [Real.sqrt_lt' two_pos]; norm_num
+  have h3 : (0:ℝ) ≤ √3 := Real.sqrt_nonneg 3
+  have h8 : 1 + √3 < √8 := by
+    rw [Real.lt_sqrt (by positivity)]; nlinarith [Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num)]
+  have h4 : √(4 : ℝ) = 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+  have hlt : Ark.capF 8 (1 / 1) < Ark.capF 4 (1 / 3) := by
+    rw [EssLimits.capF_inv 8 1 one_pos, EssLimits.capF_inv 4 3 (by norm_num)]
+    push_cast
+    rw [h4, Real.sqrt_one]
+    apply one_div_lt_one_div_of_lt (by positivity)
+    exact pow_lt_pow_left₀ (by linarith) (by positivity) two_ne_zero
+  have h11 : Ark.capF 4 (1 / 3) = 7 - 4 * √3 := by
+    rw [← EssLimits.capCol_11, EssLimits.capCol_eq]; simp [Sigma.F0, Sigma.d0]; norm_num
   have := EssLimits.capCol_min i
-  linarith [show (1:ℝ) / (1 + 14/5) ^ 2 < 7 - 4 * 1.732051 by norm_num]
+  rw [div_one] at h2 hlt
+  linarith
 
 /-! ## Step 3: the foreign efficiency outside two small families -/
 
@@ -235,8 +228,6 @@ theorem cap31 : Ark.capF 3 1 = (2 - √3) / 2 := by
 theorem tagged (i : ℕ) (hi : i < 12) (F d : ℕ) (hF : 1 ≤ F) (hd : 1 ≤ d)
     (h : tag i F d ≠ 99) : Ark.capF F (1 / d) ≤ Sigma.capCol ⟨i, hi⟩ := by
   have hdr : (0 : ℝ) < d := by exact_mod_cast hd
-  have s3 : √3 < 1.732051 := (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
-  have s6 : √6 < 2.4495 := (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
   unfold tag at h
   split_ifs at h with h0 h1 h9 h2 h3 h4 h5 h6 h7 h8
   · rw [capCol_val i hi]
@@ -247,13 +238,15 @@ theorem tagged (i : ℕ) (hi : i < 12) (F d : ℕ) (hF : 1 ≤ F) (hd : 1 ≤ d)
     have hc : (F : ℝ) * dS i ≤ FS i * d := by exact_mod_cast h0.2
     rw [mul_one_div, mul_one_div, div_le_div_iff₀ hdr hdSr]
     linarith
-  · have hF5 : (5 : ℝ) ≤ F := by exact_mod_cast h1.2
-    have e : Sigma.capCol ⟨i, hi⟩ = 1 / 4 := by
-      rcases h1.1 with rfl | rfl | rfl | rfl <;> simp [Sigma.capCol]
-    rw [e]
-    have := capF_le_inv F (by omega) (1 / d) (by positivity)
-    have : (1 : ℝ) / F ≤ 1 / 5 := by gcongr
-    linarith
+  · -- the ceiling 1/4 = cap_1(1/1) is the largest cap: 1 + 1 ≤ d + F and 1·1 ≤ d·F
+    have hFr : (1 : ℝ) ≤ F := by exact_mod_cast hF
+    have hdr1 : (1 : ℝ) ≤ d := by exact_mod_cast hd
+    rw [capCol_val i hi]
+    have e : FS i = 1 ∧ dS i = 1 := by
+      rcases h1.1 with rfl | rfl | rfl | rfl <;> decide
+    rw [e.1, e.2]
+    exact EssLimits.capF_le_capF F 1 d 1 hdr one_pos (by push_cast; linarith)
+      (by push_cast; nlinarith)
   · have e : Sigma.capCol ⟨i, hi⟩ = Ark.capF 3 1 := by
       rw [cap31]; rcases h9.1 with rfl | rfl <;> simp [Sigma.capCol]
     rw [e]
@@ -266,36 +259,12 @@ theorem tagged (i : ℕ) (hi : i < 12) (F d : ℕ) (hF : 1 ≤ F) (hd : 1 ≤ d)
     | (obtain ⟨rfl, rfl, rfl⟩ := h4) | (obtain ⟨rfl, rfl, rfl⟩ := h5)
     | (obtain ⟨rfl, rfl, rfl⟩ := h6) | (obtain ⟨rfl, rfl, rfl⟩ := h7)
     | (obtain ⟨rfl, rfl, rfl⟩ := h8)
-  · have e : Sigma.capCol ⟨i, hi⟩ = 1 / 8 := by
-      rcases hi' with rfl | rfl <;> simp [Sigma.capCol]
-    rw [e]
-    have := capF_le_of 4 (1 / (1:ℕ)) 2 (by norm_num) (by norm_num)
-    norm_num at this ⊢; linarith
-  · have e : Sigma.capCol ⟨i, hi⟩ = 1 / 8 := by
-      rcases hi' with rfl | rfl <;> simp [Sigma.capCol]
-    rw [e]
-    have := capF_le_of 4 (1 / (3:ℕ)) 1 (by norm_num) (by norm_num)
-    norm_num at this ⊢; linarith
-  · have e : Sigma.capCol ⟨5, hi⟩ = 5 - 2 * √6 := by simp [Sigma.capCol]
-    rw [e]
-    have := capF_le_of 6 (1 / (1:ℕ)) (12/5) (by norm_num) (by norm_num)
-    norm_num at this ⊢; linarith
-  · have e : Sigma.capCol ⟨11, hi⟩ = 7 - 4 * √3 := by simp [Sigma.capCol]
-    rw [e]
-    have := capF_le_of 2 (1 / (6:ℕ)) (57/100) (by norm_num) (by norm_num)
-    norm_num at this ⊢; linarith
-  · have e : Sigma.capCol ⟨11, hi⟩ = 7 - 4 * √3 := by simp [Sigma.capCol]
-    rw [e]
-    have := capF_le_of 2 (1 / (11:ℕ)) (2/5) (by norm_num) (by norm_num)
-    norm_num at this ⊢; linarith
-  · have e : Sigma.capCol ⟨11, hi⟩ = 7 - 4 * √3 := by simp [Sigma.capCol]
-    rw [e]
-    have := capF_le_of 6 (1 / (2:ℕ)) (173/100) (by norm_num) (by norm_num)
-    norm_num at this ⊢; linarith
-  · have e : Sigma.capCol ⟨11, hi⟩ = 7 - 4 * √3 := by simp [Sigma.capCol]
-    rw [e]
-    have := capF_le_of 6 (1 / (4:ℕ)) (6/5) (by norm_num) (by norm_num)
-    norm_num at this ⊢; linarith
+  -- the seven exceptions: each has root sum at least its class's, by the sum and
+  -- product test (`EssLimits.capF_le_capF`)
+  all_goals try (rcases hi' with rfl | rfl)
+  all_goals
+    rw [capCol_val _ hi]
+    apply EssLimits.capF_le_capF <;> simp [FS, dS, Sigma.F0, Sigma.d0] <;> norm_num
 
 /-- **Step 4.** For every residue `n` and unit `c` mod 48, and every `1 ≤ F ≤ 7`
 with `r ≡ n − F·c` coprime to 6, the cap at the congruence-limited efficiency is
