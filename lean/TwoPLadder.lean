@@ -1,16 +1,16 @@
 import TwoPChains
 
 /-!
-# `burnside-ring-view.md` §7.5, the ladder below three: {K₁, K₂} is passed at p(p − 1)
+# `burnside-ring-view.md` §7.5, the ladder below three: {U₁, U₂} is passed at p(p − 1)
 
 `subA`: the graphs embeddable in A = 2K_p. Its members have at most p(p − 1) edges
-(`subA_emax`), and it meets χ = 1 at both K₁ and K₂ (`pair12`): A is in it, while
+(`subA_emax`), and it meets χ = 1 at both U₁ and U₂ (`pair12`): A is in it, while
 * O = K_{p,p} − M is not, since O links every point to (0, 0) by paths and so cannot sit inside
   one class (`O_not`),
 * M = pK₂ is not, since p is odd and a perfect matching inside the classes would pair up the
   p points of one class (`M_not`),
 * X = K_{p,p} and every union of two of A, O, M have ≥ p² > p(p − 1) edges.
-So the obstruction of §7.5 needs K₃: the pair {K₁, K₂} forces nothing above μ\*(2p) = p(p − 1).
+So the obstruction of §7.5 needs U₃: the pair {U₁, U₂} forces nothing above μ\*(2p) = p(p − 1).
 -/
 
 namespace TwoPLadder
@@ -201,12 +201,12 @@ theorem M_not (hp4 : p % 4 = 3) : ¬ (subA p).mem (Mset p) := by
   have := Nat.ModEq.comm.mp hmod
   unfold Nat.ModEq at this; omega
 
-/-! ## The pair {K₁, K₂} -/
+/-! ## The pair {U₁, U₂} -/
 
-/-- **{K₁, K₂} is passed at p(p − 1)**: `subA` has e_max ≤ p(p − 1) and χ = 1 at both groups. -/
+/-- **{U₁, U₂} is passed at p(p − 1)**: `subA` has e_max ≤ p(p − 1) and χ = 1 at both groups. -/
 theorem pair12 (hp4 : p % 4 = 3) {u : ZMod p} (hu : GoodMult u) :
     EmaxLt (subA p) ((Aset p).card + 1) ∧ (Aset p).card ≤ p * (p - 1) ∧
-      chiFix (subA p) (K1 p u hu.ne) = 1 ∧ chiFix (subA p) (K2 p u hu.ne) = 1 := by
+      chiFix (subA p) (U1 p u hu.ne) = 1 ∧ chiFix (subA p) (U2 p u hu.ne) = 1 := by
   have hp3 : 3 ≤ p := by have := (Fact.out : p.Prime).two_le; omega
   have hA : (subA p).mem (Aset p) := ⟨1, by simp⟩
   refine ⟨subA_emax, ?_, ?_, ?_⟩

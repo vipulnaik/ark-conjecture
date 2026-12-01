@@ -2,9 +2,9 @@ import TwoPK1
 import Chain
 
 /-!
-# `burnside-ring-view.md` §7.5 Lemma: K₁, K₂, K₃ are p-by-cyclic
+# `burnside-ring-view.md` §7.5 Lemma: U₁, U₂, U₃ are p-by-cyclic
 
-Each K_i gets an Oliver chain with trivial top, for every top prime q (`chain_of_hom`:
+Each U_i gets an Oliver chain with trivial top, for every top prime q (`chain_of_hom`:
 a homomorphism to a cyclic group with p-group kernel). So χ ≡ 1 (mod q) for every q,
 i.e. χ = 1, is exactly what KSS–Oliver gives at these groups, and
 `ocr_two_p_evasive` turns `TwoPK1.ocr_two_p_explicit` into: under `HypKSSOliver`,
@@ -33,12 +33,12 @@ theorem chain_of_hom {H C : Type*} [Group H] [Group C] [IsCyclic C] (φ : H →*
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-! ## K₃: shift of the second coordinate -/
+/-! ## U₃: shift of the second coordinate -/
 
 /-- g shifts every second coordinate by c. -/
 def Shift (g : Perm (V p)) (c : ZMod p) : Prop := ∀ v : V p, (g v).2 = v.2 + c
 
-theorem k3_shift : ∀ g ∈ K3 p, ∃ c, Shift g c := by
+theorem k3_shift : ∀ g ∈ U3 p, ∃ c, Shift g c := by
   intro g hg
   induction hg using Subgroup.closure_induction with
   | mem s hs =>
@@ -86,7 +86,7 @@ theorem involution_of_shift0 {g : Perm (V p)} (h : Shift g 0) : g * g = 1 := by
     have hne1 : (g (e + 1, x)).1 ≠ e + 1 := fun h' => hne (Prod.ext h' hg2)
     rw [h2 _ _ hne1]; exact h3 e
 
-noncomputable def k3Hom : (K3 p) →* Multiplicative (ZMod p) where
+noncomputable def k3Hom : (U3 p) →* Multiplicative (ZMod p) where
   toFun g := Multiplicative.ofAdd ((g.1 (0, 0)).2)
   map_one' := by simp
   map_mul' a b := by
@@ -109,7 +109,7 @@ theorem k3_kernel : IsPGroup 2 (k3Hom (p := p)).ker := by
   simp only [pow_one, pow_two, Subgroup.coe_mul, Subgroup.coe_one]
   exact involution_of_shift0 hc
 
-theorem k3_chain (q : ℕ) : Nonempty (Chain.OliverChain (K3 p) 2 q) :=
+theorem k3_chain (q : ℕ) : Nonempty (Chain.OliverChain (U3 p) 2 q) :=
   chain_of_hom k3Hom k3_kernel q
 
 /-! ## Translations have order p -/
@@ -134,12 +134,12 @@ theorem sq_mul_iff {a b : ZMod p} (ha : a ≠ 0) (hb : b ≠ 0) :
   rcases quadraticChar_dichotomy ha with h1 | h1 <;> rcases quadraticChar_dichotomy hb with h2 | h2 <;>
     rw [h1, h2] <;> norm_num
 
-/-! ## K₁: (e, x) ↦ (e + s, w·x + t), w a nonzero square -/
+/-! ## U₁: (e, x) ↦ (e + s, w·x + t), w a nonzero square -/
 
 def Aff1 (g : Perm (V p)) (s : ZMod 2) (w t : ZMod p) : Prop :=
   w ≠ 0 ∧ IsSquare w ∧ ∀ e x, g (e, x) = (e + s, w * x + t)
 
-theorem k1_aff {u : ZMod p} (hu : u ≠ 0) : ∀ g ∈ K1 p u hu, ∃ s w t, Aff1 g s w t := by
+theorem k1_aff {u : ZMod p} (hu : u ≠ 0) : ∀ g ∈ U1 p u hu, ∃ s w t, Aff1 g s w t := by
   intro g hg
   induction hg using Subgroup.closure_induction with
   | mem s hs =>
@@ -185,7 +185,7 @@ noncomputable def k1Val (g : Perm (V p)) : ZMod p :=
 theorem k1Val_eq {g : Perm (V p)} {s w t} (h : Aff1 g s w t) : k1Val g = sg s * w := by
   rw [k1Val, ← aff1_s h, ← aff1_w h]
 
-noncomputable def k1Hom {u : ZMod p} (hu : u ≠ 0) : (K1 p u hu) →* (ZMod p)ˣ where
+noncomputable def k1Hom {u : ZMod p} (hu : u ≠ 0) : (U1 p u hu) →* (ZMod p)ˣ where
   toFun g := if h : k1Val g.1 ≠ 0 then Units.mk0 _ h else 1
   map_one' := by
     have : k1Val (1 : Perm (V p)) = 1 := by simp [k1Val, sg]
@@ -231,10 +231,10 @@ theorem k1_kernel {u : ZMod p} (hu : u ≠ 0) (hp4 : p % 4 = 3) : IsPGroup p (k1
   exact trans_order (t := t) (fun v => by rw [A.2.2]; simp)
 
 theorem k1_chain {u : ZMod p} (hu : u ≠ 0) (hp4 : p % 4 = 3) (q : ℕ) :
-    Nonempty (Chain.OliverChain (K1 p u hu) p q) :=
+    Nonempty (Chain.OliverChain (U1 p u hu) p q) :=
   chain_of_hom (k1Hom hu) (k1_kernel hu hp4) q
 
-/-! ## K₂: (e, x) ↦ (e + s, w·x + t(e)), w a square exactly when s = 0 -/
+/-! ## U₂: (e, x) ↦ (e + s, w·x + t(e)), w a square exactly when s = 0 -/
 
 def Aff2 (g : Perm (V p)) (s : ZMod 2) (w : ZMod p) (t : ZMod 2 → ZMod p) : Prop :=
   w ≠ 0 ∧ (IsSquare w ↔ s = 0) ∧ ∀ e x, g (e, x) = (e + s, w * x + t e)
@@ -246,7 +246,7 @@ theorem not_square_u {u : ZMod p} (hu : GoodMult u) (hp4 : p % 4 = 3) : ¬ IsSqu
   exact ⟨v ^ m, by rw [← hm]; ring⟩
 
 theorem k2_aff {u : ZMod p} (hu : GoodMult u) (hp4 : p % 4 = 3) :
-    ∀ g ∈ K2 p u hu.ne, ∃ s w t, Aff2 g s w t := by
+    ∀ g ∈ U2 p u hu.ne, ∃ s w t, Aff2 g s w t := by
   have h01 : ∀ c : ZMod 2, c = 0 ∨ c = 1 := by decide
   intro g hg
   induction hg using Subgroup.closure_induction with
@@ -279,7 +279,7 @@ theorem aff2_w {g : Perm (V p)} {s w t} (h : Aff2 g s w t) : w = (g (0, 1)).2 - 
 noncomputable def k2Val (g : Perm (V p)) : ZMod p := (g (0, 1)).2 - (g (0, 0)).2
 
 noncomputable def k2Hom {u : ZMod p} (hu : GoodMult u) (hp4 : p % 4 = 3) :
-    (K2 p u hu.ne) →* (ZMod p)ˣ where
+    (U2 p u hu.ne) →* (ZMod p)ˣ where
   toFun g := if h : k2Val g.1 ≠ 0 then Units.mk0 _ h else 1
   map_one' := by
     have : k2Val (1 : Perm (V p)) = 1 := by simp [k2Val]
@@ -325,7 +325,7 @@ theorem k2_kernel {u : ZMod p} (hu : GoodMult u) (hp4 : p % 4 = 3) :
   ext1 ⟨e, x⟩; rw [key]; simp
 
 theorem k2_chain {u : ZMod p} (hu : GoodMult u) (hp4 : p % 4 = 3) (q : ℕ) :
-    Nonempty (Chain.OliverChain (K2 p u hu.ne) p q) :=
+    Nonempty (Chain.OliverChain (U2 p u hu.ne) p q) :=
   chain_of_hom (k2Hom hu hp4) (k2_kernel hu hp4) q
 
 /-! ## M\*_OCR(2p) ≥ p² -/
@@ -348,11 +348,11 @@ theorem ocr_two_p_evasive (hp4 : p % 4 = 3) (Ev : Evasive.DownProp (V p) → Pro
   obtain ⟨u, hu, hthm⟩ := ocr_two_p_explicit hp4
   by_contra hne
   have hp : p.Prime := Fact.out
-  have c1 : Evasive.chiFix P (K1 p u hu.ne) = 1 := eq_one_of_modEq_all fun q hq =>
+  have c1 : Evasive.chiFix P (U1 p u hu.ne) = 1 := eq_one_of_modEq_all fun q hq =>
     H.congr _ p q hp hq (k1_chain hu.ne hp4 q) P hne
-  have c2 : Evasive.chiFix P (K2 p u hu.ne) = 1 := eq_one_of_modEq_all fun q hq =>
+  have c2 : Evasive.chiFix P (U2 p u hu.ne) = 1 := eq_one_of_modEq_all fun q hq =>
     H.congr _ p q hp hq (k2_chain hu hp4 q) P hne
-  have c3 : Evasive.chiFix P (K3 p) = 1 := eq_one_of_modEq_all fun q hq =>
+  have c3 : Evasive.chiFix P (U3 p) = 1 := eq_one_of_modEq_all fun q hq =>
     H.congr _ 2 q Nat.prime_two hq (k3_chain q) P hne
   exact hthm P hP ⟨c1, c2, c3⟩
 

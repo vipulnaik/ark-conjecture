@@ -1,12 +1,12 @@
 import TwoPK2
 
 /-!
-# `burnside-ring-view.md` §7.5 Lemma, K₁, and the Theorem for the explicit groups
+# `burnside-ring-view.md` §7.5 Lemma, U₁, and the Theorem for the explicit groups
 
-K₁ = ⟨(e,x) ↦ (e, x+1), (e,x) ↦ (e+1, x), (e,x) ↦ (e, u²x)⟩. With `GoodMult u`
+U₁ = ⟨(e,x) ↦ (e, x+1), (e,x) ↦ (e+1, x), (e,x) ↦ (e, u²x)⟩. With `GoodMult u`
 its orbitals are exactly A, O, M (`k1_orbitals`), and any two of them together
 have ≥ p² pairs (`k1_big`). `ocr_two_p_explicit` discharges every hypothesis of
-`TwoPOCR.ocr_two_p` for K₁, K₂(u), K₃: no property with e_max < p² has χ = 1 on
+`TwoPOCR.ocr_two_p` for U₁, U₂(u), U₃: no property with e_max < p² has χ = 1 on
 all three fixed complexes.
 -/
 
@@ -31,18 +31,18 @@ def cs : Perm (V p) := Equiv.prodCongr (Equiv.addRight 1) (Equiv.refl _)
 def ms (w : ZMod p) (hw : w ≠ 0) : Perm (V p) := Equiv.prodCongr (Equiv.refl _) (Equiv.mulLeft₀ w hw)
 
 variable (p) in
-def K1 (u : ZMod p) (hu : u ≠ 0) : Subgroup (Perm (V p)) :=
+def U1 (u : ZMod p) (hu : u ≠ 0) : Subgroup (Perm (V p)) :=
   Subgroup.closure {tr 1, cs, ms (u ^ 2) (pow_ne_zero 2 hu)}
 
-theorem tr1_mem {u : ZMod p} (hu : u ≠ 0) (j : ZMod p) : tr j ∈ K1 p u hu := by
+theorem tr1_mem {u : ZMod p} (hu : u ≠ 0) (j : ZMod p) : tr j ∈ U1 p u hu := by
   have : tr j = (tr (1 : ZMod p)) ^ j.val := by rw [tr_pow, ZMod.natCast_zmod_val]
   rw [this]; exact Subgroup.pow_mem _ (Subgroup.subset_closure (by simp)) _
 
-theorem cs_mem {u : ZMod p} (hu : u ≠ 0) : (cs : Perm (V p)) ∈ K1 p u hu :=
+theorem cs_mem {u : ZMod p} (hu : u ≠ 0) : (cs : Perm (V p)) ∈ U1 p u hu :=
   Subgroup.subset_closure (by simp)
 
 theorem ms_pow_mem {u : ZMod p} (hu : u ≠ 0) (i : ℕ) :
-    (ms (u ^ 2) (pow_ne_zero 2 hu)) ^ i ∈ K1 p u hu :=
+    (ms (u ^ 2) (pow_ne_zero 2 hu)) ^ i ∈ U1 p u hu :=
   Subgroup.pow_mem _ (Subgroup.subset_closure (by simp)) _
 
 theorem ms_pow_apply {w : ZMod p} (hw : w ≠ 0) (i : ℕ) (e : ZMod 2) (x : ZMod p) :
@@ -54,14 +54,14 @@ theorem ms_pow_apply {w : ZMod p} (hw : w ≠ 0) (i : ℕ) (e : ZMod 2) (x : ZMo
     ext <;> simp [ms]; ring
 
 theorem k1_pres {u : ZMod p} (hu : u ≠ 0) :
-    ∀ g ∈ K1 p u hu, ∀ a b : V p, (g a).1 = (g b).1 ↔ a.1 = b.1 := by
+    ∀ g ∈ U1 p u hu, ∀ a b : V p, (g a).1 = (g b).1 ↔ a.1 = b.1 := by
   refine pres_closure _ (fun a b : V p => a.1 = b.1) ?_
   intro s hs a b
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hs
   rcases hs with rfl | rfl | rfl <;> simp [tr, cs, ms]
 
 theorem k1_pres2 {u : ZMod p} (hu : u ≠ 0) :
-    ∀ g ∈ K1 p u hu, ∀ a b : V p, (g a).2 = (g b).2 ↔ a.2 = b.2 := by
+    ∀ g ∈ U1 p u hu, ∀ a b : V p, (g a).2 = (g b).2 ↔ a.2 = b.2 := by
   refine pres_closure _ (fun a b : V p => a.2 = b.2) ?_
   intro s hs a b
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hs
@@ -83,7 +83,7 @@ theorem even_pow {u : ZMod p} (hu : GoodMult u) (w : ZMod p) (hw : w ≠ 0) :
 
 theorem k1_same_tr {u : ZMod p} (hu : GoodMult u) (a : ZMod 2) (x δ : ZMod p) (hδ : δ ≠ 0)
     {f : Sym2 (V p)} (hf : SameCls f) :
-    ∃ g ∈ K1 p u hu.ne, Sym2.map g s((a, x), (a, x + δ)) = f := by
+    ∃ g ∈ U1 p u hu.ne, Sym2.map g s((a, x), (a, x + δ)) = f := by
   obtain ⟨⟨b, y⟩, ⟨b', y'⟩, rfl, hne, hb⟩ := hf
   simp only at hb; subst hb
   have hε : y' - y ≠ 0 := fun h => hne (by rw [sub_eq_zero] at h; rw [h])
@@ -98,7 +98,7 @@ theorem k1_same_tr {u : ZMod p} (hu : GoodMult u) (a : ZMod 2) (x δ : ZMod p) (
         ext <;> simp [cs]; ring
     refine ⟨?_, fun z => ?_⟩ <;> rw [key, ZMod.natCast_zmod_val] <;> simp
   have hmem : ∀ t, tr t * (cs ^ (b - a).val * ms (u ^ 2) (pow_ne_zero 2 hu.ne) ^ i)
-      ∈ K1 p u hu.ne := fun t =>
+      ∈ U1 p u hu.ne := fun t =>
     mul_mem (tr1_mem hu.ne t) (mul_mem (Subgroup.pow_mem _ (cs_mem hu.ne) _) (ms_pow_mem hu.ne i))
   rcases hi with hs | hs
   · refine ⟨_, hmem (y - (u ^ 2) ^ i * x), ?_⟩
@@ -114,7 +114,7 @@ theorem k1_same_tr {u : ZMod p} (hu : GoodMult u) (a : ZMod 2) (x δ : ZMod p) (
     linear_combination this
 
 theorem k1_m_tr {u : ZMod p} (hu : u ≠ 0) (x : ZMod p) {f : Sym2 (V p)} (hf : MPred f) :
-    ∃ g ∈ K1 p u hu, Sym2.map g s(((0 : ZMod 2), x), (1, x)) = f := by
+    ∃ g ∈ U1 p u hu, Sym2.map g s(((0 : ZMod 2), x), (1, x)) = f := by
   obtain ⟨⟨a, y⟩, ⟨b, y'⟩, rfl, hab, h2⟩ := hf
   simp only at h2 hab; subst h2
   have h01 : ∀ c : ZMod 2, c = 0 ∨ c = 1 := by decide
@@ -126,13 +126,13 @@ theorem k1_m_tr {u : ZMod p} (hu : u ≠ 0) (x : ZMod p) {f : Sym2 (V p)} (hf : 
 
 theorem k1_o_tr {u : ZMod p} (hu : GoodMult u) (x δ : ZMod p) (hδ : δ ≠ 0)
     {f : Sym2 (V p)} (hf : OPred f) :
-    ∃ g ∈ K1 p u hu.ne, Sym2.map g s(((0 : ZMod 2), x), (1, x + δ)) = f := by
+    ∃ g ∈ U1 p u hu.ne, Sym2.map g s(((0 : ZMod 2), x), (1, x + δ)) = f := by
   obtain ⟨⟨a, y⟩, ⟨b, y'⟩, rfl, hab, h2⟩ := hf
   simp only at h2 hab
   have h01 : ∀ c : ZMod 2, c = 0 ∨ c = 1 := by decide
   -- reduce to a = 0, b = 1
   suffices H : ∀ y y' : ZMod p, y ≠ y' →
-      ∃ g ∈ K1 p u hu.ne, Sym2.map g s(((0 : ZMod 2), x), (1, x + δ)) = s((0, y), (1, y')) by
+      ∃ g ∈ U1 p u hu.ne, Sym2.map g s(((0 : ZMod 2), x), (1, x + δ)) = s((0, y), (1, y')) by
     rcases h01 a with rfl | rfl <;> rcases h01 b with rfl | rfl
     · exact absurd rfl hab
     · exact H y y' h2
@@ -175,7 +175,7 @@ theorem goodMult_exists (hp4 : p % 4 = 3) : ∃ u : ZMod p, GoodMult u := by
     exact (ZMod.exists_sq_eq_neg_one_iff.mp this) hp4
   · exact h
 
-/-! ## The orbitals of K₁ -/
+/-! ## The orbitals of U₁ -/
 
 omit [Fact p.Prime] in
 theorem m_pres {g : Perm (V p)} (h1 : ∀ a b : V p, (g a).1 = (g b).1 ↔ a.1 = b.1)
@@ -192,7 +192,7 @@ theorem o_pres {g : Perm (V p)} (h1 : ∀ a b : V p, (g a).1 = (g b).1 ↔ a.1 =
   exact ⟨g a, g b, rfl, fun h' => hab ((h1 a b).mp h'), fun h' => h ((h2 a b).mp h')⟩
 
 theorem k1_orbit_same {u : ZMod p} (hu : GoodMult u) {e : Sym2 (V p)} (he : SameCls e) :
-    D2.orbit2 (K1 p u hu.ne) e = Aset p := by
+    D2.orbit2 (U1 p u hu.ne) e = Aset p := by
   obtain ⟨⟨a, x⟩, ⟨a', y⟩, rfl, hne, h⟩ := he
   simp only at h; subst h
   have hδ : y - x ≠ 0 := fun h0 => hne (by rw [sub_eq_zero] at h0; rw [h0])
@@ -204,7 +204,7 @@ theorem k1_orbit_same {u : ZMod p} (hu : GoodMult u) {e : Sym2 (V p)} (he : Same
     (fun f hf => k1_same_tr hu a x (y - x) hδ hf)
 
 theorem k1_orbit_m {u : ZMod p} (hu : u ≠ 0) {e : Sym2 (V p)} (he : MPred e) :
-    D2.orbit2 (K1 p u hu) e = Mset p := by
+    D2.orbit2 (U1 p u hu) e = Mset p := by
   obtain ⟨⟨a, x⟩, ⟨b, y⟩, rfl, hab, h⟩ := he
   simp only at h hab; subst h
   have h01 : ∀ c : ZMod 2, c = 0 ∨ c = 1 := by decide
@@ -217,14 +217,14 @@ theorem k1_orbit_m {u : ZMod p} (hu : u ≠ 0) {e : Sym2 (V p)} (he : MPred e) :
   · exact absurd rfl hab
 
 theorem k1_orbit_o {u : ZMod p} (hu : GoodMult u) {e : Sym2 (V p)} (he : OPred e) :
-    D2.orbit2 (K1 p u hu.ne) e = Oset p := by
+    D2.orbit2 (U1 p u hu.ne) e = Oset p := by
   obtain ⟨⟨a, x⟩, ⟨b, y⟩, rfl, hab, h⟩ := he
   simp only at h hab
   have h01 : ∀ c : ZMod 2, c = 0 ∨ c = 1 := by decide
   have pres := fun g hg e' (h' : OPred e') =>
     o_pres (k1_pres hu.ne g hg) (k1_pres2 hu.ne g hg) h'
   have go : ∀ x y : ZMod p, x ≠ y →
-      D2.orbit2 (K1 p u hu.ne) s(((0 : ZMod 2), x), (1, y)) = Oset p := by
+      D2.orbit2 (U1 p u hu.ne) s(((0 : ZMod 2), x), (1, y)) = Oset p := by
     intro x y hxy
     have hδ : y - x ≠ 0 := fun h0 => hxy (by rw [sub_eq_zero] at h0; rw [h0])
     have he : s((((0 : ZMod 2), x) : V p), (1, y)) = s((0, x), (1, x + (y - x))) := by
@@ -239,7 +239,7 @@ theorem k1_orbit_o {u : ZMod p} (hu : GoodMult u) {e : Sym2 (V p)} (he : OPred e
   · exact absurd rfl hab
 
 theorem k1_orbitals {u : ZMod p} (hu : GoodMult u) :
-    Evasive.orbitals (K1 p u hu.ne) = {Aset p, Oset p, Mset p} := by
+    Evasive.orbitals (U1 p u hu.ne) = {Aset p, Oset p, Mset p} := by
   ext Q
   simp only [Evasive.orbitals, mem_image, mem_filter, mem_univ, true_and, mem_insert,
     mem_singleton]
@@ -360,7 +360,7 @@ theorem big_OM : p ^ 2 ≤ (Oset p ∪ Mset p).card :=
   card_cross.trans (card_le_card cross_sub)
 
 theorem k1_big {u : ZMod p} (hu : GoodMult u) :
-    ∀ a ∈ Evasive.orbitals (K1 p u hu.ne), ∀ b ∈ Evasive.orbitals (K1 p u hu.ne), a ≠ b →
+    ∀ a ∈ Evasive.orbitals (U1 p u hu.ne), ∀ b ∈ Evasive.orbitals (U1 p u hu.ne), a ≠ b →
       p ^ 2 ≤ (a ∪ b).card := by
   rw [k1_orbitals hu]
   intro a ha b hb hab
@@ -409,17 +409,17 @@ theorem Mset_eq : Mset p = Mm p := by
 
 /-! ## The Theorem for the explicit groups -/
 
-/-- **`burnside-ring-view.md` §7.5 Theorem, for the explicit K₁, K₂, K₃** (p ≡ 3 (mod 4)):
-no graph property P on {0,1} × ℤ/p with e_max < p² has χ(Δ_P^{K_i}) = 1 for all three. -/
+/-- **`burnside-ring-view.md` §7.5 Theorem, for the explicit U₁, U₂, U₃** (p ≡ 3 (mod 4)):
+no graph property P on {0,1} × ℤ/p with e_max < p² has χ(Δ_P^{U_i}) = 1 for all three. -/
 theorem ocr_two_p_explicit (hp4 : p % 4 = 3) :
     ∃ u : ZMod p, ∃ hu : GoodMult u, ∀ P : Evasive.DownProp (V p), Evasive.EmaxLt P (p ^ 2) →
-      ¬ (Evasive.chiFix P (K1 p u hu.ne) = 1 ∧ Evasive.chiFix P (K2 p u hu.ne) = 1 ∧
-        Evasive.chiFix P (K3 p) = 1) := by
+      ¬ (Evasive.chiFix P (U1 p u hu.ne) = 1 ∧ Evasive.chiFix P (U2 p u hu.ne) = 1 ∧
+        Evasive.chiFix P (U3 p) = 1) := by
   obtain ⟨u, hu⟩ := goodMult_exists hp4
   refine ⟨u, hu, fun P hP => ?_⟩
   have h3 := k3_copy (p := p)
   rw [← Mset_eq] at h3
-  exact TwoPOCR.ocr_two_p P hP (K1 p u hu.ne) (K2 p u hu.ne) (K3 p)
+  exact TwoPOCR.ocr_two_p P hP (U1 p u hu.ne) (U2 p u hu.ne) (U3 p)
     (k2_orbitals hu) A_ne_X card_cross h3 (k1_orbitals hu) A_ne_O A_ne_M O_ne_M (k1_big hu)
 
 end TwoPK1

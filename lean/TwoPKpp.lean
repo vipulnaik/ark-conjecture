@@ -4,17 +4,17 @@ import TwoPLadder3
 # `burnside-ring-view.md` §7.5, where it stops: Sub(K_{p,p}) passes the cyclic star at p²
 
 `subX`: the graphs embeddable in X = K_{p,p} (the cross pairs). Its members have at most p²
-edges (`subX_card`), and it meets χ = 1 at each of K₁, K₂, K₃ (`kpp_cyclic_star`). So the
+edges (`subX_card`), and it meets χ = 1 at each of U₁, U₂, U₃ (`kpp_cyclic_star`). So the
 cyclic-star system's value is exactly p²; the lower bound is `TwoPK1.ocr_two_p_explicit`.
 
 The mechanism is the Proposition's, read on the three explicit groups:
 * a graph containing an odd cycle is not embeddable in K_{p,p}. Here the cycle is the p-cycle
   (0, kδ) — (0, (k + 1)δ) inside one class (`cycle_not`): an embedding would 2-colour it
   through the class of the image;
-* every orbital outside the cross pairs contains such a cycle: A for K₁ and K₂, and each
-  difference orbital D_δ for K₃ (`k3_all`);
-* so the fixed complex is the full simplex on the cross orbitals ({O, M} for K₁, {X} for K₂,
-  {M} for K₃), and χ = 1 (`chiFix_simplex`).
+* every orbital outside the cross pairs contains such a cycle: A for U₁ and U₂, and each
+  difference orbital D_δ for U₃ (`k3_all`);
+* so the fixed complex is the full simplex on the cross orbitals ({O, M} for U₁, {X} for U₂,
+  {M} for U₃), and χ = 1 (`chiFix_simplex`).
 
 The Proposition in full (every p-by-cyclic group containing a 2p-cycle) needs block systems of
 ℤ/2p and is not here.
@@ -171,7 +171,7 @@ theorem chi_one (hodd : p % 2 = 1) (Γ : Subgroup (Perm (V p))) {T : Finset (Fin
 /-! ## The three groups -/
 
 theorem chi_K2 (hp4 : p % 4 = 3) {u : ZMod p} (hu : GoodMult u) :
-    chiFix (subX p) (K2 p u hu.ne) = 1 := by
+    chiFix (subX p) (U2 p u hu.ne) = 1 := by
   refine chi_one (by omega) _ (T := {Xset p}) ?_ (singleton_nonempty _) ?_ ?_
   · rw [k2_orbitals hu]; intro o ho; simp at ho; simp [ho]
   · intro o ho; rw [mem_singleton.mp ho]
@@ -183,7 +183,7 @@ theorem chi_K2 (hp4 : p % 4 = 3) {u : ZMod p} (hu : GoodMult u) :
     · exact absurd rfl hoT
 
 theorem chi_K1 (hp4 : p % 4 = 3) {u : ZMod p} (hu : GoodMult u) :
-    chiFix (subX p) (K1 p u hu.ne) = 1 := by
+    chiFix (subX p) (U1 p u hu.ne) = 1 := by
   refine chi_one (by omega) _ (T := {Oset p, Mset p}) ?_ (insert_nonempty _ _) ?_ ?_
   · rw [k1_orbitals hu]; intro o ho; simp only [mem_insert, mem_singleton] at ho ⊢; tauto
   · intro o ho
@@ -199,8 +199,8 @@ theorem chi_K1 (hp4 : p % 4 = 3) {u : ZMod p} (hu : GoodMult u) :
     · exact absurd (Or.inl rfl) hoT
     · exact absurd (Or.inr rfl) hoT
 
-theorem chi_K3 (hp4 : p % 4 = 3) : chiFix (subX p) (K3 p) = 1 := by
-  have hMorb : Mset p ∈ orbitals (K3 p) := by
+theorem chi_K3 (hp4 : p % 4 = 3) : chiFix (subX p) (U3 p) = 1 := by
+  have hMorb : Mset p ∈ orbitals (U3 p) := by
     rw [← TwoPLadder3.k3_orbit_M]
     simp only [orbitals, mem_image, mem_filter, mem_univ, true_and]
     refine ⟨_, ?_, rfl⟩
@@ -219,8 +219,8 @@ theorem chi_K3 (hp4 : p % 4 = 3) : chiFix (subX p) (K3 p) = 1 := by
 (nothing with e_max < p² passes all three), the cyclic-star value at n = 2p,
 p ≡ 3 (mod 4), is exactly p². -/
 theorem kpp_cyclic_star (hp4 : p % 4 = 3) {u : ZMod p} (hu : GoodMult u) :
-    (∀ G, (subX p).mem G → G.card ≤ p ^ 2) ∧ chiFix (subX p) (K1 p u hu.ne) = 1 ∧
-      chiFix (subX p) (K2 p u hu.ne) = 1 ∧ chiFix (subX p) (K3 p) = 1 :=
+    (∀ G, (subX p).mem G → G.card ≤ p ^ 2) ∧ chiFix (subX p) (U1 p u hu.ne) = 1 ∧
+      chiFix (subX p) (U2 p u hu.ne) = 1 ∧ chiFix (subX p) (U3 p) = 1 :=
   ⟨fun _ h => subX_card h, chi_K1 hp4 hu, chi_K2 hp4 hu, chi_K3 hp4⟩
 
 end TwoPKpp

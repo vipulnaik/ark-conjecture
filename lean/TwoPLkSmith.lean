@@ -370,13 +370,13 @@ theorem Lk_smith5 {k ℓ a : ℕ} [NeZero k] [hℓ : Fact ℓ.Prime] (hodd : ℓ
 
 open TwoPGroups TwoPK1 TwoPK2 in
 /-- **N-level Proposition at (p−1)/2 = ℓ^a·m with m good for ℓ** (e.g. m = 3, or m = 5 with
-ℓ ≠ 3): no N-level system on K₁, K₂, K₃ lies below p². -/
+ℓ ≠ 3): no N-level system on U₁, U₂, U₃ lies below p². -/
 theorem nlevel_smith {p : ℕ} [Fact p.Prime] (hp4 : p % 4 = 3) [NeZero ((p - 1) / 2)]
     {m ℓ a : ℕ} [NeZero m] [Fact ℓ.Prime] (hodd : ℓ % 2 = 1) (hk : (p - 1) / 2 = ℓ ^ a * m)
     (hG : Good m ℓ) {u : ZMod p} (hu : GoodMult u)
     {F : Finset (Sym2 (V p)) → Prop} {B : ℕ} (hF : TwoPNLevel.Fits F B)
-    (hB : B < p ^ 2) (h1 : TwoPNLevel.NCx F (K1 p u hu.ne))
-    (h2 : TwoPNLevel.NCx F (K2 p u hu.ne)) (h3 : TwoPNLevel.NCx F (K3 p)) :
+    (hB : B < p ^ 2) (h1 : TwoPNLevel.NCx F (U1 p u hu.ne))
+    (h2 : TwoPNLevel.NCx F (U2 p u hu.ne)) (h3 : TwoPNLevel.NCx F (U3 p)) :
     False :=
   TwoPNLevel.nlevel_if hp4 (Lk_smith hodd hk hG) hu hF hB h1 h2 h3
 

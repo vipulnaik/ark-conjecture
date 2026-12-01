@@ -1,12 +1,12 @@
 import TwoPLadder
 
 /-!
-# `burnside-ring-view.md` §7.5, the ladder below three: the pairs with K₃
+# `burnside-ring-view.md` §7.5, the ladder below three: the pairs with U₃
 
-* `k3_orbit_M` — M is a K₃-orbital; `k3_all` — every other K₃-orbital, of a pair at position
+* `k3_orbit_M` — M is a U₃-orbital; `k3_all` — every other U₃-orbital, of a pair at position
   difference δ ≠ 0, contains all pairs {(a, z), (b, z + δ)}; so it is not embeddable in 2K_p
   (`k3_other_notA`, it would force one class) nor in pK₂ (`k3_other_notM`, ≥ 2p edges).
-* `subM` = Sub(pK₂); `pair13`: {K₁, K₃} is passed by Sub(pK₂); `pair23`: {K₂, K₃} by
+* `subM` = Sub(pK₂); `pair13`: {U₁, U₃} is passed by Sub(pK₂); `pair23`: {U₂, U₃} by
   Sub(2K_p) ∪ Sub(pK₂). Both at budget ≤ p(p − 1).
 -/
 
@@ -15,16 +15,16 @@ open Finset Equiv Classical TwoPGroups TwoPK2 TwoPK1 TwoPChains TwoPLadder Evasi
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-! ## K₃'s orbitals -/
+/-! ## U₃'s orbitals -/
 
-theorem k3_pos : ∀ g ∈ K3 p, ∀ u v : V p, (g u).2 = (g v).2 ↔ u.2 = v.2 := by
+theorem k3_pos : ∀ g ∈ U3 p, ∀ u v : V p, (g u).2 = (g v).2 ↔ u.2 = v.2 := by
   intro g hg u v
   obtain ⟨c, hc⟩ := k3_shift g hg
   rw [hc, hc]; exact add_left_inj c
 
-/-- M is the K₃-orbital of a block pair. -/
-theorem k3_orbit_M : D2.orbit2 (K3 p) s(((0 : ZMod 2), (0 : ZMod p)), (1, 0)) = Mset p := by
-  refine orbit2_eq (K3 p) MPred ⟨_, _, rfl, by simp, rfl⟩ ?_ ?_
+/-- M is the U₃-orbital of a block pair. -/
+theorem k3_orbit_M : D2.orbit2 (U3 p) s(((0 : ZMod 2), (0 : ZMod p)), (1, 0)) = Mset p := by
+  refine orbit2_eq (U3 p) MPred ⟨_, _, rfl, by simp, rfl⟩ ?_ ?_
   · intro g hg e' ⟨u, v, he, h1, h2⟩
     subst he
     refine ⟨g u, g v, rfl, ?_, (k3_pos g hg u v).mpr h2⟩
@@ -55,17 +55,17 @@ theorem sw_other {x y : ZMod p} (h : y ≠ x) (e : ZMod 2) : sw x (e, y) = (e, y
 
 /-- **Every pair at difference δ lies in the orbital of any one of them.** -/
 theorem k3_all {a b : ZMod 2} {x δ : ZMod p} (hδ : δ ≠ 0) (a' b' : ZMod 2) (z : ZMod p) :
-    s((a', z), (b', z + δ)) ∈ D2.orbit2 (K3 p) s((a, x), (b, x + δ)) := by
+    s((a', z), (b', z + δ)) ∈ D2.orbit2 (U3 p) s((a, x), (b, x + δ)) := by
   have hne : x + δ ≠ x := by intro h; apply hδ; linear_combination h
   -- fix the classes with block swaps, then translate
-  obtain ⟨s1, hs1, h1a, h1b⟩ : ∃ s1 ∈ K3 p, s1 (a, x) = (a', x) ∧ s1 (b, x + δ) = (b, x + δ) := by
+  obtain ⟨s1, hs1, h1a, h1b⟩ : ∃ s1 ∈ U3 p, s1 (a, x) = (a', x) ∧ s1 (b, x + δ) = (b, x + δ) := by
     by_cases h : a = a'
     · exact ⟨1, Subgroup.one_mem _, by simp [h], rfl⟩
     · refine ⟨sw x, sw_mem x, ?_, sw_other hne b⟩
       rw [sw_toggle]; congr 1
       have h01 : ∀ c d : ZMod 2, c ≠ d → c + 1 = d := by decide
       exact h01 a a' h
-  obtain ⟨s2, hs2, h2a, h2b⟩ : ∃ s2 ∈ K3 p, s2 (a', x) = (a', x) ∧ s2 (b, x + δ) = (b', x + δ) := by
+  obtain ⟨s2, hs2, h2a, h2b⟩ : ∃ s2 ∈ U3 p, s2 (a', x) = (a', x) ∧ s2 (b, x + δ) = (b', x + δ) := by
     by_cases h : b = b'
     · exact ⟨1, Subgroup.one_mem _, rfl, by simp [h]⟩
     · refine ⟨sw (x + δ), sw_mem _, sw_other (Ne.symm hne) a', ?_⟩
@@ -77,7 +77,7 @@ theorem k3_all {a b : ZMod 2} {x δ : ZMod p} (hδ : δ ≠ 0) (a' b' : ZMod 2) 
   congr 1 <;> ext <;> simp; ring
 
 theorem k3_other_notA (_hp3 : 3 ≤ p) {a b : ZMod 2} {x δ : ZMod p} (hδ : δ ≠ 0) :
-    ¬ (subA p).mem (D2.orbit2 (K3 p) s((a, x), (b, x + δ))) := by
+    ¬ (subA p).mem (D2.orbit2 (U3 p) s((a, x), (b, x + δ))) := by
   rintro ⟨σ, hσ⟩
   have hc : ∀ a' b' z, (σ (a', z)).1 = (σ (b', z + δ)).1 := by
     intro a' b' z
@@ -137,7 +137,7 @@ theorem subM_card {G : Finset (Sym2 (V p))} (h : (subM p).mem G) : G.card ≤ p 
   exact this.trans card_M
 
 theorem k3_other_notM (hp3 : 3 ≤ p) {a b : ZMod 2} {x δ : ZMod p} (hδ : δ ≠ 0) :
-    ¬ (subM p).mem (D2.orbit2 (K3 p) s((a, x), (b, x + δ))) := by
+    ¬ (subM p).mem (D2.orbit2 (U3 p) s((a, x), (b, x + δ))) := by
   intro h
   have hc := subM_card h
   let f : ZMod p × ZMod 2 → Sym2 (V p) := fun zc => s(((0 : ZMod 2), zc.1), (zc.2, zc.1 + δ))
@@ -155,7 +155,7 @@ theorem k3_other_notM (hp3 : 3 ≤ p) {a b : ZMod 2} {x δ : ZMod p} (hδ : δ �
         have := Nat.le_of_dvd (by norm_num) this; omega
       apply hδ; have : (2 : ZMod p) * δ = 0 := by linear_combination this
       exact (mul_eq_zero.mp this).resolve_left h2p
-  have hsub : univ.image f ⊆ D2.orbit2 (K3 p) s((a, x), (b, x + δ)) := by
+  have hsub : univ.image f ⊆ D2.orbit2 (U3 p) s((a, x), (b, x + δ)) := by
     intro e he
     obtain ⟨⟨z, c⟩, -, rfl⟩ := mem_image.mp he
     exact k3_all hδ 0 c z
@@ -173,9 +173,9 @@ theorem orbit2_eq_of_mem' {Γ : Subgroup (Perm (V p))} {e e' : Sym2 (V p)}
     refine ⟨g * h0⁻¹, Γ.mul_mem hg (Γ.inv_mem hh0), ?_⟩
     rw [Sym2.map_map]; congr 1; funext a; simp
 
-/-- Every K₃-orbital other than M is of the form above. -/
-theorem k3_orbital_cases {o : Finset (Sym2 (V p))} (ho : o ∈ orbitals (K3 p)) :
-    o = Mset p ∨ ∃ (a b : ZMod 2) (x δ : ZMod p), δ ≠ 0 ∧ o = D2.orbit2 (K3 p) s((a, x), (b, x + δ)) := by
+/-- Every U₃-orbital other than M is of the form above. -/
+theorem k3_orbital_cases {o : Finset (Sym2 (V p))} (ho : o ∈ orbitals (U3 p)) :
+    o = Mset p ∨ ∃ (a b : ZMod 2) (x δ : ZMod p), δ ≠ 0 ∧ o = D2.orbit2 (U3 p) s((a, x), (b, x + δ)) := by
   obtain ⟨e, hnd, rfl⟩ := mem_image.mp ho
   simp only [mem_filter, mem_univ, true_and] at hnd
   induction e using Sym2.ind with
@@ -193,17 +193,17 @@ theorem k3_orbital_cases {o : Finset (Sym2 (V p))} (ho : o ∈ orbitals (K3 p)) 
       refine ⟨a, b, x, y - x, sub_ne_zero.mpr hxy, ?_⟩
       rw [show x + (y - x) = y by ring]
 
-/-- χ is 1 at K₃ for a property containing M and no other K₃-orbital. -/
+/-- χ is 1 at U₃ for a property containing M and no other U₃-orbital. -/
 theorem k3_chi (P : DownProp (V p)) (hM : P.mem (Mset p))
     (hother : ∀ (a b : ZMod 2) (x δ : ZMod p), δ ≠ 0 →
-      ¬ P.mem (D2.orbit2 (K3 p) s((a, x), (b, x + δ)))) :
-    chiFix P (K3 p) = 1 := by
-  have hnot : ∀ o ∈ orbitals (K3 p), o ≠ Mset p → ¬ P.mem o := by
+      ¬ P.mem (D2.orbit2 (U3 p) s((a, x), (b, x + δ)))) :
+    chiFix P (U3 p) = 1 := by
+  have hnot : ∀ o ∈ orbitals (U3 p), o ≠ Mset p → ¬ P.mem o := by
     intro o ho hne
     rcases k3_orbital_cases ho with h | ⟨a, b, x, δ, hδ, rfl⟩
     · exact absurd h hne
     · exact hother a b x δ hδ
-  have hMo : Mset p ∈ orbitals (K3 p) := by
+  have hMo : Mset p ∈ orbitals (U3 p) := by
     rw [← k3_orbit_M]; exact mem_image.mpr ⟨_, by simp, rfl⟩
   rw [TwoPOCR.chiFix_of_no_pairs]
   · rw [Nat.cast_eq_one, card_eq_one]; refine ⟨Mset p, ?_⟩
@@ -248,10 +248,10 @@ theorem card_A_gt (hp3 : 3 ≤ p) : p < (Aset p).card := by
       _ < p * (p - 1) := Nat.mul_lt_mul_of_pos_left (by omega) (by omega)
   omega
 
-/-- **{K₁, K₃} is passed by Sub(pK₂).** -/
+/-- **{U₁, U₃} is passed by Sub(pK₂).** -/
 theorem pair13 (hp4 : p % 4 = 3) {u : ZMod p} (hu : GoodMult u) :
     (∀ G, (subM p).mem G → G.card ≤ p) ∧
-      chiFix (subM p) (K1 p u hu.ne) = 1 ∧ chiFix (subM p) (K3 p) = 1 := by
+      chiFix (subM p) (U1 p u hu.ne) = 1 ∧ chiFix (subM p) (U3 p) = 1 := by
   have hp3 : 3 ≤ p := by have := (Fact.out : p.Prime).two_le; omega
   have hbig : ∀ G : Finset (Sym2 (V p)), p < G.card → ¬ (subM p).mem G :=
     fun G hG h => by have := subM_card h; omega
@@ -288,9 +288,9 @@ noncomputable def subAM (p : ℕ) [Fact p.Prime] : DownProp (V p) where
   empty := Or.inl (subA p).empty
   full := fun h => h.elim (subA p).full (subM p).full
 
-/-- **{K₂, K₃} is passed by Sub(2K_p) ∪ Sub(pK₂).** -/
+/-- **{U₂, U₃} is passed by Sub(2K_p) ∪ Sub(pK₂).** -/
 theorem pair23 (hp4 : p % 4 = 3) {u : ZMod p} (hu : GoodMult u) :
-    chiFix (subAM p) (K2 p u hu.ne) = 1 ∧ chiFix (subAM p) (K3 p) = 1 := by
+    chiFix (subAM p) (U2 p u hu.ne) = 1 ∧ chiFix (subAM p) (U3 p) = 1 := by
   have hp3 : 3 ≤ p := by have := (Fact.out : p.Prime).two_le; omega
   have hXnot : ∀ G : Finset (Sym2 (V p)), p ^ 2 ≤ G.card → ¬ (subAM p).mem G := by
     intro G hG h

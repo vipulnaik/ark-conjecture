@@ -1,11 +1,11 @@
 import TwoPGroups
 
 /-!
-# `burnside-ring-view.md` §7.5 Lemma, K₂
+# `burnside-ring-view.md` §7.5 Lemma, U₂
 
-K₂ = ⟨translation of class 0, translation of class 1, g⟩ with g(e, x) = (e + 1, u·x).
+U₂ = ⟨translation of class 0, translation of class 1, g⟩ with g(e, x) = (e + 1, u·x).
 For a multiplier u that generates (ℤ/p)^× and has an odd power equal to −1
-(both hold for a primitive root at p ≡ 3 (mod 4)), K₂'s orbitals are exactly
+(both hold for a primitive root at p ≡ 3 (mod 4)), U₂'s orbitals are exactly
 A = 2K_p and X = the p² cross pairs (`k2_orbitals`), the hypothesis `h₂` of
 `TwoPOCR.ocr_two_p`, with |X| ≥ p² (`card_cross`).
 -/
@@ -76,7 +76,7 @@ def gm (u : ZMod p) (hu : u ≠ 0) : Perm (V p) :=
   Equiv.prodCongr (Equiv.addRight 1) (Equiv.mulLeft₀ u hu)
 
 variable (p) in
-def K2 (u : ZMod p) (hu : u ≠ 0) : Subgroup (Perm (V p)) :=
+def U2 (u : ZMod p) (hu : u ≠ 0) : Subgroup (Perm (V p)) :=
   Subgroup.closure {tc 0 1, tc 1 1, gm u hu}
 
 theorem tc_apply (c : ZMod 2) (t : ZMod p) (e : ZMod 2) (x : ZMod p) :
@@ -90,7 +90,7 @@ theorem tc_pow (c : ZMod 2) (n : ℕ) : (tc c (1 : ZMod p)) ^ n = tc c (n : ZMod
     · rfl
     · simp only [Perm.coe_mul, Function.comp, tc_apply]; split_ifs <;> push_cast <;> ring
 
-theorem tc_mem {u : ZMod p} (hu : u ≠ 0) (c : ZMod 2) (t : ZMod p) : tc c t ∈ K2 p u hu := by
+theorem tc_mem {u : ZMod p} (hu : u ≠ 0) (c : ZMod 2) (t : ZMod p) : tc c t ∈ U2 p u hu := by
   have h01 : c = 0 ∨ c = 1 := by revert c; decide
   have : tc c t = (tc c (1 : ZMod p)) ^ t.val := by rw [tc_pow, ZMod.natCast_zmod_val]
   rw [this]
@@ -104,11 +104,11 @@ theorem gm_pow_apply {u : ZMod p} (hu : u ≠ 0) (m : ℕ) (e : ZMod 2) (x : ZMo
     rw [pow_succ', Perm.coe_mul, Function.comp_apply, ih]
     ext <;> simp [gm] <;> ring
 
-theorem gm_mem {u : ZMod p} (hu : u ≠ 0) (m : ℕ) : (gm u hu) ^ m ∈ K2 p u hu :=
+theorem gm_mem {u : ZMod p} (hu : u ≠ 0) (m : ℕ) : (gm u hu) ^ m ∈ U2 p u hu :=
   Subgroup.pow_mem _ (Subgroup.subset_closure (by simp)) _
 
 theorem k2_cls {u : ZMod p} (hu : u ≠ 0) :
-    ∀ g ∈ K2 p u hu, ∀ a b : V p, (g a).1 = (g b).1 ↔ a.1 = b.1 := by
+    ∀ g ∈ U2 p u hu, ∀ a b : V p, (g a).1 = (g b).1 ↔ a.1 = b.1 := by
   refine pres_closure _ (fun a b : V p => a.1 = b.1) ?_
   intro s hs a b
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hs
@@ -120,7 +120,7 @@ theorem k2_cls {u : ZMod p} (hu : u ≠ 0) :
 /-! ## Transitivity -/
 
 theorem k2_cross_tr {u : ZMod p} (hu : u ≠ 0) (x y : ZMod p) {f : Sym2 (V p)} (hf : Cross f) :
-    ∃ g ∈ K2 p u hu, Sym2.map g s(((0 : ZMod 2), x), (1, y)) = f := by
+    ∃ g ∈ U2 p u hu, Sym2.map g s(((0 : ZMod 2), x), (1, y)) = f := by
   obtain ⟨a, b, rfl, hab⟩ := hf
   obtain ⟨a1, a2⟩ := a; obtain ⟨b1, b2⟩ := b
   have h01 : ∀ c : ZMod 2, c = 0 ∨ c = 1 := by decide
@@ -140,7 +140,7 @@ structure GoodMult (u : ZMod p) : Prop where
 
 theorem k2_same_tr {u : ZMod p} (hu : GoodMult u) (a : ZMod 2) (x δ : ZMod p) (hδ : δ ≠ 0)
     {f : Sym2 (V p)} (hf : SameCls f) :
-    ∃ g ∈ K2 p u hu.ne, Sym2.map g s((a, x), (a, x + δ)) = f := by
+    ∃ g ∈ U2 p u hu.ne, Sym2.map g s((a, x), (a, x + δ)) = f := by
   obtain ⟨⟨b, y⟩, ⟨b', y'⟩, rfl, hne, hb⟩ := hf
   simp only at hb; subst hb
   have hε : y' - y ≠ 0 := fun h => hne (by rw [sub_eq_zero] at h; rw [h])
@@ -178,7 +178,7 @@ theorem k2_same_tr {u : ZMod p} (hu : GoodMult u) (a : ZMod 2) (x δ : ZMod p) (
 /-! ## The orbitals -/
 
 theorem orbit_same {u : ZMod p} (hu : GoodMult u) {e : Sym2 (V p)} (he : SameCls e) :
-    D2.orbit2 (K2 p u hu.ne) e = Aset p := by
+    D2.orbit2 (U2 p u hu.ne) e = Aset p := by
   obtain ⟨⟨a, x⟩, ⟨a', y⟩, rfl, hne, h⟩ := he
   simp only at h; subst h
   have hδ : y - x ≠ 0 := fun h0 => hne (by rw [sub_eq_zero] at h0; rw [h0])
@@ -190,7 +190,7 @@ theorem orbit_same {u : ZMod p} (hu : GoodMult u) {e : Sym2 (V p)} (he : SameCls
     (fun f hf => k2_same_tr hu a x (y - x) hδ hf)
 
 theorem orbit_cross {u : ZMod p} (hu : u ≠ 0) {e : Sym2 (V p)} (he : Cross e) :
-    D2.orbit2 (K2 p u hu) e = Xset p := by
+    D2.orbit2 (U2 p u hu) e = Xset p := by
   obtain ⟨⟨a, x⟩, ⟨b, y⟩, rfl, hab⟩ := he
   have h01 : ∀ c : ZMod 2, c = 0 ∨ c = 1 := by decide
   rcases h01 a with rfl | rfl <;> rcases h01 b with rfl | rfl
@@ -206,9 +206,9 @@ theorem zero_ne_one_p : (0 : ZMod p) ≠ 1 := by
   have : Nontrivial (ZMod p) := ZMod.nontrivial_iff.mpr (Fact.out : p.Prime).one_lt.ne'
   exact zero_ne_one
 
-/-- **K₂'s orbitals are A and X.** -/
+/-- **U₂'s orbitals are A and X.** -/
 theorem k2_orbitals {u : ZMod p} (hu : GoodMult u) :
-    Evasive.orbitals (K2 p u hu.ne) = {Aset p, Xset p} := by
+    Evasive.orbitals (U2 p u hu.ne) = {Aset p, Xset p} := by
   ext Q
   simp only [Evasive.orbitals, mem_image, mem_filter, mem_univ, true_and, mem_insert,
     mem_singleton]

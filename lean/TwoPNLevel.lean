@@ -18,18 +18,18 @@ one `F`.
 χ = 1.
 
 **The Proposition, "if" direction** (`nlevel_if`): for p ≡ 3 (mod 4) and k = (p − 1)/2, if L(k)
-holds, no N-level system on K₁, K₂, K₃ fits a budget below p². So the N level alone proves
+holds, no N-level system on U₁, U₂, U₃ fits a budget below p². So the N level alone proves
 M\*_OCR(2p) ≥ p². Combined with `TwoPLk.Lk_primePower`, this is unconditional when k is a prime
 power (`nlevel_primePower`).
 
 The proof has three steps:
-* K₂ forces A (`step1N`).
-* K₃ forces M (`k3_forces_M`). Its non-M orbitals are C_δ = orbit of {(0,0),(0,δ)}, and C_{−δ} = C_δ.
+* U₂ forces A (`step1N`).
+* U₃ forces M (`k3_forces_M`). Its non-M orbitals are C_δ = orbit of {(0,0),(0,δ)}, and C_{−δ} = C_δ.
   For u a generator of (ℤ/p)ˣ, u^k = −1, so j ↦ C_{u^j} indexes them by ℤ/k (`φ`). The
-  multiplier (e, x) ↦ (e, ux) normalises K₃ and acts as the shift (`img_mu_φ`). Each C_δ has at
-  least 4p pairs, so a face of j of them has j ≤ (k − 1)/2. Without M, K₃'s complex transports
+  multiplier (e, x) ↦ (e, ux) normalises U₃ and acts as the shift (`img_mu_φ`). Each C_δ has at
+  least 4p pairs, so a face of j of them has j ≤ (k − 1)/2. Without M, U₃'s complex transports
   to a C_k-invariant complex on ℤ/k (`transport`), and L(k) forbids χ = 1.
-* K₁ is overloaded (`step3N`).
+* U₁ is overloaded (`step3N`).
 -/
 
 namespace TwoPNLevel
@@ -93,9 +93,9 @@ theorem not_big {F : Finset (Sym2 (V p)) → Prop} {B : ℕ} (hF : Fits F B) (hB
     {G : Finset (Sym2 (V p))} (hG : p ^ 2 ≤ G.card) : ¬ F G :=
   fun h => absurd (hF G h) (by omega)
 
-/-- **K₂ forces A.** -/
+/-- **U₂ forces A.** -/
 theorem step1N {u : ZMod p} (hu : GoodMult u) {F : Finset (Sym2 (V p)) → Prop} {B : ℕ}
-    (hF : Fits F B) (hB : B < p ^ 2) (h2 : NCx F (K2 p u hu.ne)) : F (Aset p) := by
+    (hF : Fits F B) (hB : B < p ^ 2) (h2 : NCx F (U2 p u hu.ne)) : F (Aset p) := by
   have hX := not_big hF hB (card_cross (p := p))
   have hc := h2.chi
   rw [chiN_of_no_pairs F _ h2.down (by
@@ -111,14 +111,14 @@ theorem step1N {u : ZMod p} (hu : GoodMult u) {F : Finset (Sym2 (V p)) → Prop}
   rw [k2_orbitals hu] at hc
   simp [filter_insert, filter_singleton, hA, hX] at hc
 
-/-- **K₁ is overloaded** once A and M are in. -/
+/-- **U₁ is overloaded** once A and M are in. -/
 theorem step3N {u : ZMod p} (hu : GoodMult u) {F : Finset (Sym2 (V p)) → Prop} {B : ℕ}
-    (hF : Fits F B) (hB : B < p ^ 2) (h1 : NCx F (K1 p u hu.ne)) (hA : F (Aset p))
+    (hF : Fits F B) (hB : B < p ^ 2) (h1 : NCx F (U1 p u hu.ne)) (hA : F (Aset p))
     (hM : F (Mset p)) : False := by
   have hc := h1.chi
   rw [chiN_of_no_pairs F _ h1.down (fun a ha b hb hab => not_big hF hB (k1_big hu a ha b hb hab))]
     at hc
-  have hsub : ({Aset p, Mset p} : Finset _) ⊆ (orbitals (K1 p u hu.ne)).filter (fun a => F a) := by
+  have hsub : ({Aset p, Mset p} : Finset _) ⊆ (orbitals (U1 p u hu.ne)).filter (fun a => F a) := by
     intro x hx
     simp only [mem_insert, mem_singleton] at hx
     rw [mem_filter, k1_orbitals hu]
@@ -129,14 +129,14 @@ theorem step3N {u : ZMod p} (hu : GoodMult u) {F : Finset (Sym2 (V p)) → Prop}
   rw [card_pair A_ne_M] at this
   omega
 
-/-! ## K₃'s difference orbitals -/
+/-! ## U₃'s difference orbitals -/
 
 /-- The difference orbital C_δ. -/
 noncomputable def C (δ : ZMod p) : Finset (Sym2 (V p)) :=
-  D2.orbit2 (K3 p) s(((0 : ZMod 2), (0 : ZMod p)), (0, δ))
+  D2.orbit2 (U3 p) s(((0 : ZMod 2), (0 : ZMod p)), (0, δ))
 
 theorem C_eq_of {a b : ZMod 2} {x δ : ZMod p} (hδ : δ ≠ 0) :
-    D2.orbit2 (K3 p) s((a, x), (b, x + δ)) = C δ := by
+    D2.orbit2 (U3 p) s((a, x), (b, x + δ)) = C δ := by
   have := TwoPLadder3.k3_all (p := p) (a := a) (b := b) (x := x) hδ 0 0 0
   rw [zero_add] at this
   exact (TwoPLadder3.orbit2_eq_of_mem' this).symm
@@ -148,8 +148,8 @@ theorem C_neg {δ : ZMod p} (hδ : δ ≠ 0) : C (-δ) = C δ := by
   rw [e] at this
   exact TwoPLadder3.orbit2_eq_of_mem' this
 
-/-- Every element of K₃ shifts the second coordinate by a constant. -/
-theorem k3_shift (g : Perm (V p)) (hg : g ∈ K3 p) : ∃ c : ZMod p, ∀ v, (g v).2 = v.2 + c := by
+/-- Every element of U₃ shifts the second coordinate by a constant. -/
+theorem k3_shift (g : Perm (V p)) (hg : g ∈ U3 p) : ∃ c : ZMod p, ∀ v, (g v).2 = v.2 + c := by
   induction hg using Subgroup.closure_induction with
   | mem x hx =>
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
@@ -187,7 +187,7 @@ theorem C_inj {δ δ' : ZMod p} (h : C δ' = C δ) : δ' = δ ∨ δ' = -δ := b
     rw [hc] at a1 a2; simp at a1 a2
     right; linear_combination a2 - a1
 
-theorem C_mem_orbitals {δ : ZMod p} (hδ : δ ≠ 0) : C δ ∈ orbitals (K3 p) := by
+theorem C_mem_orbitals {δ : ZMod p} (hδ : δ ≠ 0) : C δ ∈ orbitals (U3 p) := by
   unfold C orbitals
   refine mem_image.mpr ⟨_, ?_, rfl⟩
   simp only [mem_filter, mem_univ, true_and, Sym2.mk_isDiag_iff]
@@ -231,8 +231,8 @@ theorem card_C {δ : ZMod p} (hδ : δ ≠ 0) (hp2 : p ≠ 2) : 4 * p ≤ (C δ)
   simp only [card_univ, Fintype.card_prod, ZMod.card] at this
   linarith
 
-/-- The non-M orbitals of K₃ are the C_δ. -/
-theorem k3_nonM {o : Finset (Sym2 (V p))} (ho : o ∈ orbitals (K3 p)) (hM : o ≠ Mset p) :
+/-- The non-M orbitals of U₃ are the C_δ. -/
+theorem k3_nonM {o : Finset (Sym2 (V p))} (ho : o ∈ orbitals (U3 p)) (hM : o ≠ Mset p) :
     ∃ δ : ZMod p, δ ≠ 0 ∧ o = C δ := by
   rcases TwoPLadder3.k3_orbital_cases ho with rfl | ⟨a, b, x, δ, hδ, rfl⟩
   · exact absurd rfl hM
@@ -254,8 +254,8 @@ theorem mu_inv (w : (ZMod p)ˣ) : (mu w)⁻¹ = mu w⁻¹ := by
 
 theorem tr_apply' (j : ZMod p) (v : V p) : tr j v = (v.1, v.2 + j) := rfl
 
-theorem mu_conj_mem (w : (ZMod p)ˣ) {g : Perm (V p)} (hg : g ∈ K3 p) :
-    mu w * g * (mu w)⁻¹ ∈ K3 p := by
+theorem mu_conj_mem (w : (ZMod p)ˣ) {g : Perm (V p)} (hg : g ∈ U3 p) :
+    mu w * g * (mu w)⁻¹ ∈ U3 p := by
   induction hg using Subgroup.closure_induction with
   | mem x hx =>
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
@@ -279,8 +279,8 @@ theorem mu_conj_mem (w : (ZMod p)ˣ) {g : Perm (V p)} (hg : g ∈ K3 p) :
     have : mu w * x⁻¹ * (mu w)⁻¹ = (mu w * x * (mu w)⁻¹)⁻¹ := by group
     rw [this]; exact Subgroup.inv_mem _ hx
 
-/-- **The multiplier normalises K₃.** -/
-theorem mu_normalizes (w : (ZMod p)ˣ) : mu w ∈ Subgroup.normalizer ((K3 p : Set (Perm (V p)))) := by
+/-- **The multiplier normalises U₃.** -/
+theorem mu_normalizes (w : (ZMod p)ˣ) : mu w ∈ Subgroup.normalizer ((U3 p : Set (Perm (V p)))) := by
   rw [Subgroup.mem_normalizer_iff]
   intro g
   constructor
@@ -319,7 +319,7 @@ end Index
 section Index2
 variable {g : (ZMod p)ˣ} {k : ℕ} [NeZero k]
 
-/-- The index map ℤ/k → K₃'s non-M orbitals. -/
+/-- The index map ℤ/k → U₃'s non-M orbitals. -/
 noncomputable def φ (g : (ZMod p)ˣ) (k : ℕ) [NeZero k] (j : ZMod k) : Finset (Sym2 (V p)) :=
   Cpow g j.val
 
@@ -336,7 +336,7 @@ theorem img_mu_φ (hk : g ^ k = -1) (j : ZMod k) :
   rw [this]
   exact Cpow_mod g k hk _
 
-theorem φ_mem (j : ZMod k) : φ g k j ∈ orbitals (K3 p) := C_mem_orbitals (unit_ne_zero _)
+theorem φ_mem (j : ZMod k) : φ g k j ∈ orbitals (U3 p) := C_mem_orbitals (unit_ne_zero _)
 
 theorem φ_ne_M (j : ZMod k) : φ g k j ≠ Mset p := C_ne_M
 
@@ -362,7 +362,7 @@ theorem φ_inj (hk : g ^ k = -1) (hord : orderOf g = 2 * k) : Function.Injective
     omega
 
 theorem φ_surj (hk : g ^ k = -1) (hgen : ∀ x : (ZMod p)ˣ, x ∈ Subgroup.zpowers g)
-    {o : Finset (Sym2 (V p))} (ho : o ∈ orbitals (K3 p)) (hM : o ≠ Mset p) :
+    {o : Finset (Sym2 (V p))} (ho : o ∈ orbitals (U3 p)) (hM : o ≠ Mset p) :
     ∃ j : ZMod k, o = φ g k j := by
   obtain ⟨δ, hδ, rfl⟩ := k3_nonM ho hM
   obtain ⟨m, hm⟩ := (mem_powers_iff_mem_zpowers.mpr (hgen (Units.mk0 δ hδ)))
@@ -392,7 +392,7 @@ theorem generator (hp4 : p % 4 = 3) :
   · exact absurd (Units.ext h) hne
   · exact Units.ext (by rw [h, Units.val_neg, Units.val_one])
 
-/-! ## K₃ forces M, given L(k) -/
+/-! ## U₃ forces M, given L(k) -/
 
 /-- **L(k).** No C_k-invariant complex on ℤ/k with faces of at most (k − 1)/2 points has χ = 1. -/
 def Lk (k : ℕ) [NeZero k] : Prop :=
@@ -403,10 +403,10 @@ theorem biUnion_image_φ {g : (ZMod p)ˣ} {k : ℕ} [NeZero k] (T : Finset (ZMod
     (T.image (φ g k)).biUnion id = T.biUnion (φ g k) := by
   rw [image_biUnion]; rfl
 
-/-- **K₃ forces M.** -/
+/-- **U₃ forces M.** -/
 theorem k3_forces_M (hp4 : p % 4 = 3) [NeZero ((p - 1) / 2)] (hL : Lk ((p - 1) / 2))
     {F : Finset (Sym2 (V p)) → Prop} {B : ℕ} (hF : Fits F B) (hB : B < p ^ 2)
-    (h3 : NCx F (K3 p)) : F (Mset p) := by
+    (h3 : NCx F (U3 p)) : F (Mset p) := by
   set k := (p - 1) / 2 with hkdef
   obtain ⟨g, hgen, hord, hk⟩ := generator (p := p) hp4
   have hp2 : p ≠ 2 := by omega
@@ -414,7 +414,7 @@ theorem k3_forces_M (hp4 : p % 4 = 3) [NeZero ((p - 1) / 2)] (hL : Lk ((p - 1) /
   have hinj := φ_inj (k := k) hk hord
   set 𝓕 : Finset (Finset (ZMod k)) :=
     (univ : Finset (Finset (ZMod k))).filter (fun T => T.Nonempty ∧ F (T.biUnion (φ g k)))
-  have hsubO : ∀ T : Finset (ZMod k), T.image (φ g k) ⊆ orbitals (K3 p) := by
+  have hsubO : ∀ T : Finset (ZMod k), T.image (φ g k) ⊆ orbitals (U3 p) := by
     intro T o ho; obtain ⟨j, -, rfl⟩ := mem_image.mp ho; exact φ_mem j
   -- face bound
   have hcard : ∀ T : Finset (ZMod k), 4 * p * T.card ≤ (T.biUnion (φ g k)).card := by
@@ -459,9 +459,9 @@ theorem k3_forces_M (hp4 : p % 4 = 3) [NeZero ((p - 1) / 2)] (hL : Lk ((p - 1) /
       rw [card_univ, ZMod.card] at this
       omega
   -- χ transports
-  have hchi : chiN F (K3 p) = CycGood.chi 𝓕 := by
+  have hchi : chiN F (U3 p) = CycGood.chi 𝓕 := by
     unfold chiN CycGood.chi
-    have hset : (orbitals (K3 p)).powerset.filter (fun S => S.Nonempty ∧ F (S.biUnion id)) =
+    have hset : (orbitals (U3 p)).powerset.filter (fun S => S.Nonempty ∧ F (S.biUnion id)) =
         𝓕.image (fun T => T.image (φ g k)) := by
       ext S
       simp only [mem_filter, mem_powerset, mem_image, mem_univ, true_and, 𝓕]
@@ -502,18 +502,18 @@ theorem k3_forces_M (hp4 : p % 4 = 3) [NeZero ((p - 1) / 2)] (hL : Lk ((p - 1) /
 /-! ## The Proposition -/
 
 /-- **The N-level Proposition at 2p, "if" direction.** For p ≡ 3 (mod 4) and k = (p − 1)/2, if
-L(k) holds then no N-level system on K₁, K₂, K₃ fits a budget below p². -/
+L(k) holds then no N-level system on U₁, U₂, U₃ fits a budget below p². -/
 theorem nlevel_if (hp4 : p % 4 = 3) [NeZero ((p - 1) / 2)] (hL : Lk ((p - 1) / 2))
     {u : ZMod p} (hu : GoodMult u) {F : Finset (Sym2 (V p)) → Prop} {B : ℕ} (hF : Fits F B)
-    (hB : B < p ^ 2) (h1 : NCx F (K1 p u hu.ne)) (h2 : NCx F (K2 p u hu.ne))
-    (h3 : NCx F (K3 p)) : False :=
+    (hB : B < p ^ 2) (h1 : NCx F (U1 p u hu.ne)) (h2 : NCx F (U2 p u hu.ne))
+    (h3 : NCx F (U3 p)) : False :=
   step3N hu hF hB h1 (step1N hu hF hB h2) (k3_forces_M hp4 hL hF hB h3)
 
 /-- **Unconditional at prime-power k**, by `TwoPLk.Lk_primePower`. -/
 theorem nlevel_primePower (hp4 : p % 4 = 3) [NeZero ((p - 1) / 2)] {ℓ a : ℕ} [Fact ℓ.Prime]
     (hk : (p - 1) / 2 = ℓ ^ a) {u : ZMod p} (hu : GoodMult u) {F : Finset (Sym2 (V p)) → Prop}
-    {B : ℕ} (hF : Fits F B) (hB : B < p ^ 2) (h1 : NCx F (K1 p u hu.ne))
-    (h2 : NCx F (K2 p u hu.ne)) (h3 : NCx F (K3 p)) : False :=
+    {B : ℕ} (hF : Fits F B) (hB : B < p ^ 2) (h1 : NCx F (U1 p u hu.ne))
+    (h2 : NCx F (U2 p u hu.ne)) (h3 : NCx F (U3 p)) : False :=
   nlevel_if hp4 (fun _ hI _ => TwoPLk.Lk_primePower hk hI) hu hF hB h1 h2 h3
 
 end TwoPNLevel

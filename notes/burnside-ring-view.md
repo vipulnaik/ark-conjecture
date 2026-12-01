@@ -121,7 +121,7 @@ Two facts make this a hierarchy from μ\*_N to M\*_OCR that bypasses μ\*_χ:
 - **n = 2p with p ≡ 3 (mod 4).** Take the star on the cyclic group ℤ/2p. Its overgroups are the p-by-cyclic groups inside its normaliser, and every conjugate of a transitive p-by-cyclic group that contains the 2p-cycle (`star_export.g`). The star is **infeasible at p² − 1** at p = 3, 7 and 11:
   - **M\*_OCR(14) ≥ 49 and M\*_OCR(22) ≥ 121**, against μ\* = 42 and 110.
   - At n = 14 this reproduces the bound of §6, from 3 groups on 128 graphs instead of 1,041 groups.
-  - Each core has three transitive groups, of orders p(p − 1), p²(p − 1) and 2^p · p, except that at p = 3 the core found uses (C₃ × C₃):C₄ of order 36 in place of K₂'s 18: 6, 36, 24 at p = 3; 42, 294, 896 at p = 7; 110, 1,210, 22,528 at p = 11.
+  - Each core has three transitive groups, of orders p(p − 1), p²(p − 1) and 2^p · p, except that at p = 3 the core found uses (C₃ × C₃):C₄ of order 36 in place of U₂'s 18: 6, 36, 24 at p = 3; 42, 294, 896 at p = 7; 110, 1,210, 22,528 at p = 11.
   - The star becomes feasible at p², so this method gives exactly p².
 - **Where the cyclic star gives nothing.** At p ≡ 1 (mod 4) (n = 10 and 26) the ℤ/2p star is feasible at μ\*, as it is at n = 12 and 18. At n = 10, stars on six further cyclic subgroups, of cycle types 9·1, 7·1³, 8·2, 6·3·1, 4²·2 and 3³·1, are also feasible at 20 (`outputs/nlevel_star.txt`).
   - The χ-level core at n = 10 (§5) contains groups of coprime orders, 25 and 192, so it cannot lie in one star.
@@ -148,31 +148,33 @@ Write the vertex set as [2p] = {0, 1} × ℤ/p, p an odd prime. Three graphs on 
 - **O** = the remaining cross edges (0, x)(1, y) with x ≠ y, a K_{p,p} minus M with p(p − 1) edges.
 
 So A, O and M partition the C(2p, 2) = p(2p − 1) pairs. Fix λ, a primitive root mod p. The three groups:
-- **K₁** = ⟨(e, x) ↦ (e, x + 1), (e, x) ↦ (e + 1, x), (e, x) ↦ (e, λ²x)⟩ ≅ ℤ/2 × (ℤ/p ⋊ C_{(p−1)/2}), of order p(p − 1).
-- **K₂** = ⟨translation of one class only, translation of the other class only, g⟩ with g(e, x) = (e + 1, λx). This is (ℤ/p)² ⋊ C_{p−1}, of order p²(p − 1).
-- **K₃** = ⟨(e, x) ↦ (e, x + 1), the swap of (0, 0) and (1, 0)⟩ ≅ C₂ ≀ C_p, of order 2^p · p.
+- **U₁** = ⟨(e, x) ↦ (e, x + 1), (e, x) ↦ (e + 1, x), (e, x) ↦ (e, λ²x)⟩ ≅ ℤ/2 × (ℤ/p ⋊ C_{(p−1)/2}), of order p(p − 1).
+- **U₂** = ⟨translation of one class only, translation of the other class only, g⟩ with g(e, x) = (e + 1, λx). This is (ℤ/p)² ⋊ C_{p−1}, of order p²(p − 1).
+- **U₃** = ⟨(e, x) ↦ (e, x + 1), the swap of (0, 0) and (1, 0)⟩ ≅ C₂ ≀ C_p, of order 2^p · p.
 
-> **Lemma.** Let p ≡ 3 (mod 4). Then K₁, K₂ and K₃ are p-by-cyclic. Their orbitals on pairs are:
-> - K₁: **A, O and M**;
-> - K₂: **A and K_{p,p} = O ∪ M**;
-> - K₃: **M** and the (p − 1)/2 graphs C_δ, δ ∈ (ℤ/p)^×/±1. Here C_δ has all four edges between {0,1} × {x} and {0,1} × {x + δ}, for every x; it has 4p edges.
+The groups are named U to keep them apart from the cliques K_m; in Lean they are `U1`, `U2` and `U3`.
+
+> **Lemma.** Let p ≡ 3 (mod 4). Then U₁, U₂ and U₃ are p-by-cyclic. Their orbitals on pairs are:
+> - U₁: **A, O and M**;
+> - U₂: **A and K_{p,p} = O ∪ M**;
+> - U₃: **M** and the (p − 1)/2 graphs C_δ, δ ∈ (ℤ/p)^×/±1. Here C_δ has all four edges between {0,1} × {x} and {0,1} × {x + δ}, for every x; it has 4p edges.
 
 *Proof.*
-- **p-by-cyclic.** For K₁ and K₂, O_p is the translation subgroup, ℤ/p or (ℤ/p)². The quotient is ℤ/2 × C_{(p−1)/2} for K₁, which is cyclic because (p − 1)/2 is odd, and C_{p−1} for K₂. For K₃, O₂ = (C₂)^p with quotient C_p.
-- **K₁'s orbitals.** Every generator preserves the classes. Within a class, the pair {x, x + δ} can be carried to {x, x + ε} when ε = ±λ^{2k}δ. The ± comes from the pair being unordered, the squares from K₁. Since −1 is a non-square for p ≡ 3 (mod 4), ± the squares is all of (ℤ/p)^×, so A is one orbital. Between the classes, the class swap identifies the difference δ with −δ, so the same reasoning makes O one orbital, and M = {δ = 0} is the third.
-- **K₂'s orbitals.** The two class translations are independent, so K₂ is transitive on the p² cross pairs. Within a class, g² multiplies by λ², and the same ± argument makes A one orbital.
-- **K₃'s orbitals.** The swaps fix each block {0,1} × {x} and act independently on the blocks. So K₃ is transitive on the pairs inside blocks, which form M, and on the four pairs between any two blocks. The translations then identify block pairs at the same distance ±δ. ∎
+- **p-by-cyclic.** For U₁ and U₂, O_p is the translation subgroup, ℤ/p or (ℤ/p)². The quotient is ℤ/2 × C_{(p−1)/2} for U₁, which is cyclic because (p − 1)/2 is odd, and C_{p−1} for U₂. For U₃, O₂ = (C₂)^p with quotient C_p.
+- **U₁'s orbitals.** Every generator preserves the classes. Within a class, the pair {x, x + δ} can be carried to {x, x + ε} when ε = ±λ^{2k}δ. The ± comes from the pair being unordered, the squares from U₁. Since −1 is a non-square for p ≡ 3 (mod 4), ± the squares is all of (ℤ/p)^×, so A is one orbital. Between the classes, the class swap identifies the difference δ with −δ, so the same reasoning makes O one orbital, and M = {δ = 0} is the third.
+- **U₂'s orbitals.** The two class translations are independent, so U₂ is transitive on the p² cross pairs. Within a class, g² multiplies by λ², and the same ± argument makes A one orbital.
+- **U₃'s orbitals.** The swaps fix each block {0,1} × {x} and act independently on the blocks. So U₃ is transitive on the pairs inside blocks, which form M, and on the four pairs between any two blocks. The translations then identify block pairs at the same distance ±δ. ∎
 
 `two_p_groups.g` checks the orders, the p-by-cyclic property and the orbital sizes at p = 3, 7, 11, 19 and 23 (`outputs/two_p_groups.txt`).
 
 > **Theorem.** Let n = 2p with p ≡ 3 (mod 4) prime. Every graph property P on [n] that is Oliver-χ-resistant has e_max(P) ≥ p². So **M\*_OCR(2p) ≥ p² = μ\*(2p) + p**.
 
-*Proof.* Suppose e_max(P) ≤ p² − 1. All three groups are p-by-cyclic, so χ(Δ_P^{K_i}) = 1 for each i. The vertices of Δ_P^{K_i} are K_i's orbitals that lie in P, and its faces are the sets of them whose union lies in P.
-1. **K₂ forces A.** K₂'s invariant graphs are A, K_{p,p} and K_n. K_{p,p} has p² edges, so only A can be a face. χ = 1 then forces A ∈ P.
-2. **K₃ forces M.** Δ_P^{K₃} is nonempty, so P contains a nonempty K₃-invariant graph G. G is a union of K₃-orbitals, and each of them contains a perfect matching: M is one, and C_δ contains (0, x)(1, x + δ). So G contains a copy of pK₂. P is closed under isomorphism and subgraphs, so M ∈ P.
-3. **K₁ is overloaded.** A, O and M lie in P or not; A and M do. Every union of two of them has p², p² or 2p(p − 1) ≥ p² edges, so Δ_P^{K₁} has no edges. Its vertices include A and M, so χ(Δ_P^{K₁}) is 2 or 3. That contradicts χ = 1. ∎ *(Lean: the argument is `TwoPOCR.ocr_two_p`; with the Lemma's orbital computations for the explicit K₁, K₂, K₃ it is `TwoPK1.ocr_two_p_explicit`. With the Lemma's p-by-cyclic structure it is `TwoPChains.ocr_two_p_evasive`: under the KSS–Oliver hypothesis, every graph property on 2p points with e_max < p² is evasive.)*
+*Proof.* Suppose e_max(P) ≤ p² − 1. All three groups are p-by-cyclic, so χ(Δ_P^{U_i}) = 1 for each i. The vertices of Δ_P^{U_i} are U_i's orbitals that lie in P, and its faces are the sets of them whose union lies in P.
+1. **U₂ forces A.** U₂'s invariant graphs are A, K_{p,p} and K_n. K_{p,p} has p² edges, so only A can be a face. χ = 1 then forces A ∈ P.
+2. **U₃ forces M.** Δ_P^{U₃} is nonempty, so P contains a nonempty U₃-invariant graph G. G is a union of U₃-orbitals, and each of them contains a perfect matching: M is one, and C_δ contains (0, x)(1, x + δ). So G contains a copy of pK₂. P is closed under isomorphism and subgraphs, so M ∈ P.
+3. **U₁ is overloaded.** A, O and M lie in P or not; A and M do. Every union of two of them has p², p² or 2p(p − 1) ≥ p² edges, so Δ_P^{U₁} has no edges. Its vertices include A and M, so χ(Δ_P^{U₁}) is 2 or 3. That contradicts χ = 1. ∎ *(Lean: the argument is `TwoPOCR.ocr_two_p`; with the Lemma's orbital computations for the explicit U₁, U₂, U₃ it is `TwoPK1.ocr_two_p_explicit`. With the Lemma's p-by-cyclic structure it is `TwoPChains.ocr_two_p_evasive`: under the KSS–Oliver hypothesis, every graph property on 2p points with e_max < p² is evasive.)*
 
-This holds at every n = 2p with p ≡ 3 (mod 4): 6, 14, 22, 38, 46, 62, … Step 2 uses closure under isomorphism, so this proof is at the χ level. §7.6 gives the N-level version. **Where p ≡ 3 (mod 4) is used:** in K₁ being p-by-cyclic, and in A (and O) being single orbitals of K₁ and K₂. At p ≡ 1 (mod 4) the analogue of K₁ is not p-by-cyclic, and A splits into two orbitals in both K₁ and K₂. The checks at p = 5 and 13 show this (`outputs/two_p_groups.txt`), and the cyclic stars at n = 10 and 26 give nothing above μ\*.
+This holds at every n = 2p with p ≡ 3 (mod 4): 6, 14, 22, 38, 46, 62, … Step 2 uses closure under isomorphism, so this proof is at the χ level. §7.6 gives the N-level version. **Where p ≡ 3 (mod 4) is used:** in U₁ being p-by-cyclic, and in A (and O) being single orbitals of U₁ and U₂. At p ≡ 1 (mod 4) the analogue of U₁ is not p-by-cyclic, and A splits into two orbitals in both U₁ and U₂. The checks at p = 5 and 13 show this (`outputs/two_p_groups.txt`), and the cyclic stars at n = 10 and 26 give nothing above μ\*.
 
 **Where it stops: the cyclic-star rung is exactly p².**
 
@@ -185,30 +187,30 @@ This holds at every n = 2p with p ≡ 3 (mod 4): 6, 14, 22, 38, 46, 62, … Step
 
 So no set of groups containing a 2p-cycle forces more than p², at any p. With the Theorem, the value of the cyclic-star system at p ≡ 3 (mod 4) is exactly p². *(Lean, for the cyclic star itself: `TwoPKpp.kpp_cyclic_star`. There the fixed complexes are the simplices on {O, M}, {X} and {M}, and every other orbital contains a p-cycle inside one class. The Proposition in general: `TwoPKppGen.kpp_general`, on ℤ/2p with x ↦ x + 1 in K. It assumes only that K normalises a q-group N with K/N abelian, so N need not lie in K. If N = 1, K is abelian, and the distance-1 orbital is all-odd. Otherwise N's orbit of 0 is an additive subgroup of q-power order, so {0, p} or the evens.)*
 
-**The ladder below three.** Each pair of K₁, K₂, K₃ is passed at the budget μ\*(2p) = p(p − 1):
-- {K₁, K₂} by Sub(2K_p). K₂'s complex is {A}, and K₁'s is {A}, since 2K_p, with p odd, contains neither M nor O. *(Lean: `TwoPLadder.pair12`.)*
-- {K₁, K₃} by Sub(pK₂). Both complexes are {M}. *(Lean: `TwoPLadder3.pair13`.)*
-- {K₂, K₃} by Sub(2K_p) ∪ Sub(pK₂). K₂'s complex is {A}. K₃'s is {M}, since C_δ is connected on 2p vertices and so lies in neither family. *(Lean: `TwoPLadder3.pair23`.)*
+**The ladder below three.** Each pair of U₁, U₂, U₃ is passed at the budget μ\*(2p) = p(p − 1):
+- {U₁, U₂} by Sub(2K_p). U₂'s complex is {A}, and U₁'s is {A}, since 2K_p, with p odd, contains neither M nor O. *(Lean: `TwoPLadder.pair12`.)*
+- {U₁, U₃} by Sub(pK₂). Both complexes are {M}. *(Lean: `TwoPLadder3.pair13`.)*
+- {U₂, U₃} by Sub(2K_p) ∪ Sub(pK₂). U₂'s complex is {A}. U₃'s is {M}, since C_δ is connected on 2p vertices and so lies in neither family. *(Lean: `TwoPLadder3.pair23`.)*
 
 So the obstruction needs all three groups, as at n = 6. At the N level, no pair of groups in the cyclic star is infeasible, either at p(p − 1) or at p² − 1, for p = 3, 5, 7, 11, 13 (`outputs/two_p_pairs.txt`).
 
 ### 7.6 The N-level version
 
-At the N level (§7.2) the three groups are coupled only through the labelled graphs A and M. Each group keeps its own complex, closed downward, invariant under N(K_i) (§7.2), with χ = 1 and faces of at most B ≤ p² − 1 edges. Steps 1 and 3 of the proof never used isomorphism-closure, so only step 2 needs replacing.
+At the N level (§7.2) the three groups are coupled only through the labelled graphs A and M. Each group keeps its own complex, closed downward, invariant under N(U_i) (§7.2), with χ = 1 and faces of at most B ≤ p² − 1 edges. Steps 1 and 3 of the proof never used isomorphism-closure, so only step 2 needs replacing.
 
-**K₃'s complex at the N level.** For u ∈ (ℤ/p)^×, the multiplier (e, x) ↦ (e, ux) normalises K₃ and carries C_δ to C_{uδ}. So (ℤ/p)^×/±1, which is cyclic of order k = (p − 1)/2, acts regularly on the k graphs C_δ, and k is odd. Suppose M is not in K₃'s complex. Then that complex lives on the C_δ's and is invariant under this C_k. A face of j of them has 4pj edges, so 4pj ≤ p² − 1, that is j ≤ (p − 3)/4 = (k − 1)/2. Define
+**U₃'s complex at the N level.** For u ∈ (ℤ/p)^×, the multiplier (e, x) ↦ (e, ux) normalises U₃ and carries C_δ to C_{uδ}. So (ℤ/p)^×/±1, which is cyclic of order k = (p − 1)/2, acts regularly on the k graphs C_δ, and k is odd. Suppose M is not in U₃'s complex. Then that complex lives on the C_δ's and is invariant under this C_k. A face of j of them has 4pj edges, so 4pj ≤ p² − 1, that is j ≤ (p − 3)/4 = (k − 1)/2. Define
 
 > **L(k):** no complex on k points that is invariant under C_k acting regularly, and has every face of at most (k − 1)/2 points, has χ = 1.
 
-> **Proposition.** Let p ≡ 3 (mod 4) and k = (p − 1)/2. The N-level system of K₁, K₂, K₃ is infeasible at every budget below p² **if and only if L(k) holds**. If L(k) holds, the N level alone proves M\*_OCR(2p) ≥ p².
+> **Proposition.** Let p ≡ 3 (mod 4) and k = (p − 1)/2. The N-level system of U₁, U₂, U₃ is infeasible at every budget below p² **if and only if L(k) holds**. If L(k) holds, the N level alone proves M\*_OCR(2p) ≥ p².
 
-*Proof.* If L(k) holds, K₃'s complex must contain M, and steps 1 and 3 of §7.5 finish as before. Conversely, let X be a counterexample to L(k). Then the following is a feasible N-level system at budget p(p − 1) < p² (X's faces have at most (p − 3)/4 · 4p = p(p − 3) edges, and A has p(p − 1)):
-- K₃'s complex is X on the C_δ's, invariant under N(K₃), which acts on the C_δ's through (ℤ/p)^×/±1 alone. *Both directions hold at the normaliser level of §7.2. At the N\* level the "if" direction still holds, since N\*-invariance only adds constraints; "only if" there needs X to be N\*(K₃)-invariant, and whether N\*(K₃) acts on the C_δ's only through the multipliers has not been checked.*
-- K₂'s complex is {A}, and K₁'s is {A}.
+*Proof.* If L(k) holds, U₃'s complex must contain M, and steps 1 and 3 of §7.5 finish as before. Conversely, let X be a counterexample to L(k). Then the following is a feasible N-level system at budget p(p − 1) < p² (X's faces have at most (p − 3)/4 · 4p = p(p − 3) edges, and A has p(p − 1)):
+- U₃'s complex is X on the C_δ's, invariant under N(U₃), which acts on the C_δ's through (ℤ/p)^×/±1 alone. *Both directions hold at the normaliser level of §7.2. At the N\* level the "if" direction still holds, since N\*-invariance only adds constraints; "only if" there needs X to be N\*(U₃)-invariant, and whether N\*(U₃) acts on the C_δ's only through the multipliers has not been checked.*
+- U₂'s complex is {A}, and U₁'s is {A}.
 
 No labelled graph is shared inconsistently: M and O lie in no complex. ∎
 
-*(Lean: both directions, `TwoPNLevel.nlevel_iff`, with the system modelled as one family of labelled graphs read by each group. `nlevel_primePower` makes the "if" direction unconditional when k is a prime power. The "only if" construction needs N(K₃) to act on the C_δ only through multipliers, and that is proved: `TwoPNLevel.norm_C`. σ ∈ N(K₃) fixes M, the only orbital of size p, so σ permutes the blocks. Conjugating the translation by σ gives an element of K₃, which shifts blocks by a constant, so the block map is affine. The N\*-level question in the note's caveat remains unchecked.)*
+*(Lean: both directions, `TwoPNLevel.nlevel_iff`, with the system modelled as one family of labelled graphs read by each group. `nlevel_primePower` makes the "if" direction unconditional when k is a prime power. The "only if" construction needs N(U₃) to act on the C_δ only through multipliers, and that is proved: `TwoPNLevel.norm_C`. σ ∈ N(U₃) fixes M, the only orbital of size p, so σ permutes the blocks. Conjugating the translation by σ gives an element of U₃, which shifts blocks by a constant, so the block map is affine. The N\*-level question in the note's caveat remains unchecked.)*
 
 **Where L(k) is proved.**
 1. **k a prime power ℓ^a.** No face is C_k-invariant, since that would need all k points. So every orbit of faces has size divisible by ℓ, and χ ≡ 0 (mod ℓ). This needs no bound on face size. *(Lean: `TwoPLk.Lk_primePower`.)*
@@ -237,30 +239,30 @@ Write [3p] = ℤ/3 × ℤ/p, with **blocks** {i} × ℤ/p and **fibres** ℤ/3 �
 - **O**, everything else, with 3p(p − 1) = 2μ\* edges.
 
 Let λ be a primitive root mod p, and let 3^v be the exact power of 3 dividing p − 1, so v = 0 exactly when p ≡ 2 (mod 3). Put r = (p − 1)/3^v. The groups:
-- **K₁** = ℤ/3 × (ℤ/p ⋊ ⟨λ^{3^v}⟩), acting by (i, x) ↦ (i + s, ux + c) with u ranging over the subgroup C_r of order r. When v = 0 this is ℤ/3 × AGL(1, p).
-- **K₂** = (ℤ/p)³ ⋊ ⟨g⟩: independent translations of the three blocks, and g(i, x) = (i + 1, λx).
-- **K₃** = ℤ/3 ≀ ℤ/p: independent rotations of the fibres, and the translation x ↦ x + 1.
+- **U₁** = ℤ/3 × (ℤ/p ⋊ ⟨λ^{3^v}⟩), acting by (i, x) ↦ (i + s, ux + c) with u ranging over the subgroup C_r of order r. When v = 0 this is ℤ/3 × AGL(1, p).
+- **U₂** = (ℤ/p)³ ⋊ ⟨g⟩: independent translations of the three blocks, and g(i, x) = (i + 1, λx).
+- **U₃** = ℤ/3 ≀ ℤ/p: independent rotations of the fibres, and the translation x ↦ x + 1.
 - The **multipliers** w_u : (i, x) ↦ (i, ux) normalise all three.
 
-> **Lemma.** Let p ≥ 5. Then K₁, K₂ and K₃ are p-by-cyclic, and:
-> - **K₁**: T is an orbital. A splits into 3^v orbitals and O into 3^v orbitals, and the multipliers permute each of these two families regularly, through (ℤ/p)^×/C_r ≅ C_{3^v}.
-> - **K₂**: the cross pairs form one orbital K_{p,p,p} (3p² edges). A is one orbital if v = 0, and otherwise three orbitals of μ\*/3 edges each, which the multiplier w_λ permutes cyclically.
-> - **K₃**: T, and the (p − 1)/2 graphs C_δ, δ ∈ (ℤ/p)^×/±1. Here C_δ has all nine edges between fibres x and x + δ, for every x; it has 9p edges. The multipliers permute the C_δ's regularly through (ℤ/p)^×/±1.
+> **Lemma.** Let p ≥ 5. Then U₁, U₂ and U₃ are p-by-cyclic, and:
+> - **U₁**: T is an orbital. A splits into 3^v orbitals and O into 3^v orbitals, and the multipliers permute each of these two families regularly, through (ℤ/p)^×/C_r ≅ C_{3^v}.
+> - **U₂**: the cross pairs form one orbital K_{p,p,p} (3p² edges). A is one orbital if v = 0, and otherwise three orbitals of μ\*/3 edges each, which the multiplier w_λ permutes cyclically.
+> - **U₃**: T, and the (p − 1)/2 graphs C_δ, δ ∈ (ℤ/p)^×/±1. Here C_δ has all nine edges between fibres x and x + δ, for every x; it has 9p edges. The multipliers permute the C_δ's regularly through (ℤ/p)^×/±1.
 
 *Proof.*
-- **p-by-cyclic.** K₁ has O_p = ℤ/p and quotient ℤ/3 × C_r, which is cyclic because 3 ∤ r. K₂ has O_p = (ℤ/p)³ and cyclic quotient ⟨g⟩. K₃ has O₃ = (ℤ/3)^p and quotient ℤ/p.
-- **K₁.** T is one orbital because ℤ/3 is transitive on the three pairs of ℤ/3. In a block, a pair's orbit is its difference up to ±C_r, and −1 ∈ C_r because r is even and 3^v divides (p − 1)/2. So the A-orbitals are the cosets of C_r. For a cross pair, swapping the endpoints normalises the block difference to 1, so the O-orbitals are again the fibre differences modulo C_r. In both families the multipliers act by multiplication on (ℤ/p)^×/C_r.
-- **K₂.** The independent translations and g make the cross pairs one orbital. Inside a block the multipliers that return to the same block are ⟨λ³⟩. Together with ±1 these are everything if v = 0, and otherwise a subgroup of index 3, since −1 ∈ ⟨λ³⟩ when 3 | (p − 1)/2. The multiplier w_λ commutes with g and moves each coset of ⟨λ³⟩ to the next.
-- **K₃.** As in §7.5, with ℤ/3 on a fibre transitive on its 3 pairs and (ℤ/3)² regular on the 9 pairs between two fibres. ∎
+- **p-by-cyclic.** U₁ has O_p = ℤ/p and quotient ℤ/3 × C_r, which is cyclic because 3 ∤ r. U₂ has O_p = (ℤ/p)³ and cyclic quotient ⟨g⟩. U₃ has O₃ = (ℤ/3)^p and quotient ℤ/p.
+- **U₁.** T is one orbital because ℤ/3 is transitive on the three pairs of ℤ/3. In a block, a pair's orbit is its difference up to ±C_r, and −1 ∈ C_r because r is even and 3^v divides (p − 1)/2. So the A-orbitals are the cosets of C_r. For a cross pair, swapping the endpoints normalises the block difference to 1, so the O-orbitals are again the fibre differences modulo C_r. In both families the multipliers act by multiplication on (ℤ/p)^×/C_r.
+- **U₂.** The independent translations and g make the cross pairs one orbital. Inside a block the multipliers that return to the same block are ⟨λ³⟩. Together with ±1 these are everything if v = 0, and otherwise a subgroup of index 3, since −1 ∈ ⟨λ³⟩ when 3 | (p − 1)/2. The multiplier w_λ commutes with g and moves each coset of ⟨λ³⟩ to the next.
+- **U₃.** As in §7.5, with ℤ/3 on a fibre transitive on its 3 pairs and (ℤ/3)² regular on the 9 pairs between two fibres. ∎
 
 `three_p_groups.g` checks the orders, the p-by-cyclic property and the orbital sizes at p = 5, 7, 13, 19, 31, 37, 43; earlier runs did p = 11, 17, 23, 29. At p = 19, where 9 | p − 1, A and O each split into nine orbitals, as the Lemma says.
 
 > **Theorem.** Let p ≥ 5 be prime, k = (p − 1)/2 and J = ⌊(3p(p + 1)/2 − 1)/(9p)⌋. Suppose **L₃(p)** holds: no complex on k points, invariant under C_k acting regularly, with every face of at most J points, has χ = 1. Then **M\*_OCR(3p) ≥ 3p(p + 1)/2 = μ\*(3p) + 3p**, already at the N level.
 
 *Proof.* Let B = e_max(P) < 3p(p + 1)/2 = |A| + |T|. Every complex below is invariant under the multipliers, as the N level requires.
-1. **K₂ forces A.** K_{p,p,p} has 3p² > B edges, so K₂'s complex lives on the A-orbitals. If v = 0 that is the single vertex A. Otherwise it is a complex on three points invariant under their 3-cycle. Such a complex is empty, three points, a triangle's boundary or the full triangle, with χ = 0, 3, 0, 1. So χ = 1 forces the full triangle, that is, A ∈ P.
-2. **K₃ forces T,** by L₃(p), exactly as in the n = 2p case: a face of j of the C_δ's has 9pj ≤ B edges, so j ≤ J.
-3. **K₁ fails, by Smith at 3.** Let Q be the Sylow 3-subgroup of the multiplier group; Q acts on K₁'s complex Δ₁ through C_{3^v}. Faces of Δ₁ not invariant under Q come in orbits of size divisible by 3. So χ(Δ₁) ≡ Σ ± (Q-invariant faces) (mod 3). The signs agree, since every Q-orbit on orbitals has odd size.
+1. **U₂ forces A.** K_{p,p,p} has 3p² > B edges, so U₂'s complex lives on the A-orbitals. If v = 0 that is the single vertex A. Otherwise it is a complex on three points invariant under their 3-cycle. Such a complex is empty, three points, a triangle's boundary or the full triangle, with χ = 0, 3, 0, 1. So χ = 1 forces the full triangle, that is, A ∈ P.
+2. **U₃ forces T,** by L₃(p), exactly as in the n = 2p case: a face of j of the C_δ's has 9pj ≤ B edges, so j ≤ J.
+3. **U₁ fails, by Smith at 3.** Let Q be the Sylow 3-subgroup of the multiplier group; Q acts on U₁'s complex Δ₁ through C_{3^v}. Faces of Δ₁ not invariant under Q come in orbits of size divisible by 3. So χ(Δ₁) ≡ Σ ± (Q-invariant faces) (mod 3). The signs agree, since every Q-orbit on orbitals has odd size.
    - A Q-invariant face uses all of A or none of it, and all of O or none of it, since Q is transitive on each family. It may also contain T.
    - O alone has 2μ\* > B edges, and A ∪ T has |A| + |T| > B. So the Q-invariant faces are exactly the vertices A and T, and both are present by steps 1 and 2.
    - Hence χ(Δ₁) ≡ 2 (mod 3), not 1.
@@ -273,10 +275,10 @@ Let λ be a primitive root mod p, and let 3^v be the exact power of 3 dividing p
 - **(c)** when 2ℓ^a > J and m = k/ℓ^a ≢ 1 (mod ℓ). Then X^P has vertices only, so χ(X^P) ∈ {0, m};
 - **(d)** when, for some ℓ^a ∥ k with m = k/ℓ^a ≤ 21, CP-SAT finds no complex on m points, invariant under C_m acting regularly, with faces of at most ⌊J/ℓ^a⌋ points and χ ≡ 1 (mod ℓ) (`cyclic_face_residue.py`).
 
-**Coverage** (`three_p_coverage.py`; `outputs/three_p_coverage.txt`): every prime p from 5 to 59, and 316 of the 667 primes below 5,000. The first open case is p = 61 (k = 30, J = 10). At n = 15 the three groups alone are infeasible at 44 and feasible at 45 (`outputs/three_p_star.txt`). For p ≡ 1 (mod 3) the groups do not share a 3p-cycle (K₂ does not contain one), so they cannot be checked as a star; the n = 21 cyclic star's 84, from other groups, is consistent with the Theorem.
+**Coverage** (`three_p_coverage.py`; `outputs/three_p_coverage.txt`): every prime p from 5 to 59, and 316 of the 667 primes below 5,000. The first open case is p = 61 (k = 30, J = 10). At n = 15 the three groups alone are infeasible at 44 and feasible at 45 (`outputs/three_p_star.txt`). For p ≡ 1 (mod 3) the groups do not share a 3p-cycle (U₂ does not contain one), so they cannot be checked as a star; the n = 21 cyclic star's 84, from other groups, is consistent with the Theorem.
 
 **Not covered:**
-- **c blocks with c ≥ 4.** T then splits into ⌊c/2⌋ orbitals under any cyclic fibre action, and for even c the K₂-type cross orbital at block distance c/2 has only (c/2)p² edges, under the budget. n = 20 gives nothing.
+- **c blocks with c ≥ 4.** T then splits into ⌊c/2⌋ orbitals under any cyclic fibre action, and for even c the U₂-type cross orbital at block distance c/2 has only (c/2)p² edges, under the budget. n = 20 gives nothing.
 - **Two-part witnesses, which carry positive density.** These are a block plus a foreign block, e.g. n = 30 = 13 + 17 with μ\* = C(13,2) = 78.
   - The natural star is the hub ℤ/13 × ℤ/17 with every subgroup of AGL(1,13) × AGL(1,17) containing it: 58 groups, each with its Oliver readings, mod-q included (`two_block_star.g`; `nlevel_star.py` now takes readings).
   - That star is **infeasible at 77 and feasible at 78** (`outputs/two_block_star_30.txt`). It recovers μ\* exactly and gives nothing above it.
@@ -302,8 +304,8 @@ So a one-step N-level certificate needs **|Z| + f(K) > B for every K-orbital Z o
 > B < f(K) + s(K), where s(K) is the least size of a K-orbital,
 
 and f(K) is at most the largest forced graph. A graph forced by a single group Γ lies in every Γ-orbital of at most B edges, so it has at most s(Γ) ≤ μ\* edges. **The excess over μ\* is at most the smallest orbital of the overload group.** Both families meet this cap:
-- at 2p, f = |A| = p(p − 1) and s(K₁) = |M| = p, so B < p² (§7.5);
-- at 3p, f = |A| and s(K₁) = |T| = 3p, so B < μ\* + 3p (§7.7).
+- at 2p, f = |A| = p(p − 1) and s(U₁) = |M| = p, so B < p² (§7.5);
+- at 3p, f = |A| and s(U₁) = |T| = 3p, so B < μ\* + 3p (§7.7).
 
 **Block witnesses are exhausted at c ≤ 3** (argument, not a proof). Let A = cK_p. The overload group K must have A as a union of orbitals, so K ≤ S_p ≀ S_c.
 - Its block action lies in the cyclic quotient.

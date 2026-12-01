@@ -5,17 +5,17 @@ import TwoPNLevel
 
 A counterexample 𝓧 to L(k) gives a feasible N-level system at budget p(p − 1) < p²
 (`nlevel_only_if`). In the system:
-* K₁ and K₂ see {A};
-* K₃ sees 𝓧 on its difference orbitals C_δ;
+* U₁ and U₂ see {A};
+* U₃ sees 𝓧 on its difference orbitals C_δ;
 * M and O lie in no complex.
 
-With `TwoPNLevel.nlevel_if` this gives the Proposition: the system on K₁, K₂, K₃ is infeasible
+With `TwoPNLevel.nlevel_if` this gives the Proposition: the system on U₁, U₂, U₃ is infeasible
 below p² **iff** L(k) holds (`nlevel_iff`).
 
-The one group-theoretic input is the caveat the note raised at §7.6: **N(K₃) acts on the C_δ
-only through multipliers** (`norm_C`). An element σ of N(K₃) fixes M, since M is K₃'s only
+The one group-theoretic input is the caveat the note raised at §7.6: **N(U₃) acts on the C_δ
+only through multipliers** (`norm_C`). An element σ of N(U₃) fixes M, since M is U₃'s only
 orbital of size p. So σ permutes the blocks {(0, z), (1, z)} through a map τ. Conjugating the
-translation by σ gives an element of K₃, which shifts blocks by a constant c (`k3_shift`), so
+translation by σ gives an element of U₃, which shifts blocks by a constant c (`k3_shift`), so
 τ(z + 1) = τ(z) + c and τ is affine. Hence σ(C_δ) = C_{cδ}.
 -/
 
@@ -44,23 +44,23 @@ theorem card_C_le (δ : ZMod p) : (C δ).card ≤ 4 * p := by
   simp only [card_univ, Fintype.card_prod, ZMod.card] at this
   linarith
 
-/-! ## The normaliser of K₃ acts on the C_δ by multipliers -/
+/-! ## The normaliser of U₃ acts on the C_δ by multipliers -/
 
 theorem card_M_pos : 0 < (Mset p).card :=
   card_pos.mpr ⟨s((0, 0), (1, 0)), by
     simp only [Mset, mem_filter, mem_univ, true_and]
     exact ⟨_, _, rfl, zero_ne_one, rfl⟩⟩
 
-/-- σ ∈ N(K₃) fixes M. -/
-theorem norm_M {σ : Perm (V p)} (hσ : σ ∈ Subgroup.normalizer ((K3 p : Set (Perm (V p)))))
+/-- σ ∈ N(U₃) fixes M. -/
+theorem norm_M {σ : Perm (V p)} (hσ : σ ∈ Subgroup.normalizer ((U3 p : Set (Perm (V p)))))
     (hp2 : p ≠ 2) : Upper.img σ (Mset p) = Mset p := by
-  have hMo : Mset p ∈ orbitals (K3 p) := by
+  have hMo : Mset p ∈ orbitals (U3 p) := by
     rw [← TwoPLadder3.k3_orbit_M]
     unfold orbitals
     refine mem_image.mpr ⟨_, ?_, rfl⟩
     simp only [mem_filter, mem_univ, true_and, Sym2.mk_isDiag_iff]
     intro h; have := congrArg Prod.fst h; simp at this
-  have ho := Upper.normalizer_sub_Nstar (K3 p) hσ _ hMo
+  have ho := Upper.normalizer_sub_Nstar (U3 p) hσ _ hMo
   rcases TwoPLadder3.k3_orbital_cases ho with h | ⟨a, b, x, δ, hδ, h⟩
   · exact h
   · exfalso
@@ -73,8 +73,8 @@ theorem norm_M {σ : Perm (V p)} (hσ : σ ∈ Subgroup.normalizer ((K3 p : Set 
     have := card_M_pos (p := p)
     omega
 
-/-- σ ∈ N(K₃) sends the two points of a block to one block. -/
-theorem norm_block {σ : Perm (V p)} (hσ : σ ∈ Subgroup.normalizer ((K3 p : Set (Perm (V p)))))
+/-- σ ∈ N(U₃) sends the two points of a block to one block. -/
+theorem norm_block {σ : Perm (V p)} (hσ : σ ∈ Subgroup.normalizer ((U3 p : Set (Perm (V p)))))
     (hp2 : p ≠ 2) (e : ZMod 2) (z : ZMod p) : (σ (e, z)).2 = (σ (0, z)).2 := by
   have hm : s(((0 : ZMod 2), z), (1, z)) ∈ Mset p := by
     simp only [Mset, mem_filter, mem_univ, true_and]; exact ⟨_, _, rfl, zero_ne_one, rfl⟩
@@ -91,9 +91,9 @@ theorem norm_block {σ : Perm (V p)} (hσ : σ ∈ Subgroup.normalizer ((K3 p : 
   · exact this.symm
 
 /-- The block map is affine: τ(z) = τ(0) + c·z. -/
-theorem norm_affine {σ : Perm (V p)} (hσ : σ ∈ Subgroup.normalizer ((K3 p : Set (Perm (V p)))))
+theorem norm_affine {σ : Perm (V p)} (hσ : σ ∈ Subgroup.normalizer ((U3 p : Set (Perm (V p)))))
     (hp2 : p ≠ 2) : ∃ c : ZMod p, ∀ e z, (σ (e, z)).2 = (σ (0, 0)).2 + c * z := by
-  have hconj : σ * tr 1 * σ⁻¹ ∈ K3 p := (Subgroup.mem_normalizer_iff.mp hσ (tr 1)).mp (tr_mem 1)
+  have hconj : σ * tr 1 * σ⁻¹ ∈ U3 p := (Subgroup.mem_normalizer_iff.mp hσ (tr 1)).mp (tr_mem 1)
   obtain ⟨c, hc⟩ := k3_shift _ hconj
   refine ⟨c, fun e z => ?_⟩
   rw [norm_block hσ hp2 e z]
@@ -110,8 +110,8 @@ theorem norm_affine {σ : Perm (V p)} (hσ : σ ∈ Subgroup.normalizer ((K3 p :
   have := hn z.val
   rwa [ZMod.natCast_zmod_val] at this
 
-/-- **N(K₃) acts on the C_δ by multipliers.** -/
-theorem norm_C {σ : Perm (V p)} (hσ : σ ∈ Subgroup.normalizer ((K3 p : Set (Perm (V p)))))
+/-- **N(U₃) acts on the C_δ by multipliers.** -/
+theorem norm_C {σ : Perm (V p)} (hσ : σ ∈ Subgroup.normalizer ((U3 p : Set (Perm (V p)))))
     (hp2 : p ≠ 2) : ∃ c : (ZMod p)ˣ, ∀ δ : ZMod p, δ ≠ 0 →
       Upper.img σ (C δ) = C ((c : ZMod p) * δ) := by
   obtain ⟨c, hc⟩ := norm_affine hσ hp2
@@ -139,8 +139,8 @@ theorem norm_C {σ : Perm (V p)} (hσ : σ ∈ Subgroup.normalizer ((K3 p : Set 
   refine ⟨Units.mk0 c hc0, fun δ hδ => ?_⟩
   rw [Units.val_mk0]
   have hcδ : c * δ ≠ 0 := mul_ne_zero hc0 hδ
-  -- img σ (C δ) is a K₃-orbital other than M, containing an edge of C (cδ)
-  have ho := Upper.normalizer_sub_Nstar (K3 p) hσ _ (C_mem_orbitals hδ)
+  -- img σ (C δ) is a U₃-orbital other than M, containing an edge of C (cδ)
+  have ho := Upper.normalizer_sub_Nstar (U3 p) hσ _ (C_mem_orbitals hδ)
   have hedge : Sym2.map σ s(((0 : ZMod 2), (0 : ZMod p)), (0, δ)) ∈ Upper.img σ (C δ) :=
     mem_image_of_mem _ (Upper.self_mem_orbit2 _)
   have hedge' : Sym2.map σ s(((0 : ZMod 2), (0 : ZMod p)), (0, δ)) ∈ C (c * δ) := by
@@ -191,7 +191,7 @@ theorem C_cross_edge {δ : ZMod p} (hδ : δ ≠ 0) :
   simp only [zero_add] at this
   exact this
 
-theorem not_sub_A_of_k3 {o : Finset (Sym2 (V p))} (ho : o ∈ orbitals (K3 p)) : ¬ o ⊆ Aset p := by
+theorem not_sub_A_of_k3 {o : Finset (Sym2 (V p))} (ho : o ∈ orbitals (U3 p)) : ¬ o ⊆ Aset p := by
   intro h
   rcases TwoPLadder3.k3_orbital_cases ho with rfl | ⟨a, b, x, δ, hδ, rfl⟩
   · have hm : s(((0 : ZMod 2), (0 : ZMod p)), (1, 0)) ∈ Mset p := by
@@ -245,7 +245,7 @@ theorem T_univ_of_A (hk : g ^ k = -1) (hord : orderOf g = 2 * k) {T : Finset (ZM
   have := orbital_eq_of_mem (φ_mem j) (φ_mem j') (mem_inter.mp he).1 hj'e
   rw [φ_inj hk hord this]; exact hj'
 
-/-- **The faces at K₁ and K₂**: in a group with A as an orbital, the only face is {A}. -/
+/-- **The faces at U₁ and U₂**: in a group with A as an orbital, the only face is {A}. -/
 theorem face_A {Γ : Subgroup (Perm (V p))} (hA : Aset p ∈ orbitals Γ) (hk : g ^ k = -1)
     (hord : orderOf g = 2 * k) {𝓧 : Finset (Finset (ZMod k))} (hX : CycGood.InvCx 𝓧)
     {S : Finset (Finset (Sym2 (V p)))} (hS : S ⊆ orbitals Γ) (hne : S.Nonempty)
@@ -277,7 +277,7 @@ theorem face_A_iff {Γ : Subgroup (Perm (V p))} (hA : Aset p ∈ orbitals Γ) (h
   · exact face_A hA hk hord hX hS hne
   · rintro rfl; left; simp
 
-/-- **K₁ and K₂ are satisfied**: their complex is {A}, fixed by the normaliser. -/
+/-- **U₁ and U₂ are satisfied**: their complex is {A}, fixed by the normaliser. -/
 theorem ncx_A {Γ : Subgroup (Perm (V p))} (hp4 : p % 4 = 3) (hA : Aset p ∈ orbitals Γ)
     (hrest : ∀ o ∈ orbitals Γ, o ≠ Aset p → o ⊆ Xset p) (hk : g ^ k = -1)
     (hord : orderOf g = 2 * k) {𝓧 : Finset (Finset (ZMod k))} (hX : CycGood.InvCx 𝓧) :
@@ -315,9 +315,9 @@ theorem ncx_A {Γ : Subgroup (Perm (V p))} (hp4 : p % 4 = 3) (hA : Aset p ∈ or
         exact ⟨singleton_subset_iff.mpr hA, singleton_nonempty _, by left; simp⟩
     rw [hset]; simp
 
-/-- At K₃ the faces are exactly the images of 𝓧. -/
+/-- At U₃ the faces are exactly the images of 𝓧. -/
 theorem face_K3 {𝓧 : Finset (Finset (ZMod k))}
-    {S : Finset (Finset (Sym2 (V p)))} (hS : S ⊆ orbitals (K3 p)) (hne : S.Nonempty)
+    {S : Finset (Finset (Sym2 (V p)))} (hS : S ⊆ orbitals (U3 p)) (hne : S.Nonempty)
     (hF : Fsys g k 𝓧 (S.biUnion id)) : ∃ T ∈ 𝓧, S = T.image (φ g k) := by
   rcases hF with h | ⟨T, hT, h⟩
   · exfalso
@@ -338,12 +338,12 @@ theorem face_K3 {𝓧 : Finset (Finset (ZMod k))}
       obtain ⟨o, ho, heo⟩ := mem_biUnion.mp this
       rwa [orbital_eq_of_mem (hS ho) (φ_mem j) heo he] at ho
 
-/-- **K₃ is satisfied**: its complex is 𝓧, carried by φ. -/
+/-- **U₃ is satisfied**: its complex is 𝓧, carried by φ. -/
 theorem ncx_K3 (hp4 : p % 4 = 3) (hk : g ^ k = -1) (hord : orderOf g = 2 * k)
     (hgen : ∀ x : (ZMod p)ˣ, x ∈ Subgroup.zpowers g) {𝓧 : Finset (Finset (ZMod k))}
-    (hX : CycGood.InvCx 𝓧) (hchi : CycGood.chi 𝓧 = 1) : NCx (Fsys g k 𝓧) (K3 p) := by
+    (hX : CycGood.InvCx 𝓧) (hchi : CycGood.chi 𝓧 = 1) : NCx (Fsys g k 𝓧) (U3 p) := by
   have hinj := φ_inj hk hord
-  have hsubO : ∀ T : Finset (ZMod k), T.image (φ g k) ⊆ orbitals (K3 p) := by
+  have hsubO : ∀ T : Finset (ZMod k), T.image (φ g k) ⊆ orbitals (U3 p) := by
     intro T o ho; obtain ⟨j, -, rfl⟩ := mem_image.mp ho; exact φ_mem j
   refine ⟨?_, ?_, ?_⟩
   · intro S hS S' hS' hne hF
@@ -389,7 +389,7 @@ theorem ncx_K3 (hp4 : p % 4 = 3) (hk : g ^ k = -1) (hord : orderOf g = 2 * k)
     rw [this]
     exact Cpow_mod g k hk _
   · unfold chiN
-    have hset : (orbitals (K3 p)).powerset.filter
+    have hset : (orbitals (U3 p)).powerset.filter
         (fun S => S.Nonempty ∧ Fsys g k 𝓧 (S.biUnion id)) = 𝓧.image (fun T => T.image (φ g k)) := by
       ext S
       simp only [mem_filter, mem_powerset, mem_image]
@@ -429,11 +429,11 @@ end Construction
 /-! ## The Proposition -/
 
 /-- **The N-level Proposition at 2p, "only if" direction.** A counterexample to L(k) gives a
-feasible N-level system on K₁, K₂, K₃ at budget p(p − 1) < p². -/
+feasible N-level system on U₁, U₂, U₃ at budget p(p − 1) < p². -/
 theorem nlevel_only_if (hp4 : p % 4 = 3) [NeZero ((p - 1) / 2)] (hnot : ¬ Lk ((p - 1) / 2))
     {u : ZMod p} (hu : GoodMult u) :
-    ∃ F : Finset (Sym2 (V p)) → Prop, Fits F (p * (p - 1)) ∧ NCx F (K1 p u hu.ne) ∧
-      NCx F (K2 p u hu.ne) ∧ NCx F (K3 p) := by
+    ∃ F : Finset (Sym2 (V p)) → Prop, Fits F (p * (p - 1)) ∧ NCx F (U1 p u hu.ne) ∧
+      NCx F (U2 p u hu.ne) ∧ NCx F (U3 p) := by
   obtain ⟨g, hgen, hord, hk⟩ := generator (p := p) hp4
   unfold Lk at hnot
   push Not at hnot
@@ -454,10 +454,10 @@ theorem nlevel_only_if (hp4 : p % 4 = 3) [NeZero ((p - 1) / 2)] (hnot : ¬ Lk ((
     · exact subset_rfl
 
 /-- **The N-level Proposition at 2p.** For p ≡ 3 (mod 4) and k = (p − 1)/2, the N-level system
-on K₁, K₂, K₃ is infeasible at every budget below p² **iff** L(k) holds. -/
+on U₁, U₂, U₃ is infeasible at every budget below p² **iff** L(k) holds. -/
 theorem nlevel_iff (hp4 : p % 4 = 3) [NeZero ((p - 1) / 2)] {u : ZMod p} (hu : GoodMult u) :
     Lk ((p - 1) / 2) ↔ ∀ (F : Finset (Sym2 (V p)) → Prop) (B : ℕ), Fits F B → B < p ^ 2 →
-      ¬ (NCx F (K1 p u hu.ne) ∧ NCx F (K2 p u hu.ne) ∧ NCx F (K3 p)) := by
+      ¬ (NCx F (U1 p u hu.ne) ∧ NCx F (U2 p u hu.ne) ∧ NCx F (U3 p)) := by
   constructor
   · rintro hL F B hF hB ⟨h1, h2, h3⟩
     exact nlevel_if hp4 hL hu hF hB h1 h2 h3

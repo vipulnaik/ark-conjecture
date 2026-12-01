@@ -3,20 +3,20 @@ import Evasive
 /-!
 # `burnside-ring-view.md` §7.5, the Theorem M\*_OCR(2p) ≥ p², combinatorial core
 
-The proof uses three p-by-cyclic groups K₁, K₂, K₃ on 2p points and three
-labelled graphs: A = 2K_p (the two classes), O (a cross orbital of K₁) and
+The proof uses three p-by-cyclic groups U₁, U₂, U₃ on 2p points and three
+labelled graphs: A = 2K_p (the two classes), O (a cross orbital of U₁) and
 M = pK₂ (a perfect matching). This file proves the argument from the orbital
 facts it uses, which enter as hypotheses:
 
-* K₂'s orbitals are exactly A and a set X of ≥ p² pairs;
-* every orbital of K₃ contains an isomorphic copy σ(M) of M;
-* K₁'s orbitals are exactly A, O, M, pairwise distinct, with every union of two
+* U₂'s orbitals are exactly A and a set X of ≥ p² pairs;
+* every orbital of U₃ contains an isomorphic copy σ(M) of M;
+* U₁'s orbitals are exactly A, O, M, pairwise distinct, with every union of two
   of them of size ≥ p².
 
-`ocr_two_p`: then no property P with e_max < p² has χ(Δ_P^{K_i}) = 1 for all
-three i. Since K₁, K₂, K₃ are p-by-cyclic (Oliver, with top q), a P passing the
+`ocr_two_p`: then no property P with e_max < p² has χ(Δ_P^{U_i}) = 1 for all
+three i. Since U₁, U₂, U₃ are p-by-cyclic (Oliver, with top q), a P passing the
 three Oliver-χ conditions has e_max ≥ p². The orbital computations for the
-explicit K_i (at p ≡ 3 (mod 4)) are not formalised.
+explicit U_i (at p ≡ 3 (mod 4)) are not formalised.
 -/
 
 namespace TwoPOCR
@@ -56,7 +56,7 @@ theorem chiFix_of_no_pairs (P : DownProp V) (Γ : Subgroup (Perm V))
 theorem not_mem_big (P : DownProp V) {M : ℕ} (hP : EmaxLt P M) {G : Finset (Sym2 V)}
     (hG : M ≤ G.card) : ¬ P.mem G := fun h => absurd (hP G h) (by omega)
 
-/-- **Step 1: K₂ forces A.** -/
+/-- **Step 1: U₂ forces A.** -/
 theorem step1 (P : DownProp V) {M : ℕ} (hP : EmaxLt P M) (Γ : Subgroup (Perm V))
     {A X : Finset (Sym2 V)} (horb : orbitals Γ = {A, X}) (hAX : A ≠ X) (hX : M ≤ X.card)
     (hchi : chiFix P Γ = 1) : P.mem A := by
@@ -73,7 +73,7 @@ theorem step1 (P : DownProp V) {M : ℕ} (hP : EmaxLt P M) (Γ : Subgroup (Perm 
   by_contra hA
   simp [horb, filter_insert, filter_singleton, hA, hXn] at hchi
 
-/-- **Step 2: K₃ forces M.** -/
+/-- **Step 2: U₃ forces M.** -/
 theorem step2 (P : DownProp V) (Γ : Subgroup (Perm V)) {M : Finset (Sym2 V)}
     (hcopy : ∀ O ∈ orbitals Γ, ∃ σ : Perm V, M.image (Sym2.map σ) ⊆ O)
     (hchi : chiFix P Γ = 1) : P.mem M := by
@@ -92,7 +92,7 @@ theorem step2 (P : DownProp V) (Γ : Subgroup (Perm V)) {M : Finset (Sym2 V)}
   rwa [image_image, show (Sym2.map ⇑σ⁻¹ ∘ Sym2.map ⇑σ) = id by
     funext e; simp [Sym2.map_map], image_id] at h2
 
-/-- **Step 3: K₁ is overloaded.** -/
+/-- **Step 3: U₁ is overloaded.** -/
 theorem step3 (P : DownProp V) {N : ℕ} (hP : EmaxLt P N) (Γ : Subgroup (Perm V))
     {A O M : Finset (Sym2 V)} (horb : orbitals Γ = {A, O, M})
     (hAO : A ≠ O) (hAM : A ≠ M) (hOM : O ≠ M)
@@ -112,14 +112,14 @@ theorem step3 (P : DownProp V) {N : ℕ} (hP : EmaxLt P N) (Γ : Subgroup (Perm 
 
 /-- **The Theorem's core.** Under the three groups' orbital facts, no P with
 e_max < N has χ = 1 at all three. With N = p² this is M\*_OCR(2p) ≥ p². -/
-theorem ocr_two_p (P : DownProp V) {N : ℕ} (hP : EmaxLt P N) (K₁ K₂ K₃ : Subgroup (Perm V))
+theorem ocr_two_p (P : DownProp V) {N : ℕ} (hP : EmaxLt P N) (U₁ U₂ U₃ : Subgroup (Perm V))
     {A O M X : Finset (Sym2 V)}
-    (h₂ : orbitals K₂ = {A, X}) (hAX : A ≠ X) (hX : N ≤ X.card)
-    (h₃ : ∀ Q ∈ orbitals K₃, ∃ σ : Perm V, M.image (Sym2.map σ) ⊆ Q)
-    (h₁ : orbitals K₁ = {A, O, M}) (hAO : A ≠ O) (hAM : A ≠ M) (hOM : O ≠ M)
-    (hbig : ∀ a ∈ orbitals K₁, ∀ b ∈ orbitals K₁, a ≠ b → N ≤ (a ∪ b).card) :
-    ¬ (chiFix P K₁ = 1 ∧ chiFix P K₂ = 1 ∧ chiFix P K₃ = 1) := by
+    (h₂ : orbitals U₂ = {A, X}) (hAX : A ≠ X) (hX : N ≤ X.card)
+    (h₃ : ∀ Q ∈ orbitals U₃, ∃ σ : Perm V, M.image (Sym2.map σ) ⊆ Q)
+    (h₁ : orbitals U₁ = {A, O, M}) (hAO : A ≠ O) (hAM : A ≠ M) (hOM : O ≠ M)
+    (hbig : ∀ a ∈ orbitals U₁, ∀ b ∈ orbitals U₁, a ≠ b → N ≤ (a ∪ b).card) :
+    ¬ (chiFix P U₁ = 1 ∧ chiFix P U₂ = 1 ∧ chiFix P U₃ = 1) := by
   rintro ⟨c₁, c₂, c₃⟩
-  exact step3 P hP K₁ h₁ hAO hAM hOM hbig (step1 P hP K₂ h₂ hAX hX c₂) (step2 P K₃ h₃ c₃) c₁
+  exact step3 P hP U₁ h₁ hAO hAM hOM hbig (step1 P hP U₂ h₂ hAX hX c₂) (step2 P U₃ h₃ c₃) c₁
 
 end TwoPOCR

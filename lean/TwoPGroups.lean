@@ -5,7 +5,7 @@ import TwoPOCR
 
 Vertices `V p = ZMod 2 × ZMod p`. Translations `tr j`, block swaps `sw x`.
 
-* **K₃** = ⟨tr 1, sw 0⟩ ≅ C₂ ≀ C_p. `k3_copy`: every K₃-orbital contains a copy
+* **U₃** = ⟨tr 1, sw 0⟩ ≅ C₂ ≀ C_p. `k3_copy`: every U₃-orbital contains a copy
   σ(M) of the perfect matching M — the hypothesis `h₃` of `TwoPOCR.ocr_two_p`.
 -/
 
@@ -25,8 +25,8 @@ def tr (j : ZMod p) : Perm (V p) := Equiv.prodCongr (Equiv.refl _) (Equiv.addRig
 def sw (x : ZMod p) : Perm (V p) := Equiv.swap ((0 : ZMod 2), x) (1, x)
 
 variable (p) in
-/-- K₃ = C₂ ≀ C_p. -/
-def K3 : Subgroup (Perm (V p)) := Subgroup.closure {tr 1, sw 0}
+/-- U₃ = C₂ ≀ C_p. -/
+def U3 : Subgroup (Perm (V p)) := Subgroup.closure {tr 1, sw 0}
 
 variable (p) in
 /-- The perfect matching M = {(0,z)(1,z)}. -/
@@ -37,12 +37,12 @@ theorem tr_pow (n : ℕ) : (tr (1 : ZMod p)) ^ n = tr (n : ZMod p) := by
   | zero => ext ⟨a, x⟩ <;> simp [tr]
   | succ n ih => rw [pow_succ, ih]; ext ⟨a, x⟩ <;> simp [tr]; ring
 
-theorem tr_mem (j : ZMod p) : tr j ∈ K3 p := by
+theorem tr_mem (j : ZMod p) : tr j ∈ U3 p := by
   have : tr j = (tr (1 : ZMod p)) ^ j.val := by rw [tr_pow, ZMod.natCast_zmod_val]
   rw [this]
   exact Subgroup.pow_mem _ (Subgroup.subset_closure (by simp)) _
 
-theorem sw_mem (x : ZMod p) : sw x ∈ K3 p := by
+theorem sw_mem (x : ZMod p) : sw x ∈ U3 p := by
   have h : sw x = tr x * sw 0 * (tr x)⁻¹ := by
     unfold sw; rw [← swap_apply_apply]; simp [tr]
   rw [h]
@@ -57,10 +57,10 @@ theorem mem_orbit2 {G : Subgroup (Perm (V p))} {e f : Sym2 (V p)} :
 def shear (δ : ZMod p) : Perm (V p) :=
   Equiv.prodShear (Equiv.refl _) (fun e => Equiv.addRight (if e = 0 then 0 else δ))
 
-/-- If K₃'s orbit of e contains a cross pair (0,x)(1,x+δ), it contains shear δ (M). -/
+/-- If U₃'s orbit of e contains a cross pair (0,x)(1,x+δ), it contains shear δ (M). -/
 theorem copy_of_cross {e : Sym2 (V p)} {x δ : ZMod p}
-    (h : s(((0 : ZMod 2), x), (1, x + δ)) ∈ D2.orbit2 (K3 p) e) :
-    (Mm p).image (Sym2.map (shear δ)) ⊆ D2.orbit2 (K3 p) e := by
+    (h : s(((0 : ZMod 2), x), (1, x + δ)) ∈ D2.orbit2 (U3 p) e) :
+    (Mm p).image (Sym2.map (shear δ)) ⊆ D2.orbit2 (U3 p) e := by
   intro f hf
   simp only [Mm, mem_image, mem_univ, true_and] at hf
   obtain ⟨_, ⟨z, rfl⟩, rfl⟩ := hf
@@ -70,8 +70,8 @@ theorem copy_of_cross {e : Sym2 (V p)} {x δ : ZMod p}
   simp only [Sym2.map_mk]
   congr 1 <;> simp [tr, shear]; ring
 
-/-- **Every K₃-orbital contains a copy of M.** -/
-theorem k3_copy : ∀ Q ∈ Evasive.orbitals (K3 p), ∃ σ : Perm (V p),
+/-- **Every U₃-orbital contains a copy of M.** -/
+theorem k3_copy : ∀ Q ∈ Evasive.orbitals (U3 p), ∃ σ : Perm (V p),
     (Mm p).image (Sym2.map σ) ⊆ Q := by
   intro Q hQ
   simp only [Evasive.orbitals, mem_image, mem_filter, mem_univ, true_and] at hQ

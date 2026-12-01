@@ -645,3 +645,11 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **n = 12, B = 28.** The S₁₂ list was regenerated with `oliver_tom_1214.g` (8,572 Oliver classes), run with `FORCING_EMBLIMIT` = 200,000. The core has five groups, of orders 12, 24, 27, 48 and 72. With the order-48 or order-72 group last, the core is pure forced-in overload: the order-72 group has orbitals 12, 18 and 36, the 12- and 18-edge classes are forced in, and 12 + 18 = 30 > 28. The other three readings need exclusions.
 - **n = 12, B = 29–33.** The same list, CAP 500, EMBLIMIT 200,000, is infeasible at 29, 30, 31, 32 and 33 (at 33 only 3,908 groups pass CAP), so **M\*_OCR(12) ≥ 34**. The order-72 template core stops at 29, since 12 + 18 = 30 fits from B = 30 on. From 30 the contradiction comes from other groups; no core has been extracted there.
 
+
+### §89 Notation: the §7.5 groups are U₁, U₂, U₃
+- **The rename.** The three groups of `burnside-ring-view.md` §7.5 and §7.7, and their uses in §§7.3, 7.6 and 7.8, are now U₁, U₂, U₃, to keep them apart from the cliques K_m. H and L were ruled out: H is the generic subgroup and star hub, and L(k), L₃(p) are the cyclic-complex conditions. Earlier entries of this log keep K₁, K₂, K₃.
+- **Where it was propagated:**
+  - Lean: the definitions `K1`, `K2`, `K3` are now `U1`, `U2`, `U3`, and every use is updated. So are comments, docstrings and the bound variables of `TwoPOCR.ocr_two_p`. Lemma names keep their `k1_`, `k2_`, `k3_` prefixes.
+  - README and file-notes.
+  - Comments and variables in `two_p_groups.g` and `three_p_groups.g`, now `U1`–`U3`.
+- **Checks.** The full build passes. Both GAP scripts give output identical to before the rename (`two_p_groups.g` at all its p; `three_p_groups.g` at p = 7).
