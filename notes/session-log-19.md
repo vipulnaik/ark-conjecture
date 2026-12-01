@@ -660,3 +660,10 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **Principle.** At even n = 2m the forcing method gets past bisection groups only up to m², where K_{m,m} becomes an isolated free vertex. The data at n = 6, 12, 14 and 2p (p ≡ 3 (mod 4)) stops exactly at n²/4; n = 10 stops below it.
 - **Random picture.** This threshold is max-cut, not the middle-layer heuristic; it is ½ + O(1/n) of the pairs.
 - **Not done.** The 30-edge forced-out class was identified with 2K₆ from the orbital unions (6 + 6 + 6 + 12 and 12 + 18), not printed by the script. No independent check of the n = 12 runs.
+
+### §91 Why n = 10 stops at 22 (burnside §7.9)
+- **`solution_named.py`** solves the forcing system and reports named graphs in the solution. It takes an option `FORBID=` to exclude named graphs.
+- **At n = 10, B = 22** (CAP 500), the solution contains 2K₅, K₅,₅ − M, 5K₂ and the Petersen graph, which is A₊ ∪ M of §7.8.
+- **With the Petersen graph forbidden, the system is infeasible.** So every solution at 22 contains it. The knob that blocks the 2p mechanism at p ≡ 1 (mod 4) is exactly the Petersen graph.
+- **Open.** Whether some group, outside the battery or added by hand, forces the Petersen graph out below 25.
+

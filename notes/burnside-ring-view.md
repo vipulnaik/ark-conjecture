@@ -371,6 +371,8 @@ So the gains past the template at n = 6 and 10 come from **exclusion forcing and
 
 n = 10 is the exception: there the method stops below n²/4. It is also the one even case here with p ≡ 1 (mod 4), where §7.8 shows the 2p mechanism breaks.
 
+**What lets n = 10 escape** (`solution_named.py`; `outputs/solution_named10.txt`). At B = 22 the system's solution contains 2K₅, K₅,₅ minus a matching, 5K₂ and the **Petersen graph**. The Petersen graph is exactly a Paley half of 2K₅ (a 5-cycle in one class and a pentagram in the other) plus the perfect matching between the classes: the A₊ ∪ M of §7.8, with 15 edges. Forbidding the Petersen graph makes the system infeasible at 22. So every solution uses it, and it is the knob that rescues the would-be overload group of §7.8. Pushing n = 10 to 25 would need groups whose conditions force the Petersen graph out below 25. None in the CAP-500 battery do.
+
 **The mechanism at n = 12** (`outputs/core_anatomy12.txt`, B = 33). The minimal core has six groups, of orders 12, 18, 24, 27, 36 and 48, and every reading needs exclusions or joint reasoning.
 - **The pivot is 2K₆.** This is the two disjoint 6-cliques: everything inside a bisection {X, Y} into halves of 6, with 30 edges. It appears as a 30-edge class *forced out* of P in the readings of the order-36, order-48 and order-27 groups.
 - **The groups that fail are bisection groups.** The order-36 group has orbitals three matchings (6 edges each, inside the halves), 4K₃ (12) and K_{6,6} (36). So everything except K_{6,6} lies inside the halves, and together it makes up 2K₆. The order-72 group of the B = 28 core has orbitals 4K₃, 2K₃,₃ and K_{6,6}, and the same holds.
