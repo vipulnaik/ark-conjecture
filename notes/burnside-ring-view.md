@@ -80,10 +80,10 @@ Each is satisfiable alone at 20, and together they force e_max ≥ 22.
 The same program runs on group lists for S₁₂ and S₁₄ built by `oliver_tom_1214.g`. At n = 12 that is all 8,572 Oliver classes. At n = 14 it is the 29 soluble transitive groups and 1,607 direct products of soluble transitive groups on disjoint supports, with fixed points, so it is a partial list. Both lists are too large to commit; the script regenerates them. Embedding tests are capped (`FORCING_EMBLIMIT` = 200,000 steps), and an undecided test drops the relation, which is sound.
 
 Results (`outputs/forcing12.txt`, `outputs/forcing14.txt`):
-- **n = 12: infeasible at B = 18, 20, 22, 24 and 28** (CAP 500). So **M\*_OCR(12) ≥ 29**, against μ\*(12) = 18. B = 32 had not finished.
+- **n = 12: infeasible at B = 18, 20, 22, 24 and 28** (CAP 500), and at **29, 30, 31, 32 and 33** (CAP 500, `FORCING_EMBLIMIT` = 200,000). So **M\*_OCR(12) ≥ 34**, against μ\*(12) = 18. Above 33 nothing has been decided.
 - **n = 14: infeasible at B = 42, 46 and 48** (CAP 100) and at 47 (CAP 300); **feasible at 49 and 50** (CAP 100) and at 49 (CAP 300). So **M\*_OCR(14) ≥ 49**, against μ\*(14) = 42.
 
-μ\*_χ(12) = 18 (`threshold-beyond-mu.md` §1.4), so at n = 12 the min–max exceeds the max–min by at least 11. μ\*_χ(14) is not known, so at n = 14 the bound separates M\*_OCR from μ\* only. No forcing core has been extracted at n = 12 or 14, and neither bound has been independently checked.
+μ\*_χ(12) = 18 (`threshold-beyond-mu.md` §1.4), so at n = 12 the min–max exceeds the max–min by at least 16. μ\*_χ(14) is not known, so at n = 14 the bound separates M\*_OCR from μ\* only. The n = 12 core at B = 28 has five groups (§7.8, "Anatomy of the cores"). No core has been extracted at n = 14, and neither bound has been independently checked.
 
 ## 7. Hierarchies between the rungs and M\*_OCR
 
@@ -295,9 +295,9 @@ Every lower bound on M\*_OCR above μ\* in this note has one shape: *forcing* gr
 
 > **Cone lemma.** Suppose some K-orbital Z, of at most B edges, satisfies |Z| + |F| ≤ B for every F ∈ Φ. Then Δ = Φ ∪ {Z ∪ F : F ∈ Φ ∪ {∅}} is down-closed and is a cone with apex Z, so χ(Δ) = 1. So K alone certifies nothing at B.
 
-At the N level (§7.2) this is exact. At the χ level it holds unless one of the graphs Z ∪ F is isomorphic to a graph that some other constraint excludes.
+At the N level (§7.2), where graphs are labelled, this is exact. At the χ level, P is closed under isomorphism, so the cone must also be closed under isomorphism among K's invariant graphs. Taking Z ∪ F may force in other K-invariant graphs isomorphic to it, and those need not be cone faces. Small overload groups, with many isomorphic invariant graphs, can escape the cone lemma this way. At n = 6, one reading of the minimal core has its order-2 group overloaded by forced-in classes alone, at B = 8, above the cap (see "Anatomy of the cores" below).
 
-So a one-step certificate needs **|Z| + f(K) > B for every K-orbital Z of at most B edges**, where f(K) is the largest forced face. That gives
+So a one-step N-level certificate needs **|Z| + f(K) > B for every K-orbital Z of at most B edges**, where f(K) is the largest forced face. That gives
 
 > B < f(K) + s(K), where s(K) is the least size of a K-orbital,
 
@@ -329,7 +329,7 @@ The natural candidate g(e, x) = (e + 1, λx) splits A into two Paley halves A₊
 2. **The leftover points are knobs.** The strongest overload shape for a clique witness is two disjoint copies K_X and K_Y of K_a as separate orbitals, under AGL(1, a) acting diagonally on X ⊔ Y.
    - Both copies are forced, and their union, 2C(a, 2), exceeds B. So they are isolated vertices, and χ = 2 + χ(R), where R is the complex on the remaining orbitals of at most B edges. The certificate works iff no admissible R has χ(R) = −1.
    - **|W| = n − 2a ≤ 1.** At B = C(a, 2) + a − 1, the remaining orbitals of at most B edges are the matching T between X and Y and the two stars to the extra point, a edges each. The rest of X × Y has a(a − 1) > B edges. A complex on three vertices has χ ≥ 0, so χ(Δ^K) ≥ 2 and the certificate works: **M\*_OCR(n) ≥ C(a + 1, 2) whenever K_a is forced at budget C(a + 1, 2) − 1.**
-   - **|W| ≥ 2.** The pairs inside W and the stars to W give enough small optional orbitals to reach χ(R) = −1. For example, at |W| = 4 with W fixed pointwise, the 1-skeleton on the four X-stars has χ = −2, and adding T as an isolated vertex brings it to −1.
+   - **|W| ≥ 2.** Then K has orbitals made of edges inside W. Every graph on W is a subgraph of K_a, so all of them are forced in: they form a full simplex Σ_W. Taking K_X ∪ σ and K_Y ∪ σ for every σ ∈ Σ_W stays within budget once the gain is at least C(|W|, 2), and it respects isomorphism, since K_X ∪ σ ≅ K_Y ∪ σ′ when σ ≅ σ′. The complex is then two cones over Σ_W glued along Σ_W, which is contractible, so χ = 1.
    - In a balanced two-part witness |W| = r − a, which is at least 2 unless a and r are adjacent prime powers.
 
 **The adjacent case, worked.** At n = 33 = 16 + 17:
@@ -339,4 +339,18 @@ The natural candidate g(e, x) = (e + 1, λx) splits A into two Paley halves A₊
 
 The other adjacent pairs (31, 32) and (127, 128) fail the Oliver condition for the forcing group, since (ℤ/31)² or (ℤ/127)² would sit in G₁/P.
 
-**What could go further.** The cone lemma binds any certificate whose contradiction uses only forced-in faces. Going past it needs **exclusion forcing**: a group whose condition fails when a small orbital is in P, so that a knob is forced out rather than left optional. At 2p, going past p² needs groups with no 2p-cycle, since Sub(K_{p,p}) passes every group that has one at exactly p² (§7.5, `TwoPKppGen.kpp_general`). Whether the χ-level forcing cores at n = 10 and 12 (§§5–6) contain exclusion steps has not been checked; their gains over μ\*_χ are 2 and 11.
+**What could go further.** The cone lemma binds any certificate whose contradiction uses only forced-in faces. Going past it needs **exclusion forcing**: a group whose condition fails when a small orbital is in P, so that a knob is forced out rather than left optional. At 2p, going past p² needs groups with no 2p-cycle, since Sub(K_{p,p}) passes every group that has one at exactly p² (§7.5, `TwoPKppGen.kpp_general`). 
+**Anatomy of the cores** (`core_anatomy.py`; `outputs/core_anatomy6.txt`, `outputs/core_anatomy10.txt`). The script takes the minimal infeasible core at B and reads it with each group in turn as the last group. For each of that group's classes, it asks whether the other core groups force the class in, force it out, or leave it free, testing x = 1 and x = 0 separately. It then reports what that group's own condition needs before it fails.
+- **n = 6, B = 8** (core of orders 2, 9, 12):
+  - With the order-2 group last, the forced-in classes alone make its condition infeasible. That is overload with no exclusion, above the N-level cap, through isomorphism-closure.
+  - With the order-9 or order-12 group last, the contradiction needs an exclusion. For the order-12 group, its only small class, 3K₂, is forced *out* by the other two groups.
+- **n = 10, B = 21** (the seven groups of §5):
+  - **No reading is overload by forced-in classes alone.**
+  - With the groups of orders 20, 25, 36 or 192 last, the contradiction needs exclusions, and is reached once the forced-out classes are imposed. With the order-25 group, nothing is forced in at all: one 20-edge class is forced out, and its condition then fails.
+  - With each of the three order-12 groups last, per-class entailments do not suffice; the contradiction is joint.
+
+- **n = 12, B = 28** (`outputs/core_anatomy12.txt`). The minimal core has five groups, of orders 12, 24, 27, 48 and 72.
+  - With the order-48 or order-72 group last, the forced-in classes alone overload it. The order-72 group has orbitals of 12, 18 and 36 edges. The 12-edge and 18-edge classes are forced in, and 12 + 18 = 30 > B, so its complex is two isolated points and χ = 2. This is the one-step template, with f = 18 and s = 12.
+  - With the groups of orders 12, 24 or 27 last, the contradiction needs exclusions.
+
+So the gains past the template at n = 6 and 10 come from **exclusion forcing and joint reasoning**, which the cone lemma does not cover. At n = 12 the template itself carries the core, through the order-72 group.

@@ -1,0 +1,4 @@
+n=6 B=8 CAP=3000: core of 3 groups: [(2, 'exact', [1, 1, 1, 2, 2, 2, 2, 2, 2]), (9, 'exact', [3, 3, 9]), (12, 'exact', [3, 12])]
+  last group (2, 'exact', [1, 1, 1, 2, 2, 2, 2, 2, 2]): its classes (edges, chi coefficient): forced in [(1, 3), (2, 3), (3, -5), (4, -12), (6, 4)]; forced out []; free [(3, -12), (4, 3), (4, 12), (5, 6), (5, 12), (5, 24), (5, -3), (6, -3), (6, -24), (6, 12), (6, -8), (6, -6), (7, -12), (7, -12), (7, 0), (7, -12), (7, 3), (7, -12), (8, 12), (8, 12), (8, 0), (8, 12), (8, 12), (8, -3)] -> forced-in classes alone overload it (no exclusion needed)
+  last group (9, 'exact', [3, 3, 9]): its classes (edges, chi coefficient): forced in []; forced out [(6, -1)]; free [(3, 2)] -> needs exclusions: infeasible once forced-out classes are imposed
+  last group (12, 'exact', [3, 12]): its classes (edges, chi coefficient): forced in []; forced out [(3, 1)]; free [] -> needs exclusions: infeasible once forced-out classes are imposed

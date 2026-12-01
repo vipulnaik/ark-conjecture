@@ -698,7 +698,7 @@ Arguments: the largest orbital count t to check, and a wall-clock budget in seco
 *Blocked — the environments used so far had no GAP, and the inputs are not committed:*
 1. `burnside_ocr.py`, `khier6.py` (n = 6): read `/tmp/marks_6.txt` from `burnside_marks.g`.
 2. `nlevel_coupled6.py`: reads `/tmp/gens_6.txt`.
-3. `forcing10.py` at n = 12 and 14 (`burnside-ring-view.md` §6): needs the group lists from `oliver_tom_1214.g`. These bounds (M\*_OCR(12) ≥ 29, M\*_OCR(14) ≥ 49 by forcing) have no independent check; the n = 14 bound is reproduced by the star computation.
+3. `forcing10.py` at n = 12 and 14 (`burnside-ring-view.md` §6): needs the group lists from `oliver_tom_1214.g`. These bounds (M\*_OCR(12) ≥ 34, M\*_OCR(14) ≥ 49 by forcing) have no independent check; the n = 14 bound is reproduced by the star computation.
 4. `two_p_groups.g`, `three_p_groups.g`: the GAP checks of orders, p-by-cyclic and orbital sizes (the Lemmas are checked by hand).
 
 *Fix:* run the generators under GAP, then the Python scripts; or commit `marks_6.txt` and `gens_6.txt` (small) so the n = 6 checks need no GAP.

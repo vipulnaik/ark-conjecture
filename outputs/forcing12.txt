@@ -3,3 +3,8 @@ B=20 CAP=500: 5505 groups, 2560 graph classes, 248619 embedding relations -> INF
 B=22 CAP=500: 5431 groups, 3340 graph classes, 421750 embedding relations -> INFEASIBLE (0s)
 B=24 CAP=500: 4855 groups, 3011 graph classes, 391088 embedding relations -> INFEASIBLE (0s)
 B=28 CAP=500: 4685 groups, 3858 graph classes, 694244 embedding relations -> INFEASIBLE (1s)
+B=29 CAP=500 EMBLIMIT=200000: 4685 groups, 4099 graph classes, 794166 embedding relations -> INFEASIBLE (1s)
+B=30 CAP=500 EMBLIMIT=200000: 4680 groups, 4543 graph classes, 991291 embedding relations -> INFEASIBLE (5s)
+B=31 CAP=500 EMBLIMIT=200000: 4672 groups, 4713 graph classes, 1093979 embedding relations -> INFEASIBLE (6s)
+B=32 CAP=500 EMBLIMIT=200000: 4284 groups, 4562 graph classes, 1058855 embedding relations -> INFEASIBLE (6s)
+B=33 CAP=500 EMBLIMIT=200000: 3908 groups, 2619 graph classes, 400379 embedding relations -> INFEASIBLE (8s)

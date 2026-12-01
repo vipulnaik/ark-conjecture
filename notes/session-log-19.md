@@ -635,3 +635,13 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - In a two-clique overload, the r − a leftover points are knobs. When |r − a| ≤ 1 the certificate works: n = 33 = 16 + 17 gives M\*_OCR(33) ≥ 136, which is below μ\*(33) = 165.
 - **Going further** needs exclusion forcing. Whether the forcing cores at n = 10 and 12 use it is unchecked.
 - **Not computed.** The knob claims (n = 30, and p ≡ 1 (mod 4)) and the n = 33 certificate are hand arguments; no solver was run on them.
+
+### §88 Anatomy of the forcing cores (burnside §7.8)
+- **Correction to §7.8.** The cone lemma is exact at the N level. At the χ level the cone must be closed under isomorphism, and small overload groups escape it that way. For two-clique overload with |W| ≥ 2, the knob argument now uses the forced edges inside W: two cones over Σ_W, glued along Σ_W.
+- **`core_anatomy.py`** takes the minimal core, reads it with each group in turn as the last group, and classifies that group's classes as forced in, forced out or free.
+  - **n = 6, B = 8:** one reading is pure forced-in overload (the order-2 group); two need exclusions.
+  - **n = 10, B = 21:** none is pure overload; four need exclusions (orders 20, 25, 36 and 192); three need joint reasoning.
+- **Upshot.** Every gain past the forcing-and-overload template comes from exclusion forcing or joint reasoning.
+- **n = 12, B = 28.** The S₁₂ list was regenerated with `oliver_tom_1214.g` (8,572 Oliver classes), run with `FORCING_EMBLIMIT` = 200,000. The core has five groups, of orders 12, 24, 27, 48 and 72. With the order-48 or order-72 group last, the core is pure forced-in overload: the order-72 group has orbitals 12, 18 and 36, the 12- and 18-edge classes are forced in, and 12 + 18 = 30 > 28. The other three readings need exclusions.
+- **n = 12, B = 29–33.** The same list, CAP 500, EMBLIMIT 200,000, is infeasible at 29, 30, 31, 32 and 33 (at 33 only 3,908 groups pass CAP), so **M\*_OCR(12) ≥ 34**. The order-72 template core stops at 29, since 12 + 18 = 30 fits from B = 30 on. From 30 the contradiction comes from other groups; no core has been extracted there.
+
