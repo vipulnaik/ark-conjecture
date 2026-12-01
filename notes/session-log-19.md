@@ -666,4 +666,5 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **At n = 10, B = 22** (CAP 500), the solution contains 2K₅, K₅,₅ − M, 5K₂ and the Petersen graph, which is A₊ ∪ M of §7.8.
 - **With the Petersen graph forbidden, the system is infeasible.** So every solution at 22 contains it. The knob that blocks the 2p mechanism at p ≡ 1 (mod 4) is exactly the Petersen graph.
 - **Open.** Whether some group, outside the battery or added by hand, forces the Petersen graph out below 25.
+- **Targeted search.** `petersen_groups.py` finds 17 Oliver classes of S₁₀ fixing a labelled Petersen graph. With the 6 that are not in the battery and have at most 25,000 small invariant graphs added, the system is feasible at 23 and 24, and the Petersen graph is still in the solution. Untested: the trivial group, two order-2 classes and one order-4 class (82,349 small invariant graphs). The full CAP-25000 battery ran out of memory. The solution's down-closure, with e_max 22 and containing the Petersen graph, is a candidate for M\*_OCR(10) < 25; it has not been checked against all Oliver classes.
 

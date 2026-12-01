@@ -1,3 +1,11 @@
 # solution_named.py at n = 10, B = 22, CAP 500 (856 groups, 1141 classes)
 B=22: feasible; the solution found contains 2K5, K5,5-M, 5K2 and the Petersen graph (= a Paley half of 2K5 plus the perfect matching); K5,5 is not a variable (over budget).
 B=22 with FORBID=Petersen: INFEASIBLE. Every solution of the system at 22 contains the Petersen graph.
+# Petersen-invariant groups (scripts/petersen_groups.py): 17 Oliver classes of S10 have a labelled Petersen graph as a union of
+# orbitals (orders 1, 2, 2, 3, 4, 4, 4, 5, 6, 6, 6, 8, 10, 12, 12, 20, 24). The CAP-500 battery holds 7 of them; 6 more have at most
+# 25,000 invariant graphs of at most 24 edges and were added (FORCING_TOM=/tmp/tom10_pet.txt, CAP 25000). Left out: the trivial
+# group, the two order-2 classes (2.2·10^7 and 9·10^7 invariant graphs) and one order-4 class (82,349).
+B=22 with FORBID=Petersen, battery + 6: INFEASIBLE (2,318 classes).
+B=23, battery + 6: feasible (2,519 classes); the solution contains the Petersen graph; largest class in P has 22 edges.
+B=24, battery + 6: feasible (2,859 classes); the solution contains the Petersen graph; largest class in P has 22 edges.
+(The full CAP-25000 battery at B = 23 ran out of memory, 7 GB.)
