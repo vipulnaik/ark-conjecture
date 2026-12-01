@@ -617,3 +617,12 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **Headline.** `Lk_smith`: Good m ℓ ⇒ L(k). No face bound is used, so V(m) is taken over all invariant proper complexes. V(3) = {0, 3} and V(5) = {−5, 0, 5} give `Lk_smith3` (k = 3ℓ^a) and `Lk_smith5` (k = 5ℓ^a, ℓ ≠ 3). `nlevel_smith` gives the N-level Proposition at those k.
 - **Checks.** The full build passes and the axioms are the standard three. leancheck on the new file reports 0/0/0.
 - **Not formalised.** Smith reduction at m ≥ 7, which needs the face bound; V(7), V(9), V(11) are out of reach of `decide`.
+
+### §86 `TwoPKppGen.lean`: Sub(K_{p,p}) at every group with a 2p-cycle
+- **Setting.** Vertices ℤ/2p, with the 2p-cycle x ↦ x + 1 in K. Sub(K_{p,p}) is "has a balanced proper 2-colouring", with e_max = p² (`bipP_card`).
+- **Simplex.** An orbital with an even-distance edge contains a closed walk of odd length p, since p·d = 0 for d even. So the fixed complex is the full simplex on the all-odd orbitals (`chi_one_of_odd`).
+- **An all-odd orbital exists** when K normalises a q-group N with K/N abelian:
+  - N = 1: K is abelian, so g(x) = g(0) + x, and the distance-1 orbital is all-odd.
+  - N ≠ 1: N's orbit of 0 is closed under addition, so it is an additive subgroup. Its order is a power of q dividing 2p and at least 2, so it is 2 or p. Order 2 gives {0, p}, and the orbital of {0, p} is all-odd. Order p gives the evens, and the orbital of {0, 1} is all-odd.
+- **Headline.** `kpp_general`. This is slightly more general than the note: N need not lie in K, and K/N need only be abelian.
+- **Checks.** The full build passes, leancheck on the new file reports 0/0/0, and the axioms are the standard three.
