@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """solution_named.py (built from forcing10.py): solve the forcing system at B and report which named graphs the solution contains.
-usage: [FORBID=Petersen,...] python3 solution_named.py B [CAP]   (FORCING_N, FORCING_TOM as in forcing10.py)
+usage: [FORBID=Petersen,...] [DUMP=file.json] python3 solution_named.py B [CAP]  (DUMP writes the maximal classes' edge lists)   (FORCING_N, FORCING_TOM as in forcing10.py)
  -- lower bounds on M*_OCR(10) from coupled fixed-complex conditions (burnside-ring-view.md §3).
 
 For a budget B, take every Oliver class of S_10 (outputs/tom10.txt) whose invariant graphs with at most B edges
@@ -93,6 +93,8 @@ for name, g in NM.items():
     hit = [k for k in range(K) if E[k] == g.number_of_edges() and nx.is_isomorphic(graphs[k], g)]
     print(f'{name:10s} ({g.number_of_edges()} edges):', 'not a variable' if not hit else ('IN P' if S.Value(X[hit[0]]) else 'out of P'))
 maxi = [k for k in chosen if not any(S.Value(X[j]) and E[j] > E[k] and (down[j] >> k & 1) for j in range(K))]
+if os.environ.get('DUMP') and st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+    json.dump([sorted(graphs[k].edges()) for k in maxi], open(os.environ['DUMP'], 'w'))
 print('maximal classes in P (edges, degree sequence, bipartite):')
 for k in sorted(maxi, key=lambda k: -E[k]):
     print('  ', E[k], D[k], nx.is_bipartite(graphs[k]))

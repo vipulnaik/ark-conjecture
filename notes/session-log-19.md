@@ -668,3 +668,13 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **Open.** Whether some group, outside the battery or added by hand, forces the Petersen graph out below 25.
 - **Targeted search.** `petersen_groups.py` finds 17 Oliver classes of S₁₀ fixing a labelled Petersen graph. With the 6 that are not in the battery and have at most 25,000 small invariant graphs added, the system is feasible at 23 and 24, and the Petersen graph is still in the solution. Untested: the trivial group, two order-2 classes and one order-4 class (82,349 small invariant graphs). The full CAP-25000 battery ran out of memory. The solution's down-closure, with e_max 22 and containing the Petersen graph, is a candidate for M\*_OCR(10) < 25; it has not been checked against all Oliver classes.
 
+### §92 The n = 10 candidate fails
+- **`verify_property.py`** tests the down-closure of generator graphs against every Oliver class of S_n. It enumerates isomorphism classes by edge deletion and computes the global χ from automorphism orders; each other class's χ comes from unions of orbitals. Its global χ matches brute force at n = 6 on Sub(K₃,₃) (−35).
+- **The candidate** is the 49 maximal classes of the B = 24 solution (`outputs/candidate10_b24.json`), 56,174 classes in all. Global χ = 45,856,441, and 226 Oliver classes fail (orders 2–8); 7 were not tested (more than 3·10⁶ unions).
+- **Reading.** The battery leaves out exactly the small groups that fail here, so its feasible solutions say nothing about M\*_OCR(10). n = 10 against n²/4 stays open.
+- **Residues** (`normalizer_index.g`, and `verify_property.py` with `NORM=`). With W = [N(H) : H], the modulus of the Burnside congruence at H:
+  - Global: gcd(χ − 1, 10!) = 2,520 = lcm(1, …, 10).
+  - The 226 failures: W/gcd(χ − 1, W) is 1 in 49 cases, 2 in 63, 4 in 58, and at most 48. Orders 16 and 32 are mostly exact mod W; orders 12 and 24 are the farthest.
+  - The earlier description of the failures as orders 2–8 came from a truncated listing; they run to order 96.
+- **`solution_named.py`** gained `DUMP=` to write the maximal classes.
+
