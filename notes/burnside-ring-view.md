@@ -80,10 +80,10 @@ Each is satisfiable alone at 20, and together they force e_max ≥ 22.
 The same program runs on group lists for S₁₂ and S₁₄ built by `oliver_tom_1214.g`. At n = 12 that is all 8,572 Oliver classes. At n = 14 it is the 29 soluble transitive groups and 1,607 direct products of soluble transitive groups on disjoint supports, with fixed points, so it is a partial list. Both lists are too large to commit; the script regenerates them. Embedding tests are capped (`FORCING_EMBLIMIT` = 200,000 steps), and an undecided test drops the relation, which is sound.
 
 Results (`outputs/forcing12.txt`, `outputs/forcing14.txt`):
-- **n = 12: infeasible at B = 18, 20, 22, 24 and 28** (CAP 500), and at **29, 30, 31, 32 and 33** (CAP 500, `FORCING_EMBLIMIT` = 200,000). So **M\*_OCR(12) ≥ 34**, against μ\*(12) = 18. Above 33 nothing has been decided.
+- **n = 12: infeasible at B = 18, 20, 22, 24 and 28** (CAP 500), and at **29 through 35** (CAP 500, `FORCING_EMBLIMIT` = 200,000). So **M\*_OCR(12) ≥ 36 = 12²/4**, against μ\*(12) = 18. At B = 36 the same system is feasible, so this method stops exactly at 36 (§7.9).
 - **n = 14: infeasible at B = 42, 46 and 48** (CAP 100) and at 47 (CAP 300); **feasible at 49 and 50** (CAP 100) and at 49 (CAP 300). So **M\*_OCR(14) ≥ 49**, against μ\*(14) = 42.
 
-μ\*_χ(12) = 18 (`threshold-beyond-mu.md` §1.4), so at n = 12 the min–max exceeds the max–min by at least 16. μ\*_χ(14) is not known, so at n = 14 the bound separates M\*_OCR from μ\* only. The n = 12 core at B = 28 has five groups (§7.8, "Anatomy of the cores"). No core has been extracted at n = 14, and neither bound has been independently checked.
+μ\*_χ(12) = 18 (`threshold-beyond-mu.md` §1.4), so at n = 12 the min–max exceeds the max–min by at least 18. μ\*_χ(14) is not known, so at n = 14 the bound separates M\*_OCR from μ\* only. The n = 12 core at B = 28 has five groups (§7.8, "Anatomy of the cores"). No core has been extracted at n = 14, and neither bound has been independently checked.
 
 ## 7. Hierarchies between the rungs and M\*_OCR
 
@@ -356,3 +356,38 @@ The other adjacent pairs (31, 32) and (127, 128) fail the Oliver condition for t
   - With the groups of orders 12, 24 or 27 last, the contradiction needs exclusions.
 
 So the gains past the template at n = 6 and 10 come from **exclusion forcing and joint reasoning**, which the cone lemma does not cover. At n = 12 the template itself carries the core, through the order-72 group.
+
+### 7.9 The bisection threshold n²/4
+
+**The pattern.** At even n, every forcing lower bound so far stops at n²/4 = (n/2)², the size of K_{n/2,n/2}. That is the largest bipartite graph on n vertices, and it is C(n, 2)/2 + n/4: just above half the pairs.
+
+| n | n²/4 | where the forcing method stops |
+|---|---|---|
+| 6 | 9 | M\*_OCR(6) = 9 exactly (§4) |
+| 2p, p ≡ 3 (mod 4) | p² | ≥ p², and the cyclic star's value is exactly p² (§7.5, `TwoPKppGen`) |
+| 12 | 36 | infeasible through B = 35, feasible at 36 (§6) |
+| 14 | 49 | infeasible at 48, feasible at 49 (§6, §7.3) |
+| 10 | 25 | infeasible at 21, feasible at 22 (§5) |
+
+n = 10 is the exception: there the method stops below n²/4. It is also the one even case here with p ≡ 1 (mod 4), where §7.8 shows the 2p mechanism breaks.
+
+**The mechanism at n = 12** (`outputs/core_anatomy12.txt`, B = 33). The minimal core has six groups, of orders 12, 18, 24, 27, 36 and 48, and every reading needs exclusions or joint reasoning.
+- **The pivot is 2K₆.** This is the two disjoint 6-cliques: everything inside a bisection {X, Y} into halves of 6, with 30 edges. It appears as a 30-edge class *forced out* of P in the readings of the order-36, order-48 and order-27 groups.
+- **The groups that fail are bisection groups.** The order-36 group has orbitals three matchings (6 edges each, inside the halves), 4K₃ (12) and K_{6,6} (36). So everything except K_{6,6} lies inside the halves, and together it makes up 2K₆. The order-72 group of the B = 28 core has orbitals 4K₃, 2K₃,₃ and K_{6,6}, and the same holds.
+- **The contradiction.** Below 36, such a group's complex lives on its inside-the-halves orbitals. With 2K₆ forced out, it cannot contain the full simplex on them, and χ = 1 then fails. For the order-72 group this is immediate: two vertices, 4K₃ and 2K₃,₃, whose union 2K₆ is excluded, give χ = 2.
+- **Why it stops at 36.** At B = 36, K_{6,6} becomes a vertex. It is isolated, since any union with it has more than 36 edges, so P gains a free ±1 and every bisection group can reach χ = 1.
+
+**The principle (heuristic).** Let n = 2m, and call an Oliver group a *bisection group* if it preserves a bisection {X, Y} and K_{X,Y} is one of its orbitals.
+- Below m², each bisection group's condition is a condition on graphs inside the two halves only. Those graphs are at most 2K_m, with m(m − 1) edges, which is under budget.
+- So the forcing method can climb to m² exactly when the inside-the-halves conditions, coupled across groups, are infeasible.
+- At m², every bisection group gets the free vertex K_{m,m}. Past it, the method would need groups with no bisection, whose orbitals all cross every bisection.
+
+This predicts the method's value, not M\*_OCR itself: **the forcing lower bound at even n is at most about n²/4, and equals it when the inside-the-halves system is infeasible.**
+- At 2p with p ≡ 3 (mod 4), infeasibility comes from 2K_p being forced *in* by U₂ and then U₁ being overloaded (§7.5).
+- At n = 12 it comes from 2K₆ being forced *out*, since 6 is not a prime power and no p-by-cyclic group has 2K₆ as a single orbital.
+
+**On the upper side,** n²/4 is also where bipartite-type properties live. Sub(K_{m,m}) passes every group that has a 2p-cycle at exactly p² (§7.5). At n ≡ 2 (mod 4) every transitive group has a bipartite orbital (`orbital-evasiveness-notes.md` §7.4). So a repaired bipartite property is the natural candidate for M\*_OCR(n) ≤ n²/4 + O(n) at even n. At n ≡ 0 (mod 4) the fused groups on 2^a-blocks have no bipartite orbital, so the repair must go further there. That bipartite-type candidates would give a matching upper bound is not shown.
+
+**Relation to the random picture** (`orbital-evasiveness-notes.md` §7.10). The density-½ there describes a *typical* monotone property, which sits on the middle layer by a Korshunov-type count. The threshold here is *extremal*: it is the max-cut value n²/4, which is ½ + O(1/n) of the pairs. The two coincide in the limit but come from different places. So the data supports "density ½, slightly above" at even n for structural reasons, max-cut, rather than probabilistic ones. Going well above ½ would need a forcing chain that defeats every bisection group, and nothing in hand points that way.
+
+**Odd n.** The known lower bounds stay well below n²/4: 45 against 56 at n = 15, and 84 against 110 at n = 21, both from the 3p family at density about 1/3 (§7.7). Bisection groups at odd n are intransitive, with halves m and m + 1. Whether the threshold ⌊n²/4⌋ is reachable at odd n is open.

@@ -653,3 +653,10 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - README and file-notes.
   - Comments and variables in `two_p_groups.g` and `three_p_groups.g`, now `U1`–`U3`.
 - **Checks.** The full build passes. Both GAP scripts give output identical to before the rename (`two_p_groups.g` at all its p; `three_p_groups.g` at p = 7).
+
+### §90 n = 12 reaches 36; the bisection threshold (burnside §7.9)
+- **Bound.** The S₁₂ system (CAP 500, EMBLIMIT 200,000) is infeasible at B = 34 and 35 and feasible at 36, so **M\*_OCR(12) ≥ 36 = 12²/4**, and the forcing method stops there.
+- **Core at B = 33.** Six groups, of orders 12, 18, 24, 27, 36 and 48; no reading is pure overload. The pivot is 2K₆, which is forced out, and the groups that fail are those with K_{6,6} as an orbital, whose other orbitals make up 2K₆. Orbital types are from `tom12` (signature match).
+- **Principle.** At even n = 2m the forcing method gets past bisection groups only up to m², where K_{m,m} becomes an isolated free vertex. The data at n = 6, 12, 14 and 2p (p ≡ 3 (mod 4)) stops exactly at n²/4; n = 10 stops below it.
+- **Random picture.** This threshold is max-cut, not the middle-layer heuristic; it is ½ + O(1/n) of the pairs.
+- **Not done.** The 30-edge forced-out class was identified with 2K₆ from the orbital unions (6 + 6 + 6 + 12 and 12 + 18), not printed by the script. No independent check of the n = 12 runs.
