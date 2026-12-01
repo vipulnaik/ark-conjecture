@@ -286,3 +286,57 @@ Let λ be a primitive root mod p, and let 3^v be the exact power of 3 dividing p
 **What stays open:**
 - **M\*_OCR(2p) ≤ p² over all groups.** Sub(K_{p,p}) is not Oliver-χ-resistant in general: at n = 6 the resistant property also needs the odd-sided bipartitions (1 + 5) and a star residue (`orbital-evasiveness-notes.md` §7.9). "Bipartite with two odd sides", which also has e_max p² at n = 2p, is the natural candidate to try.
 - **Other non-prime-power n.**
+
+### 7.8 The limits of forcing and overload
+
+Every lower bound on M\*_OCR above μ\* in this note has one shape: *forcing* groups put graphs into P, and an *overload* group K then has a fixed complex that cannot have χ = 1 (§§4–5, §7.5, §7.7). This section bounds what that shape can give, and says exactly why additive witnesses give nothing.
+
+**Setting.** Fix K and a budget B. Call a K-invariant graph *forced* if it is isomorphic to a subgraph of a graph that the forcing groups put into P. The forced faces Φ of Δ_P^K form a subcomplex that every admissible P contains. Every other K-invariant graph of at most B edges is *optional*: as far as K's own condition goes, P may take it or leave it.
+
+> **Cone lemma.** Suppose some K-orbital Z, of at most B edges, satisfies |Z| + |F| ≤ B for every F ∈ Φ. Then Δ = Φ ∪ {Z ∪ F : F ∈ Φ ∪ {∅}} is down-closed and is a cone with apex Z, so χ(Δ) = 1. So K alone certifies nothing at B.
+
+At the N level (§7.2) this is exact. At the χ level it holds unless one of the graphs Z ∪ F is isomorphic to a graph that some other constraint excludes.
+
+So a one-step certificate needs **|Z| + f(K) > B for every K-orbital Z of at most B edges**, where f(K) is the largest forced face. That gives
+
+> B < f(K) + s(K), where s(K) is the least size of a K-orbital,
+
+and f(K) is at most the largest forced graph. A graph forced by a single group Γ lies in every Γ-orbital of at most B edges, so it has at most s(Γ) ≤ μ\* edges. **The excess over μ\* is at most the smallest orbital of the overload group.** Both families meet this cap:
+- at 2p, f = |A| = p(p − 1) and s(K₁) = |M| = p, so B < p² (§7.5);
+- at 3p, f = |A| and s(K₁) = |T| = 3p, so B < μ\* + 3p (§7.7).
+
+**Block witnesses are exhausted at c ≤ 3** (argument, not a proof). Let A = cK_p. The overload group K must have A as a union of orbitals, so K ≤ S_p ≀ S_c.
+- Its block action lies in the cyclic quotient.
+- On a pair of blocks, O_p acts either diagonally or independently.
+  - Independently: the cross orbitals have at least p² > B edges, so they contribute no vertices.
+  - Diagonally: the identity fibre matching between the two blocks is a separate orbital. Its orbit under the block action has at most p·C(c, 2) = n(c − 1)/2 edges, so s(K) ≤ n(c − 1)/2.
+- For that small orbital to be forced it must be the fibre graph pK_c. For c ≥ 4 a cyclic block action splits pK_c into ⌊c/2⌋ orbitals, and at even c it adds a cross orbital at block distance c/2 that is under the budget (§7.7, "Not covered").
+
+So the template gives an excess of order n at best, and 2p and 3p realise it.
+
+**Why p ≡ 1 (mod 4) fails at 2p.** No p-by-cyclic group on 2p points has both A and a matching as single orbitals:
+- For A to be one orbital, the within-class multipliers C must satisfy ±C = (ℤ/p)^×.
+- With diagonal translations, a class-swapping element must multiply both classes by the same ν. So the within-class multipliers lie in ⟨ν²⟩, which is inside the squares. For p ≡ 1 (mod 4) the squares contain −1, so ±C is still only the squares.
+- With independent translations, the matching is not an orbital.
+
+The natural candidate g(e, x) = (e + 1, λx) splits A into two Paley halves A₊ and A₋, of p(p − 1)/2 edges each. Since |A₊ ∪ M| = p(p + 1)/2 ≤ B, χ = 1 is reachable: take A₊, A₋, M and O, with edges A₊A₋, A₊M and A₋M and no triangle. That gives χ = 4 − 3 = 1.
+
+**Additive witnesses.** Let n = a + r, with forced A = K_a plus r isolated points (the two-part witness, μ\* = C(a, 2); for example n = 30 = 13 + 17). Two things go wrong, and they are the precise form of the q-layer intuition.
+
+1. **The foreign block is coarse only in the q-layer.** The foreign block's large orbitals come from its twist, which Lemma B′ places in the top q-layer. A q-top group can still *force*: a single-vertex complex has χ ∈ {0, 1}, so even a mod-q reading forces the vertex. But by fact 5 (`threshold-beyond-mu.md` §1.3) it adds no condition beyond its p-by-cyclic core. As an overload group it reads χ only mod q, and χ = 3 already satisfies a mod-2 reading. Exact overload needs a p-by-cyclic group.
+   - If such a group is transitive on both parts, O_p has p-power orbits, so it moves only the part of p-power size. The other part, coprime to p, is moved transitively only through the cyclic quotient, hence by a regular cyclic group.
+   - That part's pairs then fall into ⌊size/2⌋ distance classes of linear size. These are optional orbitals with small unions: knobs.
+2. **The leftover points are knobs.** The strongest overload shape for a clique witness is two disjoint copies K_X and K_Y of K_a as separate orbitals, under AGL(1, a) acting diagonally on X ⊔ Y.
+   - Both copies are forced, and their union, 2C(a, 2), exceeds B. So they are isolated vertices, and χ = 2 + χ(R), where R is the complex on the remaining orbitals of at most B edges. The certificate works iff no admissible R has χ(R) = −1.
+   - **|W| = n − 2a ≤ 1.** At B = C(a, 2) + a − 1, the remaining orbitals of at most B edges are the matching T between X and Y and the two stars to the extra point, a edges each. The rest of X × Y has a(a − 1) > B edges. A complex on three vertices has χ ≥ 0, so χ(Δ^K) ≥ 2 and the certificate works: **M\*_OCR(n) ≥ C(a + 1, 2) whenever K_a is forced at budget C(a + 1, 2) − 1.**
+   - **|W| ≥ 2.** The pairs inside W and the stars to W give enough small optional orbitals to reach χ(R) = −1. For example, at |W| = 4 with W fixed pointwise, the 1-skeleton on the four X-stars has χ = −2, and adding T as an isolated vertex brings it to −1.
+   - In a balanced two-part witness |W| = r − a, which is at least 2 unless a and r are adjacent prime powers.
+
+**The adjacent case, worked.** At n = 33 = 16 + 17:
+- **The forcing group** is AGL(1, 16) × AGL(1, 17). It is Oliver: P = 2⁴, G₁/P = C₁₅ × ℤ/17 is cyclic, and the top is C₁₆, so q = 2. Its orbitals have 120, 136 and 272 edges, so it forces K₁₆ at B ≤ 135.
+- **The overload group** is AGL(1, 16) acting diagonally on two 16-sets and fixing the last point.
+- **Result.** M\*_OCR(33) ≥ 136. But μ\*(33) = 3·C(11, 2) = 165, so this gives nothing new.
+
+The other adjacent pairs (31, 32) and (127, 128) fail the Oliver condition for the forcing group, since (ℤ/31)² or (ℤ/127)² would sit in G₁/P.
+
+**What could go further.** The cone lemma binds any certificate whose contradiction uses only forced-in faces. Going past it needs **exclusion forcing**: a group whose condition fails when a small orbital is in P, so that a knob is forced out rather than left optional. At 2p, going past p² needs groups with no 2p-cycle, since Sub(K_{p,p}) passes every group that has one at exactly p² (§7.5, `TwoPKppGen.kpp_general`). Whether the χ-level forcing cores at n = 10 and 12 (§§5–6) contain exclusion steps has not been checked; their gains over μ\*_χ are 2 and 11.

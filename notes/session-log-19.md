@@ -626,3 +626,12 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - N ≠ 1: N's orbit of 0 is closed under addition, so it is an additive subgroup. Its order is a power of q dividing 2p and at least 2, so it is 2 or p. Order 2 gives {0, p}, and the orbital of {0, p} is all-odd. Order p gives the evens, and the orbital of {0, 1} is all-odd.
 - **Headline.** `kpp_general`. This is slightly more general than the note: N need not lie in K, and K/N need only be abelian.
 - **Checks.** The full build passes, leancheck on the new file reports 0/0/0, and the axioms are the standard three.
+
+### §87 Limits of forcing and overload (burnside §7.8)
+- **Cone lemma.** If some orbital Z of the overload group K can be added to every forced face within budget, the forced faces together with Z form a cone, and χ = 1 is reachable. A one-step certificate therefore needs B < f(K) + s(K), the largest forced face plus the smallest orbital. The 2p and 3p families meet this cap.
+- **Block witnesses.** For cK_p, the template is exhausted at c ≤ 3 (argued). At 2p with p ≡ 1 (mod 4), no p-by-cyclic group has both A and a matching as single orbitals. The Paley-half split gives a χ = 1 configuration.
+- **Additive witnesses.** Two obstructions:
+  - The foreign block's large orbitals come from its twist, in the q-layer. A q-top group adds no exact condition beyond its core (fact 5), and a p-by-cyclic group sees the part of size coprime to p only through a regular cyclic action, which gives linear-size knobs.
+  - In a two-clique overload, the r − a leftover points are knobs. When |r − a| ≤ 1 the certificate works: n = 33 = 16 + 17 gives M\*_OCR(33) ≥ 136, which is below μ\*(33) = 165.
+- **Going further** needs exclusion forcing. Whether the forcing cores at n = 10 and 12 use it is unchecked.
+- **Not computed.** The knob claims (n = 30, and p ≡ 1 (mod 4)) and the n = 33 certificate are hand arguments; no solver was run on them.
