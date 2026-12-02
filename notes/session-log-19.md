@@ -682,3 +682,15 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **Run.** Regenerated the n = 14 list (29 transitive, 1,607 direct products; `oliver_tom_1214.g`). At B = 49 with CAP 1000 (1,148 groups) the system is **feasible**. CAP 3000 did not finish in 50 minutes.
 - **Reading.** The groups beyond the 2p proof's reach are already in the list: every soluble transitive group (most have no 14-cycle) and the two-part direct products. They do not lift the bound past n²/4. The list still lacks subdirect products and products of three or more parts.
 
+### §94 Independent check of M\*_OCR(12) ≥ 36
+- **The core at B = 35** (`forcing10.py --core`, CAP 500, 3,908 groups) has six signatures: 12:[6,6,6,12,12,12,12], 18:[3,3,6,6,6,6,18,18], 24:[6,6,6,24,24], 27:[3,9,27,27], 36:[6,6,9,9,18,18] and 48:[6,12,24,24]. It differs from the B = 33 core: its order-36 group has no K₆,₆ orbital.
+- **`check_core.py`** shares no code with the forcing programs. It takes every S₁₂ class matching the signatures (10 lines; 9 with exact readings) and:
+  - enumerates orbital unions with at most B edges;
+  - forms classes with networkx (WL hash, then is_isomorphic);
+  - computes exact containment by SAT (Glucose);
+  - solves the system as a HiGHS MILP.
+- **Results.** With the 9 exact lines only, it is infeasible at 35. With all 10 lines it is infeasible at 35 and feasible at 36.
+- **Readings.** Re-derived in GAP as "H/O_p(H) cyclic for some prime p" on the table-of-marks representative whose orbitals match: all 9 exact lines are p-by-cyclic.
+- **Sanity at n = 6.** Infeasible at 8, feasible at 9; the SAT containment counts equal the VF2 counts.
+- **Remaining shared dependencies.** GAP and the S₁₂ table of marks, for the group list and orbitals.
+

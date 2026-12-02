@@ -1,0 +1,11 @@
+# Independent check of M*_OCR(12) >= 36 (scripts/check_core.py; shares no code with forcing10.py / chi_level10.py)
+# Core at B = 35 from forcing10.py --core (CAP 500, EMBLIMIT 200000, 3,908 groups): 6 signatures
+#   12:[6,6,6,12,12,12,12]  18:[3,3,6,6,6,6,18,18]  24:[6,6,6,24,24]  27:[3,9,27,27]  36:[6,6,9,9,18,18]  48:[6,12,24,24]
+# All S12 Oliver classes with these signatures: 10 tom12 lines; 9 with an exact reading.
+# Readings re-derived in GAP by a different test (some prime p with H/O_p(H) cyclic), on the table-of-marks
+# representative whose orbitals match the line: all 9 exact lines are p-by-cyclic; the remaining order-48 line is not.
+EXACT_ONLY=1, B=35: 9 groups, 75 classes (networkx WL + is_isomorphic), 977 containments (SAT, exact) -> HiGHS: Infeasible
+all 10 lines, B=35: 75 classes, 977 containments -> HiGHS: Infeasible
+all 10 lines, B=36: -> HiGHS: Optimal (feasible)
+# Sanity at n = 6 (core of orders 2, 9, 12): Infeasible at B = 8, Optimal at B = 9, matching M*_OCR(6) = 9;
+# the SAT containment counts (1,071 and 1,622) equal the VF2 counts.

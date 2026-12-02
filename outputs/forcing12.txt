@@ -11,3 +11,4 @@ B=33 CAP=500 EMBLIMIT=200000: 3908 groups, 2619 graph classes, 400379 embedding 
 B=36 CAP=500 EMBLIMIT=200000: 3908 groups, 3087 graph classes, 590486 embedding relations -> feasible (13s)
 B=34 CAP=500 EMBLIMIT=200000: 3908 groups, 2758 graph classes, 453215 embedding relations -> INFEASIBLE (6s)
 B=35 CAP=500 EMBLIMIT=200000: 3908 groups, 2861 graph classes, 492666 embedding relations -> INFEASIBLE (7s)
+B=35 CAP=500 EMBLIMIT=200000: 3908 groups, 2861 graph classes, 492666 embedding relations -> INFEASIBLE (16s); minimal infeasible set of 6 groups: [(12, 'exact', [6, 6, 6, 12, 12, 12, 12]), (18, 'exact', [3, 3, 6, 6, 6, 6, 18, 18]), (24, 'exact', [6, 6, 6, 24, 24]), (27, 'exact', [3, 9, 27, 27]), (36, 'exact', [6, 6, 9, 9, 18, 18]), (48, 'exact', [6, 12, 24, 24])]
