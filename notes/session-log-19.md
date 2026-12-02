@@ -678,3 +678,7 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - The earlier description of the failures as orders 2–8 came from a truncated listing; they run to order 96.
 - **`solution_named.py`** gained `DUMP=` to write the maximal classes.
 
+### §93 n = 14 past 49
+- **Run.** Regenerated the n = 14 list (29 transitive, 1,607 direct products; `oliver_tom_1214.g`). At B = 49 with CAP 1000 (1,148 groups) the system is **feasible**. CAP 3000 did not finish in 50 minutes.
+- **Reading.** The groups beyond the 2p proof's reach are already in the list: every soluble transitive group (most have no 14-cycle) and the two-part direct products. They do not lift the bound past n²/4. The list still lacks subdirect products and products of three or more parts.
+

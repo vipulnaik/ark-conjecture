@@ -81,7 +81,7 @@ The same program runs on group lists for S₁₂ and S₁₄ built by `oliver_to
 
 Results (`outputs/forcing12.txt`, `outputs/forcing14.txt`):
 - **n = 12: infeasible at B = 18, 20, 22, 24 and 28** (CAP 500), and at **29 through 35** (CAP 500, `FORCING_EMBLIMIT` = 200,000). So **M\*_OCR(12) ≥ 36 = 12²/4**, against μ\*(12) = 18. At B = 36 the same system is feasible, so this method stops exactly at 36 (§7.9).
-- **n = 14: infeasible at B = 42, 46 and 48** (CAP 100) and at 47 (CAP 300); **feasible at 49 and 50** (CAP 100) and at 49 (CAP 300). So **M\*_OCR(14) ≥ 49**, against μ\*(14) = 42.
+- **n = 14: infeasible at B = 42, 46 and 48** (CAP 100) and at 47 (CAP 300); **feasible at 49 and 50** (CAP 100) and at 49 (CAP 300 and CAP 1000, the latter with 1,148 groups). A CAP-3000 run at 49 did not finish in 50 minutes. So **M\*_OCR(14) ≥ 49**, against μ\*(14) = 42.
 
 μ\*_χ(12) = 18 (`threshold-beyond-mu.md` §1.4), so at n = 12 the min–max exceeds the max–min by at least 18. μ\*_χ(14) is not known, so at n = 14 the bound separates M\*_OCR from μ\* only. The n = 12 core at B = 28 has five groups (§7.8, "Anatomy of the cores"). No core has been extracted at n = 14, and neither bound has been independently checked.
 

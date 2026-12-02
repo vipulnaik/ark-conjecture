@@ -6,3 +6,4 @@ B=48 CAP=100 EMBLIMIT=200000: 770 groups, 634 graph classes, 33241 embedding rel
 B=49 CAP=100 EMBLIMIT=200000: 770 groups, 663 graph classes, 37262 embedding relations -> feasible (1s)
 B=47 CAP=300 EMBLIMIT=200000: 1041 groups, 1542 graph classes, 153096 embedding relations -> INFEASIBLE (0s)
 B=49 CAP=300 EMBLIMIT=200000: 1010 groups, 1515 graph classes, 151333 embedding relations -> feasible (4s)
+B=49 CAP=1000 EMBLIMIT=200000: 1148 groups, 2503 graph classes, 382239 embedding relations -> feasible (11s)
