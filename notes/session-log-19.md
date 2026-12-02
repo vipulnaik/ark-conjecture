@@ -707,3 +707,14 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 
 - **Reading.** The 3p bound M\*_OCR(15) ≥ 45 is reproduced and not exceeded; the odd-n barrier at density about 1/3 holds for this list. Missing from the list: subdirect and three-part products, and the CAP-excluded small groups.
 
+### §96 n = 20, and how much restricted group lists undershoot
+- **`emb.c` and `chi_level10.py`** now handle n up to 31: 32-bit rows, built with `-DN=31 -DROW="unsigned int"`. On 3,000 random pairs at n = 12 the 31-row build agrees with the 16-row build. `oliver_tom_1214.g` gained `RunBisect(n, file)`, products over the two halves.
+- **n = 20, transitive + bisection products (752 groups):** infeasible at 40–49 and feasible at 50, 55, 60, 80, 99 and 100 (CAP 100), and at 50–60 with CAP 1000–3000. So **M\*_OCR(20) ≥ 50** (μ\* = 40).
+- **Calibration at n = 12:**
+  - transitive + bisection products: feasible at 28;
+  - transitive + all two-part products: infeasible at 29, feasible at 30;
+  - full S₁₂ list: 36.
+
+  So the thin n = 20 list says nothing about n²/4 = 100.
+- **Not finished.** `RunPairs(20)` (more than 18,000 Oliver products so far), and a forcing run on the partial list.
+

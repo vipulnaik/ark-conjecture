@@ -85,6 +85,9 @@ Results (`outputs/forcing12.txt`, `outputs/forcing14.txt`):
 
 μ\*_χ(12) = 18 (`threshold-beyond-mu.md` §1.4), so at n = 12 the min–max exceeds the max–min by at least 18. μ\*_χ(14) is not known, so at n = 14 the bound separates M\*_OCR from μ\* only. The n = 12 core at B = 28 has five groups (§7.8, "Anatomy of the cores"). - **n = 15** (`oliver_tom_1214.g`'s `RunTrans(15)` and `RunPairs(15)`: 40 soluble transitive Oliver groups and 2,186 two-part direct products; S₁₅ has no table of marks in tomlib): **infeasible at 44, feasible at 45** (CAP 100), and feasible at 45 with CAP 300 (1,265 groups) and at 50 and 56 with CAP 100. This reproduces the 3p bound M\*_OCR(15) ≥ 45 (§7.7) and goes no further.
 
+- **n = 20** (`outputs/forcing20.txt`). S₂₀ has no table of marks, so the list is `RunTrans(20)` (611 soluble transitive Oliver groups) plus `RunBisect(20)` (141 direct products on the two 10-point halves). It is **infeasible at 40 through 49 and feasible from 50** (CAP 100), and still feasible at 50, 55 and 60 with CAP 1000–3000, which keeps almost the whole list. So **M\*_OCR(20) ≥ 50**, against μ\*(20) = 40 and n²/4 = 100.
+- **Calibration of restricted lists at n = 12** (`outputs/forcing12_restricted.txt`). Transitive groups plus bisection products are feasible already at 28. Transitive groups plus all two-part products give infeasible at 29 and feasible from 30. The full S₁₂ list gives 36. So restricted lists undershoot badly, and the n = 20 value is a lower bound from a thin list, not a test of the n²/4 picture. A RunPairs(20) list, all two-part products, was started; it had passed 18,000 groups without finishing, and a forcing run on that partial list did not finish in 10 minutes.
+
 No core has been extracted at n = 14. The n = 12 bound has been independently checked; the n = 14 bound needs no check, since it follows from the 2p theorem (§7.5).
 
 ## 7. Hierarchies between the rungs and M\*_OCR

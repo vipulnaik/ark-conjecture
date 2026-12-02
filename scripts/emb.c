@@ -1,9 +1,12 @@
 #include <string.h>
 #ifndef N
-#define N 10   /* adjacency rows are 16-bit: N <= 16; build with -DN=16 for n = 11..16 */
+#define N 10   /* N <= 16 with the default 16-bit rows; build with -DN=31 -DROW="unsigned int" for n = 17..31 */
+#endif
+#ifndef ROW
+#define ROW unsigned short
 #endif
 static int pc(unsigned x){return __builtin_popcount(x);}
-static unsigned short H[N],G[N],cand[N]; static int dh[N],dg[N],img[N];
+static ROW H[N],G[N],cand[N]; static int dh[N],dg[N],img[N];
 static long budget=-1;   /* step budget for embeds_lim; -1 = unlimited */
 int emb_exhausted=0;
 static int go(unsigned placed,unsigned used){
@@ -17,12 +20,12 @@ static int go(unsigned placed,unsigned used){
   while(bm){int c=__builtin_ctz(bm); bm&=bm-1; img[best]=c; if(go(placed|1u<<best,used|1u<<c)) return 1;}
   img[best]=-1; return 0;
 }
-static void nbdeg(const unsigned short*A,const int*d,int v,int*out,int*len){
+static void nbdeg(const ROW*A,const int*d,int v,int*out,int*len){
   int k=0; for(int w=0;w<N;w++) if(A[v]>>w&1) out[k++]=d[w];
   for(int i=0;i<k;i++) for(int j=i+1;j<k;j++) if(out[j]>out[i]){int t=out[i];out[i]=out[j];out[j]=t;}
   *len=k;
 }
-int embeds(const unsigned short*h,const unsigned short*g){
+int embeds(const ROW*h,const ROW*g){
   memcpy(H,h,sizeof H); memcpy(G,g,sizeof G);
   for(int v=0;v<N;v++){dh[v]=pc(H[v]); dg[v]=pc(G[v]); img[v]=-1;}
   int sh[N],sg[N]; memcpy(sh,dh,sizeof sh); memcpy(sg,dg,sizeof sg);
@@ -38,6 +41,6 @@ int embeds(const unsigned short*h,const unsigned short*g){
 
 /* embeds_lim: as embeds, but gives up after `limit` search steps and returns 0 with emb_exhausted = 1.  A caller that
    only needs SOME true embeddings (e.g. adding implications whose omission weakens a system) can treat 0 as "none". */
-int embeds_lim(const unsigned short*h,const unsigned short*g,long limit){
+int embeds_lim(const ROW*h,const ROW*g,long limit){
   budget=limit; emb_exhausted=0; int r=embeds(h,g); budget=-1; return r;
 }

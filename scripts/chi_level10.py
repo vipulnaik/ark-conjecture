@@ -72,17 +72,18 @@ def count(sizes, B):
 
 # embedding test: emb.c (this directory), built once as a shared library
 import ctypes, os, subprocess
-_EN = 10 if n <= 10 else 16                  # emb.c's vertex count (16-bit rows): 10, or 16 for n = 11..16
+_EN = 10 if n <= 10 else 16 if n <= 16 else 31   # emb.c's vertex count: 10, 16 (16-bit rows), or 31 (32-bit rows) for n = 17..31
 _LIB = f'/tmp/libemb{_EN}.so'
 if not os.path.exists(_LIB):
-    subprocess.check_call(['gcc', '-O2', '-shared', '-fPIC', f'-DN={_EN}', '-o', _LIB,
+    subprocess.check_call(['gcc', '-O2', '-shared', '-fPIC', f'-DN={_EN}'] + (['-DROW=unsigned int'] if _EN > 16 else []) + ['-o', _LIB,
                            os.path.join(os.path.dirname(os.path.abspath(__file__)), 'emb.c')])
 _DLL = ctypes.CDLL(_LIB)
 _emb = _DLL.embeds
-_emb.argtypes = [ctypes.POINTER(ctypes.c_ushort), ctypes.POINTER(ctypes.c_ushort)]
+_CT = ctypes.c_uint if _EN > 16 else ctypes.c_ushort
+_emb.argtypes = [ctypes.POINTER(_CT), ctypes.POINTER(_CT)]
 _emb_lim = _DLL.embeds_lim
-_emb_lim.argtypes = [ctypes.POINTER(ctypes.c_ushort), ctypes.POINTER(ctypes.c_ushort), ctypes.c_long]
-_Arr = ctypes.c_ushort * _EN                 # smaller n is padded with isolated vertices
+_emb_lim.argtypes = [ctypes.POINTER(_CT), ctypes.POINTER(_CT), ctypes.c_long]
+_Arr = _CT * _EN                 # smaller n is padded with isolated vertices
 
 
 def adj_arr(g):

@@ -83,6 +83,23 @@ RunPairs := function(n, file)
   od; od;
   CloseStream(out); Print("pairs at n = ", n, ": ", c, " Oliver\n");
 end;
+# RunBisect(n, file): direct products H1 x H2 of soluble transitive groups of degree n/2 on the two halves
+# {1..n/2}, {n/2+1..n} (bisection products), filtered to Oliver.  A smaller sample than RunPairs.
+RunBisect := function(n, file)
+  local a, i, j, H1, H2, H, d, out, c;
+  a := n / 2; out := OutputTextFile(file, false); SetPrintFormattingStatus(out, false); c := 0;
+  for i in [1..NrTransitiveGroups(a)] do
+    H1 := TransitiveGroup(a, i); if not IsSolvableGroup(H1) then continue; fi;
+    for j in [i..NrTransitiveGroups(a)] do
+      H2 := TransitiveGroup(a, j); if not IsSolvableGroup(H2) then continue; fi;
+      H := Group(Concatenation([()], GeneratorsOfGroup(H1),
+             List(GeneratorsOfGroup(H2), g -> PermList(Concatenation([1..a], List([1..a], x -> x^g + a))))));
+      d := OliverData(H);
+      if d <> fail then Emit(out, n, H, d); c := c + 1; fi;
+    od;
+  od;
+  CloseStream(out); Print("bisection products at n = ", n, ": ", c, " Oliver\n");
+end;
 RunTom(12, "../outputs/tom12.txt");
 RunTrans(14, "/tmp/trans14.txt"); RunPairs(14, "/tmp/pairs14.txt");
 QUIT;
