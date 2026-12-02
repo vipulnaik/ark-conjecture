@@ -694,3 +694,16 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **Sanity at n = 6.** Infeasible at 8, feasible at 9; the SAT containment counts equal the VF2 counts.
 - **Remaining shared dependencies.** GAP and the S₁₂ table of marks, for the group list and orbitals.
 
+### §95 n = 15
+- **Group list.** S₁₅ has no table of marks in tomlib, so the list is `RunTrans(15)` + `RunPairs(15)`: 40 transitive Oliver groups and 2,186 two-part direct products, 2,226 lines.
+- **Runs** (`forcing10.py`, `outputs/forcing15.txt`):
+
+  | B | CAP | groups | result |
+  |---|---|---|---|
+  | 44 | 100 | 839 | infeasible |
+  | 45 | 100 | 788 | feasible |
+  | 45 | 300 | 1,265 | feasible |
+  | 50, 56 | 100 | 770, 768 | feasible |
+
+- **Reading.** The 3p bound M\*_OCR(15) ≥ 45 is reproduced and not exceeded; the odd-n barrier at density about 1/3 holds for this list. Missing from the list: subdirect and three-part products, and the CAP-excluded small groups.
+
