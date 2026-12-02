@@ -1,0 +1,1 @@
+n=10 arcs B=40 CAP=200: 330 groups, 830 classes, 150000 subgraph classes (MAXNODES hit), 446694 deletion edges -> feasible (74s)

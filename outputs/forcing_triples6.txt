@@ -1,0 +1,4 @@
+n=6 triples B=11 CAP=100000: 49 groups, 781 classes, 1357 subgraph classes, 8876 deletion edges -> INFEASIBLE (1s)
+n=6 triples B=12 CAP=100000: 49 groups, 905 classes, 1673 subgraph classes, 11775 deletion edges -> feasible (2s)
+n=6 triples B=11 CAP=100000: 49 groups, 781 classes, 1357 subgraph classes, 8876 deletion edges -> INFEASIBLE (1s)
+  core: [(8, 'exact', [4, 4, 4, 4, 4]), (8, 'exact', [4, 4, 4, 8]), (12, 'exact', [4, 4, 6, 6])]

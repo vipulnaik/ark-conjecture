@@ -1,0 +1,1 @@
+n=7 triples B=14 CAP=100000: 76 groups, 8242 classes, 152092 subgraph classes, 1477582 deletion edges -> feasible (90s)

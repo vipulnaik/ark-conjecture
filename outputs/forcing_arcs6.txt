@@ -1,0 +1,2 @@
+n=6 arcs B=11 CAP=100000: 48 groups, 2581 classes, 28859 subgraph classes, 222143 deletion edges -> INFEASIBLE (13s)
+n=6 arcs B=12 CAP=3000: 44 groups, 777 classes, 21916 subgraph classes, 163596 deletion edges -> feasible (8s)

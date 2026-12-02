@@ -410,3 +410,31 @@ This predicts the method's value, not M\*_OCR itself: **the forcing lower bound 
 **Relation to the random picture** (`orbital-evasiveness-notes.md` §7.10). The density-½ there describes a *typical* monotone property, which sits on the middle layer by a Korshunov-type count. The threshold here is *extremal*: it is the max-cut value n²/4, which is ½ + O(1/n) of the pairs. The two coincide in the limit but come from different places. So the data supports "density ½, slightly above" at even n for structural reasons, max-cut, rather than probabilistic ones. Going well above ½ would need a forcing chain that defeats every bisection group, and nothing in hand points that way.
 
 **Odd n.** The known lower bounds stay well below n²/4: 45 against 56 at n = 15, and 84 against 110 at n = 21, both from the 3p family at density about 1/3 (§7.7). Bisection groups at odd n are intransitive, with halves m and m + 1. At n = 15 the forcing system with transitive groups and two-part products stops at 45, the 3p value (§6), not at ⌊15²/4⌋ = 56. Whether the threshold ⌊n²/4⌋ is reachable at odd n is open.
+
+### 7.10 Other ground sets: digraphs and 3-graphs
+
+*The forcing system of §§5–6 for a general ground set (`forcing_gen.py`, `oliver_tom_action.g`).*
+- **The ground set.** Pairs, **arcs** (ordered pairs of distinct points), or **triples**. The groups are the same Oliver classes of S_n, taken from the table of marks; only the action changes.
+- **Isomorphism classes** are pynauty certificates: of the digraph, or of the coloured vertex–triple incidence graph.
+- **Down-closure is imposed exactly.** Every isomorphism class of a subgraph of a class representative, reached by one-element deletions, gets a variable, with "in P implies child in P" per deletion.
+- **Optional MAXNODES budget.** With it, links to new classes past the budget are dropped. That only weakens the system, so INFEASIBLE stays sound.
+- **Validated on pairs.** At n = 6 it reproduces `forcing10.py` exactly: 49 groups and 94 or 114 classes, infeasible at 8, feasible at 9.
+
+**Results** (`outputs/forcing_{pairs,triples,arcs}<n>.txt`). μ\* is the max–min level for that ground set: the largest least orbit over Oliver classes, computed from the same tables.
+
+| ground set, n | coordinates | μ\* | forcing stops | groups |
+|---|---|---|---|---|
+| pairs, 6 | 15 | 6 | **9** (infeasible 8) | 49 of 50 |
+| triples, 6 | 20 | 10 | **12** (infeasible 11) | 49 of 50 |
+| triples, 7 | 35 | 14 | 14 (feasible at μ\*) | 76 of 80 |
+| triples, 8 | 56 | 56 | — (AGL(1, 8) is 3-transitive and Oliver) | — |
+| arcs, 6 | 30 | 12 | 12 (feasible at μ\*, CAP 3000) | 44 of 50 |
+| arcs, 10 | 90 | 40 | 40 (feasible at μ\*; CAP 200, MAXNODES hit) | 330 of 1,294 |
+
+**What this shows.**
+- **3-graphs at n = 6.** The min–max exceeds the max–min, 12 against 10, at density 0.6. The core at 11 is three small groups with exact readings, orders 8, 8 and 12, with orbits on triples of 4, 4, 4, 4, 4; 4, 4, 4, 8; and 4, 4, 6, 6. The μ\* group, of order 20 with orbits 10 and 10, is not in it. This is the first k = 3 lower bound on the min–max that exceeds μ\*_k. It is not G\*_3 of threshold-beyond-mu §8.2, which needs the global χ; the trivial group is not in these runs.
+- **3-graphs at n = 7.** Forcing gives nothing above μ\* = 14, with 76 of the 80 Oliver classes present and exact down-closure. The run at 17 ran out of memory.
+- **Digraphs.** At n = 6 and n = 10 the forcing stops at μ\*_dir, where undirected forcing gains 3 at n = 6 and 2 at n = 10. The n = 6 run with nearly all groups (CAP 100,000) did not finish in an hour, and the n = 10 run had its closure truncated, so "no gain" is provisional at both.
+- **So the forcing gain over μ\* is not uniform across ground sets.** At n = 6 it is 3 for pairs, 2 for triples and 0 for arcs (so far). Whether the bisection picture of §7.9 has an analogue here, a free vertex for groups preserving a split, has not been looked at.
+
+**Not done.** Chiral (A_n) runs; a core analysis beyond n = 6 triples; and n = 7 triples above 14, which needs memory or a MAXNODES budget.

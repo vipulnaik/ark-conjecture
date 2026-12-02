@@ -718,3 +718,10 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   So the thin n = 20 list says nothing about n²/4 = 100.
 - **Not finished.** `RunPairs(20)` (more than 18,000 Oliver products so far), and a forcing run on the partial list.
 
+### §97 Forcing on other ground sets (burnside §7.10)
+- **`oliver_tom_action.g`** writes the Oliver classes of S_n with their orbits on pairs, arcs or triples. Its pairs output at n = 6 is byte-identical to `tom6.txt`.
+- **`forcing_gen.py`** runs the forcing system on any of the three ground sets, with exact down-closure from one-element deletions and an optional MAXNODES budget, which only drops constraints. On pairs at n = 6 it reproduces `forcing10.py`'s counts and verdicts.
+- **3-graphs.** n = 6: infeasible at 11, feasible at 12 (μ\* = 10). The core is groups of orders 8, 8 and 12. n = 7: feasible at μ\* = 14. n = 8 is trivial (AGL(1, 8) is 3-transitive).
+- **Digraphs.** n = 6: feasible at μ\*_dir = 12 with CAP 3000; the CAP-100,000 run did not finish in an hour. n = 10: feasible at μ\*_dir = 40 with CAP 200 and MAXNODES hit.
+- **An earlier SAT-embedding version** tested containment pairwise and was abandoned: at n = 7 triples it had 8,242 classes and 34M pairs. Its outputs were removed.
+
