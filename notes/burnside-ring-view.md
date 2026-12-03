@@ -442,6 +442,11 @@ This predicts the method's value, not M\*_OCR itself: **the forcing lower bound 
   - At n = 6 and 10 forcing stops at μ\*_chi.
   - At **n = 12 it reaches 30 against μ\*_chi = 18**. Since every graph property is chiral, M\*_OCR,chi ≤ M\*_OCR, and 30 ≤ 36 is consistent.
   - So the chiral min–max at n = 12 stays well above the chiral max–min, and the gain survives the loss of the odd groups.
+  - **The chiral mechanism at n = 12.**
+    - The core at 29 is three groups, of orders 12, 24 and 27, all of which also appear in the graph core at B = 35.
+    - Forbidding 2K₆ at B = 30 makes the chiral system infeasible (`FORBID=2Km`). So every solution at 30 uses the two half-cliques, and **the chiral forcing stops at |2K₆| = 30**, where 2K₆ becomes affordable. In the graph case 2K₆ is forced *out* and the bound climbs to |K₆,₆| = 36 (§7.9).
+    - The groups lost in A₁₂ fit this. Of the graph-core signatures, the order-36 bisection group (three matchings, 4K₃, K₆,₆) and the order-48 group (6, 12, 24, 24) have no Oliver class of the same signature in A₁₂. The order-72 bisection group (4K₃, 2K₃,₃, K₆,₆) and the order-18 and other order-36 groups do.
+    - So, on a signature-level check, the chiral world loses two of the groups that exclude 2K₆, and with them the climb from 30 to 36. Which of them did the excluding in the graph case was not traced exactly.
 - **So the forcing gain over μ\* is not uniform across ground sets.** At n = 6 it is 3 for pairs, 2 for triples and 0 for arcs (so far). Whether the bisection picture of §7.9 has an analogue here, a free vertex for groups preserving a split, has not been looked at.
 
 **Not done.** A core analysis beyond n = 6 triples, and the chiral n = 12 core; and n = 7 triples above 14, which needs memory or a MAXNODES budget.

@@ -17,7 +17,8 @@ already present are dropped, which only weakens the system, so INFEASIBLE stays 
 whether the budget was hit).
 With CHIRAL=1 the property is only A_n-invariant: classes are A_n-classes (an S_n-class splits in two when every
 automorphism is even), and TOMFILE should list Oliver subgroups of A_n (oliver_tom_action.g with SYM := "A").
-usage: [MAXNODES=m] [CHIRAL=1] python3 forcing_gen.py TOMFILE N ACTION B [CAP=3000] [--core]   (ACTION: pairs | arcs | triples)
+FORBID=2Km,Kmm (pairs) adds 'this graph is not in P' for the two half-cliques or the complete bisection graph.
+usage: [MAXNODES=m] [CHIRAL=1] [FORBID=...] python3 forcing_gen.py TOMFILE N ACTION B [CAP=3000] [--core]   (ACTION: pairs | arcs | triples)
 appends one line to ../outputs/forcing_<ACTION><N>.txt"""
 import sys, json, time, itertools, collections
 import pynauty
@@ -138,6 +139,13 @@ while frontier:
 X = [M.NewBoolVar('') for _ in nreps]
 for a, b in set(edges): M.AddImplication(X[a], X[b])
 rel = len(set(edges))
+# FORBID=2Km,Kmm,... (pairs only): require these named graphs out of P, to test which graph a solution relies on
+for nm in filter(None, os.environ.get('FORBID', '').split(',')):
+    h = N // 2
+    es = {'2Km': [(a, b) for a in range(h) for b in range(a + 1, h)] + [(a + h, b + h) for a in range(h) for b in range(a + 1, h)],
+          'Kmm': [(a, b + h) for a in range(h) for b in range(h)]}[nm]
+    c = cert(tuple(sorted(es)))
+    if c in node: M.Add(X[node[c]] == 0); print('forbidding', nm)
 conds = [(o, e, q, {classvar[k]: v for k, v in t.items()}) for o, e, q, t in conds]
 A = []
 for order, exact, qs, terms in conds:
@@ -152,7 +160,7 @@ M.AddAssumptions(A)
 S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 3600; S.parameters.num_workers = 2
 st = S.Solve(M)
 verdict = {cp_model.INFEASIBLE: 'INFEASIBLE', cp_model.OPTIMAL: 'feasible', cp_model.FEASIBLE: 'feasible'}.get(st, S.StatusName(st))
-line = f"n={N} {'chiral ' if CHIRAL else ''}{ACT} B={B} CAP={CAP}: {len(rows)} groups, {K} classes, {len(nreps)} subgraph classes{' (MAXNODES hit)' if len(nreps) >= MAXNODES else ''}, {rel} deletion edges -> {verdict} ({time.time()-t0:.0f}s)"
+line = f"n={N} {'chiral ' if CHIRAL else ''}{ACT} B={B} CAP={CAP}{' FORBID=' + os.environ['FORBID'] if os.environ.get('FORBID') else ''}: {len(rows)} groups, {K} classes, {len(nreps)} subgraph classes{' (MAXNODES hit)' if len(nreps) >= MAXNODES else ''}, {rel} deletion edges -> {verdict} ({time.time()-t0:.0f}s)"
 if CORE and st == cp_model.INFEASIBLE:
     keep = [i for i, a in enumerate(A) if a.Index() in set(S.SufficientAssumptionsForInfeasibility())]
     for i in list(keep):

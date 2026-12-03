@@ -738,3 +738,9 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   So **M\*_OCR,chi(12) ≥ 30**.
 - **Not done.** The n = 12 chiral core; checks of the truncated-closure feasibility at n = 10.
 
+### §99 The chiral n = 12 mechanism
+- **Core at B = 29** (`forcing_gen.py --core`, CAP 500, MAXNODES 150,000): orders 12, 24 and 27, all of them also in the graph B = 35 core.
+- **`FORBID=2Km`** (new option, pairs only) at B = 30: infeasible. The chiral solutions at 30 all contain 2K₆, so the chiral stop is at |2K₆| = 30, against |K₆,₆| = 36 for graphs.
+- **Signature check against the A₁₂ list.** Two signatures have no Oliver class with that signature in A₁₂: 36:[6,6,6,12,36] and 48:[6,12,24,24]. Three do: 36:[6,6,9,9,18,18], 72:[12,18,36] and 18:[3,3,6,6,6,6,18,18]. This is a check on signatures, not on conjugacy classes.
+- **Output.** The FORBID run's line now records the option, and `forcing_gen.py` writes it from now on.
+
