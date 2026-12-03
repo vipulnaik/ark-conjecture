@@ -755,3 +755,16 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **Arcs, n = 6, B = 12:** 281,624 classes and 3,088,210 links. CP-SAT returned UNKNOWN after 6,060 s, with 5.4 GB resident. A CAP-20,000 `forcing_gen.py` probe at B = 12 did not finish in 9 minutes and was stopped for memory.
 - **Next options:** a MILP solver; or splitting off the global χ, since rigid classes enter only the global sum, with weight ±720.
 
+
+### §102 Cost tiers and the ledger
+- **threshold-beyond-mu §9.1.** The single M\*_OCR row is now five rows:
+  - the restricted threshold certificate;
+  - the exact threshold decision (feasible ⇒ an upper bound, valid when the table lists every Oliver class);
+  - the exact value;
+  - the structural theorems;
+  - the independent check.
+
+  A new sub-table gives the cost drivers by setting (graphs, digraphs, chiral, 3-uniform): coordinates, symmetry divisor, group tables, cases settled for free, and the first n that needs computing.
+- **burnside-ring-view §7.11** is a ledger of every M\*_OCR computation, stopped runs included.
+- **Notation and complexity.** The coordinate count is |X| (the ground set), not m, which already means n/2 in §7.9. The model has exp(Θ(|X|)) classes; the solve is over down-sets of them, 2^{2^{Θ(|X|)}} in the worst case. That is the "doubly exponential", now stated explicitly.
+

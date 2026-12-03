@@ -455,3 +455,30 @@ This predicts the method's value, not M\*_OCR itself: **the forcing lower bound 
 - A CAP-20,000 probe at B = 12 was stopped for memory while the exact run was going.
 
 **Not done.** A core analysis beyond n = 6 triples, and the chiral n = 12 core; and n = 7 triples above 14, which needs memory or a MAXNODES budget.
+
+### 7.11 Ledger of M\*_OCR computations
+
+*Every case computed so far, with the tier that produced it (threshold-beyond-mu §9.1). Stopped runs are kept, with what stopped them. "Restricted" is a restricted threshold certificate: infeasible proves the bound, and feasible proves nothing. "Exact" is the full system with every class and every Oliver class.*
+
+| setting, n | coordinates | max–min (μ\* or analogue) | best lower bound on M\*_OCR | tier and group list | where it stops / upper side | cost, or what stopped it |
+|---|---|---|---|---|---|---|
+| graphs, 6 | 15 | 6 | **9 = M\*_OCR** | exact (`forcing_exact.py`, all 50 classes, global χ) | exact | under a second |
+| graphs, 10 | 45 | 20 | 22 | restricted, S₁₀ table (CAP 500–5000) | feasible at 22–24, held by the Petersen graph (§7.9); an upper bound needs the small groups and the global χ, whose absence the failed candidate showed | seconds per budget; CAP 25,000 ran out of memory |
+| graphs, 12 | 66 | 18 | **36** | restricted, S₁₂ table (CAP 500); core independently checked (`check_core.py`) | feasible at 36 | about 40 min per budget, mostly the embedding step |
+| graphs, 14 | 91 | 42 | **49** | 2p theorem; restricted runs (transitive groups and two-part products) agree | feasible at 49 with CAP up to 1000; CAP 3000 did not finish in 50 min | — |
+| graphs, 15 | 105 | 30 | **45** | 3p theorem; restricted runs (40 transitive groups, 2,186 products) agree | feasible at 45 (CAP 300) | CAP 1000 did not finish in 10 min |
+| graphs, 20 | 190 | 40 | 50 | restricted, transitive groups and bisection products (752) | feasible at 50; thin list (the n = 12 calibration undershoots by 6–8) | seconds; a list of all two-part products was not finished |
+| graphs, 2p (p ≡ 3 mod 4), 3p (p ≤ 59) | — | p(p − 1); 3·C(p, 2) | p²; μ\* + 3p | structural theorems (§§7.5, 7.7) | the cyclic star's value is exactly p² | — |
+| digraphs, 6 | 30 | 12 | 12 (trivial) | restricted (CAP 3000): feasible at 12; exact: UNKNOWN | open; the 2p mechanism fails on arcs (`directed-graph-properties.md` §6a) | exact: 281,624 classes, CP-SAT UNKNOWN after 6,000 s; CAP 100,000 did not finish in an hour |
+| digraphs, 10 | 90 | 40 | 40 (trivial) | restricted (CAP 200, MAXNODES hit) | feasible at 40, provisional | 74 s |
+| chiral, 6 | 15 | 6 | 6 (trivial) | restricted, all 19 A₆ classes (CAP 100,000) | feasible at 6 | under a second |
+| chiral, 10 | 45 | 20 | 20 (trivial) | restricted, A₁₀ table (CAP 3000, MAXNODES hit) | feasible at 20, provisional | about 3 min per budget |
+| chiral, 12 | 66 | 18 | **30** | restricted, A₁₂ table (CAP 500, MAXNODES 150,000) | feasible at 30; every solution there contains 2K₆ | about 90 s per budget |
+| 3-uniform, 6 | 20 | 10 | **12** | restricted, 49 of 50 classes (CAP 100,000), exact closure | feasible at 12 | seconds |
+| 3-uniform, 7 | 35 | 14 | 14 (trivial) | restricted, 76 of 80 classes, exact closure | feasible at 14 | 90 s; the run at 17 ran out of memory |
+| 3-uniform, 8 | 56 | 56 | 56 = C(8, 3) | free: AGL(1, 8) is 3-transitive and Oliver | — | — |
+
+**Reading the ledger.**
+- **Bold entries** are lower bounds above the max–min level.
+- **"Trivial" means the bound is the max–min level itself.** Below μ\* some group's fixed complex is empty, so infeasibility there is automatic.
+- **Only graphs at n = 6 have an exact value.** Every other entry is a lower bound, plus an upper side that is either unknown or only "feasible for this restricted list".
