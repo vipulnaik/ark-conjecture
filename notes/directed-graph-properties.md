@@ -213,6 +213,29 @@ The expectation is right — the oriented model should be the easier place to *f
 
 *What was not completed.* An exhaustive n = 4 sweep of all invariant monotone oriented properties under both nontriviality conventions. The obstruction was an enumeration blunder rather than the mathematics: **42** oriented graphs on 4 vertices up to isomorphism, and the first attempt enumerated candidate families as subsets of the orbit set — 2⁴² of them. The down-set DP over the orbit poset is the right algorithm and the run is a small job; it has not been done.
 
+## 6a. The 2p and 3p forcing theorems do not transfer to arcs
+
+*`burnside-ring-view.md` §§7.5 and 7.7 prove M\*_OCR ≥ μ\* + p at n = 2p (p ≡ 3 (mod 4)) and ≥ μ\* + 3p at n = 3p, using three groups U₁, U₂, U₃. Here are the same groups acting on arcs (`directed_2p_orbitals.py`; `outputs/directed_2p_orbitals.txt`, at p = 3, 5, 7).*
+
+**The orbits on arcs at 2p.** Write A for the intra-class arcs and M for the fibre arcs (0, x) ↔ (1, x).
+
+| group | orbits on arcs |
+|---|---|
+| U₂ | two intra-class halves A₊ and A₋, of p(p − 1) arcs each, and all 2p² cross arcs as one orbit |
+| U₃ | M in both directions (2p arcs), and p − 1 one-way orbits C⃗_δ of 4p arcs each, from fibre x to fibre x + δ |
+| U₁ | two intra-class halves (square and non-square differences), M both ways (2p), and two cross halves of p(p − 1) |
+
+**Each step of the proof, on arcs.**
+1. **U₂ still forces A.** A₊ ≅ A₋ by the class swap, so χ = 1 forces both halves and their union, the full intra-class digraph of 2p(p − 1) arcs. That number is μ\*_dir(2p), 12 at p = 3.
+2. **U₃ no longer forces M.** A one-way C⃗_δ contains no 2-cycle, so it contains no copy of the two-way matching. What every U₃-orbit does contain is a one-way perfect matching, p arcs. So the forced small graph halves, and it is no longer an orbit of U₁.
+3. **U₁ is not overloaded.** Its intra-class halves are both forced, and their union (2p(p − 1) arcs, forced) is within budget. So the forced part of Δ^{U₁} is an edge, which is contractible and already has χ = 1. The optional orbits can be left out.
+
+**The reason is the missing ±1.** On pairs, δ and −δ give the same edge, so a group whose within-class multipliers are the squares still sees all of A as one orbit when −1 is a non-square (p ≡ 3 (mod 4)). On arcs nothing identifies δ with −δ. A cyclic top layer that swaps the classes with diagonal translations gives within-class multipliers ⟨ν²⟩, which lie in the squares. So the intra-class arcs split into two halves at **every** p. That is the p ≡ 1 (mod 4) obstruction of `burnside-ring-view.md` §7.8, now present at all p. With independent class translations the halves can merge, but then the cross arcs form one orbit of 2p², and no small orbit is left to overload.
+
+**At 3p the same thing happens to the fibres.** U₁ and U₃ act on each fibre {0, 1, 2} × {x} by rotations only. So the fibre triangles split into their two orientations, of 3p arcs each, whose union of 6p arcs is cheap (checked at p = 5: two one-way fibre orbits of 15 arcs under both U₁ and U₃). Step 3 again finds a contractible forced edge instead of isolated forced vertices. The A-side survives unchanged, since there −1 already lies in the twist group C_r.
+
+**So the directed analogues of both theorems fail in this form.** This is consistent with the forcing runs, which stop at μ\*_dir at n = 6 and 10 (`burnside-ring-view.md` §7.10). A directed gain would need overload groups whose forced orbits are closed under reversal individually: groups containing elements that act as −1 inside a class. With a cyclic top layer and diagonal translations, such groups do not exist.
+
 ## 6. Open
 
 1. **For which n does an Oliver group with all orbitals self-paired exist? Every n.** D_n is generously transitive and Oliver at every degree (§5), so the question has no content — which also removes the interest, since it means Theorem D3's hypothesis is free and the theorem's force comes entirely from the 2-cycle fiat.

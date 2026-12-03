@@ -744,3 +744,8 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **Signature check against the A₁₂ list.** Two signatures have no Oliver class with that signature in A₁₂: 36:[6,6,6,12,36] and 48:[6,12,24,24]. Three do: 36:[6,6,9,9,18,18], 72:[12,18,36] and 18:[3,3,6,6,6,6,18,18]. This is a check on signatures, not on conjugacy classes.
 - **Output.** The FORBID run's line now records the option, and `forcing_gen.py` writes it from now on.
 
+### §100 Directed 2p and 3p (directed-graph-properties §6a)
+- **`directed_2p_orbitals.py`** computes the arc orbits of U₁, U₂, U₃ at p = 3, 5 and 7. Within classes, U₁ and U₂ have two halves of p(p − 1) arcs at every p. U₃ has the two-way M (2p arcs) and p − 1 one-way orbits of 4p arcs.
+- **What breaks.** U₂ still forces the full intra-class digraph. U₃ only forces a one-way perfect matching. U₁'s forced part is then a contractible edge, so the 2p theorem fails on arcs at every p. At 3p, the fibre triangles split by orientation, with a cheap union, and the same happens.
+- **Cause.** No ±1 identification on arcs. The p ≡ 1 (mod 4) knob of §7.8 is present at every p. This matches the forcing runs, which stop at μ\*_dir.
+
