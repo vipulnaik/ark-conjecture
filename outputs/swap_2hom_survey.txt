@@ -1,0 +1,18 @@
+# swap_2hom_survey.g: for each 2-homogeneous subgroup H of AGL(2,p) on p^2 points, count the conjugacy classes of
+# subgroups G of H wr C2 that swap the two halves, whose half-stabiliser is 2-homogeneous on a half (so the two
+# half-cliques form ONE orbital of G, the 2K_m of the 2p mechanism), and that are Oliver groups.
+# p = 7 was stopped for time (the subgroup lattices of H wr C2 at p = 7 are large).
+p = 3 (n = 18): 5 two-homogeneous H
+  (C3xC3):Q8       order 72   26
+  (C3xC3):C8       order 72   15   (includes AGL(1,9) wr C2, order 10368)
+  (C3xC3):QD16     order 144  57
+  (C3xC3):SL(2,3)  order 216  12
+  (C3xC3):GL(2,3)  order 432  50
+p = 5 (n = 50): 9 two-homogeneous H (6 reached before the run was stopped)
+  (C5xC5):SL(2,3)        order 600   0
+  (C5xC5):(C3:C8)        order 600   15
+  (C5xC5):C24            order 600   28
+  (C5xC5):(Q8:C2):C3-ish order 1200  0    (GAP: (C5 x C5) : (((C4 x C2) : C2) : C3))
+  (C5xC5):(C24:C2)       order 1200  65
+  (C5xC5):(SL(2,3):C4)   order 2400  15
+All Oliver ones found are read mod 2 (one exact reading at each p).

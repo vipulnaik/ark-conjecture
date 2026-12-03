@@ -1,0 +1,26 @@
+# forcing on the field family (scripts/field_family.g) with scripts/forcing_big.py; burnside-ring-view.md 7.9, session log 107
+# n = 18 (p = 3): field_family.g P=3, 84 Oliver groups
+n=18 B=80 CAP=1000000: 84 groups (0 over CAP), 34 graph classes, 230 embedding relations (52 literal, 18 by search, EMBLIMIT=100000) -> INFEASIBLE (1s)
+n=18 B=81 CAP=1000000: 84 groups (0 over CAP), 43 graph classes, 379 embedding relations (78 literal, 20 by search, EMBLIMIT=100000) -> feasible (2s)
+n=18 B=80 CAP=1000000: 84 groups (0 over CAP), 34 graph classes, 167 embedding relations (70 literal, 0 by search, EMBLIMIT=0) -> feasible (0s)
+n=18 B=80 CAP=1000000: 84 groups (0 over CAP), 34 graph classes, 220 embedding relations (54 literal, 13 by search, EMBLIMIT=50) -> INFEASIBLE (0s)
+# minimal core at n = 18, B = 80 (min_core.py, R = 6, pool 6): 5 groups, minimum within pool
+#   54 Heis x C2 | 108 2^2:Heis | 1728 2^6:Heis (= T(18,334)) | 10368 AGL(1,9) wr C2 | 288 AGammaL(1,9) x C2
+# cross-check: forcing10.py on the same 84-group list, CAP 100000, EMBLIMIT 5000: B=80 INFEASIBLE, B=81 feasible
+# n = 98 (p = 7): field_family.g P=7, 72 Oliver groups (AGL(1,49) wr C2 and AGammaL(1,49) wr C2 are not Oliver; the 2-part versions are)
+n=98 B=2400 CAP=100000: 70 groups (2 over CAP), 595 graph classes, 18806 embedding relations (2560 literal, 0 by search, EMBLIMIT=0) -> feasible (115s)
+n=98 B=2401 CAP=100000: 70 groups (2 over CAP), 665 graph classes, 23866 embedding relations (2974 literal, 0 by search, EMBLIMIT=0) -> feasible (132s)
+n=98 B=2400 CAP=100000: 70 groups (2 over CAP), 595 graph classes, 38325 embedding relations (1915 literal, 461 by search, EMBLIMIT=300) -> feasible (247s)
+n=98 B=2400 CAP=100000: 70 groups (2 over CAP), 595 graph classes, 39745 embedding relations (1868 literal, 484 by search, EMBLIMIT=2000) -> feasible (1056s)
+n=98 B=2352 CAP=100000: 70 groups (2 over CAP), 595 graph classes, 38325 embedding relations (1915 literal, 461 by search, EMBLIMIT=300) -> feasible (428s)
+# (mu*(98) = 2352, so the field family gives nothing above mu* at 98)
+# n = 50 (p = 5): field_family.g P=5, 24 Oliver groups (mu*(50) = 600)
+n=50 B=600 CAP=100000: 23 groups (1 over CAP), 154 graph classes, 3086 embedding relations (332 literal, 66 by search, EMBLIMIT=150) -> feasible (3s)
+n=50 B=624 CAP=100000: 23 groups (1 over CAP), 154 graph classes, 3086 embedding relations (332 literal, 66 by search, EMBLIMIT=150) -> feasible (4s)
+n=50 B=625 CAP=100000: 23 groups (1 over CAP), 174 graph classes, 3991 embedding relations (388 literal, 76 by search, EMBLIMIT=150) -> feasible (5s)
+# n = 50, field family plus the first 1,924 bisection products (RunBisect(50), stopped for time; degree-25 transitive groups)
+n=50 B=600 CAP=2000: 1403 groups (545 over CAP), 862 graph classes, 102644 embedding relations (2785 literal, 886 by search, EMBLIMIT=150) -> feasible (392s)
+# n = 34 (17 a Fermat prime): RunTrans(34) (77 Oliver) + RunBisect(34) (15 Oliver), oliver_tom_1214.g; mu*(34) = 272
+n=34 B=272 CAP=1100: 83 groups (9 over CAP), 244 graph classes, 6858 embedding relations (887 literal, 75 by search, EMBLIMIT=100) -> feasible (8s)
+n=34 B=288 CAP=1100: 83 groups (9 over CAP), 244 graph classes, 6858 embedding relations (887 literal, 75 by search, EMBLIMIT=100) -> feasible (8s)
+n=34 B=272 CAP=20000: 86 groups (6 over CAP), 784 graph classes, 40330 embedding relations (3565 literal, 225 by search, EMBLIMIT=100) -> feasible (75s)

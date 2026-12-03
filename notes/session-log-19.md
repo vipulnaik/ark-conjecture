@@ -794,3 +794,17 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - The others need exclusions.
 - **Correction.** The semilinear group is what exists at 9 and not at 5; it is not the mechanism. No theorem for c = p^{2b} is claimed, and n = 98 is open.
 
+
+### §107 n = 98: the field family (burnside §7.9)
+- **Calibration at n = 18.** An affine-cyclic family over ℤ/2c and ℤ/c (30 groups) was feasible at 80, so it misses the mechanism. The five n = 18 core groups are T(18,14), T(18,28), T(18,74), T(18,79) and T(18,334); most are F₉ / Heisenberg groups, not ℤ/9 groups.
+- **`field_family.g`** builds Oliver groups on {0, 1} × F_{p²} from C_p², Heis, AGL(1, q), AΓL(1, q) and 2-part versions: H × C₂, H ≀ C₂, and 2^k : H for H-submodules of F₂^q. At p = 3 (84 groups) it is infeasible at 80 and feasible at 81 (`forcing_big.py`, and `forcing10.py` agrees). The minimal core is Heis × C₂, 2² : Heis, 2⁶ : Heis (= T(18,334)), AGL(1, 9) ≀ C₂ and AΓL(1, 9) × C₂.
+- **`forcing_big.py` and `embw.c`** run the forcing system for n beyond 31. Embeddings come from literal containment of labelled copies, or from a step-capped search with multiword bitsets, whose maps are checked in Python. It matches `forcing10.py` exactly at n = 18 (34/229 and 43/378 classes/relations, same verdicts). A first version enumerated the empty graph as a class, which made B = 81 look infeasible at n = 18; fixed before any result was recorded.
+- **n = 98 (p = 7), 72 groups:** feasible at 2400 and 2401 (595 classes at 2400; embedding search capped at 0, 300 and 2,000 steps). Undecided. AGL(1, 49) ≀ C₂ is not Oliver (C₄₈ is not a 2-group), and the Heisenberg module pieces have dimension 3 rather than 2. Both differences come from 9 being special: p² − 1 is a power of 2 only at p = 3.
+- **Not done:** larger embedding budgets at 98 (2,000 steps took 18 minutes and added 23 relations over 300); other subgroups of AGL(2, 7) and of C₂ ≀ AGL(2, 7); two-part products at 98.
+
+### §108 Controls at 34, 50 and 98; the 2K_m-pivot survey (burnside §7.9)
+- **μ\* values** (from `mu_table_exact.csv`): μ\*(34) = 272, μ\*(50) = 600 and μ\*(98) = 2352. The §107 ledger row for 98 said "not computed"; corrected.
+- **No list gets above μ\*** at 34 (transitive groups plus bisection products, CAP up to 20,000), 50 (field family, also plus 1,924 bisection products) or 98 (field family at 2352). At 18 the lists of the same kind give n²/4. The n = 34 test is the Fermat-prime case, so "q − 1 a power of 2" is not sufficient.
+- **`swap_2hom_survey.g`:** Oliver groups in H ≀ C₂ that swap the halves and have 2K_m as one orbital exist at p = 3 (160 classes) and p = 5 (123 classes, partial run). So their existence does not separate 18 from 50.
+- **Field core at 18, read:** AGL(1, 9) ≀ C₂ alone forces 2K₉ in (its only class below 81, read mod 2), and Heis × C₂ is then overloaded by forced-in classes. The other three groups need exclusions, and the hand proof is not written.
+- **Not done, for effort:** the survey at p = 7; the full `RunBisect(50)` (it passed 1,924 groups); two-part products at 34; the hand proof at 18.
