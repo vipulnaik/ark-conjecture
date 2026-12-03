@@ -749,3 +749,9 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **What breaks.** U₂ still forces the full intra-class digraph. U₃ only forces a one-way perfect matching. U₁'s forced part is then a contractible edge, so the 2p theorem fails on arcs at every p. At 3p, the fibre triangles split by orientation, with a cheap union, and the same happens.
 - **Cause.** No ±1 identification on arcs. The p ≡ 1 (mod 4) knob of §7.8 is present at every p. This matches the forcing runs, which stop at μ\*_dir.
 
+### §101 The exact n = 6 system
+- **`forcing_exact.py`.** All classes with at most B elements as variables, exact down-closure, every Oliver class, and the trivial group as the global χ (Σ (−1)^{|c|−1}·n!/|Aut(c)|).
+- **Pairs, n = 6:** infeasible at 8, feasible at 9, matching M\*_OCR(6) = 9.
+- **Arcs, n = 6, B = 12:** 281,624 classes and 3,088,210 links. CP-SAT returned UNKNOWN after 6,060 s, with 5.4 GB resident. A CAP-20,000 `forcing_gen.py` probe at B = 12 did not finish in 9 minutes and was stopped for memory.
+- **Next options:** a MILP solver; or splitting off the global χ, since rigid classes enter only the global sum, with weight ±720.
+

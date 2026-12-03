@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""forcing_exact.py -- the full Oliver-chi system at small n, with every class and the global chi.
+
+Unlike forcing_gen.py, there is no CAP and no closure budget: one 0/1 variable for EVERY isomorphism class of
+subsets of the ground set (pairs or arcs) with at most B elements, generated upward from the empty set by
+one-element additions (pynauty certificates).  Constraints:
+  - down-closure: "in P implies child in P" for every one-element deletion;
+  - every Oliver class H of the table (including the trivial group): chi(Delta_P^H) = 1, or = 1 mod each top prime.
+    For a nontrivial H the sum runs over unions of H-orbits of size <= B, as in forcing_gen.py.  For the trivial
+    group it is the global chi, sum over classes c in P of (-1)^(|c|-1) * n!/|Aut(c)|, which counts every labelled
+    member of P.
+So INFEASIBLE at B is M*_OCR > B exactly for this ground set, and feasible at B means M*_OCR <= B holds for the
+conditions of these Oliver classes (the whole Oliver condition when the table is complete, as S_n's is).
+usage: python3 forcing_exact.py TOMFILE N ACTION B     (ACTION: pairs | arcs)
+appends one line to ../outputs/forcing_exact_<ACTION><N>.txt"""
+import sys, json, time, math, itertools
+import pynauty
+from ortools.sat.python import cp_model
+
+TOM, N, ACT, B = sys.argv[1], int(sys.argv[2]), sys.argv[3], int(sys.argv[4])
+assert ACT in ('pairs', 'arcs')
+t0 = time.time()
+GROUND = list(itertools.permutations(range(N), 2)) if ACT == 'arcs' else list(itertools.combinations(range(N), 2))
+
+
+def pg(es):
+    adj = {v: [] for v in range(N)}
+    for a, b in es:
+        adj[a].append(b)
+        if ACT == 'pairs': adj[b].append(a)
+    return pynauty.Graph(N, directed=(ACT == 'arcs'), adjacency_dict=adj)
+
+
+def cert(es): return (len(es), pynauty.certificate(pg(es)))
+
+
+# all classes with at most B elements, upward from the empty set
+cls = {}; reps = []
+level = [()]
+for size in range(1, B + 1):
+    nxt = []
+    for es in level:
+        s = set(es)
+        for e in GROUND:
+            if e in s: continue
+            ch = tuple(sorted(es + (e,)))
+            c = cert(ch)
+            if c not in cls: cls[c] = len(reps); reps.append(ch); nxt.append(ch)
+    level = nxt
+K = len(reps)
+print(f'{K} classes with 1..{B} elements ({time.time()-t0:.0f}s)', flush=True)
+
+M = cp_model.CpModel()
+X = [M.NewBoolVar('') for _ in range(K)]
+nimp = 0
+for k, es in enumerate(reps):
+    for i in range(len(es)):
+        ch = es[:i] + es[i + 1:]
+        if ch:
+            M.AddImplication(X[k], X[cls[cert(ch)]]); nimp += 1
+print(f'{nimp} deletion links ({time.time()-t0:.0f}s)', flush=True)
+
+
+def count(sz):
+    dp = [0] * (B + 1); dp[0] = 1
+    for s in sz:
+        for v in range(B, s - 1, -1): dp[v] += dp[v - s]
+    return sum(dp) - 1
+
+
+ngroups = 0
+for line in open(TOM):
+    p = line.strip().split('|')
+    if len(p) < 6: continue
+    order, exact, qs = int(p[0]), p[2] == 'true', json.loads(p[3])
+    terms = {}
+    if order == 1:                          # global chi, weighted by labelled counts
+        nf = math.factorial(N)
+        for k, es in enumerate(reps):
+            terms[k] = (-1) ** (len(es) - 1) * (nf // pynauty.autgrp(pg(es))[1].__round__())
+    else:
+        orbs = [[tuple(x - 1 for x in e) if ACT == 'arcs' else tuple(sorted(x - 1 for x in e)) for e in o]
+                for o in json.loads(p[5])]
+        sz = [len(o) for o in orbs]; idx = sorted(range(len(orbs)), key=lambda i: sz[i])
+
+        def rec(j, tot, S):
+            for kk in range(j, len(idx)):
+                i = idx[kk]
+                if tot + sz[i] > B: break
+                T = S + [i]
+                k = cls[cert(tuple(sorted(e for t in T for e in orbs[t])))]
+                terms[k] = terms.get(k, 0) + (-1) ** (len(T) - 1)
+                rec(kk + 1, tot + sz[i], T)
+        rec(0, 0, [])
+    chi = sum(v * X[k] for k, v in terms.items() if v)
+    if exact: M.Add(chi == 1)
+    else:
+        for q in qs:
+            z = M.NewIntVar(-10 ** 12, 10 ** 12, ''); M.Add(chi == 1 + q * z)
+    ngroups += 1
+print(f'{ngroups} groups ({time.time()-t0:.0f}s)', flush=True)
+S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 6000; S.parameters.num_workers = 2
+st = S.Solve(M)
+verdict = {cp_model.INFEASIBLE: 'INFEASIBLE', cp_model.OPTIMAL: 'feasible', cp_model.FEASIBLE: 'feasible'}.get(st, S.StatusName(st))
+line = f"n={N} {ACT} B={B} exact: {ngroups} groups (all, trivial group as global chi), {K} classes, {nimp} deletion links -> {verdict} ({time.time()-t0:.0f}s)"
+print(line)
+open(f'../outputs/forcing_exact_{ACT}{N}.txt', 'a').write(line + '\n')

@@ -449,4 +449,9 @@ This predicts the method's value, not M\*_OCR itself: **the forcing lower bound 
     - So, on a signature-level check, the chiral world loses two of the groups that exclude 2K₆, and with them the climb from 30 to 36. Which of them did the excluding in the graph case was not traced exactly.
 - **So the forcing gain over μ\* is not uniform across ground sets.** At n = 6 it is 3 for pairs, 2 for triples and 0 for arcs (so far). Whether the bisection picture of §7.9 has an analogue here, a free vertex for groups preserving a split, has not been looked at.
 
+**The exact system at n = 6** (`forcing_exact.py`). One variable per isomorphism class of subsets of the ground set with at most B elements, generated upward with no CAP and no closure budget. Every Oliver class is included, the trivial group as the global χ weighted by n!/|Aut|.
+- **On pairs** it gives infeasible at 8 and feasible at 9, the known M\*_OCR(6) = 9, with all 50 classes (`outputs/forcing_exact_pairs6.txt`).
+- **On arcs at B = 12** it has 281,624 classes and 3.1 million deletion links. CP-SAT returned UNKNOWN after 6,000 s, so the directed n = 6 value is still open.
+- A CAP-20,000 probe at B = 12 was stopped for memory while the exact run was going.
+
 **Not done.** A core analysis beyond n = 6 triples, and the chiral n = 12 core; and n = 7 triples above 14, which needs memory or a MAXNODES budget.

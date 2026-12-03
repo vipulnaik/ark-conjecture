@@ -1,0 +1,2 @@
+n=6 pairs B=8 exact: 50 groups (all, trivial group as global chi), 101 classes, 616 deletion links -> INFEASIBLE (0s)
+n=6 pairs B=9 exact: 50 groups (all, trivial group as global chi), 122 classes, 805 deletion links -> feasible (0s)
