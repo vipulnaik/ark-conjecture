@@ -3,7 +3,9 @@
 #   points, OnTuples) or "triples" (3-subsets, OnSets).  Same Oliver filter and line format as oliver_tom_1214.g:
 #     order | transitive | exact | top primes | nontrivial-top primes | orbits on the ground set
 #   With action "pairs" the lines equal RunTom's.  Used by forcing_gen.py.
-# usage: set NN, ACT, FILE, then  gap -q -A oliver_tom_action.g
+# With SYM := "A" the table of marks of A_n is used instead (Oliver subgroups of A_n up to A_n-conjugacy), for
+# chiral properties.
+# usage: set NN, ACT, FILE (and optionally SYM), then  gap -q -A oliver_tom_action.g
 LoadPackage("tomlib");; LoadPackage("transgrp");;
 OupperQ := function(Q, q)
   local rs, S;
@@ -38,7 +40,7 @@ GroundSet := function(n, action)
 end;
 RunTomAction := function(n, action, file)
   local t, k, H, d, out, c, gs;
-  t := TableOfMarks(Concatenation("S", String(n))); gs := GroundSet(n, action);
+  t := TableOfMarks(Concatenation(SYM, String(n))); gs := GroundSet(n, action);
   out := OutputTextFile(file, false); SetPrintFormattingStatus(out, false); c := 0;
   for k in [1..Length(OrdersTom(t))] do
     H := RepresentativeTom(t, k); d := OliverData(H);
@@ -50,7 +52,8 @@ RunTomAction := function(n, action, file)
       c := c + 1;
     fi;
   od;
-  CloseStream(out); Print("S", n, " ", action, ": ", c, " Oliver classes\n");
+  CloseStream(out); Print(SYM, n, " ", action, ": ", c, " Oliver classes\n");
 end;
+if not IsBound(SYM) then SYM := "S"; fi;
 RunTomAction(NN, ACT, FILE);
 QUIT;

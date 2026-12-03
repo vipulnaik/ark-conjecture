@@ -1,0 +1,6 @@
+n=6 chiral pairs B=5 CAP=100000: 19 groups, 36 classes, 36 subgraph classes, 80 deletion edges -> INFEASIBLE (0s)
+n=6 chiral pairs B=6 CAP=100000: 19 groups, 61 classes, 61 subgraph classes, 170 deletion edges -> feasible (0s)
+n=6 chiral pairs B=7 CAP=100000: 19 groups, 91 classes, 91 subgraph classes, 306 deletion edges -> feasible (0s)
+n=6 chiral pairs B=8 CAP=100000: 19 groups, 121 classes, 121 subgraph classes, 466 deletion edges -> feasible (0s)
+n=6 chiral pairs B=9 CAP=100000: 19 groups, 146 classes, 146 subgraph classes, 602 deletion edges -> feasible (0s)
+n=6 chiral pairs B=10 CAP=100000: 19 groups, 164 classes, 164 subgraph classes, 692 deletion edges -> feasible (0s)

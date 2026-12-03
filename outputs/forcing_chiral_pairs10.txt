@@ -1,0 +1,3 @@
+n=10 chiral pairs B=20 CAP=3000: 276 groups, 2989 classes, 300000 subgraph classes (MAXNODES hit), 2961367 deletion edges -> feasible (200s)
+n=10 chiral pairs B=21 CAP=3000: 276 groups, 3436 classes, 300000 subgraph classes (MAXNODES hit), 2111915 deletion edges -> feasible (173s)
+n=10 chiral pairs B=22 CAP=3000: 276 groups, 3791 classes, 300000 subgraph classes (MAXNODES hit), 1875843 deletion edges -> feasible (173s)

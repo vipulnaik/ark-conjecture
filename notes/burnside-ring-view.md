@@ -430,11 +430,18 @@ This predicts the method's value, not M\*_OCR itself: **the forcing lower bound 
 | triples, 8 | 56 | 56 | — (AGL(1, 8) is 3-transitive and Oliver) | — |
 | arcs, 6 | 30 | 12 | 12 (feasible at μ\*, CAP 3000) | 44 of 50 |
 | arcs, 10 | 90 | 40 | 40 (feasible at μ\*; CAP 200, MAXNODES hit) | 330 of 1,294 |
+| chiral pairs, 6 | 15 | 6 | 6 (feasible at μ\*) | 19 of 19 |
+| chiral pairs, 10 | 45 | 20 | 20 (feasible at μ\*; CAP 3000, MAXNODES hit) | 276 of 328 |
+| chiral pairs, 12 | 66 | 18 | **30** (infeasible 29; CAP 500, MAXNODES hit) | 1,081 of 1,892 |
 
 **What this shows.**
 - **3-graphs at n = 6.** The min–max exceeds the max–min, 12 against 10, at density 0.6. The core at 11 is three small groups with exact readings, orders 8, 8 and 12, with orbits on triples of 4, 4, 4, 4, 4; 4, 4, 4, 8; and 4, 4, 6, 6. The μ\* group, of order 20 with orbits 10 and 10, is not in it. This is the first k = 3 lower bound on the min–max that exceeds μ\*_k. It is not G\*_3 of threshold-beyond-mu §8.2, which needs the global χ; the trivial group is not in these runs.
 - **3-graphs at n = 7.** Forcing gives nothing above μ\* = 14, with 76 of the 80 Oliver classes present and exact down-closure. The run at 17 ran out of memory.
 - **Digraphs.** At n = 6 and n = 10 the forcing stops at μ\*_dir, where undirected forcing gains 3 at n = 6 and 2 at n = 10. The n = 6 run with nearly all groups (CAP 100,000) did not finish in an hour, and the n = 10 run had its closure truncated, so "no gain" is provisional at both.
+- **Chiral** (A_n-invariant; groups are the Oliver subgroups of A_n from its table of marks, and classes are A_n-classes; `CHIRAL=1`). The class key splits an S_n-class by the parity of pynauty's canonical relabelling unless some automorphism is odd. It gives 184 classes on all graphs at n = 6, equal to the Burnside count of A₆-orbits.
+  - At n = 6 and 10 forcing stops at μ\*_chi.
+  - At **n = 12 it reaches 30 against μ\*_chi = 18**. Since every graph property is chiral, M\*_OCR,chi ≤ M\*_OCR, and 30 ≤ 36 is consistent.
+  - So the chiral min–max at n = 12 stays well above the chiral max–min, and the gain survives the loss of the odd groups.
 - **So the forcing gain over μ\* is not uniform across ground sets.** At n = 6 it is 3 for pairs, 2 for triples and 0 for arcs (so far). Whether the bisection picture of §7.9 has an analogue here, a free vertex for groups preserving a split, has not been looked at.
 
-**Not done.** Chiral (A_n) runs; a core analysis beyond n = 6 triples; and n = 7 triples above 14, which needs memory or a MAXNODES budget.
+**Not done.** A core analysis beyond n = 6 triples, and the chiral n = 12 core; and n = 7 triples above 14, which needs memory or a MAXNODES budget.

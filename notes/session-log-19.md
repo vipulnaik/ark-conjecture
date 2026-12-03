@@ -725,3 +725,16 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **Digraphs.** n = 6: feasible at μ\*_dir = 12 with CAP 3000; the CAP-100,000 run did not finish in an hour. n = 10: feasible at μ\*_dir = 40 with CAP 200 and MAXNODES hit.
 - **An earlier SAT-embedding version** tested containment pairwise and was abandoned: at n = 7 triples it had 8,242 classes and 34M pairs. Its outputs were removed.
 
+### §98 Chiral forcing (burnside §7.10)
+- **Tooling.** `oliver_tom_action.g` takes `SYM := "A"` for the A_n table of marks: 19, 328 and 1,892 Oliver classes at n = 6, 10 and 12. `forcing_gen.py` takes `CHIRAL=1` for A_n-classes. The key is checked against Burnside at n = 6: 184 A₆-orbits on graphs.
+- **Results.**
+
+  | n | μ\*_chi | forcing |
+  |---|---|---|
+  | 6 | 6 | feasible at 6 |
+  | 10 | 20 | feasible at 20 (CAP 3000, MAXNODES hit) |
+  | 12 | 18 | infeasible at 18, 24 and 27–29, feasible at 30 (CAP 500, MAXNODES 150,000) |
+
+  So **M\*_OCR,chi(12) ≥ 30**.
+- **Not done.** The n = 12 chiral core; checks of the truncated-closure feasibility at n = 10.
+

@@ -1,0 +1,6 @@
+n=12 chiral pairs B=18 CAP=500: 1336 groups, 2300 classes, 150000 subgraph classes (MAXNODES hit), 1296288 deletion edges -> INFEASIBLE (90s)
+n=12 chiral pairs B=24 CAP=500: 1111 groups, 2680 classes, 150000 subgraph classes (MAXNODES hit), 571400 deletion edges -> INFEASIBLE (84s)
+n=12 chiral pairs B=30 CAP=500: 1076 groups, 3873 classes, 150000 subgraph classes (MAXNODES hit), 416324 deletion edges -> feasible (100s)
+n=12 chiral pairs B=27 CAP=500: 1081 groups, 3086 classes, 150000 subgraph classes (MAXNODES hit), 475718 deletion edges -> INFEASIBLE (92s)
+n=12 chiral pairs B=28 CAP=500: 1081 groups, 3325 classes, 150000 subgraph classes (MAXNODES hit), 453418 deletion edges -> INFEASIBLE (97s)
+n=12 chiral pairs B=29 CAP=500: 1081 groups, 3524 classes, 150000 subgraph classes (MAXNODES hit), 446371 deletion edges -> INFEASIBLE (96s)

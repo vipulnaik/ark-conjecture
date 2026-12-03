@@ -15,7 +15,9 @@ one-element deletions, with "in P implies child in P" per deletion, so no contai
 With MAXNODES=m (default 300,000) the subgraph search stops creating new classes at m; links to classes not
 already present are dropped, which only weakens the system, so INFEASIBLE stays sound (the output line says
 whether the budget was hit).
-usage: [MAXNODES=m] python3 forcing_gen.py TOMFILE N ACTION B [CAP=3000] [--core]   (ACTION: pairs | arcs | triples)
+With CHIRAL=1 the property is only A_n-invariant: classes are A_n-classes (an S_n-class splits in two when every
+automorphism is even), and TOMFILE should list Oliver subgroups of A_n (oliver_tom_action.g with SYM := "A").
+usage: [MAXNODES=m] [CHIRAL=1] python3 forcing_gen.py TOMFILE N ACTION B [CAP=3000] [--core]   (ACTION: pairs | arcs | triples)
 appends one line to ../outputs/forcing_<ACTION><N>.txt"""
 import sys, json, time, itertools, collections
 import pynauty
@@ -27,6 +29,7 @@ CAP = int(args[4]) if len(args) > 4 else 3000
 CORE = '--core' in sys.argv
 import os
 MAXNODES = int(os.environ.get('MAXNODES', 300000))
+CHIRAL = os.environ.get('CHIRAL') == '1'
 assert ACT in ('pairs', 'arcs', 'triples')
 t0 = time.time()
 
@@ -59,7 +62,19 @@ def cert(es):
             for v in t: adj[N + i].append(v)
         g = pynauty.Graph(N + m, adjacency_dict=adj,
                           vertex_coloring=[set(range(N)), set(range(N, N + m))] if m else [set(range(N))])
-    return (len(es), pynauty.certificate(g))
+    key = (len(es), pynauty.certificate(g))
+    if CHIRAL:                    # A_n-classes: split an S_n-class by the parity of the canonical relabelling,
+        def par(perm):            # unless the automorphism group already contains an odd permutation
+            perm = list(perm[:N]); seen = [False] * N; sign = 0
+            for i in range(N):
+                if not seen[i]:
+                    j = i; L = 0
+                    while not seen[j]: seen[j] = True; j = perm[j]; L += 1
+                    sign ^= (L - 1) & 1
+            return sign
+        gens = pynauty.autgrp(g)[0]
+        key += (-1 if any(par(h) for h in gens) else par(pynauty.canon_label(g)),)
+    return key
 
 
 rows = []
@@ -137,7 +152,7 @@ M.AddAssumptions(A)
 S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 3600; S.parameters.num_workers = 2
 st = S.Solve(M)
 verdict = {cp_model.INFEASIBLE: 'INFEASIBLE', cp_model.OPTIMAL: 'feasible', cp_model.FEASIBLE: 'feasible'}.get(st, S.StatusName(st))
-line = f"n={N} {ACT} B={B} CAP={CAP}: {len(rows)} groups, {K} classes, {len(nreps)} subgraph classes{' (MAXNODES hit)' if len(nreps) >= MAXNODES else ''}, {rel} deletion edges -> {verdict} ({time.time()-t0:.0f}s)"
+line = f"n={N} {'chiral ' if CHIRAL else ''}{ACT} B={B} CAP={CAP}: {len(rows)} groups, {K} classes, {len(nreps)} subgraph classes{' (MAXNODES hit)' if len(nreps) >= MAXNODES else ''}, {rel} deletion edges -> {verdict} ({time.time()-t0:.0f}s)"
 if CORE and st == cp_model.INFEASIBLE:
     keep = [i for i, a in enumerate(A) if a.Index() in set(S.SufficientAssumptionsForInfeasibility())]
     for i in list(keep):
@@ -146,4 +161,4 @@ if CORE and st == cp_model.INFEASIBLE:
         if cp_model.CpSolver().Solve(M) == cp_model.INFEASIBLE: keep = t
     line += '\n  core: ' + str([(conds[i][0], 'exact' if conds[i][1] else f'mod {conds[i][2]}', sorted(len(o) for o in rows[i][3])) for i in keep])
 print(line)
-open(f'../outputs/forcing_{ACT}{N}.txt', 'a').write(line + '\n')
+open(f"../outputs/forcing_{'chiral_' if CHIRAL else ''}{ACT}{N}.txt", 'a').write(line + '\n')
