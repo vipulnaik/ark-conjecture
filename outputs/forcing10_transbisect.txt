@@ -1,0 +1,3 @@
+# n = 10 calibration, forcing10.py (EMBLIMIT 5000), RunTrans(10) + RunBisect(10): 24 + 6 lines (30 groups). The full S10 table gives infeasible at 21.
+B=20 CAP=500 EMBLIMIT=5000: 30 groups, 13 graph classes, 32 embedding relations -> feasible (0s)
+B=21 CAP=500 EMBLIMIT=5000: 30 groups, 13 graph classes, 32 embedding relations -> feasible (0s)

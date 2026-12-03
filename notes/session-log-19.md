@@ -775,3 +775,9 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - Run 2: R = 20, pool 27, no infeasible subset of size 2 to 6 (397,566 tested, 95 minutes), minimum 7.
 - **Structure.** All 26 cores have 7 groups. Three groups are in every core (two of order 12 and one of order 20); the other four places are taken by interchangeable groups. So the Helly-type number at n = 10 is 7 relative to the pool, against 3 at n = 6.
 
+### §104 n = 18 and n = 26 (burnside §7.9)
+- **n = 18, transitive groups and two-part products** (CAP 100, EMBLIMIT 5000; EMBLIMIT 200,000 was too slow): infeasible at 72, 73, 76, 78 and 80, feasible at 81, so **M\*_OCR(18) ≥ 81 = n²/4**. Transitive groups plus bisection products alone also give infeasible at 80.
+- **The core at 80** has five groups, including the bisection group 162:[18,18,18,18,81] and 576:[9,36,36,36,36], which has both half-cliques as single orbitals. The latter is the semilinear rescue at 9 = 3².
+- **n = 26, transitive groups and bisection products:** feasible at μ\* = 156. Undecided, since the same thin list gives nothing at n = 10.
+- **Conjecture recorded.** At 2m the forcing bound reaches m² unless m is a prime ≡ 1 (mod 4). The n = 10 skeleton uses splits 6+4, 3+3+4, 8+2 and 5+5, particular to 10, so it is not a template.
+

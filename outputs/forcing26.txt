@@ -1,0 +1,4 @@
+# n = 26, forcing10.py (EMBLIMIT 5000), RunTrans(26) + RunBisect(26): 53 + 18 lines (56 pass CAP 100).
+B=156 CAP=100 EMBLIMIT=5000: 56 groups, 70 graph classes, 500 embedding relations -> feasible (0s)
+B=157 CAP=100 EMBLIMIT=5000: 56 groups, 70 graph classes, 500 embedding relations -> feasible (0s)
+B=168 CAP=100 EMBLIMIT=5000: 56 groups, 70 graph classes, 500 embedding relations -> feasible (0s)

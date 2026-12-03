@@ -385,6 +385,8 @@ So the gains past the template at n = 6 and 10 come from **exclusion forcing and
 | 12 | 36 | infeasible through B = 35, feasible at 36 (§6) |
 | 14 | 49 | infeasible at 48, feasible at 49 (§6, §7.3) |
 | 10 | 25 | infeasible at 21, feasible at 22 (§5) |
+| 18 | 81 | infeasible at 80, feasible at 81 (transitive groups and two-part products; see below) |
+| 26 | 169 | transitive groups and bisection products only: feasible already at μ\* = 156 |
 
 n = 10 is the exception: there the method stops below n²/4. It is also the one even case here with p ≡ 1 (mod 4), where §7.8 shows the 2p mechanism breaks.
 
@@ -400,6 +402,19 @@ n = 10 is the exception: there the method stops below n²/4. It is also the one 
     - **By order:** the 2-groups of orders 16 and 32 are mostly at W/gcd = 1, and order 8 has a median of 2. Orders 12 and 24 are the farthest: none at W/gcd = 1, medians 8 and 4.
   - So the candidate is close residue-wise almost everywhere, and wrong mostly in exact values.
   - So the battery's solutions are far from resistant properties. Feasibility at 22–24 says nothing about M\*_OCR(10), and the question of whether the Petersen graph can sit in a resistant property with e_max < 25 is still open. The verifier's global χ matches brute force at n = 6 on Sub(K₃,₃) (−35).
+
+**n = 18 and n = 26: is n = 10 a p ≡ 1 (mod 4) phenomenon?** (`outputs/forcing18.txt`, `outputs/forcing26.txt`.) Both are 2m with m ≡ 1 (mod 4).
+- **n = 18 (m = 9) reaches n²/4.** With the 391 soluble transitive Oliver groups and 8,978 two-part products (3,278 within CAP 100), the system is infeasible at 72 (= μ\*), 73, 76, 78 and 80, and feasible at 81. Transitive groups plus bisection products alone (640 groups) already give infeasible at 80.
+- **The n = 18 core at 80 has five groups.**
+  - order 162 with orbitals 18, 18, 18, 18 and 81 (a bisection group: K₉,₉, and each half-clique split in two);
+  - order 576 with orbitals 9, 36, 36, 36 and 36 (both half-cliques K₉ as single orbitals, the 9-edge matching, and the rest of the cross pairs in two halves);
+  - and groups of orders 54, 72 and 162.
+
+  So the bisection mechanism of n = 12 carries over.
+- **The order-576 group explains why 18 differs from 10.** It is 2-transitive on each half, which at 9 = 3² the semilinear group allows even though 9 ≡ 1 (mod 4) (compare `chiral-graph-properties.md` Theorem 2′, the same p ≡ 3 (mod 4) rescue). At the prime 5 there is no such group: AGL(1, 5) on a half with a cyclic top that swaps the halves gives only the Paley halves (§7.8).
+- **n = 26 (m = 13, prime ≡ 1 (mod 4)) shows no gain with the thin list:** feasible at μ\* = 156 with transitive groups and bisection products (56 groups). The same thin list gives nothing at n = 10 either (`outputs/forcing10_transbisect.txt`), where the full S₁₀ table reaches 22. So n = 26 is undecided. Testing it needs the two-part products, a list of several hundred thousand groups.
+- **Conjecture, from 10, 18 and the 2p theorem.** At n = 2m the forcing bound reaches m² when the halves carry a 2-homogeneous Oliver group compatible with swapping the halves: m a prime ≡ 3 (mod 4), m composite (n = 12), or m = p^a with the semilinear rescue (n = 18). It stalls below m² when m is a prime ≡ 1 (mod 4) (n = 10; n = 26 untested).
+- **The n = 10 skeleton is not a transferable template.** Its fixed groups act on point orbits 6 + 4 and 3 + 3 + 4, and its interchangeable ones on 8 + 2 and 5 + 5: additive splits particular to 10. Whatever drives 10 from 20 to 22 is tied to those splits.
 
 **The mechanism at n = 12** (`outputs/core_anatomy12.txt`, B = 33). The minimal core has six groups, of orders 12, 18, 24, 27, 36 and 48, and every reading needs exclusions or joint reasoning.
 - **The pivot is 2K₆.** This is the two disjoint 6-cliques: everything inside a bisection {X, Y} into halves of 6, with 30 edges. It appears as a 30-edge class *forced out* of P in the readings of the order-36, order-48 and order-27 groups.
@@ -480,6 +495,8 @@ This predicts the method's value, not M\*_OCR itself: **the forcing lower bound 
 | graphs, 14 | 91 | 42 | **49** | 2p theorem; restricted runs (transitive groups and two-part products) agree | feasible at 49 with CAP up to 1000; CAP 3000 did not finish in 50 min | — |
 | graphs, 15 | 105 | 30 | **45** | 3p theorem; restricted runs (40 transitive groups, 2,186 products) agree | feasible at 45 (CAP 300) | CAP 1000 did not finish in 10 min |
 | graphs, 20 | 190 | 40 | 50 | restricted, transitive groups and bisection products (752) | feasible at 50; thin list (the n = 12 calibration undershoots by 6–8) | seconds; a list of all two-part products was not finished |
+| graphs, 18 | 153 | 72 | **81** | restricted: transitive groups and two-part products (CAP 100, EMBLIMIT 5000) | feasible at 81 = n²/4 | minutes per budget; embedding tests capped at 5,000 steps (200,000 was too slow) |
+| graphs, 26 | 325 | 156 | 156 (trivial) | restricted: transitive groups and bisection products only | feasible at 156; thin list, undecided | seconds |
 | graphs, 2p (p ≡ 3 mod 4), 3p (p ≤ 59) | — | p(p − 1); 3·C(p, 2) | p²; μ\* + 3p | structural theorems (§§7.5, 7.7) | the cyclic star's value is exactly p² | — |
 | digraphs, 6 | 30 | 12 | 12 (trivial) | restricted (CAP 3000): feasible at 12; exact: UNKNOWN | open; the 2p mechanism fails on arcs (`directed-graph-properties.md` §6a) | exact: 281,624 classes, CP-SAT UNKNOWN after 6,000 s; CAP 100,000 did not finish in an hour |
 | digraphs, 10 | 90 | 40 | 40 (trivial) | restricted (CAP 200, MAXNODES hit) | feasible at 40, provisional | 74 s |

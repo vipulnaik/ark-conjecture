@@ -1,0 +1,10 @@
+# n = 18, forcing10.py (EMBLIMIT 5000). List A: RunTrans(18) + RunPairs(18), 391 + 8,978 lines (3,278 groups pass CAP 100).
+B=72 CAP=100 EMBLIMIT=5000: 3278 groups, 1105 graph classes, 84180 embedding relations -> INFEASIBLE (0s)
+B=73 CAP=100 EMBLIMIT=5000: 3278 groups, 1124 graph classes, 88507 embedding relations -> INFEASIBLE (0s)
+B=76 CAP=100 EMBLIMIT=5000: 3278 groups, 1163 graph classes, 94830 embedding relations -> INFEASIBLE (0s)
+B=81 CAP=100 EMBLIMIT=5000: 3278 groups, 1262 graph classes, 114792 embedding relations -> feasible (3s)
+B=80 CAP=100 EMBLIMIT=5000: 3278 groups, 1221 graph classes, 104587 embedding relations -> INFEASIBLE (0s)
+B=78 CAP=100 EMBLIMIT=5000: 3278 groups, 1200 graph classes, 101319 embedding relations -> INFEASIBLE (0s)
+B=80 CAP=100 EMBLIMIT=5000: 3278 groups, 1221 graph classes, 104587 embedding relations -> INFEASIBLE (4s); minimal infeasible set of 5 groups: [(54, 'exact', [9, 18, 18, 54, 54]), (72, 'exact', [9, 36, 36, 72]), (162, 'exact', [18, 27, 54, 54]), (162, 'exact', [18, 18, 18, 18, 81]), (576, 'exact', [9, 36, 36, 36, 36])]
+# List B: RunTrans(18) + RunBisect(18), 391 + 276 lines (640 pass CAP 100).
+B=80 CAP=100 EMBLIMIT=5000: 640 groups, 95 graph classes, 1255 embedding relations -> INFEASIBLE (0s)
