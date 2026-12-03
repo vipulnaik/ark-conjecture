@@ -193,6 +193,32 @@ The groups are named U to keep them apart from the cliques K_m; in Lean they are
 
 This holds at every n = 2p with p ≡ 3 (mod 4): 6, 14, 22, 38, 46, 62, … Step 2 uses closure under isomorphism, so this proof is at the χ level. §7.6 gives the N-level version. **Where p ≡ 3 (mod 4) is used:** in U₁ being p-by-cyclic, and in A (and O) being single orbitals of U₁ and U₂. At p ≡ 1 (mod 4) the analogue of U₁ is not p-by-cyclic, and A splits into two orbitals in both U₁ and U₂. The checks at p = 5 and 13 show this (`outputs/two_p_groups.txt`), and the cyclic stars at n = 10 and 26 give nothing above μ\*.
 
+**The prime-power version.** Replace ℤ/p by the field F_c, with c = p^a.
+
+> **Theorem (2c).** Let c be a prime power with c ≡ 3 (mod 4), that is, p ≡ 3 (mod 4) and a odd. Then **M\*_OCR(2c) ≥ c² = μ\*(2c) + c**.
+
+*Proof.* The groups, on {0, 1} × F_c, with λ a generator of F_c^×:
+- **U₁** = ℤ/2 × (F_c ⋊ (F_c^×)²): translations of both classes by the same element, the class swap, and multiplication by λ² on both classes.
+- **U₂** = (F_c)² ⋊ ⟨g⟩: independent translations of the two classes, and g(e, x) = (e + 1, ν_e·x) with ν₀ν₁ = λ.
+- **U₃** = C₂ ≀ C_c, on fibres {0, 1} × {x} indexed cyclically by ℤ/c (a labelling, not the field).
+
+Each is p-by-cyclic:
+- U₁ has O_p = F_c and quotient ℤ/2 × C_{(c−1)/2}, which is cyclic because (c − 1)/2 is odd.
+- U₂ has O_p = F_c² and quotient ⟨g⟩, which is cyclic.
+- U₃ has O₂ = C₂^c and quotient C_c.
+
+The orbitals are those of the Lemma of §7.5, with F_c^× in place of (ℤ/p)^×:
+- **U₁:** A, O and M. Both A and O are single orbitals because ±(F_c^×)² = F_c^×, which is exactly −1 being a non-square, that is, c ≡ 3 (mod 4).
+- **U₂:** A and K_{c,c}. Within a class g² multiplies by ν₀ν₁ = λ, so A is one orbital.
+- **U₃:** M, and the C_δ, each of which contains a perfect matching between the classes.
+
+Steps 1–3 of the Theorem's proof then go through word for word. ∎
+
+*Computed* (`two_c_groups.g`; `outputs/two_c_groups.txt`):
+- **c = 3, 7, 11 and 27:** all three groups are p-by-cyclic, with orbitals A, O and M for U₁, A and K_{c,c} for U₂, and M plus the 4c-edge C_δ for U₃. At c = 27 that is U₁ [27, 702, 702], U₂ [702, 729], U₃ [27, 108 × 13].
+- **So M\*_OCR(54) ≥ 729**, against μ\*(54) = 702. The same holds at 2·3⁵ = 486, 2·7³ = 686, and so on.
+- **c ≡ 1 (mod 4) with p ≡ 3 (mod 4)** (c = 9, 49): U₁ is not p-by-cyclic, and A splits into four orbitals, [9, 36 × 4] and [49, 1176 × 4]. So this proof does not reach n = 18 or 98. At n = 18 the bound 81 is nonetheless computed (§7.9) through other groups, among them one with both half-cliques as single orbitals. **n = 98 is open.**
+
 **Where it stops: the cyclic-star rung is exactly p².**
 
 > **Proposition.** For every odd prime p, the property **Sub(K_{p,p})**, the graphs embeddable in K_{p,p}, has e_max = p². It meets χ = 1 at every p-by-cyclic group K ≤ S_{2p} that contains a 2p-cycle.
@@ -411,8 +437,16 @@ n = 10 is the exception: there the method stops below n²/4. It is also the one 
   - and groups of orders 54, 72 and 162.
 
   So the bisection mechanism of n = 12 carries over.
-- **The order-576 group explains why 18 differs from 10.** It is 2-transitive on each half, which at 9 = 3² the semilinear group allows even though 9 ≡ 1 (mod 4) (compare `chiral-graph-properties.md` Theorem 2′, the same p ≡ 3 (mod 4) rescue). At the prime 5 there is no such group: AGL(1, 5) on a half with a cyclic top that swaps the halves gives only the Paley halves (§7.8).
+- **The order-576 group shows what is available at 9 = 3² and not at 5.** It is 2-transitive on each half, which at 9 = 3² the semilinear group allows even though 9 ≡ 1 (mod 4) (compare `chiral-graph-properties.md` Theorem 2′). It does not by itself explain the bound. The 2p proof needs the two half-cliques as *one* orbital of an overload group, and at c = 9 no group of the U₁ type has that: A splits into four (`two_c_groups.g`).
+- **The anatomy of the n = 18 core** (`core_anatomy.py` on transitive groups plus bisection products; `outputs/core_anatomy18.txt`). The core at 80 has five groups, all transitive. Their orbitals use the 3 × 3 structure of each half.
+  - **Order 54** has orbitals: the matching M (9 edges), 3C₆ (18), 6K₃ (18), 2K₃,₃,₃ (54), and a bipartite 54-edge graph. **Its forced-in classes alone overload it**, with no exclusion needed.
+  - **Order 72** has M, two Paley halves of 2K₉ (36 each, each the 3 × 3 rook graph on both halves), and K₉,₉ − M (72). This is the U₁-type group at c = 9, with A split as at p ≡ 1 (mod 4). Read last, it needs one 72-edge class forced out.
+  - **The two groups of order 162** have orbitals 6K₃, 27, 54, 54, and 6K₃ with three 2C₉ and K₉,₉ (a bisection group). Both need exclusions.
+  - **Order 1728, read mod 3,** has orbitals M, 3·K₂,₂,₂ (36) and 108. Read last, it needs M, the 36-edge class and the 45-edge class all forced out.
+  - With the full list (transitive groups and all two-part products), the order-1728 group is replaced by one of order 576 with orbitals 9, 36, 36, 36, 36.
+- **Reading.** At n = 18 the mechanism is not the 2p one. It is a pure overload of the order-54 group by the triangle and 6-cycle classes inside the 3 × 3 halves, together with exclusions from the Paley-split group and the bisection groups. Whether the same roles exist at c = 49 (7 × 7 halves, with 7-cycles in place of triangles) has not been checked. The libraries of transitive groups stop at degree 48, so it would need the groups built by hand. **n = 98 stays open, and no theorem for c = p^{2b} is claimed.**
 - **n = 26 (m = 13, prime ≡ 1 (mod 4)) shows no gain with the thin list:** feasible at μ\* = 156 with transitive groups and bisection products (56 groups). The same thin list gives nothing at n = 10 either (`outputs/forcing10_transbisect.txt`), where the full S₁₀ table reaches 22. So n = 26 is undecided. Testing it needs the two-part products, a list of several hundred thousand groups.
+- **The 2c theorem of §7.5** now proves the m = p^a case with a odd (m ≡ 3 (mod 4)). The open cases with p ≡ 3 (mod 4) are a even (m = 9, 49, …), where 18 is computed and 98 is not.
 - **Conjecture, from 10, 18 and the 2p theorem.** At n = 2m the forcing bound reaches m² when the halves carry a 2-homogeneous Oliver group compatible with swapping the halves: m a prime ≡ 3 (mod 4), m composite (n = 12), or m = p^a with the semilinear rescue (n = 18). It stalls below m² when m is a prime ≡ 1 (mod 4) (n = 10; n = 26 untested).
 - **The n = 10 skeleton is not a transferable template.** Its fixed groups act on point orbits 6 + 4 and 3 + 3 + 4, and its interchangeable ones on 8 + 2 and 5 + 5: additive splits particular to 10. Whatever drives 10 from 20 to 22 is tied to those splits.
 
@@ -497,7 +531,7 @@ This predicts the method's value, not M\*_OCR itself: **the forcing lower bound 
 | graphs, 20 | 190 | 40 | 50 | restricted, transitive groups and bisection products (752) | feasible at 50; thin list (the n = 12 calibration undershoots by 6–8) | seconds; a list of all two-part products was not finished |
 | graphs, 18 | 153 | 72 | **81** | restricted: transitive groups and two-part products (CAP 100, EMBLIMIT 5000) | feasible at 81 = n²/4 | minutes per budget; embedding tests capped at 5,000 steps (200,000 was too slow) |
 | graphs, 26 | 325 | 156 | 156 (trivial) | restricted: transitive groups and bisection products only | feasible at 156; thin list, undecided | seconds |
-| graphs, 2p (p ≡ 3 mod 4), 3p (p ≤ 59) | — | p(p − 1); 3·C(p, 2) | p²; μ\* + 3p | structural theorems (§§7.5, 7.7) | the cyclic star's value is exactly p² | — |
+| graphs, 2p (p ≡ 3 mod 4), 2c (c ≡ 3 mod 4 a prime power), 3p (p ≤ 59) | — | p(p − 1); c(c − 1); 3·C(p, 2) | p²; c²; μ\* + 3p | structural theorems (§7.5, including the 2c version; §7.7) | the cyclic star's value is exactly p² | — |
 | digraphs, 6 | 30 | 12 | 12 (trivial) | restricted (CAP 3000): feasible at 12; exact: UNKNOWN | open; the 2p mechanism fails on arcs (`directed-graph-properties.md` §6a) | exact: 281,624 classes, CP-SAT UNKNOWN after 6,000 s; CAP 100,000 did not finish in an hour |
 | digraphs, 10 | 90 | 40 | 40 (trivial) | restricted (CAP 200, MAXNODES hit) | feasible at 40, provisional | 74 s |
 | chiral, 6 | 15 | 6 | 6 (trivial) | restricted, all 19 A₆ classes (CAP 100,000) | feasible at 6 | under a second |

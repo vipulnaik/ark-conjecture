@@ -781,3 +781,16 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **n = 26, transitive groups and bisection products:** feasible at μ\* = 156. Undecided, since the same thin list gives nothing at n = 10.
 - **Conjecture recorded.** At 2m the forcing bound reaches m² unless m is a prime ≡ 1 (mod 4). The n = 10 skeleton uses splits 6+4, 3+3+4, 8+2 and 5+5, particular to 10, so it is not a template.
 
+### §105 The 2c theorem (burnside §7.5)
+- **Statement.** For every prime power c ≡ 3 (mod 4), M\*_OCR(2c) ≥ c². The proof is §7.5's with F_c in place of ℤ/p. U₂'s generator is g(e, x) = (e + 1, ν_e x) with ν₀ν₁ = λ, and U₃ indexes the fibres by ℤ/c.
+- **`two_c_groups.g`** checks orders, the p-by-cyclic property and orbitals at c = 3, 7, 11, 27, 9 and 49. At c = 27, M\*_OCR(54) ≥ 729, against μ\*(54) = 702.
+- **Where it stops.** At c = 9 and 49 (p ≡ 3, a even) U₁ fails: it is not p-by-cyclic, and A splits in four. 18 is covered by computation; 98 is open.
+- **Not done.** Lean: the existing `TwoPK1`/`TwoPK2`/`TwoPGroups` are over ZMod p; the F_c version would need GaloisField.
+
+### §106 The n = 18 core, read
+- **`core_anatomy.py`, n = 18, B = 80**, on transitive groups and bisection products: the core is five transitive groups, of orders 54, 72, 162, 162 and 1728 (the last read mod 3).
+  - The order-54 group (M, 3C₆, 6K₃, 2K₃,₃,₃, and a bipartite 54) is overloaded by forced-in classes alone.
+  - The order-72 group is the U₁-type group at c = 9, with Paley-split halves (rook graphs).
+  - The others need exclusions.
+- **Correction.** The semilinear group is what exists at 9 and not at 5; it is not the mechanism. No theorem for c = p^{2b} is claimed, and n = 98 is open.
+
