@@ -1,0 +1,9 @@
+# check_readings18.g output: for each core group (order, pair-orbit sizes) and each nontrivial O_p (p = 2, 3): |G/O_p|, whether G/O_p is cyclic, and the primes dividing |G/O_p| (one prime = a q-group).
+54 [ 9, 18, 18, 54, 54 ]: normal [ [ 2, 1 ] ]-subgroup P = O_p, |G/P| = 27, G/P cyclic: false, G/P a q-group: [ 3 ]
+54 [ 9, 18, 18, 54, 54 ]: normal [ [ 3, 3 ] ]-subgroup P = O_p, |G/P| = 2, G/P cyclic: true, G/P a q-group: [ 2 ]
+108 [ 9, 18, 18, 108 ]: normal [ [ 2, 2 ] ]-subgroup P = O_p, |G/P| = 27, G/P cyclic: false, G/P a q-group: [ 3 ]
+108 [ 9, 18, 18, 108 ]: normal [ [ 3, 2 ] ]-subgroup P = O_p, |G/P| = 12, G/P cyclic: false, G/P a q-group: [ 2, 3 ]
+288 [ 9, 72, 72 ]: normal [ [ 2, 1 ] ]-subgroup P = O_p, |G/P| = 144, G/P cyclic: false, G/P a q-group: [ 2, 3 ]
+288 [ 9, 72, 72 ]: normal [ [ 3, 2 ] ]-subgroup P = O_p, |G/P| = 32, G/P cyclic: false, G/P a q-group: [ 2 ]
+1728 [ 9, 36, 108 ]: normal [ [ 2, 6 ] ]-subgroup P = O_p, |G/P| = 27, G/P cyclic: false, G/P a q-group: [ 3 ]
+10368 [ 72, 81 ]: normal [ [ 3, 4 ] ]-subgroup P = O_p, |G/P| = 128, G/P cyclic: false, G/P a q-group: [ 2 ]
