@@ -768,3 +768,10 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **burnside-ring-view §7.11** is a ledger of every M\*_OCR computation, stopped runs included.
 - **Notation and complexity.** The coordinate count is |X| (the ground set), not m, which already means n/2 in §7.9. The model has exp(Θ(|X|)) classes; the solve is over down-sets of them, 2^{2^{Θ(|X|)}} in the worst case. That is the "doubly exponential", now stated explicitly.
 
+### §103 Minimum cores at n = 10 (burnside §7.1)
+- **`min_core.py`** extracts R minimal cores by random deletion, writes their union as a pool file, then tests every subset of the pool by size, on the small system of the pool's groups.
+- **n = 10, B = 21, CAP 500.**
+  - Run 1: R = 6, pool 14, minimum 7.
+  - Run 2: R = 20, pool 27, no infeasible subset of size 2 to 6 (397,566 tested, 95 minutes), minimum 7.
+- **Structure.** All 26 cores have 7 groups. Three groups are in every core (two of order 12 and one of order 20); the other four places are taken by interchangeable groups. So the Helly-type number at n = 10 is 7 relative to the pool, against 3 at n = 6.
+

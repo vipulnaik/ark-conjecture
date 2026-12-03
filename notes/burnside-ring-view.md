@@ -105,6 +105,18 @@ At n = 6 (`khier6.py`; `outputs/khier6.txt`), over the 39 p-by-cyclic classes:
 - **Pivots at B = 7 and 8:** every minimal triple contains exactly one of two classes, an order-2 class (GAP index 3) and the transitive C₆ (index 17).
 - **At B = 6 only:** a few triples contain neither pivot; each contains the order-4 class of index 13.
 
+**At n = 10, B = 21** (`min_core.py`; `outputs/min_core10.txt`): **every core found has 7 groups, and none smaller exists among the groups they use.**
+- **Search.** 26 minimal infeasible cores of the CAP-500 system (961 groups), each from an assumption core and deletion in a random order. All have exactly 7 groups.
+- **Exhaustion.** Their union is a pool of 27 groups. Every subset of the pool of size 2 to 6 was tested (397,566 subsets) and none is infeasible.
+- **So, relative to that pool, the Helly-type number at n = 10, B = 21 is 7**, against 3 at n = 6. It is a minimum within the pool, not over all 961 groups. A 3-group core outside the pool is not excluded, but 26 random descents never found one.
+- **The cores share a skeleton.** Three groups are in all 26:
+  - order 12, orbit sizes 2, 2, 2, 3, 6, 6, 12, 12;
+  - order 12, orbit sizes 2, 3, 3, 3, 4, 6, 12, 12;
+  - order 20, orbit sizes 5, 10, 10, 20.
+
+  The other four places are filled by interchangeable groups. One place goes to a group with a 25-edge orbital (orders 25 to 800, orbits such as 20 + 25 or 5 + 5 + 10 + 25), the others to groups of orders 24, 36, 192 and so on.
+- **Reading.** The minimum grew from 3 at n = 6 to 7 at n = 10. That is one data point for a growing h(n), but it is a structured core, a fixed skeleton with interchangeable roles, not a long chain.
+
 ### 7.2 The same hierarchy at the N level
 
 At level 1 each group has its own complex on the Γ-orbits of edges, invariant under the normaliser N(Γ) (level 1₀, μ\*_N) or under N\*(Γ) (level 1, μ\*_{N\*}). N\*(Γ) is the group of permutations carrying every orbital of Γ onto an orbital (`threshold-beyond-mu.md` §1.4), which is N_{S_n}(Γ̂) for Γ̂ the permutations fixing every orbital. It contains N(Γ) and can be much larger: AGL(1, q) on q points, q a prime power, is 2-transitive, so it has one orbital and N\* = S_q, while its normaliser is AΓL(1, q). **The coupled system here is set at the normaliser level**, which is what `nlevel_star.py` and `nlevel_coupled6*.py` impose. Imposing N\*(H) instead adds constraints and can only raise the values; every infeasibility below is a valid lower bound on M\*_OCR either way. Coupling can be done without any isomorphism-closure. Take a variable per **labelled** graph, so that a graph invariant under several chosen groups is one variable for all of them. Then impose, for each chosen group H:
