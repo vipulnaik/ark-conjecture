@@ -1,0 +1,50 @@
+n=6: 19 Oliver classes; deficits d_H = 1 - chi(Iso^H) by reading:
+          exact  d =   -1: 8 classes
+          exact  d =    0: 3 classes
+          exact  d =    1: 4 classes
+          exact  d =    2: 1 classes
+          exact  d =    5: 1 classes
+          mod 2  d =   -1: 1 classes
+          mod 2  d =    1: 1 classes
+direct count of chi(Iso^H) agrees with the nerve formula for 19 of 19 classes
+solutions containing Iso: 5; spanning contribution meets every deficit in 5
+n=6: 50 Oliver classes; deficits d_H = 1 - chi(Iso^H) by reading:
+          exact  d =   -3: 1 classes
+          exact  d =   -1: 18 classes
+          exact  d =    0: 5 classes
+          exact  d =    1: 12 classes
+          exact  d =    2: 2 classes
+          exact  d =    5: 1 classes
+          mod 2  d =   -1: 4 classes
+          mod 2  d =    0: 1 classes
+          mod 2  d =    1: 6 classes
+n=10: 1294 Oliver classes; deficits d_H = 1 - chi(Iso^H) by reading:
+          exact  d =   -7: 1 classes
+          exact  d =   -5: 4 classes
+          exact  d =   -4: 2 classes
+          exact  d =   -3: 10 classes
+          exact  d =   -2: 8 classes
+          exact  d =   -1: 304 classes
+          exact  d =    0: 72 classes
+          exact  d =    1: 269 classes
+          exact  d =    2: 7 classes
+          exact  d =    3: 14 classes
+          exact  d =    4: 3 classes
+          exact  d =    5: 2 classes
+          exact  d =    6: 2 classes
+          exact  d =    9: 1 classes
+          mod 2  d =   -5: 1 classes
+          mod 2  d =   -4: 1 classes
+          mod 2  d =   -3: 6 classes
+          mod 2  d =   -2: 10 classes
+          mod 2  d =   -1: 221 classes
+          mod 2  d =    0: 111 classes
+          mod 2  d =    1: 217 classes
+          mod 2  d =    2: 4 classes
+          mod 2  d =    3: 3 classes
+        mod 2,3  d =   -1: 1 classes
+        mod 2,3  d =    1: 2 classes
+          mod 3  d =   -2: 1 classes
+          mod 3  d =   -1: 8 classes
+          mod 3  d =    0: 3 classes
+          mod 3  d =    1: 6 classes

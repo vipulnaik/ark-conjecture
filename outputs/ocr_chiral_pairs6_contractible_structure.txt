@@ -1,0 +1,129 @@
+336 properties; core classes 62 union 122 variable 60
+variable classes by edges: Counter({7: 20, 8: 20, 6: 9, 9: 9, 5: 1, 10: 1})
+blocks (pairwise-dependence components): [60]
+  block 60 classes: [(5, 1), (6, 9), (7, 20), (8, 20), (9, 9), (10, 1)] patterns 336
+product of block pattern counts: 336 vs 336
+self-dual (P = P*): 0  dual also in the family: 336
+variable set closed under complement: True
+variable classes per property: Counter({44: 30, 16: 30, 15: 28, 45: 28, 18: 26, 42: 26, 13: 24, 47: 24, 14: 14, 46: 14, 11: 12, 49: 12, 17: 10, 43: 10, 20: 8, 40: 8, 12: 4, 48: 4, 8: 2, 10: 2, 7: 2, 9: 2, 19: 2, 22: 2, 38: 2, 41: 2, 50: 2, 53: 2, 52: 2, 51: 2})
+complement pairs among variables: 30 self-complementary: 0
+per property and complement pair, (in?) patterns: Counter({(0, 1): 4928, (0, 0): 2576, (1, 1): 2576})
+core by edges: [(0, 1), (1, 1), (2, 2), (3, 5), (4, 10), (5, 16), (6, 15), (7, 8), (8, 2), (9, 1), (10, 1)]
+core = all classes with <= k edges? [(1, True), (2, True), (3, True), (4, True), (5, False), (6, False)]
+orbits under <mirror, Alexander dual>: Counter({4: 84})
+core classes with >= 6 edges:
+   6e deg422220 comps[5] tri2
+   6e deg222222 comps[3, 3] tri2
+   6e deg332211 comps[4, 2] tri2
+   6e deg322221 comps[6] tri0
+   6e deg332220 comps[5] tri1 CHIRAL
+   6e deg322221 comps[6] tri1
+   6e deg332211 comps[6] tri0
+   6e deg332211 comps[6] tri1 CHIRAL
+   6e deg332220 comps[5] tri1 CHIRAL
+   6e deg332211 comps[6] tri1 CHIRAL
+   6e deg333300 comps[4] tri4
+   6e deg333210 comps[5] tri2
+   6e deg332220 comps[5] tri0
+   6e deg432210 comps[5] tri2
+   6e deg332211 comps[6] tri1
+   7e deg332222 comps[6] tri2
+   7e deg433220 comps[5] tri3 CHIRAL
+   7e deg433220 comps[5] tri3 CHIRAL
+   7e deg333320 comps[5] tri2
+   7e deg442220 comps[5] tri3
+   7e deg433310 comps[5] tri4
+   7e deg333311 comps[4, 2] tri4
+   7e deg333221 comps[6] tri2
+   8e deg443320 comps[5] tri5
+   8e deg433330 comps[5] tri4
+   9e deg444330 comps[5] tri7
+   10e deg444440 comps[5] tri10
+variable classes with <= 6 edges, and how often in:
+   5e deg421111 comps[6] tri0 330
+   6e deg432111 comps[6] tri1 318
+   6e deg422211 comps[6] tri0 290
+   6e deg332211 comps[6] tri0 320
+   6e deg422211 comps[6] tri1 330
+   6e deg333111 comps[6] tri1 CHIRAL 252
+   6e deg322221 comps[6] tri0 CHIRAL 280
+   6e deg333111 comps[6] tri1 CHIRAL 252
+   6e deg322221 comps[6] tri0 CHIRAL 280
+   6e deg222222 comps[6] tri0 168
+isolated-vertex classes: 39  all in core: True  variables spanning: True
+core spanning classes: 23 [(3, 1), (4, 3), (5, 8), (6, 8), (7, 3)]
+spanning classes in each property: [(67, 30), (39, 30), (38, 28), (68, 28), (41, 26), (65, 26)]
+spanning classes in total: 145
+variable S6-classes: 46  split into two hands: 14  achiral: 32
+hand patterns per property and chiral pair (in?): Counter({(0, 0): 1786, (1, 1): 1786, (0, 1): 1132})
+distinct achiral-part patterns: 76 ; properties per achiral pattern: Counter({4: 28, 2: 24, 8: 16, 6: 8})
+# the isolated-vertex complex Iso = Sub(K5 + K1) (graphs on 6 vertices with an isolated vertex), simpcomp SCHomology:
+#   H_3 = Z^5, all other reduced homology 0  (nerve of the six K5-simplices = 3-skeleton of the 5-simplex, a wedge of five 3-spheres)
+# contain K5 + K1 among all 7,894 chiral OCR properties: 3,672; F_2-acyclic among those: 700 of the 860
+# minimal forbidden graphs and spanning core (ocr_contractible_forbidden.py)
+minimal forbidden classes per property: [(8, 82), (9, 72), (7, 72), (6, 48), (10, 24), (11, 20), (5, 18)]
+forbidden classes occurring, by frequency (out of 336 ):
+   336 5e deg511111 tri0
+   272 7e deg432221 tri0
+   168 6e deg222222 tri0
+   140 8e deg333322 tri0
+   118 7e deg442211 tri2
+   112 8e deg442222 tri2
+   84 6e deg333111 tri1*
+   84 6e deg333111 tri1*
+   80 7e deg333221 tri0
+   80 7e deg332222 tri0
+   80 7e deg422222 tri1
+   80 8e deg433222 tri3
+   78 7e deg432221 tri1*
+   78 7e deg432221 tri1*
+   66 8e deg433321 tri2
+   56 6e deg322221 tri0*
+   56 6e deg322221 tri0*
+   56 8e deg433222 tri2*
+   56 8e deg433222 tri2*
+   52 8e deg433222 tri2*
+   52 8e deg433222 tri2*
+   50 8e deg333331 tri2
+   44 7e deg433211 tri2
+   44 8e deg443221 tri3
+   41 8e deg443221 tri3*
+   41 8e deg443221 tri3*
+   40 6e deg422211 tri0
+   38 7e deg432221 tri2
+   22 7e deg433211 tri2*
+   22 7e deg433211 tri2*
+   16 6e deg332211 tri0
+   16 7e deg333311 tri2
+   16 8e deg443311 tri4
+   12 7e deg333221 tri1*
+   12 6e deg432111 tri1
+   12 7e deg333221 tri1*
+   10 8e deg433321 tri3*
+   10 8e deg433321 tri3*
+   6 5e deg421111 tri0
+   6 8e deg442222 tri0
+spanning core classes:
+   3e deg111111 tri0
+   4e deg221111 tri0
+   4e deg311111 tri0
+   4e deg221111 tri0
+   5e deg322111 tri0*
+   5e deg322111 tri0*
+   5e deg322111 tri1
+   5e deg222211 tri0
+   5e deg222211 tri1
+   5e deg222211 tri0
+   5e deg331111 tri0
+   5e deg322111 tri0
+   6e deg222222 tri2
+   6e deg332211 tri2
+   6e deg322221 tri0
+   6e deg322221 tri1
+   6e deg332211 tri0
+   6e deg332211 tri1*
+   6e deg332211 tri1*
+   6e deg332211 tri1
+   7e deg332222 tri2
+   7e deg333311 tri4
+   7e deg333221 tri2

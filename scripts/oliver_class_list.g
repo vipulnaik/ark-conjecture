@@ -37,7 +37,7 @@ Dump := function(S, file)
   CloseStream(out);
 end;
 
-for x in [["S5", SymmetricGroup(5)], ["A5", AlternatingGroup(5)], ["S6", SymmetricGroup(6)], ["A6", AlternatingGroup(6)]] do
+for x in [["S5", SymmetricGroup(5)], ["A5", AlternatingGroup(5)], ["S6", SymmetricGroup(6)], ["A6", AlternatingGroup(6)], ["S10", SymmetricGroup(10)]] do   # S10: about 10 minutes
   Dump(x[2], Concatenation("../outputs/oliver_classes_", x[1], ".txt"));
 od;
 QUIT;
