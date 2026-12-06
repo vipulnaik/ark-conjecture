@@ -11,8 +11,10 @@ chiral 3-uniform, n = 6 (A6, triples) 3504   19   feasible; least e_max = 8 (EMA
 # homology and evasiveness, chiral graphs n = 6 (ocr_homology.py, evasive_exact.c, simpcomp)
 F_2-acyclic: 860 of 7,894 (outputs/ocr_chiral_pairs6_f2betti.jsonl.gz)
 exact decision-tree depth of all 860: every one evasive (outputs/ocr_chiral_pairs6_evasive.txt), so every nontrivial monotone chiral property at n = 6 is evasive
-odd primes, partial (82 of the 860, indices up to 1,176): 70 have 3-torsion (F_3 Betti 9, 9 in dimensions 4, 5); 12 are acyclic over F_2, F_3 and Q (and F_5, F_7 where computed)
-solutions 397 and 1174: integral homology 0 in every dimension (simpcomp SCHomology) and pi_1 = 1 (SCFundamentalGroup of the 2-skeleton), so CONTRACTIBLE; both evasive
+odd primes, all 860 (first prime to fail): F_3 212, F_5 4, F_7 188; acyclic over F_2, F_3, F_5, F_7, Q: 456 = 228 mirror pairs (session log 112)
+integral homology and pi_1 of one per pair (outputs/ocr_chiral_pairs6_integral.txt): 168 pairs Z-acyclic and simply connected -> 336 CONTRACTIBLE, all evasive;
+  60 pairs with torsion missed by the fields ((Z/17)^5 in 56; 143 and 100243, 179 and 3401 in two each)
+collapsibility (outputs/ocr_chiral_pairs6_collapse.jsonl): none collapsed by 5 greedy strategies; 12 pairs certified non-collapsible, 156 undecided
 # samples, F_2 only
 chiral directed n = 5, solution 2 (165 classes): F_2 Betti 64, 64 in dimensions 2, 3
 3-uniform n = 6, two smallest of 20 sampled: F_2 Betti 1609, 1639, 30 in dimensions 6-8, and 2521, 2521 in dimensions 6, 7

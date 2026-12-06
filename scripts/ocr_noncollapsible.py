@@ -37,7 +37,9 @@ for k in map(int, sys.argv[3:]):
     print(k, f"faces {len(faces)}, possibly removable {len(U)}, never removable {len(keep)} by size {sorted(sizes.items())}",
           "-> NOT COLLAPSIBLE" if any(len(f)>=2 for f in keep) else "-> no certificate")
     # shape of the never-removable core R: facets, and how many R-cofaces its codimension-one faces have
-    R=set(keep); fac=[f for f in R if not any(t in R for t in cof[f])]
+    R=set(keep)
+    if not R: continue
+    fac=[f for f in R if not any(t in R for t in cof[f])]
     print("   core facets by size", sorted(collections.Counter(len(f) for f in fac).items()))
     top=max(len(f) for f in R)
     d=collections.Counter(sum(1 for t in cof[f] if t in R) for f in R if len(f)==top-1)

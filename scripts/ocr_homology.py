@@ -7,7 +7,8 @@ p = 1000003 (a stand-in for Q: equal to the rational Betti numbers unless p divi
 is not expected at these sizes but is not excluded).  Z-acyclic implies all three vanish; vanishing over F_2, F_3 and
 F_p is necessary, not sufficient.
 The maximal members are class representatives, so each is first closed under the symmetry group (S_n or A_n).
-(--f2only: F_2 only, as a fast filter: Z-acyclic, and so non-evasive, needs F_2-acyclic.)
+(sparse column reduction by default, --dense for the old dense ranks; --q3: odd primes 3 and the large p only;
+ --f2only: F_2 only, as a fast filter: Z-acyclic, and so non-evasive, needs F_2-acyclic.)
 usage: python3 ocr_homology.py SOLUTIONS.jsonl N pairs|arcs|triples S|A [LIMIT [START [STRIDE]]]   (STRIDE: only indices = START mod STRIDE)  -> one line per property: index, f-vector, Betti numbers"""
 import sys, json, itertools
 import numpy as np
@@ -59,7 +60,32 @@ def betti_f2(faces_by_dim):
         ranks[d] = rank_f2(cols)
     return [len(faces_by_dim[d]) - ranks.get(d, 0) - ranks.get(d + 1, 0) for d in range(-1, D + 1)]
 
+def rank_sparse(cols, p):
+    """rank over F_p of a sparse matrix given as columns {row: value}: standard column reduction on the lowest row"""
+    piv = {}; r = 0
+    for c in cols:
+        c = {k: v % p for k, v in c.items() if v % p}
+        while c:
+            low = max(c)
+            if low not in piv:
+                inv = pow(c[low], p - 2, p); piv[low] = {k: (v * inv) % p for k, v in c.items()}; r += 1; break
+            q = piv[low]; a = c[low]
+            for k, v in q.items():
+                w = (c.get(k, 0) - a * v) % p
+                if w: c[k] = w
+                else: c.pop(k, None)
+    return r
+
+def betti_sparse(faces_by_dim, p):
+    D = max(faces_by_dim); ranks = {}
+    for d in range(0, D + 1):
+        idx = {f: i for i, f in enumerate(faces_by_dim[d - 1])}
+        cols = [{idx[f[:k] + f[k + 1:]]: (-1) ** k for k in range(len(f))} for f in faces_by_dim[d]]
+        ranks[d] = rank_sparse(cols, p)
+    return [len(faces_by_dim[d]) - ranks.get(d, 0) - ranks.get(d + 1, 0) for d in range(-1, D + 1)]
+
 def betti(faces_by_dim, p):
+    if SPARSE: return betti_sparse(faces_by_dim, p)
     """reduced Betti numbers; faces_by_dim[d] = sorted tuples of size d+1; includes the empty face as dim -1"""
     D = max(faces_by_dim); ranks = {}
     for d in range(0, D + 1):
@@ -72,12 +98,16 @@ def betti(faces_by_dim, p):
         ranks[d] = rank_mod(M, p)
     return [len(faces_by_dim[d]) - ranks.get(d, 0) - ranks.get(d + 1, 0) for d in range(-1, D + 1)]
 
+SPARSE = True
 if __name__ == '__main__':
+    FLAGS = [a for a in sys.argv if a.startswith('--')]; sys.argv = [a for a in sys.argv if not a.startswith('--')]
     sols = [json.loads(l) for l in open(sys.argv[1]) if l.startswith('{')]
     N, ACT, SYM = int(sys.argv[2]), sys.argv[3], sys.argv[4]
     LIMIT = int(sys.argv[5]) if len(sys.argv) > 5 else len(sols)
-    FULL = '--full' in sys.argv
-    F2ONLY = '--f2only' in sys.argv
+    FULL = '--full' in FLAGS
+    F2ONLY = '--f2only' in FLAGS
+    SPARSE = '--dense' not in FLAGS
+    PRIMES = (3, 1000003) if '--q3' in FLAGS else (3, 5, 7, 1000003)
     STRIDE = int(sys.argv[7]) if len(sys.argv) > 7 else 0
     X = {'pairs': list(itertools.combinations(range(N), 2)), 'arcs': list(itertools.permutations(range(N), 2)),
          'triples': list(itertools.combinations(range(N), 3))}[ACT]
@@ -102,7 +132,7 @@ if __name__ == '__main__':
         out = {'i': k, 'f': [len(fb[d]) for d in sorted(fb)]}
         b = betti_f2(fb); out['b2'] = b if any(b) else 0
         if not F2ONLY and (FULL or not any(b)):          # odd primes only while every earlier prime vanishes (or all, on request)
-            for p in (3, 5, 7, 1000003):
+            for p in PRIMES:
                 b = betti(fb, p); out[f'b{p}'] = b if any(b) else 0
                 if any(b) and not FULL: break
         print(json.dumps(out), flush=True)
