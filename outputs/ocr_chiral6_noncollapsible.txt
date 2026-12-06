@@ -1,0 +1,10 @@
+397 faces 13023, possibly removable 5622, never removable 7401 by size [(1, 15), (2, 105), (3, 455), (4, 1335), (5, 2391), (6, 2290), (7, 810)] -> NOT COLLAPSIBLE
+   core facets by size [(7, 810)]
+   size-6 faces of the core: number of core cofaces -> count [(2, 1260), (3, 1020), (9, 10)]
+   size-5 faces:  [(4, 720), (6, 1170), (7, 360), (8, 45), (10, 96)]
+   core facets by (edges, degrees, triangles): [((7, (3, 3, 2, 2, 2, 2), 2), 90), ((7, (3, 3, 3, 2, 2, 1), 0), 180), ((7, (3, 3, 3, 2, 2, 1), 1), 540)]
+1174 faces 11343, possibly removable 1806, never removable 9537 by size [(1, 15), (2, 105), (3, 455), (4, 1335), (5, 2697), (6, 3400), (7, 1530)] -> NOT COLLAPSIBLE
+   core facets by size [(7, 1530)]
+   size-6 faces of the core: number of core cofaces -> count [(2, 1440), (3, 780), (4, 450), (5, 720), (9, 10)]
+   size-5 faces:  [(5, 270), (6, 270), (7, 540), (8, 1080), (9, 360), (10, 177)]
+   core facets by (edges, degrees, triangles): [((7, (3, 3, 2, 2, 2, 2), 2), 90), ((7, (3, 3, 3, 2, 2, 1), 1), 900), ((7, (3, 3, 3, 2, 2, 1), 2), 360), ((7, (3, 3, 3, 3, 1, 1), 2), 180)]

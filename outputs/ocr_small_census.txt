@@ -1,0 +1,27 @@
+# ocr_small.py census: every Oliver-chi-resistant (OCR) property on small ground sets, exact (all classes, every Oliver
+# class of S_n or A_n from outputs/oliver_classes_*.txt, the trivial group as the global chi).  session log 110.
+# setting                      classes  Oliver  result
+graphs, n = 6 (S6, pairs)          156      50   2 OCR properties (P1 and its dual, oen 7.9) -- reproduced
+chiral graphs, n = 5 (A5, pairs)    40       8   44 OCR properties (matches oen 7.6's 44 for A5 on the 10 pairs); none non-evasive (monotone-transitive-note 6)
+chiral graphs, n = 6 (A6, pairs)   184      19   7,894 OCR properties, 2 of them S6-invariant (P1, P2); e_max: 6 (256), 7 (1,100), 8 (578), 9 (177), 10 (5,214), 11 (568), 12 (1)
+directed, n = 5 (S5, arcs)        9608      17   INFEASIBLE: none (AGL(1,5) is arc-transitive)
+chiral directed, n = 5 (A5, arcs)17824       8   feasible; least e_max = 10 (EMAX=6..9 infeasible); enumeration not completed (>15 min)
+3-uniform, n = 6 (S6, triples)    2136      50   feasible; least e_max = 12 (EMAX=11 infeasible): M*_OCR = 12 exactly; enumeration not completed (>40 min)
+chiral 3-uniform, n = 6 (A6, triples) 3504   19   feasible; least e_max = 8 (EMAX=7 infeasible); enumeration not completed
+# homology and evasiveness, chiral graphs n = 6 (ocr_homology.py, evasive_exact.c, simpcomp)
+F_2-acyclic: 860 of 7,894 (outputs/ocr_chiral_pairs6_f2betti.jsonl.gz)
+exact decision-tree depth of all 860: every one evasive (outputs/ocr_chiral_pairs6_evasive.txt), so every nontrivial monotone chiral property at n = 6 is evasive
+odd primes, partial (82 of the 860, indices up to 1,176): 70 have 3-torsion (F_3 Betti 9, 9 in dimensions 4, 5); 12 are acyclic over F_2, F_3 and Q (and F_5, F_7 where computed)
+solutions 397 and 1174: integral homology 0 in every dimension (simpcomp SCHomology) and pi_1 = 1 (SCFundamentalGroup of the 2-skeleton), so CONTRACTIBLE; both evasive
+# samples, F_2 only
+chiral directed n = 5, solution 2 (165 classes): F_2 Betti 64, 64 in dimensions 2, 3
+3-uniform n = 6, two smallest of 20 sampled: F_2 Betti 1609, 1639, 30 in dimensions 6-8, and 2521, 2521 in dimensions 6, 7
+chiral 3-uniform n = 6, five sampled: F_2 Betti b, b in two adjacent middle dimensions, b = 255, 235, 300, 171, 531
+# named 3-uniform candidates at n = 6 (ocr_check.py; failures out of 50 Oliver classes)
+intersecting families (no complementary pair; a 9-sphere)           50   e_max 10
+2-colourable with a 3+3 colouring (non-monochromatic triples)        50   e_max 18
+star at a vertex (1+5 colouring)                                      31   e_max 10
+2-colourable with a 2+4 colouring / covered by two vertices           31   e_max 16
+exactly one of two fixed vertices (K^(3) analogue of K_{1|...})        9   e_max 12
+two (or one) points in a fixed 3-set                                  50   e_max 9
+star or 3+3 colouring (the P1 shape)                                  44   e_max 18

@@ -561,10 +561,10 @@ This predicts the method's value, not M\*_OCR itself: **the forcing lower bound 
 | graphs, 2p (p ≡ 3 mod 4), 2c (c ≡ 3 mod 4 a prime power), 3p (p ≤ 59) | — | p(p − 1); c(c − 1); 3·C(p, 2) | p²; c²; μ\* + 3p | structural theorems (§7.5, including the 2c version; §7.7) | the cyclic star's value is exactly p² | — |
 | digraphs, 6 | 30 | 12 | 12 (trivial) | restricted (CAP 3000): feasible at 12; exact: UNKNOWN | open; the 2p mechanism fails on arcs (`directed-graph-properties.md` §6a) | exact: 281,624 classes, CP-SAT UNKNOWN after 6,000 s; CAP 100,000 did not finish in an hour |
 | digraphs, 10 | 90 | 40 | 40 (trivial) | restricted (CAP 200, MAXNODES hit) | feasible at 40, provisional | 74 s |
-| chiral, 6 | 15 | 6 | 6 (trivial) | restricted, all 19 A₆ classes (CAP 100,000) | feasible at 6 | under a second |
+| chiral, 6 | 15 | 6 | 6 (trivial) | **exact**, all 19 A₆ classes and the global χ (`ocr_small.py`) | **M\*_OCR = 6**; all 7,894 OCR properties enumerated (`oen` §7.9) | under a minute |
 | chiral, 10 | 45 | 20 | 20 (trivial) | restricted, A₁₀ table (CAP 3000, MAXNODES hit) | feasible at 20, provisional | about 3 min per budget |
 | chiral, 12 | 66 | 18 | **30** | restricted, A₁₂ table (CAP 500, MAXNODES 150,000) | feasible at 30; every solution there contains 2K₆ | about 90 s per budget |
-| 3-uniform, 6 | 20 | 10 | **12** | restricted, 49 of 50 classes (CAP 100,000), exact closure | feasible at 12 | seconds |
+| 3-uniform, 6 | 20 | 10 | **12** | **exact**, all 50 classes and the global χ (`ocr_small.py`) | **M\*_OCR = 12** (infeasible at 11, feasible at 12) | seconds |
 | 3-uniform, 7 | 35 | 14 | 14 (trivial) | restricted, 76 of 80 classes, exact closure | feasible at 14 | 90 s; the run at 17 ran out of memory |
 | 3-uniform, 8 | 56 | 56 | 56 = C(8, 3) | free: AGL(1, 8) is 3-transitive and Oliver | — | — |
 
