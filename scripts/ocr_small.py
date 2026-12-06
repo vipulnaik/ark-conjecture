@@ -12,7 +12,8 @@ Constraints:
 All solutions are enumerated by CP-SAT.  For each one the script prints its size, e_max, maximal classes, and
 whether it is S_n-invariant (relevant for A_n runs: an S_n-invariant solution is an ordinary graph property).
 usage: [EMAX=B] python3 ocr_small.py GROUPFILE N pairs|arcs|triples S|A [MAXSOL [SECONDS]]
-(EMAX=B restricts to properties with e_max <= B, so an INFEASIBLE status is M*_OCR > B for this setting, exactly.)
+(SAMPLE=k [SEED=s] [MINIMIZE=1] draws k solutions by random linear objectives instead of enumerating (not uniform, but
+ spread out; use with STREAM; MINIMIZE=1 instead minimises the number of labelled members).  STREAM=FILE writes each solution to FILE as it is found.  EMAX=B restricts to properties with e_max <= B, so an INFEASIBLE status is M*_OCR > B for this setting, exactly.)
 """
 import sys, json, itertools, time
 import numpy as np
@@ -98,21 +99,43 @@ for line in open(GF):
     ngroups += 1
 print(f"{ngroups} Oliver classes ({time.time()-t0:.0f}s)", flush=True)
 
+odd = image(perm_on_X([1, 0] + list(range(2, N))))   # S_n-invariance test for A_n runs: an odd permutation maps classes
+cnt = np.bincount(lab, minlength=K)
+def fmt(s):
+    ins = set(s); members = int(sum(int(cnt[k]) for k in s)) - 1
+    emax = max(int(size[rep[k]]) for k in s)
+    maxi = [k for k in s if not any(int(rep[k]) | (1 << i) != int(rep[k]) and lab[int(rep[k]) | (1 << i)] in ins for i in range(m))]
+    sinv = all(lab[odd[int(rep[k])]] in ins for k in s)
+    return json.dumps({'classes': len(s), 'labelled_members': members, 'emax': emax, 'Sn_invariant': sinv,
+                       'maximal': [[list(X[i]) for i in range(m) if int(rep[k]) >> i & 1] for k in maxi]})
+STREAM = os.environ.get('STREAM')     # optional: write each solution to this file as soon as it is found
 class CB(cp_model.CpSolverSolutionCallback):
-    def __init__(s): super().__init__(); s.sols = []
+    def __init__(s): super().__init__(); s.sols = []; s.f = open(STREAM, 'w') if STREAM else None
     def on_solution_callback(s):
-        s.sols.append([k for k in range(K) if s.Value(V[k])])
+        sol = [k for k in range(K) if s.Value(V[k])]; s.sols.append(sol)
+        if s.f: s.f.write(fmt(sol) + '\n'); s.f.flush()
         if len(s.sols) >= MAXSOL: s.StopSearch()
+if os.environ.get('SAMPLE'):            # random-objective sampling instead of enumeration: SAMPLE=count, SEED=seed
+    import random
+    rnd = random.Random(int(os.environ.get('SEED', 0))); seen = set(); out = open(STREAM, 'w') if STREAM else None
+    for t in range(int(os.environ['SAMPLE'])):
+        if os.environ.get('MINIMIZE'):     # smallest properties: minimise labelled members, with a small random tie-break
+            M.Minimize(sum((1000 * int(cnt[k]) + rnd.randint(0, 999)) * V[k] for k in range(K)))
+        else:
+            M.Maximize(sum(rnd.choice((-1, 1)) * rnd.randint(1, 1000) * V[k] for k in range(K)))
+        S = cp_model.CpSolver(); S.parameters.num_workers = 2; S.parameters.random_seed = t
+        S.parameters.max_time_in_seconds = float(sys.argv[6]) if len(sys.argv) > 6 else 60
+        st = S.Solve(M)
+        if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE): continue
+        sol = tuple(k for k in range(K) if S.Value(V[k]))
+        if sol in seen: continue
+        seen.add(sol)
+        if out: out.write(fmt(list(sol)) + '\n'); out.flush()
+    print(f"sampled {len(seen)} distinct OCR properties from {os.environ['SAMPLE']} random objectives ({time.time()-t0:.0f}s)")
+    sys.exit(0)
 S = cp_model.CpSolver(); S.parameters.enumerate_all_solutions = True; S.parameters.num_workers = 1
 S.parameters.max_time_in_seconds = float(sys.argv[6]) if len(sys.argv) > 6 else 3600
 cb = CB(); st = S.Solve(M, cb)
 print(f"status {S.StatusName(st)}: {len(cb.sols)} OCR properties ({time.time()-t0:.0f}s)")
-# S_n-invariance test for A_n runs: an odd permutation maps classes to classes
-odd = image(perm_on_X([1, 0] + list(range(2, N))))
 for s in cb.sols:
-    ins = set(s); members = int(sum(np.count_nonzero(lab == k) for k in s)) - 1
-    emax = max(int(size[rep[k]]) for k in s)
-    maxi = [k for k in s if not any(int(rep[k]) | (1 << i) != int(rep[k]) and lab[int(rep[k]) | (1 << i)] in ins for i in range(m))]
-    sinv = all(lab[odd[int(rep[k])]] in ins for k in s)
-    print(json.dumps({'classes': len(s), 'labelled_members': members, 'emax': emax, 'Sn_invariant': sinv,
-                      'maximal': [[list(X[i]) for i in range(m) if int(rep[k]) >> i & 1] for k in maxi]}))
+    print(fmt(s))

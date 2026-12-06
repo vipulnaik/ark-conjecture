@@ -7,7 +7,7 @@ p = 1000003 (a stand-in for Q: equal to the rational Betti numbers unless p divi
 is not expected at these sizes but is not excluded).  Z-acyclic implies all three vanish; vanishing over F_2, F_3 and
 F_p is necessary, not sufficient.
 The maximal members are class representatives, so each is first closed under the symmetry group (S_n or A_n).
-(sparse column reduction by default, --dense for the old dense ranks; --q3: odd primes 3 and the large p only;
+(--f2c: F_2 ranks by the compiled f2rank.c; sparse column reduction by default for odd primes, --dense for the old dense ranks; --q3: odd primes 3 and the large p only;
  --f2only: F_2 only, as a fast filter: Z-acyclic, and so non-evasive, needs F_2-acyclic.)
 usage: python3 ocr_homology.py SOLUTIONS.jsonl N pairs|arcs|triples S|A [LIMIT [START [STRIDE]]]   (STRIDE: only indices = START mod STRIDE)  -> one line per property: index, f-vector, Betti numbers"""
 import sys, json, itertools
@@ -84,6 +84,22 @@ def betti_sparse(faces_by_dim, p):
         ranks[d] = rank_sparse(cols, p)
     return [len(faces_by_dim[d]) - ranks.get(d, 0) - ranks.get(d + 1, 0) for d in range(-1, D + 1)]
 
+def betti_f2c(faces_by_dim):
+    """F_2 Betti numbers via the compiled f2rank (built on first use next to this script, or in /tmp)"""
+    import subprocess, os
+    exe = os.environ.get('F2RANK', '/tmp/f2rank')
+    if not os.path.exists(exe):
+        subprocess.check_call(['gcc', '-O2', '-o', exe, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'f2rank.c')])
+    D = max(faces_by_dim); lines = []
+    for d in range(0, D + 1):
+        idx = {f: i for i, f in enumerate(faces_by_dim[d - 1])}
+        lines.append(f"{d} {len(faces_by_dim[d])} {len(faces_by_dim[d - 1])}")
+        for f in faces_by_dim[d]:
+            lines.append(str(len(f)) + ' ' + ' '.join(str(idx[f[:k] + f[k + 1:]]) for k in range(len(f))))
+    out = subprocess.run([exe], input='\n'.join(lines) + '\n', capture_output=True, text=True, check=True).stdout
+    ranks = {int(a): int(b) for a, b in (l.split() for l in out.strip().split('\n'))}
+    return [len(faces_by_dim[d]) - ranks.get(d, 0) - ranks.get(d + 1, 0) for d in range(-1, D + 1)]
+
 def betti(faces_by_dim, p):
     if SPARSE: return betti_sparse(faces_by_dim, p)
     """reduced Betti numbers; faces_by_dim[d] = sorted tuples of size d+1; includes the empty face as dim -1"""
@@ -106,6 +122,7 @@ if __name__ == '__main__':
     LIMIT = int(sys.argv[5]) if len(sys.argv) > 5 else len(sols)
     FULL = '--full' in FLAGS
     F2ONLY = '--f2only' in FLAGS
+    F2C = '--f2c' in FLAGS
     SPARSE = '--dense' not in FLAGS
     PRIMES = (3, 1000003) if '--q3' in FLAGS else (3, 5, 7, 1000003)
     STRIDE = int(sys.argv[7]) if len(sys.argv) > 7 else 0
@@ -130,7 +147,7 @@ if __name__ == '__main__':
         for f in faces: fb.setdefault(len(f) - 1, []).append(f)
         for d in fb: fb[d].sort()
         out = {'i': k, 'f': [len(fb[d]) for d in sorted(fb)]}
-        b = betti_f2(fb); out['b2'] = b if any(b) else 0
+        b = betti_f2c(fb) if F2C else betti_f2(fb); out['b2'] = b if any(b) else 0
         if not F2ONLY and (FULL or not any(b)):          # odd primes only while every earlier prime vanishes (or all, on request)
             for p in PRIMES:
                 b = betti(fb, p); out[f'b{p}'] = b if any(b) else 0

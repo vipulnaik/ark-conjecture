@@ -1,0 +1,17 @@
+# 3-uniform OCR properties at n = 6 (S6 on the 20 triples, all 50 Oliver classes and the global chi): sampling and F_2 homology.
+# session log 113; oen 7.9.  F_2 Betti numbers by ocr_homology_fast.py (f2rank.c).
+count: enumeration (ocr_small.py, STREAM) produced 2,974 distinct OCR properties in 15 minutes without finishing; the total is larger.
+least e_max 12 (EMAX=11 infeasible).  Smallest by labelled members (MINIMIZE=1): 167,223 members, 411 classes, e_max 12.
+sample                                      computed  F2-acyclic  total F2 Betti: min / median / max
+enumeration stream (884 of the 2,974)            884           0      370 / 3,382 / 7,380
+random objectives (5 s each)                      13           0    2,172 / 4,260 / 8,132
+random objectives with e_max <= 12                 4           0    4,730 / 5,128 / 6,372
+smallest properties (two found)                    2           0      370 (155, 185, 30 in dimensions 6-8)
+(the random-objective runs were stopped for time: their complexes have up to 700,000 faces; a property with more than
+ half of all subsets is computed through its Alexander dual, which is F_2-acyclic exactly when it is)
+# chiral 3-uniform (A6 on the 20 triples, all 19 Oliver classes and the global chi), session log 113
+count: enumeration produced 2,110 in 15 minutes without finishing.  Least e_max 8.  Smallest by labelled members: 10,431 (56 A6-classes).
+sample                                      computed  F2-acyclic  total F2 Betti: min / median / max
+enumeration stream (all 2,110)                 2,110           0       40 /   308 / 2,280
+random objectives (5-6 s each)                   127           0       92 / 1,082 / 4,410   (127 drawn, all computed)
+smallest properties (three found)                  3           0      132 / 158 / 158 (b, b in dimensions 3, 4)

@@ -835,3 +835,22 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **All 336 contractible ones have e_max = 10 and contain K₅ + K₁**, with 69 to 115 A₆-classes.
 - **Collapsibility** (`ocr_collapse_explore.py`): five greedy strategies on each of the 168 pairs (three random orders, largest-first, smallest-first). **None collapses**; every run stops with at least 9,675 faces, on a pure core of 7- or 8-edge graphs whose codimension-one faces each lie in at least two facets. The sound certificate proves non-collapsibility for 12 pairs, and is too weak for the other 156 (its over-approximation reaches every face). Fixed: `ocr_noncollapsible.py` crashed on an empty core.
 - **Not done:** a stronger non-collapsibility argument for the 156 (for instance a matching or discrete-Morse obstruction, or an exact search on the stuck cores); the same census for 3-graphs and chiral digraphs.
+
+### §113 3-uniform OCR properties at n = 6: homology sample (oen §7.9)
+- **Question:** does full S₆, transpositions included, block acyclicity even with plenty of room? Chiral n = 6 had 860 𝔽₂-acyclic properties among 7,894; graphs at n = 6 have only the pair.
+- **Tools:**
+  - `ocr_small.py` gained `STREAM` (write solutions as found), `SAMPLE` (random-objective sampling) and `MINIMIZE` (smallest properties). Its enumeration output is unchanged (checked against the stored graph pair).
+  - `ocr_homology_fast.py` builds the member set on the whole 2²⁰ cube in numpy and ranks over 𝔽₂ in `f2rank.c` (sparse column reduction, text or binary input).
+  - `ocr_homology.py --f2c` uses `f2rank.c` too.
+  - Both reproduce P₁'s and P₂'s 𝔽₂ Betti numbers and the earlier 3-uniform values.
+- **Count:** at least 2,974 OCR 3-uniform properties (enumeration stopped after 15 minutes). The smallest has 167,223 labelled members.
+- **Homology:** 0 of 299 computed are 𝔽₂-acyclic (later 903: see below). Total 𝔽₂ Betti numbers run from 370 to 8,132, with medians in the thousands. The two smallest properties both have 155, 185, 30.
+- **Reading:** evidence that the odd-permutation groups, not lack of room, keep graph-type properties off the acyclic rungs at small n. It is a biased sample, so not a census.
+- **Not done:** an unbiased or complete census (the enumeration runs for hours; random-objective complexes have up to 700,000 faces, about a minute each); odd primes (moot with nothing 𝔽₂-acyclic); chiral 3-uniform homology beyond the five earlier samples.
+- **Chiral 3-uniform control** (same tools, A₆): at least 2,110 OCR properties (enumeration stopped at 15 minutes); the smallest has 10,431 members. **0 of 337 computed are 𝔽₂-acyclic** (later 2,240: see below): every seventh of the enumeration, 32 random-objective draws and the three smallest. Total Betti numbers run from 68 to 4,410. So removing the odd permutations does not unlock acyclicity for triples, unlike graphs. The "full Sₙ is the obstacle" reading of the S₆ result is withdrawn; whatever made chiral graphs at n = 6 special is something else (ground set, dimension, or n = 6's arithmetic on pairs), untested.
+- **Wider coverage** (asked for because a small per-item rate can still leave some examples in a large population):
+  - *Chiral:* all 2,110 enumerated plus 127 random-objective draws plus the three smallest: **0 of 2,240 𝔽₂-acyclic**, with the least total Betti number 40.
+  - *S₆:* 884 of the 2,974 enumerated plus 17 random draws plus the two smallest: **0 of 903 𝔽₂-acyclic**, least 370. The S₆ random draws were too slow to finish (complexes near half the cube, about 10 minutes each).
+  - *Correction:* the earlier "18 random draws" for S₆ double-counted overlapping runs; it is 13 (plus the 4 with e_max ≤ 12).
+  - *Speed-up:* `ocr_homology_fast.py` now computes a property with more than half of all subsets through its Alexander dual, which is 𝔽₂-acyclic exactly when the property is. Checked: P₂ goes to its dual P₁ with the same Betti numbers. It also takes `SKIP` (indices already done).
+  - The picture holds: neither 3-uniform setting has produced anything near acyclic.
