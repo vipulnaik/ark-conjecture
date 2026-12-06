@@ -1,0 +1,11 @@
+# template_forcing.py at n = 10 (S10, all 1,294 Oliver classes; CAP 2,000,000 invariant spanning unions per group; the
+# trivial group is always skipped).  P = Iso_10 + a down-closed choice of spanning subgraphs of the templates
+# (outputs/templates10/).  session log 116.
+templates                       groups used  skipped  classes  relations  result      single-group core
+2K5                                    1292        2      276     15,660  INFEASIBLE  order 2, orbits 2+2+1^6, deficit 5
+2K5 + K5,5                             1290        4    1,187    171,802  INFEASIBLE  order 3, orbits 3+1^7, deficit 6
+2K5 + Petersen                         1291        3      360     17,339  INFEASIBLE  (core not computed)
+2K5, plus all spanning <= 10 edges     1288        6    1,110     24,307  INFEASIBLE  order 4, orbits 4+1^6, deficit -5
+K5 prism (2K5 + matching)                 -        -        -          -  stopped (over 25 minutes)
+# control: n = 6, S6, templates 2K3, K3,3 and both: INFEASIBLE, as the census requires
+# relative_forcing.py, C5 with orbits 5+1^5 alone, B = 20: feasible; its largest spanning member is 2K5 itself

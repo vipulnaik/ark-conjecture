@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""nonevasive_search.py -- is there a non-evasive graph property on n vertices with f(empty) != f(K_n)?  (n = 6; oen 7.14)
+
+Exact search over ALL graph properties (monotone or not) at n = 6, as a SAT model over the S_n-orbits of partial graphs
+(restrictions: each of the 15 pairs absent, present or unknown).  Per restriction orbit r with k unknown pairs:
+  one(r) / zero(r): f is constantly 1 / 0 on the subcube (via one fixed unknown pair: both children);
+  E(r) ("evasive on r": every decision tree needs all k queries): E = true if k = 0; otherwise
+        E(r) <=> not one(r) and not zero(r) and, for every unknown pair i, E(r with i absent) or E(r with i present).
+Unknowns f: one per isomorphism class of complete graphs.  Constraint: not E(root), and f(empty) != f(K_n)
+(--matched instead asks for f(empty) = f(K_n) and f nontrivial, as a control: Adamaszek-type examples exist at 5).
+Orbit labels come from an S_n-minimum over all images of the base-3 codes (lab.npy, built here if absent).
+(--parity adds, for every restriction, 'non-evasive on this subcube => balanced on it': redundant, prunes hard.)
+usage: python3 nonevasive_search.py N [--matched] [--lab FILE] [--parity]"""
+import sys, itertools, os, time
+import numpy as np
+from ortools.sat.python import cp_model
+
+N = int(sys.argv[1]); X = list(itertools.combinations(range(N), 2)); m = len(X); idx = {x: i for i, x in enumerate(X)}
+LAB = sys.argv[sys.argv.index('--lab') + 1] if '--lab' in sys.argv else f'/tmp/nonevasive_lab{N}.npy'
+P3 = np.array([3 ** i for i in range(m)], dtype=np.int64); T = 3 ** m; t0 = time.time()
+if os.path.exists(LAB): lab = np.load(LAB)
+else:
+    R = np.arange(T, dtype=np.int64); dig = np.empty((m, T), dtype=np.int8); x = R.copy()
+    for i in range(m): dig[i] = x % 3; x //= 3
+    lab = R.copy()
+    for g in itertools.permutations(range(N)):
+        p = [idx[tuple(sorted((g[a], g[b])))] for a, b in X]
+        img = np.zeros(T, dtype=np.int64)
+        for i in range(m): img += dig[i].astype(np.int64) * P3[p[i]]
+        np.minimum(lab, img, out=lab)
+    np.save(LAB, lab)
+reps = np.unique(lab); pos = {int(r): k for k, r in enumerate(reps)}
+print(f"n={N}: {len(reps)} restriction orbits ({time.time()-t0:.0f}s)", flush=True)
+def digits(r): return [(r // 3 ** i) % 3 for i in range(m)]
+M = cp_model.CpModel(); K = len(reps)
+E = [M.NewBoolVar('') for _ in range(K)]; ONE = [M.NewBoolVar('') for _ in range(K)]; ZERO = [M.NewBoolVar('') for _ in range(K)]
+fvar = {}
+for k, r in enumerate(reps):
+    r = int(r); d = digits(r); free = [i for i in range(m) if d[i] == 2]
+    if not free:
+        M.Add(E[k] == 1); M.Add(ONE[k] + ZERO[k] == 1); fvar[r] = ONE[k]; continue
+    ch = [(pos[int(lab[r - 2 * 3 ** i])], pos[int(lab[r - 3 ** i])]) for i in free]
+    a, b = ch[0]
+    M.AddBoolAnd([ONE[a], ONE[b]]).OnlyEnforceIf(ONE[k]); M.AddBoolOr([ONE[a].Not(), ONE[b].Not(), ONE[k]])
+    M.AddBoolAnd([ZERO[a], ZERO[b]]).OnlyEnforceIf(ZERO[k]); M.AddBoolOr([ZERO[a].Not(), ZERO[b].Not(), ZERO[k]])
+    lits = [ONE[k].Not(), ZERO[k].Not()]
+    for a, b in ch:
+        o = M.NewBoolVar(''); M.AddBoolOr([E[a], E[b]]).OnlyEnforceIf(o); M.AddImplication(E[a], o); M.AddImplication(E[b], o)
+        lits.append(o)
+    M.AddBoolAnd(lits).OnlyEnforceIf(E[k]); M.AddBoolOr([l.Not() for l in lits] + [E[k]])
+root = pos[int(lab[T - 1])]; M.Add(E[root] == 0)
+if '--parity' in sys.argv:
+    # redundant but strong: a subcube on which f is non-evasive is balanced, sum of (-1)^|x| f(x) over it = 0
+    gcls = {}   # complete-graph orbit -> f variable index
+    cmask = np.array([int(lab[sum(((c >> i) & 1) * 3 ** i for i in range(m))]) for c in range(1 << m)], dtype=np.int64)
+    pcs = np.array([bin(c).count('1') for c in range(1 << m)])
+    added = 0
+    for k, r in enumerate(reps):
+        r = int(r); d = digits(r); free = [i for i in range(m) if d[i] == 2]
+        if not free: continue
+        base = sum(1 << i for i in range(m) if d[i] == 1)
+        sub = np.zeros(1, dtype=np.int64)
+        for i in free: sub = np.concatenate([sub, sub | (1 << i)])
+        xs = base | sub
+        cl, w = np.unique(cmask[xs], return_counts=False, return_inverse=True)
+        coef = np.bincount(w, weights=np.where(pcs[xs] % 2 == 0, 1, -1)).astype(int)
+        terms = [(int(c), fvar[int(cl[j])]) for j, c in enumerate(coef) if c]
+        if terms:
+            M.Add(sum(c * v for c, v in terms) == 0).OnlyEnforceIf(E[k].Not()); added += 1
+    print(f"   parity constraints: {added} ({time.time()-t0:.0f}s)", flush=True)
+empty, full = fvar[int(lab[0])], fvar[int(lab[(T - 1) // 2])]   # all digits 0 / all digits 1
+if '--matched' in sys.argv:
+    M.Add(empty == full); M.Add(ONE[root] == 0); M.Add(ZERO[root] == 0)
+else:
+    M.Add(empty != full)
+S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 3000; S.parameters.num_workers = 2
+st = S.Solve(M)
+print(f"{'matched' if '--matched' in sys.argv else 'mismatched'} endpoints: {S.StatusName(st)} ({time.time()-t0:.0f}s)")
+if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+    ones = [r for r, v in fvar.items() if S.Value(v)]
+    print(f"  property: {len(ones)} of {len(fvar)} isomorphism classes; edge counts of members:",
+          sorted(sum(1 for x in digits(r) if x == 1) for r in ones))
