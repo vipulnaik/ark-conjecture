@@ -9,7 +9,7 @@ Exact search over ALL graph properties (monotone or not) at n = 6, as a SAT mode
 Unknowns f: one per isomorphism class of complete graphs.  Constraint: not E(root), and f(empty) != f(K_n)
 (--matched instead asks for f(empty) = f(K_n) and f nontrivial, as a control: Adamaszek-type examples exist at 5).
 Orbit labels come from an S_n-minimum over all images of the base-3 codes (lab.npy, built here if absent).
-(--parity adds, for every restriction, 'non-evasive on this subcube => balanced on it': redundant, prunes hard.)
+(SOLVER_SECONDS=t sets the solver time limit.  --parity adds, for every restriction, 'non-evasive on this subcube => balanced on it': redundant, prunes hard.)
 usage: python3 nonevasive_search.py N [--matched] [--lab FILE] [--parity]"""
 import sys, itertools, os, time
 import numpy as np
@@ -72,8 +72,8 @@ empty, full = fvar[int(lab[0])], fvar[int(lab[(T - 1) // 2])]   # all digits 0 /
 if '--matched' in sys.argv:
     M.Add(empty == full); M.Add(ONE[root] == 0); M.Add(ZERO[root] == 0)
 else:
-    M.Add(empty != full)
-S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 3000; S.parameters.num_workers = 2
+    M.Add(empty == 1); M.Add(full == 0)   # WLOG: negation f -> 1 - f preserves evasiveness and swaps the two cases
+S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = float(os.environ.get('SOLVER_SECONDS', 3000)); S.parameters.num_workers = 2
 st = S.Solve(M)
 print(f"{'matched' if '--matched' in sys.argv else 'mismatched'} endpoints: {S.StatusName(st)} ({time.time()-t0:.0f}s)")
 if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):

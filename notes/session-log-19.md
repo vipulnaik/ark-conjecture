@@ -906,3 +906,20 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - *n = 6:* the 25,506 orbits were built in 14 minutes. Counting constraints alone (22 p-group congruences plus global parity) admit mismatched solutions. The full model, with 25,350 parity constraints, ended **UNKNOWN after 3,000 s**. A first run without them was killed at the 30-minute background limit.
 - **Not done:** n = 6 to a verdict (more time, or a better encoding: symmetry-breaking on the first query, or an explicit adversary-strategy search); n = 11, beyond exhaustive methods.
 
+### §119 n = 6 mismatched endpoints: three attempts, undecided (oen §7.14)
+- **CP-SAT** (`nonevasive_search.py --parity`, endpoints fixed WLOG to f(∅) = 1, f(K₆) = 0, `SOLVER_SECONDS` = 6000): UNKNOWN after 6,006 s. (Note: the first attempt set the time limit through `SECONDS`, which is a bash built-in; renamed.)
+- **Direct search** (`nonevasive_dfs.c`, data from `nonevasive_dfs_export.py`):
+  - *Method:* branches on class values, largest parity weights first. It prunes with a three-valued "can still be non-evasive" pass over the 25,506 orbits, and with interval bounds on the signed sums of the root and both halves along the first query; any complete assignment found is checked exactly.
+  - *Controls:* n = 4, no properties at all; n = 5, no mismatched ones, and exactly one matched one with f(∅) = f(K₅) = 1 (23 classes, the negation of Adamaszek's 11). The weight order cuts the n = 5 search from 170,000 to 31,000 nodes.
+  - *n = 6:* 9 · 10⁶ nodes in about 2.5 hours (sharing the machine with CP-SAT), not finished; stopped.
+- **Counting** (`nonevasive_counting6.py`): exact balance plus all cyclic p-subgroup congruences on the root, both halves, and each guess of the second query (adjacent or disjoint, on each side, so four combinations). All four are feasible. So no counting proof at n = 6 along these lines.
+- **Not done:** an incremental evaluation in the direct search (it recomputes all 25,506 orbits per node, about 1 ms); deeper required-subtree skeletons with their balance constraints; symmetry-breaking of the remaining duality f ↦ ¬f∘complement.
+
+
+### §120 n = 6 mismatched endpoints: second attempt, still undecided (oen §7.14)
+- **`nonevasive_dfs.c`, second version:** incremental summaries (a changed class value updates its leaf orbit and propagates to parents only while the summaries change), and any number of required subcubes read from FILE.parity, each with a balance bound and a "can be non-evasive" requirement.
+- **`nonevasive_dfs_export.py --second A B`:** adds the four required subcubes for a guessed second level, where the second query in the absent and present halves is adjacent (a) or disjoint (d) to the first edge. Every non-evasive tree has one of the four shapes, so the four runs together are exhaustive.
+- **Controls:** n = 4 has none at all, under every shape. At n = 5 there is none mismatched, and the matched property (23 classes, the negation of Adamaszek's) appears under shape aa only.
+- **n = 6:** the aa and ad runs did not reach 10⁷ nodes in 40 minutes each, and a 2-minute probe did not reach 10⁵. The incremental update does not pay off, because a changed leaf touches many ancestors. Stopped.
+- **Necessary condition noted (oen §7.14):** the endpoint leaves give Q₀ (absent, f ≡ 1 below it) and Q₁ (present, f ≡ 0 above it), and Q₁ must not embed in the complement of Q₀. Not yet used as a filter.
+- **Verdict:** n = 6 is undecided after about five hours of solver time across three methods. Parked unless a better idea comes up. Candidates: search over pairs (Q₀, Q₁) of endpoint certificates first, then extend; or a decision-tree-first search that grows the querier's strategy with f determined lazily.
