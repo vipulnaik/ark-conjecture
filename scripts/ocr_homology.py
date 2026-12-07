@@ -123,6 +123,7 @@ if __name__ == '__main__':
     FULL = '--full' in FLAGS
     F2ONLY = '--f2only' in FLAGS
     F2C = '--f2c' in FLAGS
+    QONLY = '--qonly' in FLAGS   # one rank mod 1000003 only (a proxy for Q: zero there implies Q-acyclic)
     SPARSE = '--dense' not in FLAGS
     PRIMES = (3, 1000003) if '--q3' in FLAGS else (3, 5, 7, 1000003)
     STRIDE = int(sys.argv[7]) if len(sys.argv) > 7 else 0
@@ -147,6 +148,9 @@ if __name__ == '__main__':
         for f in faces: fb.setdefault(len(f) - 1, []).append(f)
         for d in fb: fb[d].sort()
         out = {'i': k, 'f': [len(fb[d]) for d in sorted(fb)]}
+        if QONLY:
+            b = betti(fb, 1000003); out['b1000003'] = b if any(b) else 0
+            print(json.dumps(out), flush=True); continue
         b = betti_f2c(fb) if F2C else betti_f2(fb); out['b2'] = b if any(b) else 0
         if not F2ONLY and (FULL or not any(b)):          # odd primes only while every earlier prime vanishes (or all, on request)
             for p in PRIMES:

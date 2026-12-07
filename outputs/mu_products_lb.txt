@@ -1,0 +1,18 @@
+# mu_products_lb.g: LOWER bounds on the max-min mu* over a restricted list of Oliver groups (session log 124).
+# Columns: best least orbit on pairs / arcs / triples, under S_n and under A_n (Oliver groups inside A_n only).
+# Candidate lists (cands = number of candidate groups before intersecting with A_n):
+#   n = 11..15: soluble transitive groups of degree n, plus all products of two soluble transitive groups on a + b = n
+#               (n = 11 and 12 were run before the solubility filter, with every transitive group; same values expected)
+#   n = 16: products with both parts <= 12 (4 + 12 ... 8 + 8), plus AGammaL(1,16); NOT the transitive groups of degree 16
+#   n = 17, 19: soluble transitive groups, plus products with both parts <= 12
+#   n = 18: two runs -- products 9 + 9 only (cands 900), and the soluble transitive groups only (cands 892)
+n=11 cands=257  pairs S 55 A 55 /55    arcs S 110 A 55 /110   triples S 55 A 55 /165
+n=12 cands=955  pairs S 18 A 18 /66    arcs S 36 A 36 /132    triples S 12 A 12 /220
+n=13 cands=639  pairs S 78 A 39 /78    arcs S 156 A 78 /156   triples S 52 A 26 /286
+n=14 cands=1075 pairs S 42 A 42 /91    arcs S 84 A 84 /182    triples S 42 A 42 /364
+n=15 cands=1232 pairs S 30 A 30 /105   arcs S 60 A 60 /210    triples S 30 A 30 /455
+n=16 cands=3771 pairs S 120 A 120 /120 arcs S 240 A 240 /240  triples S 80 A 80 /560
+n=17 cands=2294 pairs S 136 A 68 /136  arcs S 272 A 136 /272  triples S 136 A 68 /680
+n=18 cands=900  pairs S 36 A 36 /153   arcs S 72 A 72 /306    triples S 12 A 12 /816   (9 + 9 products)
+n=18 cands=892  pairs S 72 A 72 /153   arcs S 144 A 144 /306  triples S 24 A 24 /816   (transitive)
+n=19 cands=1966 pairs S 171 A 171 /171 arcs S 342 A 171 /342  triples S 114 A 57 /969

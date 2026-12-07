@@ -1,0 +1,16 @@
+# mu_small_settings.g: EXACT max-min mu* (all Oliver subgroup classes of S_n and A_n), n = 3..9; n = 10 from
+# mu_from_class_list.py on oliver_classes_S10/A10.txt: S10 pairs 20/45 arcs 40/90 triples 40/120; A10 the same.
+S3 pairs 3/3 arcs 6/6 triples 1/1
+A3 pairs 3/3 arcs 3/6 triples 1/1
+S4 pairs 6/6 arcs 12/12 triples 4/4
+A4 pairs 6/6 arcs 12/12 triples 4/4
+S5 pairs 10/10 arcs 20/20 triples 10/10
+A5 pairs 5/10 arcs 10/20 triples 5/10
+S6 pairs 6/15 arcs 12/30 triples 10/20
+A6 pairs 6/15 arcs 12/30 triples 5/20
+S7 pairs 21/21 arcs 42/42 triples 14/35
+A7 pairs 21/21 arcs 21/42 triples 7/35
+S8 pairs 28/28 arcs 56/56 triples 56/56
+A8 pairs 28/28 arcs 56/56 triples 56/56
+S9 pairs 36/36 arcs 72/72 triples 28/84
+A9 pairs 36/36 arcs 72/72 triples 28/84

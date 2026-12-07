@@ -565,6 +565,9 @@ This predicts the method's value, not M\*_OCR itself: **the forcing lower bound 
 | chiral, 10 | 45 | 20 | 20 (trivial) | restricted, A₁₀ table (CAP 3000, MAXNODES hit) | feasible at 20, provisional | about 3 min per budget |
 | chiral, 12 | 66 | 18 | **30** | restricted, A₁₂ table (CAP 500, MAXNODES 150,000) | feasible at 30; every solution there contains 2K₆ | about 90 s per budget |
 | 3-uniform, 6 | 20 | 10 | **12** | **exact**, all 50 classes and the global χ (`ocr_small.py`) | **M\*_OCR = 12** (infeasible at 11, feasible at 12) | seconds |
+| chiral 3-uniform, 6 | 20 | 5 (`mu_small_settings.g`) | **8** | **exact**, all 19 A₆ classes and the global χ (`ocr_small.py`) | **M\*_OCR = 8** (infeasible at 7) | seconds |
+| chiral, 5 | 10 | 5 | 5 (trivial) | **exact**, all 8 A₅ classes and the global χ (`ocr_small.py`, session log §124) | **M\*_OCR = 5** (infeasible at 4; 26 OCR properties at e_max 5, 44 in all) | under a second |
+| directed chiral, 5 | 20 | 10 (`mu_small_settings.g`) | 10 (trivial) | **exact**, all 8 A₅ classes and the global χ (`ocr_small.py`) | **M\*_OCR = 10** (infeasible at 6–9) | minutes |
 | 3-uniform, 7 | 35 | 14 | 14 (trivial) | restricted, 76 of 80 classes, exact closure | feasible at 14 | 90 s; the run at 17 ran out of memory |
 | 3-uniform, 8 | 56 | 56 | 56 = C(8, 3) | free: AGL(1, 8) is 3-transitive and Oliver | — | — |
 

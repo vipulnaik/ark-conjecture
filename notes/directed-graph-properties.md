@@ -238,6 +238,16 @@ The expectation is right — the oriented model should be the easier place to *f
 
 ## 6. Open
 
+
+**Small-n values (session log §124; `small-numbers.md`).**
+- **μ\*_dir(n)** is exact for n ≤ 10 (`mu_small_settings.g`): n(n−1) at prime powers, 12 at n = 6, 40 at n = 10.
+- For 11 ≤ n ≤ 18 it comes from a restricted list (`mu_products_lb.g`), and it is exact wherever that list reaches 2μ\*(n), since an orbit on pairs carries at most two arc orbits' worth of arcs: 36 at n = 12, 84 at 14, 60 at 15, 144 at 18. **So μ\*_dir = 2μ\* at every composite non-prime-power n ≤ 18.** Theorem D1's bound δ_dir ≥ δ/2 is attained there, not merely approached.
+- **Directed chiral (A_n on arcs).** If A_n contains a 2-transitive Oliver group, that group is arc-transitive, so every nontrivial monotone directed chiral property is evasive. This covers n = 2^a (a ≥ 2) and n = 9 (`chiral-graph-properties.md` §4). The max–min μ\*_dc is:
+  - exact for n ≤ 10: 3 at n = 3 (not weakly symmetric), 10 at 5, 12 at 6, 21 at 7, 40 at 10, and n(n−1) at 4, 8 and 9;
+  - from the restricted list, exact via μ\*_dc ≤ min(μ\*_dir, 2μ\*_chi): 36 at 12, 78 at 13, 84 at 14, 60 at 15, 136 at 17, 144 at 18;
+  - lower bounds only at n = 11 (≥ 55) and n = 19 (≥ 171).
+- **At n = 5, M\*_OCR for directed chiral properties is 10**, equal to μ\*_dc (`outputs/ocr_small_census.txt`).
+
 1. **For which n does an Oliver group with all orbitals self-paired exist? Every n.** D_n is generously transitive and Oliver at every degree (§5), so the question has no content — which also removes the interest, since it means Theorem D3's hypothesis is free and the theorem's force comes entirely from the 2-cycle fiat.
 1a. **The ternary oriented model is the real question, it is open, and §5a places it: it implies ARK.** Is every nontrivial monotone S_n-invariant property of oriented graphs evasive in the C(n,2)-query ternary model? By the lift (Proposition D4) this is **at least as strong as ARK**, so it will not be proved by anything cheap — but that also makes it a sharper target than a mere generalisation: the extra content over ARK is exactly the properties that *do* see the orientation, and asking whether those are the hard ones is a question the undirected framework cannot pose. The Boolean machinery does not apply; what would be needed is a fixed-point argument for group actions on the ternary decision-tree complex, and no such thing is in the framework or, so far as the searches went, the literature.
 1b. **Which oriented properties are not lifts?** §5a's P′ ignores orientation entirely, so the lifted family contributes nothing beyond ARK. The interesting subfamily is its complement — properties genuinely sensitive to direction. Two data points so far, both at n = 4: **acyclicity is evasive** (D = 6 = C(4,2)), and **dominant-vertex is not** (D = 4) but fails strict nontriviality (§5b). So the live question is whether a *strictly* nontrivial non-lift can be non-evasive. Acyclicity does not answer it: the transitive tournament is acyclic, so acyclicity contains a tournament and is not strictly nontrivial in the decreasing sense either. A strictly nontrivial direction-sensitive example is still wanted.

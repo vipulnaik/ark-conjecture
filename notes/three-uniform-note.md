@@ -740,6 +740,13 @@ The exercise was partly a fresh-eyes pass, and four things about the k = 2 progr
 
 ## 10. Open, if anyone takes this further
 
+
+**Small-n values of the max–min on triples (session log §124; `small-numbers.md`).**
+- **Exact for n ≤ 10** (`mu_small_settings.g`; `mu_from_class_list.py` at 10): C(n,3) at n = 3, 4, 5, 8; 10 at n = 6; 14 at 7; 28 at 9; 40 at 10.
+- **Lower bounds for 11 ≤ n ≤ 19**, from soluble transitive groups and two-part products (`mu_products_lb.g`): 55, 12, 52, 42, 30, 80, 136, 24 and 114 at n = 11 through 19. At n = 16 the transitive groups of degree 16 were not in the list.
+- **Under A_n:** 5 at n = 6 and 7 at n = 7, against 10 and 14 under S_n.
+- **M\*_OCR is exact at n = 6**: 12 under S₆ and 8 under A₆ (`burnside-ring-view.md` §7.11).
+
 1. **Establish completeness of the census.** §4 re-analyses the k = 2 shape list; it does not show that list is exhaustive at k = 3. What a completeness argument would need: that Parts B, B′, D1, D2 still classify the admissible blocks (they are k-independent, so this should be routine), plus a k = 3 analogue of Part 0's step 3 — and, specifically, a bound ruling out configurations so unequal that a **cross** term binds after all, which §4.1's degree count makes unlikely but does not exclude at small n. Locating the crossover between the quadratic intra term and the cubic cross terms is the concrete first step. **The census was in fact incomplete: S9 at F = 2 is not dominated at k = 3** (§4.2's S9 row). It is now scored in `mu3_menu.py`: beside a fused matching class F×c, beside a further single foreign block, or as two pairs under one joint swap. Those wider placements raise a further 24 rows. Other combinations, such as three or more pairs or two single foreign blocks with a pair, are not scored. **Building a k = 3 enumerator over the whole shape space** — `mu3_menu.py` now covers the *census*, which is what §6.2's "optimal" needed, but the completeness gap above is untouched by it — is the other half of the same item.
 2. ~~Prove the orbit law's stabiliser step~~ **Done**: for prime blocks at every k (Lean `KUniform.orbit_law`), and the lower bound at prime-power blocks (`KUniformPP.orbit_lower`). (§2.2.2's criterion *is* proved necessary as well as sufficient; what remains untested there are the two clauses out of computational reach — the gain factor being the least prime divisor of a, first distinguishable at a = 25, and m < a never gaining, first distinguishable at a = 10.)
 3. **Redo Part C** — the partition-only bound and its two-part reduction are the only genuinely pair-specific piece of the structural chain.
