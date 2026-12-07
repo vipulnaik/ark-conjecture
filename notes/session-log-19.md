@@ -923,3 +923,9 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **n = 6:** the aa and ad runs did not reach 10⁷ nodes in 40 minutes each, and a 2-minute probe did not reach 10⁵. The incremental update does not pay off, because a changed leaf touches many ancestors. Stopped.
 - **Necessary condition noted (oen §7.14):** the endpoint leaves give Q₀ (absent, f ≡ 1 below it) and Q₁ (present, f ≡ 0 above it), and Q₁ must not embed in the complement of Q₀. Not yet used as a filter.
 - **Verdict:** n = 6 is undecided after about five hours of solver time across three methods. Parked unless a better idea comes up. Candidates: search over pairs (Q₀, Q₁) of endpoint certificates first, then extend; or a decision-tree-first search that grows the querier's strategy with f determined lazily.
+
+### §121 New lookup page: `small-numbers.md`
+
+- **What:** one page listing, for each small n, what is known about monotone evasiveness and mismatched endpoints in each setting: weakly symmetric, graph, chiral, directed, directed chiral, oriented, 3-uniform and k-uniform. It also gives the thresholds at which each setting stops being degenerate.
+- **Sources:** every entry cites `mtn`, `chi`, `dir`, `3u`, `gk`, `oen` §§7.9/7.14, `bsr` or `sdv`; nothing new is proved.
+- **Two short derivations, marked as such:** directed chiral is evasive at n = 2^a (a ≥ 2), because AGL(1,2^a) ≤ A_n is 2-transitive; and the N = 6 RV counterexample (A₄ on K₄'s edges) is noted as a chiral graph property on 4 vertices.
