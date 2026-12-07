@@ -182,7 +182,7 @@ So, to the question as posed: **something stronger than (BCP) is needed for this
 
 ## 7. Numerical checks
 
-All [VERIFIED COMPUTATIONALLY], reproducible from the session log:
+All [VERIFIED COMPUTATIONALLY]; §9 redoes every one from scratch in `scripts/bcp_floor_checks.py` and `scripts/bcp_floor_e2e.c`:
 
 - **Closed form.** `δ(k,d) = (√k+√(d/2))^{−2}` against a grid search on the **corrected** objective `min{u²/k, 2αu, 2α²/d}` at nine (k,d) pairs — (1,2), (1,6), (2,2), (2,4), (2,6), (2,12), (4,6), (6,4), (12,2). Agreement to the grid resolution throughout (relative error 4·10⁻⁴ to 2·10⁻³ at 1200², shrinking with refinement), and the optimising window matches the closed-form balance point `u* = √k/(√k+√(d/2))` to three places at every pair. The class-11 margin is confirmed on the grid as well as algebraically: (4,6) at 0.0717 against (6,4) and (2,12) at 0.0669 and (12,2) at 0.0502.
 - **Orbitals.** The entangled construction at `(p,k) ∈ {(5,2),(7,2),(5,3),(5,4),(7,4)}`: matching intra exactly `k·C(p,2)`, single orbital; smallest cross-block orbital `p²` (k=2), `2p²` (k=4, antipodal), never binding; `m* = k·C(p,2)` in every case.
@@ -208,7 +208,7 @@ All [VERIFIED COMPUTATIONALLY], reproducible from the session log:
 
 ## 9. Independent recheck, and the general orbital proof
 
-*Independent of the earlier passes: every computation was redone from scratch (`scripts/bcp_floor_checks.py`, `scripts/bcp_floor_e2e.c`), not rerun from the session log.*
+*Independent of the earlier passes: every computation was redone from scratch (`scripts/bcp_floor_checks.py`, `scripts/bcp_floor_e2e.c`).*
 
 **Clean:**
 - The closed form δ(k, d) = (√k + √(d/2))⁻² = cap_k(2/d), algebraically and against a grid search at all nine (k, d) pairs. The optimising u matches √k/(√k + √(d/2)) to three places.

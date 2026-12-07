@@ -48,7 +48,7 @@
 | 7 | evasive (RV) | evasive (RV) |
 | 8 | evasive (RV) | evasive (RV) |
 | 9 | evasive (RV) | evasive (RV) |
-| **10** | evasive. A₅, A₆ and M₁₀ on 10 points lack a transitive Oliver subgroup, but an exhaustive search at A₅ finds no non-evasive property, and A₆ and M₁₀ both contain that A₅ (`mtn` §3 table, §6 items 0 and 3) | **counterexample**: A₅ on the 10 pairs of [5], D = 9 (session log §126; `mtn` §5b). The earlier search over groups with at most 26 subset orbits found none; A₅ has 40. |
+| **10** | evasive. A₅, A₆ and M₁₀ on 10 points lack a transitive Oliver subgroup, but an exhaustive search at A₅ finds no non-evasive property, and A₆ and M₁₀ both contain that A₅ (`mtn` §3 table, §6 items 0 and 3) | **counterexample**: A₅ on the 10 pairs of [5], D = 9 (`mtn` §5b, `chi` §6). The earlier search over groups with at most 26 subset orbits found none; A₅ has 40. |
 | 11 | evasive (RV) | evasive (RV) |
 | **12** | evasive. T(12,162) is settled by bi-resistance (`mtn` §4) | **counterexample**: Illies (1978), ℤ/12 on a 3 × 4 torus grid (`mtn` §5b, `illies12.py`). Often misquoted as monotone; it is not. The composition of the N = 6 example with blocks of size 2 also works (D = 10). |
 | 13 | evasive (RV) | evasive (RV) |
@@ -76,7 +76,7 @@ The last column asks whether some non-evasive graph property, not necessarily mo
 | 3 | evasive (KSS) | none: counting forces matched endpoints |
 | 4 | evasive (KSS). Every graph property is evasive, monotone or not (`oen` §7.14). | none |
 | 5 | evasive (KSS). Up to negation there is exactly one non-evasive property, Adamaszek's (11 classes; not monotone), and its endpoints are **matched** (`sdv` §13a, `oen` §7.14). | none: Adamaszek's is the only candidate, and counting forces matched |
-| **6** | evasive (KSS). OCR census (`oen` §7.9): only P1 and its dual P2 are OCR. Both are ℚ-acyclic with torsion, not ℤ-acyclic. | **undecided** after about 5 h across CP-SAT, two DFS versions and counting (`oen` §7.14; session log §§119–120). All four second-level skeletons pass the counting. |
+| **6** | evasive (KSS). OCR census (`oen` §7.9): only P1 and its dual P2 are OCR. Both are ℚ-acyclic with torsion, not ℤ-acyclic. | **undecided** after about 5 h across CP-SAT, two DFS versions and counting (`oen` §7.14). All four second-level skeletons pass the counting. |
 | 7 | evasive (KSS) | none: counting forces matched |
 | 8 | evasive (KSS) | not examined |
 | 9 | evasive (KSS) | not examined |
@@ -107,7 +107,7 @@ The KSS argument transfers only where A_n contains a suitable Oliver group (`chi
 | 2 | degenerate | none (degenerate) |
 | 3 | evasive: A₃ = C₃ is transitive on 3 coordinates (RV) | none: RV on 3 coordinates |
 | 4 | evasive: AGL(1,4) ≤ A₄ is 2-transitive and Oliver (`chi` §4) | **counterexample**: A₄ on the 6 edges of K₄, eight systems with D = 5 (`mtn` §5b; this is §1's N = 6 example) |
-| **5** | evasive, **closed** by exhaustion: A₅ on the 10 pairs (`chi` §6 item 5; `mtn` §3 table). The first case where the KSS argument fails (5 ≡ 1 mod 4). | **counterexample**: 23 of the 40 A₅-classes, D = 9 of 10 (`nonevasive_search.py --chiral`, `depth_verify.py`; session log §126). No S₅-invariant one exists. |
+| **5** | evasive, **closed** by exhaustion: A₅ on the 10 pairs (`chi` §6 item 5; `mtn` §3 table). The first case where the KSS argument fails (5 ≡ 1 mod 4). | **counterexample**: 23 of the 40 A₅-classes, D = 9 of 10 (`chi` §6; `nonevasive_search.py --chiral`, checked by `depth_verify.py`). No S₅-invariant one exists. |
 | **6** | evasive, **closed** by census (`chi` §6; `oen` §7.9). 7,894 OCR properties; all 860 𝔽₂-acyclic ones are evasive. 336 are contractible (168 mirror pairs; 336 = 4·84). 12 of the pairs are certified non-collapsible and 156 are undecided. | not examined |
 | 7 | evasive (Theorem 2; 7 ≡ 3 mod 4) | not examined |
 | 8 | evasive (Theorem 2; 2³) | not examined |

@@ -1004,3 +1004,15 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - `ocr_small.py` EMAX=12 found 2,206 OCR properties at the minimum e_max before its 560 s limit. The enumeration is incomplete (`outputs/ocr_triples6_e12_partial.jsonl.gz`).
   - `ocr_homology_fast.py` checked 1,032 of them, and none is 𝔽₂-acyclic (`outputs/ocr_triples6_e12_f2.jsonl.gz`).
   - Not completed: the rest of the 2,206, and the full enumeration.
+
+### §127 Session-log references removed from the main documents
+
+- **Removed:** citations of the form "session log §N" or "session-log-K §N", in `small-numbers.md`, `burnside-ring-view.md`, `chiral-graph-properties.md`, `directed-graph-properties.md`, `monotone-transitive-note.md`, `orbital-evasiveness-notes.md`, `three-uniform-note.md`, `enumeration-proof.md`, `entangled-generator-finding.md`, `bcp-to-floor.md` and `threshold-beyond-mu.md`.
+- **Replacements:** each was checked for content that lived only in the log. Where a pointer was needed, it now goes to a script, an output file, or a section of the same or another note. Examples:
+  - `bcp-to-floor.md` §7 now points to the §9 scripts.
+  - The C₁₂ witness in `threshold-beyond-mu.md` now points to §3 of that note.
+- **Left in place, deliberately:**
+  - `orbital-evasiveness-notes.md` lines 32 and 44 describe what the session logs are for.
+  - `threshold-beyond-mu.md`'s header maps old section numbers for readers of older logs.
+  - `pending-checks.md` is a tracking file whose history table points to logs by design.
+  - `shparlinski-constants.md` §6 says its numerical checks exist only as snippets in a session log. Removing that would lose the only record of where they are, and the real fix is to wrap them in a script.
