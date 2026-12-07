@@ -1,1 +1,4 @@
 n=6 arcs B=12 exact: 50 groups (all, trivial group as global chi), 281624 classes, 3088210 deletion links -> UNKNOWN (6060s)
+n=6 arcs B=12 exact: 49 groups (GLOBAL=none), 12 budget, 281624 classes, 3088210 deletion links -> feasible (109s)
+n=6 arcs B=12 exact: 50 groups (GLOBAL=mod), 12 budget, 281624 classes, 3088210 deletion links -> feasible (122s)
+n=6 arcs B=12 exact: 50 groups (GLOBAL=full, FIX = the GLOBAL=mod solution's non-rigid classes), 12 budget, 281624 classes, 3088210 deletion links -> feasible (85s)

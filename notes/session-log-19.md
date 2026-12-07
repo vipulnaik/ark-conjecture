@@ -962,3 +962,45 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **Corrections to §§121–122.**
   - The A₄-on-K₄ example was already identified as a chiral graph property in `mtn` §5b; it is not new here.
   - `mtn` §5b also gives counterexamples at every multiple of 6 by composition, the Lovász–Young claim at 14, and a partial negative search at 10. `small-numbers.md` §1 now reflects these.
+
+### §125 Directed n = 6: M\*_OCR = 12 = μ\*_dir, exact (bsr §7.10)
+
+- **The split.** A rigid class (trivial automorphism group) appears in no fixed complex except the trivial group's, with weight ±720. New options on `forcing_exact.py`:
+  - `GLOBAL=mod` keeps the global equation only mod 720, over the non-rigid classes. This is implied by the full system, so it is a sound relaxation. `GLOBAL=none` drops it.
+  - `FIX=FILE` fixes the non-rigid classes to a previous solution and leaves the 258,705 rigid ones free.
+  - `SOLUTION=FILE` writes the solution's classes.
+- **Runs at B = 12.** All 50 table-of-marks classes, from `outputs/tom6_arcs.txt`, written by `oliver_tom_action.g`.
+  - none: feasible in 109 s.
+  - mod: feasible in 122 s.
+  - full with FIX: feasible in 85 s.
+  - The direct full run had been UNKNOWN after 6,060 s.
+- **Independent check.** `ocr_verify_classes.py` expands the solution to its 896,139 labelled members (1,482 classes, e_max 12). Down-closure holds on labelled sets, and all 50 ConjugacyClassesSubgroups classes of `oliver_classes_S6.txt` pass, with 0 failures (`outputs/ocr_dir6_e12_check.txt`).
+- **Homology.** `ocr_dir6_homology.py` (f2rank, 216 s) gives 𝔽₂-Betti numbers 11,612 and 11,612 in dimensions 5 and 6. So this solution is not acyclic, hence not collapsible, hence evasive.
+- **Consequences.**
+  - The forcing gain on arcs at n = 6 is exactly 0, against 3 for pairs and 2 for triples.
+  - This is the second ground set at n = 6 where the min–max equals the max–min, after chiral graphs.
+  - Whether any OCR digraph property at n = 6 is acyclic is not examined. A census looks out of reach, since the class count is 281,624 at B = 12 alone.
+- **Updated:** `bsr` §7.10 and the ledger row; `dir` §6 item 3; `small-numbers.md` (directed table and the n = 6 entry).
+
+### §126 Mismatched endpoints in the chiral and directed settings; 3-uniform n = 6 homology
+
+- **New options and tools.**
+  - `nonevasive_search.py --chiral` (A_n) and `--arcs` (ordered pairs), plus `OUT=FILE`, which writes the 1-set.
+  - `depth_verify.py` is an independent check: it closes the 1-set under the group and computes the exact decision-tree depth by DP over all 3^m subcubes.
+- **Controls, all as expected.**
+  - Graphs n = 4: infeasible.
+  - Chiral n = 4: found, D = 5 of 6 (the A₄ example).
+  - Graphs n = 5 --matched: found, D = 9.
+- **NEW: chiral n = 5 has a non-evasive property with mismatched endpoints.** It uses 23 of 40 A₅-classes (592 labelled graphs), with f(∅) = 1, f(K₅) = 0, D = 9 of 10. It is not S₅-invariant. File: `outputs/rv_chiral5_mismatched.txt`.
+  - As a function on 10 points it is a **Rivest–Vuillemin counterexample at degree 10**, the first at a degree not divisible by 6. The earlier degree-10 search covered only groups with at most 26 subset orbits; A₅ on pairs has 40.
+  - Composition gives one at every multiple of 10.
+  - `mtn` §5b, `chi` §6 and `oen` §7.14 are updated.
+- **Directed.**
+  - Digraphs n = 3: none.
+  - Directed chiral n = 3: found, D = 3 of 6. A₃ is not transitive on the arcs, so this is unremarkable.
+  - n = 4, both settings: UNKNOWN after about 250 s, with or without --parity.
+  - Summary in `outputs/nonevasive_small_runs.txt`.
+- **3-uniform n = 6.**
+  - `ocr_small.py` EMAX=12 found 2,206 OCR properties at the minimum e_max before its 560 s limit. The enumeration is incomplete (`outputs/ocr_triples6_e12_partial.jsonl.gz`).
+  - `ocr_homology_fast.py` checked 1,032 of them, and none is 𝔽₂-acyclic (`outputs/ocr_triples6_e12_f2.jsonl.gz`).
+  - Not completed: the rest of the 2,206, and the full enumeration.

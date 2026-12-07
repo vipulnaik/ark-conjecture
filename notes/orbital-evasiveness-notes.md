@@ -817,6 +817,12 @@ So for n = 3, 5 and 7, non-evasive graph properties have matched endpoints by co
 Session log §118.
 
 
+*Chiral and directed, small n (session log §126).* `nonevasive_search.py` now takes `--chiral` (A_n) and `--arcs` (ordered pairs). Results:
+- **Chiral n = 4:** a mismatched example exists. This is the known A₄ example, a control.
+- **Chiral n = 5:** **a mismatched example exists, with D = 9**. So the counting obstruction that forces matched endpoints for graph properties at n = 5 does not hold for A₅.
+- **Digraphs n = 3:** none, exhaustively.
+- **Digraphs and directed chiral, n = 4:** undecided after 250 s.
+
 ## 8. Exact computation at small degree: what §§1–6 draw on
 
 *The full account — pipeline, results, barriers — is now `small-degree-computation.md`. This section keeps only what the rest of these notes actually depends on, so that §§1–6 can be read without it.*

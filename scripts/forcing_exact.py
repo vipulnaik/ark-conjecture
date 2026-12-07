@@ -11,13 +11,21 @@ one-element additions (pynauty certificates).  Constraints:
     member of P.
 So INFEASIBLE at B is M*_OCR > B exactly for this ground set, and feasible at B means M*_OCR <= B holds for the
 conditions of these Oliver classes (the whole Oliver condition when the table is complete, as S_n's is).
-usage: python3 forcing_exact.py TOMFILE N ACTION B     (ACTION: pairs | arcs)
+usage: [GLOBAL=full|mod|none] [SOLVER_SECONDS=t] [SOLUTION=FILE] python3 forcing_exact.py TOMFILE N ACTION B
+  (ACTION: pairs | arcs)
+GLOBAL=mod relaxes the trivial group's equation to "= 1 mod n!", over the NON-RIGID classes only.  A rigid class
+(trivial automorphism group) enters no fixed complex except the global one, with weight +-n!, so this is implied by
+the full system: INFEASIBLE under mod is still a proof.  GLOBAL=none drops the trivial group entirely (also a
+relaxation).  SOLUTION=FILE writes the classes of a feasible solution, one edge list per line.  FIX=FILE fixes
+every non-rigid class to its value in such a file and leaves the rigid ones free: the completion step after GLOBAL=mod.
 appends one line to ../outputs/forcing_exact_<ACTION><N>.txt"""
 import sys, json, time, math, itertools
 import pynauty
 from ortools.sat.python import cp_model
 
 TOM, N, ACT, B = sys.argv[1], int(sys.argv[2]), sys.argv[3], int(sys.argv[4])
+import os
+GLOBAL = os.environ.get('GLOBAL', 'full'); SECS = float(os.environ.get('SOLVER_SECONDS', 6000))
 assert ACT in ('pairs', 'arcs')
 t0 = time.time()
 GROUND = list(itertools.permutations(range(N), 2)) if ACT == 'arcs' else list(itertools.combinations(range(N), 2))
@@ -75,9 +83,15 @@ for line in open(TOM):
     order, exact, qs = int(p[0]), p[2] == 'true', json.loads(p[3])
     terms = {}
     if order == 1:                          # global chi, weighted by labelled counts
+        if GLOBAL == 'none': continue
         nf = math.factorial(N)
         for k, es in enumerate(reps):
-            terms[k] = (-1) ** (len(es) - 1) * (nf // pynauty.autgrp(pg(es))[1].__round__())
+            w = nf // pynauty.autgrp(pg(es))[1].__round__()
+            if GLOBAL == 'mod' and w == nf: continue          # rigid: a multiple of n!
+            terms[k] = (-1) ** (len(es) - 1) * w
+        if GLOBAL == 'mod':
+            z = M.NewIntVar(-10 ** 12, 10 ** 12, ''); M.Add(sum(v * X[k] for k, v in terms.items()) == 1 + nf * z)
+            ngroups += 1; continue
     else:
         orbs = [[tuple(x - 1 for x in e) if ACT == 'arcs' else tuple(sorted(x - 1 for x in e)) for e in o]
                 for o in json.loads(p[5])]
@@ -99,9 +113,21 @@ for line in open(TOM):
             z = M.NewIntVar(-10 ** 12, 10 ** 12, ''); M.Add(chi == 1 + q * z)
     ngroups += 1
 print(f'{ngroups} groups ({time.time()-t0:.0f}s)', flush=True)
-S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 6000; S.parameters.num_workers = 2
+if 'FIX' in os.environ:                    # fix every NON-RIGID class to its value in a previous SOLUTION file
+    chosen = {cls[cert(tuple(tuple(e) for e in json.loads(l)))] for l in open(os.environ['FIX'])}
+    nf = math.factorial(N); nfix = 0
+    for k, es in enumerate(reps):
+        if nf // pynauty.autgrp(pg(es))[1].__round__() != nf:
+            M.Add(X[k] == (1 if k in chosen else 0)); nfix += 1
+        else: M.AddHint(X[k], 1 if k in chosen else 0)
+    print(f'FIX: {nfix} non-rigid classes fixed, {K - nfix} rigid ones free', flush=True)
+S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = SECS; S.parameters.num_workers = 2
 st = S.Solve(M)
 verdict = {cp_model.INFEASIBLE: 'INFEASIBLE', cp_model.OPTIMAL: 'feasible', cp_model.FEASIBLE: 'feasible'}.get(st, S.StatusName(st))
-line = f"n={N} {ACT} B={B} exact: {ngroups} groups (all, trivial group as global chi), {K} classes, {nimp} deletion links -> {verdict} ({time.time()-t0:.0f}s)"
+line = f"n={N} {ACT} B={B} exact: {ngroups} groups (GLOBAL={GLOBAL}{', FIX' if 'FIX' in os.environ else ''}), {B} budget, {K} classes, {nimp} deletion links -> {verdict} ({time.time()-t0:.0f}s)"
 print(line)
+if verdict == 'feasible' and 'SOLUTION' in os.environ:
+    with open(os.environ['SOLUTION'], 'w') as f:
+        for k, es in enumerate(reps):
+            if S.Value(X[k]): f.write(json.dumps(es) + '\n')
 open(f'../outputs/forcing_exact_{ACT}{N}.txt', 'a').write(line + '\n')

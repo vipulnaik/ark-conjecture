@@ -1,0 +1,10 @@
+# nonevasive_search.py runs, session log 126: is there a non-evasive property with f(empty) != f(full)?  (Solutions checked by depth_verify.py.)
+graphs n=4 (S4, pairs)            INFEASIBLE (0 s)  -- control: all graph properties at 4 are evasive
+chiral n=4 (A4, pairs)            FOUND, D=5 of 6   -- control: the A4-on-K4 example of monotone-transitive-note 5b
+graphs n=5, --matched             FOUND, D=9 of 10  -- control: an Adamaszek-type property (matched endpoints)
+chiral n=5 (A5, pairs)            FOUND, D=9 of 10  -- NEW: 23 of 40 A5-classes, 592 labelled members, not S5-invariant (rv_chiral5_mismatched.txt)
+chiral n=5, --matched             FOUND
+digraphs n=3 (S3, arcs)           INFEASIBLE (0 s)
+directed chiral n=3 (A3, arcs)    FOUND, D=3 of 6   -- A3 is not transitive on the arcs (rv_dirchiral3_mismatched.txt)
+digraphs n=4 (S4, arcs)           UNKNOWN after 250 s, and after 240 s with --parity
+directed chiral n=4 (A4, arcs)    UNKNOWN after 250 s, and after 240 s with --parity

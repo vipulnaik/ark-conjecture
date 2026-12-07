@@ -536,7 +536,11 @@ This predicts the method's value, not M\*_OCR itself: **the forcing lower bound 
 
 **The exact system at n = 6** (`forcing_exact.py`). One variable per isomorphism class of subsets of the ground set with at most B elements, generated upward with no CAP and no closure budget. Every Oliver class is included, the trivial group as the global χ weighted by n!/|Aut|.
 - **On pairs** it gives infeasible at 8 and feasible at 9, the known M\*_OCR(6) = 9, with all 50 classes (`outputs/forcing_exact_pairs6.txt`).
-- **On arcs at B = 12** it has 281,624 classes and 3.1 million deletion links. CP-SAT returned UNKNOWN after 6,000 s, so the directed n = 6 value is still open.
+- **On arcs at B = 12** it has 281,624 classes and 3.1 million deletion links. CP-SAT returned UNKNOWN after 6,000 s.
+- **Settled by splitting off the rigid classes** (session log §125). A rigid class enters no fixed complex but the trivial group's, with weight ±720. So the system with the global equation weakened to "≡ 1 mod 720 over the non-rigid classes" is a relaxation, and it is feasible in about a minute. Fixing the non-rigid part of that solution and freeing the 258,705 rigid classes, the full system is feasible in seconds. **M\*_OCR on arcs at n = 6 is 12 = μ\*_dir**: the forcing gain on arcs at n = 6 is exactly 0.
+  - The solution has 1,482 classes and 896,139 labelled members (`outputs/ocr_dir6_e12_solution.jsonl.gz`).
+  - It was checked independently against the 50 Oliver classes of `oliver_classes_S6.txt`, with 0 failures, and its down-closure was checked on labelled sets (`ocr_verify_classes.py`, `outputs/ocr_dir6_e12_check.txt`).
+  - Its complex has 𝔽₂-Betti numbers 11,612 in dimensions 5 and 6. So it is not acyclic, hence not collapsible, hence evasive.
 - A CAP-20,000 probe at B = 12 was stopped for memory while the exact run was going.
 
 **Not done.** A core analysis beyond n = 6 triples, and the chiral n = 12 core; and n = 7 triples above 14, which needs memory or a MAXNODES budget.
@@ -559,7 +563,7 @@ This predicts the method's value, not M\*_OCR itself: **the forcing lower bound 
 | graphs, 98 | 4753 | 2352 | 2352 (trivial) | restricted: field family on {0,1} × F₄₉ (72 groups, CAP 100,000) | feasible at 2352, 2400 and 2401; undecided | 2–18 minutes per budget; embedding search capped at 2,000 steps |
 | graphs, 26 | 325 | 156 | 156 (trivial) | restricted: transitive groups and bisection products only | feasible at 156; thin list, undecided | seconds |
 | graphs, 2p (p ≡ 3 mod 4), 2c (c ≡ 3 mod 4 a prime power), 3p (p ≤ 59) | — | p(p − 1); c(c − 1); 3·C(p, 2) | p²; c²; μ\* + 3p | structural theorems (§7.5, including the 2c version; §7.7) | the cyclic star's value is exactly p² | — |
-| digraphs, 6 | 30 | 12 | 12 (trivial) | restricted (CAP 3000): feasible at 12; exact: UNKNOWN | open; the 2p mechanism fails on arcs (`directed-graph-properties.md` §6a) | exact: 281,624 classes, CP-SAT UNKNOWN after 6,000 s; CAP 100,000 did not finish in an hour |
+| digraphs, 6 | 30 | 12 | **12 = M\*_OCR** | **exact**, all 50 classes and the global χ (`forcing_exact.py` GLOBAL=mod, then FIX; §7.10) | exact; the solution is not 𝔽₂-acyclic | the direct run was UNKNOWN after 6,000 s; the split run takes about 3 minutes |
 | digraphs, 10 | 90 | 40 | 40 (trivial) | restricted (CAP 200, MAXNODES hit) | feasible at 40, provisional | 74 s |
 | chiral, 6 | 15 | 6 | 6 (trivial) | **exact**, all 19 A₆ classes and the global χ (`ocr_small.py`) | **M\*_OCR = 6**; all 7,894 OCR properties enumerated (`oen` §7.9) | under a minute |
 | chiral, 10 | 45 | 20 | 20 (trivial) | restricted, A₁₀ table (CAP 3000, MAXNODES hit) | feasible at 20, provisional | about 3 min per budget |
@@ -574,4 +578,4 @@ This predicts the method's value, not M\*_OCR itself: **the forcing lower bound 
 **Reading the ledger.**
 - **Bold entries** are lower bounds above the max–min level.
 - **"Trivial" means the bound is the max–min level itself.** Below μ\* some group's fixed complex is empty, so infeasibility there is automatic.
-- **Only graphs at n = 6 have an exact value.** Every other entry is a lower bound, plus an upper side that is either unknown or only "feasible for this restricted list".
+- **Exact values** are graphs, chiral graphs, digraphs and 3-uniform at n = 6, plus chiral and directed chiral at n = 5. Every other entry is a lower bound, plus an upper side that is either unknown or only "feasible for this restricted list".

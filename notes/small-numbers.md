@@ -48,7 +48,7 @@
 | 7 | evasive (RV) | evasive (RV) |
 | 8 | evasive (RV) | evasive (RV) |
 | 9 | evasive (RV) | evasive (RV) |
-| **10** | evasive. A₅, A₆ and M₁₀ on 10 points lack a transitive Oliver subgroup, but an exhaustive search at A₅ finds no non-evasive property, and A₆ and M₁₀ both contain that A₅ (`mtn` §3 table, §6 items 0 and 3) | none among the groups with at most 26 subset orbits; otherwise open (`mtn` §5b) |
+| **10** | evasive. A₅, A₆ and M₁₀ on 10 points lack a transitive Oliver subgroup, but an exhaustive search at A₅ finds no non-evasive property, and A₆ and M₁₀ both contain that A₅ (`mtn` §3 table, §6 items 0 and 3) | **counterexample**: A₅ on the 10 pairs of [5], D = 9 (session log §126; `mtn` §5b). The earlier search over groups with at most 26 subset orbits found none; A₅ has 40. |
 | 11 | evasive (RV) | evasive (RV) |
 | **12** | evasive. T(12,162) is settled by bi-resistance (`mtn` §4) | **counterexample**: Illies (1978), ℤ/12 on a 3 × 4 torus grid (`mtn` §5b, `illies12.py`). Often misquoted as monotone; it is not. The composition of the N = 6 example with blocks of size 2 also works (D = 10). |
 | 13 | evasive (RV) | evasive (RV) |
@@ -107,7 +107,7 @@ The KSS argument transfers only where A_n contains a suitable Oliver group (`chi
 | 2 | degenerate | none (degenerate) |
 | 3 | evasive: A₃ = C₃ is transitive on 3 coordinates (RV) | none: RV on 3 coordinates |
 | 4 | evasive: AGL(1,4) ≤ A₄ is 2-transitive and Oliver (`chi` §4) | **counterexample**: A₄ on the 6 edges of K₄, eight systems with D = 5 (`mtn` §5b; this is §1's N = 6 example) |
-| **5** | evasive, **closed** by exhaustion: A₅ on the 10 pairs (`chi` §6 item 5; `mtn` §3 table). The first case where the KSS argument fails (5 ≡ 1 mod 4). | not examined |
+| **5** | evasive, **closed** by exhaustion: A₅ on the 10 pairs (`chi` §6 item 5; `mtn` §3 table). The first case where the KSS argument fails (5 ≡ 1 mod 4). | **counterexample**: 23 of the 40 A₅-classes, D = 9 of 10 (`nonevasive_search.py --chiral`, `depth_verify.py`; session log §126). No S₅-invariant one exists. |
 | **6** | evasive, **closed** by census (`chi` §6; `oen` §7.9). 7,894 OCR properties; all 860 𝔽₂-acyclic ones are evasive. 336 are contractible (168 mirror pairs; 336 = 4·84). 12 of the pairs are certified non-collapsible and 156 are undecided. | not examined |
 | 7 | evasive (Theorem 2; 7 ≡ 3 mod 4) | not examined |
 | 8 | evasive (Theorem 2; 2³) | not examined |
@@ -135,10 +135,10 @@ KSS covered digraphs from the start; this is Karp's own formulation, and every p
 |---|---|---|
 | 1 | no coordinates | — |
 | 2 | evasive: S₂ is transitive on 2 arcs (RV) | none: RV on 2 coordinates |
-| 3 | evasive (KSS) | not examined |
-| 4 | evasive (KSS) | not examined |
+| 3 | evasive (KSS) | none (`nonevasive_search.py --arcs`, exhaustive) |
+| 4 | evasive (KSS) | undecided (solver UNKNOWN after 250 s) |
 | 5 | evasive (KSS). There is no nontrivial OCR property at all: AGL(1,5) is arc-transitive (`oen` §7.9). | not examined |
-| 6 | not settled in these notes. The forcing system on arcs stops at μ\*_dir = 12 (provisional; `bsr` §7.10, `dir` §6 item 3). | not examined |
+| 6 | not settled in these notes (whether KSS's n = 6 argument covers digraphs is not recorded). **M\*_OCR = 12 = μ\*_dir exactly**: an OCR digraph property with e_max 12 exists, and it is not 𝔽₂-acyclic (`bsr` §7.10). | not examined |
 | 7 | evasive (KSS) | not examined |
 | 8 | evasive (KSS) | not examined |
 | 9 | evasive (KSS) | not examined |
@@ -165,8 +165,8 @@ KSS covered digraphs from the start; this is Karp's own formulation, and every p
 |---|---|---|
 | 1 | no coordinates | — |
 | 2 | not weakly symmetric (A₂ trivial); need not be evasive | **yes, trivially**: "contains arc 12" has f(∅) = 0, f(full) = 1 and D = 1 (no symmetry) |
-| 3 | not weakly symmetric (two arc orbits); not examined | not examined |
-| 4 | evasive (derivation above) | not examined |
+| 3 | not weakly symmetric (two arc orbits); not examined | **yes**, D = 3 of 6 (`outputs/rv_dirchiral3_mismatched.txt`). Unsurprising without weak symmetry. |
+| 4 | evasive (derivation above) | undecided (solver UNKNOWN after 250 s) |
 | **5** | **OCR properties exist**, least e_max 10 (`oen` §7.9). Whether any is non-evasive has not been checked. | not examined |
 | 6 | not examined | not examined |
 | 7 | not examined (two arc orbits under the index-2 affine group) | not examined |
@@ -290,7 +290,7 @@ Each entry runs through the settings in the order of §§1–6: weakly symmetric
 **n = 5 (prime, ≡ 1 mod 4).**
 - W, G, D: evasive.
 - G: Adamaszek's non-evasive property is unique and has matched endpoints, so there is no mismatched example.
-- C: closed by exhaustion, although the KSS argument fails.
+- C: closed by exhaustion, although the KSS argument fails. Mismatched: a **non-evasive chiral property with f(∅) ≠ f(K₅) exists** (D = 9). It is also the first weakly symmetric counterexample at a degree not divisible by 6 (N = 10).
 - D: no nontrivial OCR property.
 - DC: OCR candidates exist, unchecked.
 - 3U: the same as G, so evasive.
@@ -307,15 +307,15 @@ Each entry runs through the settings in the order of §§1–6: weakly symmetric
 - W: monotone evasive. A mismatched counterexample exists (A₄, D = 5).
 - G: monotone evasive (KSS); only P1/P2 are OCR. Mismatched: **undecided**.
 - C: closed by census. 336 contractible properties, all evasive.
-- D: not settled in these notes.
+- D: not settled in these notes. M\*_OCR = 12 = μ\*_dir exactly, with no forcing gain (unlike graphs). The OCR property found is not 𝔽₂-acyclic.
 - DC: not examined.
-- 3U: **open**. No 𝔽₂-acyclic OCR property in a sample of 903.
+- 3U: **open**. No 𝔽₂-acyclic OCR property in a sample of 903, nor in 1,032 of the first 2,206 found at e_max 12 = M\*_OCR (that enumeration was cut off at 560 s).
 
 | setting | N (coordinates) | μ\* (max–min) | μ\*_χ | M\*_OCR |
 |---|---|---|---|---|
 | graph | 15 | 6 | 6 | **9** (exact) |
 | chiral | 15 | 6 | 6 | **6** (exact; 7,894 OCR properties) |
-| directed | 30 | 12 | not recorded | ≥ 12 (exact run UNKNOWN) |
+| directed | 30 | 12 | 12 | **12** (exact; one solution found, not 𝔽₂-acyclic) |
 | directed chiral | 30 | 12 | not recorded | not computed |
 | 3-uniform | 20 | 10 | not recorded | **12** (exact) |
 | chiral 3-uniform | 20 | 5 | not recorded | **8** (exact) |
@@ -371,7 +371,7 @@ Each entry runs through the settings in the order of §§1–6: weakly symmetric
 | 3-uniform | 84 | 28 | not recorded | not computed |
 
 **n = 10.**
-- W: monotone evasive (A₅ exhaustive). Mismatched: none among groups with at most 26 subset orbits, otherwise open.
+- W: monotone evasive (A₅ exhaustive). Mismatched: **counterexample**, A₅ on 10 pairs (chiral n = 5), D = 9.
 - G: **the first open case**. Spanning member with ≥ 20 edges required; the templates fail.
 - C: open.
 - D: not settled.

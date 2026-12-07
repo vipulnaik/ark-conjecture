@@ -176,6 +176,7 @@ reducing to cap_F(η) at ε = 1 (checked). **And ε = 1 at every row the odd cei
   - C(n,2) at the other n ≤ 19.
 - **So at n = 6, 10, 12, 14, 15 and 18 the chiral max–min equals the graph max–min**: the factor of Theorem 1 is paid only at primes ≡ 1 (mod 4) in this range.
 - **M\*_OCR at n = 5 is 5** (exact, `ocr_small.py`; 26 OCR properties at e_max 5, 44 in all), equal to μ\*_chi(5).
+- **Mismatched endpoints at n = 5.** There **is** a non-evasive chiral graph property on 5 vertices with f(∅) = 1 and f(K₅) = 0: 23 of the 40 A₅-classes, D = 9 (session log §126; `outputs/rv_chiral5_mismatched.txt`). By Adamaszek no S₅-invariant one exists. Read as a function on the 10 pairs, it is a Rivest–Vuillemin counterexample at degree 10 (`monotone-transitive-note.md` §5b).
 - **At n = 6 the rungs above OCR** are M\*_𝔽₂ = M\*_ℚ = 6 and M\*_ℤ = M\*_contractible = 10 (`orbital-evasiveness-notes.md` §7.9).
 
 1. **Recompute the ceiling table with ε — largely resolved in §5, in the favourable direction.** Every odd row fuses, so ε = 1 there and the six mod-12 ceilings carry over unscaled; the F = 4 shape is available at odd n after all, rule (F1) not being the applicable rule. What remains is narrow: confirm the two **F = 1** rows (even n) against the supply of c ≡ 3 (mod 4) blocks near their balance point, which is a Bateman–Horn question of the same kind as §3.6's and not a new obstruction.

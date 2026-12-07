@@ -10,21 +10,26 @@ Unknowns f: one per isomorphism class of complete graphs.  Constraint: not E(roo
 (--matched instead asks for f(empty) = f(K_n) and f nontrivial, as a control: Adamaszek-type examples exist at 5).
 Orbit labels come from an S_n-minimum over all images of the base-3 codes (lab.npy, built here if absent).
 (SOLVER_SECONDS=t sets the solver time limit.  --parity adds, for every restriction, 'non-evasive on this subcube => balanced on it': redundant, prunes hard.)
-usage: python3 nonevasive_search.py N [--matched] [--lab FILE] [--parity]"""
+--chiral uses A_n in place of S_n; --arcs uses ordered pairs (digraph properties).  Both added in session log 126.
+usage: python3 nonevasive_search.py N [--matched] [--chiral] [--arcs] [--lab FILE] [--parity]"""
 import sys, itertools, os, time
 import numpy as np
 from ortools.sat.python import cp_model
 
-N = int(sys.argv[1]); X = list(itertools.combinations(range(N), 2)); m = len(X); idx = {x: i for i, x in enumerate(X)}
-LAB = sys.argv[sys.argv.index('--lab') + 1] if '--lab' in sys.argv else f'/tmp/nonevasive_lab{N}.npy'
+N = int(sys.argv[1]); ARCS = '--arcs' in sys.argv; CHIRAL = '--chiral' in sys.argv
+X = list(itertools.permutations(range(N), 2)) if ARCS else list(itertools.combinations(range(N), 2)); m = len(X); idx = {x: i for i, x in enumerate(X)}
+def img_of(g, a, b): return (g[a], g[b]) if ARCS else tuple(sorted((g[a], g[b])))
+def even(g): return sum(1 for i in range(N) for j in range(i + 1, N) if g[i] > g[j]) % 2 == 0
+GROUP = [g for g in itertools.permutations(range(N)) if not CHIRAL or even(g)]
+LAB = sys.argv[sys.argv.index('--lab') + 1] if '--lab' in sys.argv else f"/tmp/nonevasive_lab{N}{'a' if ARCS else ''}{'c' if CHIRAL else ''}.npy"
 P3 = np.array([3 ** i for i in range(m)], dtype=np.int64); T = 3 ** m; t0 = time.time()
 if os.path.exists(LAB): lab = np.load(LAB)
 else:
     R = np.arange(T, dtype=np.int64); dig = np.empty((m, T), dtype=np.int8); x = R.copy()
     for i in range(m): dig[i] = x % 3; x //= 3
     lab = R.copy()
-    for g in itertools.permutations(range(N)):
-        p = [idx[tuple(sorted((g[a], g[b])))] for a, b in X]
+    for g in GROUP:
+        p = [idx[img_of(g, a, b)] for a, b in X]
         img = np.zeros(T, dtype=np.int64)
         for i in range(m): img += dig[i].astype(np.int64) * P3[p[i]]
         np.minimum(lab, img, out=lab)
@@ -80,3 +85,6 @@ if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
     ones = [r for r, v in fvar.items() if S.Value(v)]
     print(f"  property: {len(ones)} of {len(fvar)} isomorphism classes; edge counts of members:",
           sorted(sum(1 for x in digits(r) if x == 1) for r in ones))
+    if 'OUT' in os.environ:   # the 1-set as edge lists of class representatives
+        with open(os.environ['OUT'], 'w') as fo:
+            for r in ones: fo.write(repr([X[i] for i, x in enumerate(digits(r)) if x == 1]) + '\n')

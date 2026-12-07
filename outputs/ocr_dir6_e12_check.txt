@@ -1,0 +1,4 @@
+1482 classes, 896139 labelled nonempty members, e_max 12, down-closure violations 0
+f-vector (by size, from 0): [1, 30, 435, 4000, 25665, 113040, 298395, 282660, 110430, 46060, 12954, 2280, 190]
+50 Oliver classes checked, 0 failures
+reduced F2 Betti by size: [0,0,0,0,0,0,11612,11612,0,0,0,0,0] (ocr_dir6_homology.py, 216 s)
