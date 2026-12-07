@@ -145,6 +145,16 @@ Infeasibility rules a group out; feasibility decides nothing.
   - At degree 10 it leaves 8 of 45, including A₅ on pairs, where the counterexample above lives.
   - At degree 12 it leaves 289 of 301. There it says almost nothing.
 
+**More degrees, and a pattern** (`outputs/rv_counting_degree{14,21}.txt`, `outputs/rv_minimal_survivors.txt`, `outputs/rv_degree10_exact.txt`).
+- **Degree 10 is now complete.** Exact searches on all 8 survivors (`nonevasive_search.py 10 --group`) find counterexamples under exactly two groups: **A₅** (the one above) and **2⁴:5**. Both have D = 9 by `depth_verify.py`. The other six survivors admit none.
+- **Survivors at other degrees.**
+  - Degree 14: 13 of 63 survive. The minimal survivors are 2³:7, PSL(3,2) and PSL(2,13); the last two are exactly the groups where the monotone case is open.
+  - Degree 21: 19 of 164 survive. The minimal survivors are **3⁶:7** and **PSL(3,4)**.
+  - Every group containing a regular C₁₅ or C₂₁ is excluded by the mod-q argument above; this also covers degree 21's four largest groups, which were not run.
+- **The pattern.** Every minimal survivor at 6, 10, 14, 15 and 21 is either almost simple or of the form **p^k : q**, a p-group extended by a cyclic group of prime order: A₄ = 2²:3, 2⁴:5, 2³:7, 3⁴:5, 3⁶:7. Both kinds carry counterexamples at 6 and 10.
+  - A natural guess is that 2^{q−1}:q, the even-weight part of C₂ ≀ C_q on 2q points, carries one for every odd prime q. It does at q = 3 and 5. At q = 7 (T(14,21), not a minimal survivor) the exact search was UNKNOWN after 5 minutes, and the depth-first search gave nothing in 8.
+- **Higher levels of counting are too weak.** Adding the counting conditions through the second to fourth queries (`rv_counting_level2.py`) leaves both degree-15 minimal survivors feasible.
+
 **Why 3 and 4: two counting constraints, and a coincidence.** Generalise to an a × b torus grid with rows of length b and columns of length a, each line either a cycle or a complete graph, and F = {∅} ∪ {S inside one line, connected there}. Two necessary conditions for non-evasiveness can be read off directly.
 
 1. **Global parity.** A non-evasive function has Σ_{S∈F} (−1)^{|S|} = 0. Counting by lines (singletons lie on two lines), the sum is 1 + a·s(b) + b·s(a) + ab. Here s(m) is the signed count of nonempty connected subsets of one line: s = 1 − m for an even cycle, and s = −1 for an odd cycle or a complete graph. So the sum vanishes **only for b = a + 1 with b even and the b-lines cycles** (or symmetrically). Both lines complete gives (a − 1)(b − 1), and two even cycles give 1 + a + b − ab. Candidates are 3 × 4, 5 × 6, 7 × 8, ….

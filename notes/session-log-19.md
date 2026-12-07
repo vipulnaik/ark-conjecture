@@ -1060,3 +1060,23 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - T(15,26), 45,339 orbits: UNKNOWN after 486 s, and after 461 s with --parity.
   - T(15,5): not attempted (about 240,000 orbits).
 - **Status.** Degree 15 is open and comes down to these two groups. Written up in `mtn` §5b and `small-numbers.md`.
+
+### §131 Rivest–Vuillemin by degree: degree 10 complete, 14 and 21 filtered, a p^k:q pattern
+
+- **Deeper counting.** `rv_counting_level2.py` (element-file input) imposes counting conditions through LEVEL queries, with selectors over stabiliser-orbit representatives. Both degree-15 minimal survivors stay feasible at levels 2, 3 and 4; level 5 timed out. The A₄ control is feasible at every level.
+- **Exact search for any group.**
+  - `nonevasive_dfs_export.py --points` makes the depth-first search work for any group. It finds the A₄ control at once, but T(15,26) and T(14,21) gave no result in about 8 minutes each.
+  - `nonevasive_buildlab.py` is a memory-lean label builder; the original loop ran out of memory at 15 coordinates.
+  - `depth_verify.py` gains a points mode.
+  - `group_elements.g` writes element files.
+- **Degree 10, complete.** All 8 counting survivors were searched exactly. Counterexamples exist under T(10,7) = A₅ and T(10,8) = 2⁴:5 (632 sets, D = 9). The other six are INFEASIBLE. Recorded in `outputs/rv_degree10_exact.txt`.
+- **Counting filter at more degrees.**
+  - Degree 14: 13 of 63 survive.
+  - Degree 21: 19 of 164 survive. Groups 161–164 were not listed, as GAP was too slow; they contain a 21-cycle and are excluded by the C₂₁ argument.
+- **Minimal survivors** (GAP descent through transitive maximal subgroups; `outputs/rv_minimal_survivors.txt`):
+  - degree 14: 2³:7, PSL(3,2), PSL(2,13);
+  - degree 21: 3⁶:7, PSL(3,4).
+  - Together with 6 (A₄), 10 (A₅, 2⁴:5) and 15 (A₅, 3⁴:5), every minimal survivor is almost simple or of the form p^k:q.
+  - Speculation recorded in `mtn` §5b: 2^{q−1}:q carries a counterexample for every odd prime q. True at q = 3 and 5; q = 7 is undecided.
+- **`scripts/LONG_RUNS.md`** collects the runs to do on a laptop: degree 15 (two groups), degree 14, graphs and chiral n = 6, digraphs n = 4.
+- **Docs updated:** `mtn` §5b and `small-numbers.md` (the N = 10 and 14 rows).

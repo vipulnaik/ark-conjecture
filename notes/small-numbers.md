@@ -48,11 +48,11 @@
 | 7 | evasive (RV) | evasive (RV) |
 | 8 | evasive (RV) | evasive (RV) |
 | 9 | evasive (RV) | evasive (RV) |
-| **10** | evasive. A₅, A₆ and M₁₀ on 10 points lack a transitive Oliver subgroup, but an exhaustive search at A₅ finds no non-evasive property, and A₆ and M₁₀ both contain that A₅ (`mtn` §3 table, §6 items 0 and 3) | **counterexample**: A₅ on the 10 pairs of [5], D = 9 (`mtn` §5b, `chi` §6). The earlier search over groups with at most 26 subset orbits found none; A₅ has 40. |
+| **10** | evasive. A₅, A₆ and M₁₀ on 10 points lack a transitive Oliver subgroup, but an exhaustive search at A₅ finds no non-evasive property, and A₆ and M₁₀ both contain that A₅ (`mtn` §3 table, §6 items 0 and 3) | **counterexample**, and degree 10 is now **complete**: exactly two groups carry one, A₅ (on the 10 pairs of [5]) and 2⁴:5, each with D = 9. The other 43 groups admit none, 37 by counting and 6 by exact search (`mtn` §5b). |
 | 11 | evasive (RV) | evasive (RV) |
 | **12** | evasive. T(12,162) is settled by bi-resistance (`mtn` §4) | **counterexample**: Illies (1978), ℤ/12 on a 3 × 4 torus grid (`mtn` §5b, `illies12.py`). Often misquoted as monotone; it is not. The composition of the N = 6 example with blocks of size 2 also works (D = 10). |
 | 13 | evasive (RV) | evasive (RV) |
-| **14** | **open by these methods** at T(14,10) = PSL(3,2) and T(14,30) = PSL(2,13), which admit bi-resistant properties. `mtn` §3 records the literature's verification range as N ≤ 14. | Lovász–Young assert one; it has not been constructed (`mtn` §5b) |
+| **14** | **open by these methods** at T(14,10) = PSL(3,2) and T(14,30) = PSL(2,13), which admit bi-resistant properties. `mtn` §3 records the literature's verification range as N ≤ 14. | Lovász–Young assert one; it has not been constructed. Counting leaves 13 of 63 groups; the minimal ones are 2³:7, PSL(3,2) and PSL(2,13) (`mtn` §5b). |
 | 15 | beyond the `mtn` scan (degrees 4–14) | **reduced to two groups**: counting rules out 86 of the 104 transitive groups, including every group with a regular C₁₅; only T(15,5) = A₅ and T(15,26) = 3⁴:5 remain to be searched (`mtn` §5b) |
 | 16 | evasive (RV) | evasive (RV) |
 | 17 | evasive (RV) | evasive (RV) |

@@ -3,10 +3,13 @@
 children (one pair per unknown edge: that edge absent / present), and for complete graphs their isomorphism class.
 Output (int32, binary): K, C, then per orbit: k (unknown count), and either the class id (k = 0) or k child pairs;
 then the class ids of the empty and complete graphs and the edge count of each class.
-usage: python3 nonevasive_dfs_export.py N LAB.npy OUT.bin [--second A B]"""
+--points: the coordinates are N points acted on by an arbitrary transitive group (first query WLOG point 0).
+usage: python3 nonevasive_dfs_export.py N LAB.npy OUT.bin [--second A B | --points]"""
 import sys, itertools
 import numpy as np
-N = int(sys.argv[1]); lab = np.load(sys.argv[2]); X = list(itertools.combinations(range(N), 2)); m = len(X); T = 3 ** m
+N = int(sys.argv[1]); lab = np.load(sys.argv[2]); T = None
+POINTS = '--points' in sys.argv   # coordinates are N points (any group, lab from nonevasive_search.py --group)
+X = list(range(N)) if POINTS else list(itertools.combinations(range(N), 2)); m = len(X); T = 3 ** m
 idx = {x: i for i, x in enumerate(X)}
 reps = np.unique(lab); pos = {int(r): k for k, r in enumerate(reps)}
 cls = {}; out = []
@@ -33,7 +36,8 @@ np.array(comp, dtype=np.int32).tofile(sys.argv[3] + '.comp')
 # or disjoint (d) to edge 0 (the two orbits of the edge stabiliser).  A non-evasive tree may be assumed to have one of
 # the four shapes; every required subcube is then non-evasive, hence balanced.  Appended to OUT.parity:
 # R, then per subcube its orbit id and C signed-count coefficients.
-e0 = idx[(0, 1)]; ea, ed = idx[(1, 2)], idx[(2, 3)]
+e0 = 0 if POINTS else idx[(0, 1)]
+if not POINTS: ea, ed = idx[(1, 2)], idx[(2, 3)]
 req = [((), ()), ((e0,), ()), ((), (e0,))]
 if '--second' in sys.argv:
     A, B = sys.argv[sys.argv.index('--second') + 1], sys.argv[sys.argv.index('--second') + 2]

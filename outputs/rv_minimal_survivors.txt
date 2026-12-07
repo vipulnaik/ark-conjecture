@@ -1,0 +1,9 @@
+# Minimal survivors of rv_counting_degree.py: surviving transitive groups with no surviving transitive proper subgroup
+# (GAP: descent through transitive maximal subgroups + TransitiveIdentification).  A degree carries a counterexample
+# iff some minimal survivor does.
+degree 6:  T(6,4) = A4 = 2^2:3                       counterexample (monotone-transitive-note 5b)
+degree 10: T(10,7) = A5, T(10,8) = 2^4:5             both carry counterexamples (rv_degree10_exact.txt)
+degree 14: T(14,6) = 2^3:7, T(14,10) = PSL(3,2), T(14,30) = PSL(2,13)     undecided
+           (T(14,21) = 2^6:7, a non-minimal survivor: CP-SAT UNKNOWN after 304 s, nonevasive_dfs no result in 480 s)
+degree 15: T(15,5) = A5, T(15,26) = 3^4:5            undecided (rv_degree15_survivors.txt)
+degree 21: T(21,39) = 3^6:7, T(21,67) = PSL(3,4)     not searched

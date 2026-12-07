@@ -1,0 +1,43 @@
+# Degree 10, complete: exact searches (nonevasive_search.py 10 --group) on the 8 transitive groups that survive
+# rv_counting_degree.py (outputs/rv_counting_degree10.txt).  The other 37 are excluded by counting.
+T(10,7)  A5            OPTIMAL (counterexample; 592 sets, D = 9 by depth_verify.py) -- A5 on the pairs of [5]
+T(10,8)  2^4:5         OPTIMAL (counterexample; 632 sets, D = 9 by depth_verify.py)
+T(10,15) 2^4:D10       INFEASIBLE
+T(10,24) 2^4:(5:4)     INFEASIBLE
+T(10,26) A6            INFEASIBLE
+T(10,31) A6.2          INFEASIBLE
+T(10,34) 2^4:A5        INFEASIBLE
+T(10,37) 2^4:S5        INFEASIBLE
+# The 2^4:5 counterexample, as orbit representatives of the 1-set (subsets of {0..9}):
+[]
+[0]
+[0, 1]
+[0, 2]
+[0, 1, 2]
+[0, 1, 3]
+[0, 1, 2, 3]
+[0, 1, 2, 3, 4]
+[0, 2, 5]
+[0, 3, 5]
+[0, 1, 3, 5]
+[0, 2, 3, 5]
+[0, 2, 4, 5]
+[0, 1, 2, 4, 5]
+[0, 3, 4, 5]
+[0, 1, 3, 4, 5]
+[0, 2, 3, 4, 5]
+[0, 1, 5, 6]
+[0, 1, 3, 5, 6]
+[0, 1, 2, 3, 5, 6]
+[0, 1, 4, 5, 6]
+[0, 1, 2, 4, 5, 6]
+[0, 1, 3, 4, 5, 6]
+[0, 2, 5, 7]
+[0, 2, 3, 5, 7]
+[0, 1, 2, 3, 5, 7]
+[0, 2, 4, 5, 7]
+[0, 1, 2, 4, 5, 7]
+[0, 1, 2, 3, 5, 6, 7]
+[0, 1, 2, 4, 5, 6, 7]
+[0, 1, 2, 3, 5, 6, 8]
+[0, 1, 2, 3, 5, 6, 7, 8]

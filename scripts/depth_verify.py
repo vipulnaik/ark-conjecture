@@ -2,20 +2,22 @@
 """depth_verify.py -- independent check of a (not necessarily monotone) property given as class representatives of
 its 1-set (nonevasive_search.py OUT file): close under S_n or A_n, then compute the exact deterministic decision-tree
 depth D by dynamic programming over all 3^m subcubes, and report f(empty), f(full), D, m, and whether the 1-set is
-also S_n-invariant.  usage: python3 depth_verify.py FILE N pairs|arcs S|A"""
+also S_n-invariant.  usage: python3 depth_verify.py FILE N pairs|arcs S|A   or   FILE N points GROUPFILE (all elements, 0-based)"""
 import sys, itertools, ast
 from functools import lru_cache
 F, N, ACT, SYM = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
-X = list(itertools.permutations(range(N), 2)) if ACT == 'arcs' else list(itertools.combinations(range(N), 2))
+X = list(range(N)) if ACT == 'points' else list(itertools.permutations(range(N), 2)) if ACT == 'arcs' else list(itertools.combinations(range(N), 2))
 m = len(X); idx = {x: i for i, x in enumerate(X)}
-def im(g, e): return (g[e[0]], g[e[1]]) if ACT == 'arcs' else tuple(sorted((g[e[0]], g[e[1]])))
+def im(g, e):
+    if ACT == 'points': return g[e]
+    return (g[e[0]], g[e[1]]) if ACT == 'arcs' else tuple(sorted((g[e[0]], g[e[1]])))
 def even(g): return sum(1 for i in range(N) for j in range(i + 1, N) if g[i] > g[j]) % 2 == 0
-G = [g for g in itertools.permutations(range(N)) if SYM == 'S' or even(g)]
+G = [list(ast.literal_eval(l)) for l in open(SYM) if l.strip()] if ACT == 'points' else [g for g in itertools.permutations(range(N)) if SYM == 'S' or even(g)]
 ones = set()
 for l in open(F):
-    es = [tuple(e) for e in ast.literal_eval(l)]
+    es = [e if ACT == 'points' else tuple(e) for e in ast.literal_eval(l)]
     for g in G: ones.add(sum(1 << idx[im(g, e)] for e in es))
-Sn = all(sum(1 << idx[im(g, X[i])] for i in range(m) if x >> i & 1) in ones for x in ones for g in itertools.permutations(range(N)))
+Sn = ACT != 'points' and all(sum(1 << idx[im(g, X[i])] for i in range(m) if x >> i & 1) in ones for x in ones for g in itertools.permutations(range(N)))
 @lru_cache(maxsize=None)
 def D(fixed, val):   # fixed: bitmask of queried coordinates, val: their values
     free = [i for i in range(m) if not fixed >> i & 1]
