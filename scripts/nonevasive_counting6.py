@@ -1,7 +1,7 @@
 """nonevasive_counting6.py -- counting necessary conditions for a non-evasive graph property at n = 6 with f(empty) = 1,
 f(K6) = 0: exact balance on every required subcube (root; both halves along the first query, WLOG edge {0,1}; optionally a guessed
 second level, adjacent (a) or disjoint (d) to the first edge) and the fixed-point congruence mod p for every cyclic p-subgroup
-preserving that subcube.  usage: python3 nonevasive_counting6.py [0:a|0:d] [1:a|1:d]   (session log 119)"""
+preserving that subcube.  usage: [SELFDUAL=1] python3 nonevasive_counting6.py [0:a|0:d] [1:a|1:d]   (session log 119)"""
 # necessary conditions for a non-evasive graph property at n = 6 with f(empty) = 1, f(K6) = 0:
 # for each REQUIRED subcube (root; both halves along the first query, WLOG edge {0,1}; optionally a guessed second level):
 # exact balance, and for every cyclic p-subgroup <g> preserving the subcube, the fixed-point congruence mod p
@@ -30,6 +30,9 @@ def ppow(o):
     return None
 M=cp_model.CpModel(); f=[M.NewBoolVar('') for _ in range(K)]
 M.Add(f[ci[0]]==1); M.Add(f[ci[(1<<m)-1]]==0)
+import os
+if os.environ.get('SELFDUAL'):   # anti-self-dual: f(complement) = 1 - f  (session log 129)
+    for x in range(1<<m): M.Add(f[ci[x]] + f[ci[((1<<m)-1)^x]] == 1)
 def require(fixed0, fixed1, tag):
     # subcube: edges in fixed0 absent, fixed1 present, rest free
     F0=sum(1<<i for i in fixed0); F1=sum(1<<i for i in fixed1)

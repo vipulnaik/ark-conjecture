@@ -12,13 +12,14 @@
    Second prune: each required subcube must be parity-balanced; interval bounds on its signed sum are kept.
    Every complete assignment reached is reported (with --all, all of them).
    build: gcc -O2 -o nonevasive_dfs nonevasive_dfs.c
-   usage: ./nonevasive_dfs FILE [--matched] [--all] [--weight]   (--weight: classes with the largest parity weights first) */
+   --selfdual (with FILE.comp from the exporter) restricts to anti-self-dual f: f(complement) = 1 - f.
+   usage: ./nonevasive_dfs FILE [--matched] [--all] [--weight] [--selfdual]   (--weight: classes with the largest parity weights first) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 static int K, C, root, cE, cF, *edges, *kk, *leafc, **ch, *leafof, *npar, **par, R, *rorb, **prow;
 static signed char *fv; static unsigned char *c1, *c0, *ne;
-static long nodes = 0, found = 0, *pmin, *pmax; static int matched = 0, all = 0, *order;
+static long nodes = 0, found = 0, *pmin, *pmax; static int matched = 0, all = 0, *order, selfdual = 0, *comp;
 static int *heap, hn; static unsigned char *inq;
 static void push(int r){ if (inq[r]) return; inq[r] = 1; int i = hn++; heap[i] = r;
   while (i > 0) { int p = (i - 1) / 2; if (heap[p] <= heap[i]) break; int t = heap[p]; heap[p] = heap[i]; heap[i] = t; i = p; } }
@@ -63,13 +64,18 @@ static void dfs(int t){
   }
   int c = order[t];
   if (fv[c] >= 0) { dfs(t + 1); return; }
+  if (selfdual) {                                   /* f(complement) = 1 - f */
+    int d = comp[c];
+    for (int v = 0; v <= 1; v++) { setv(c, v); setv(d, 1 - v); dfs(t + 1); }
+    setv(c, -1); setv(d, -1); return;
+  }
   for (int v = 0; v <= 1; v++) { setv(c, v); dfs(t + 1); }
   setv(c, -1);
 }
 int main(int argc, char **argv){
   int byweight = 0;
   for (int i = 2; i < argc; i++) { if (!strcmp(argv[i], "--matched")) matched = 1; if (!strcmp(argv[i], "--all")) all = 1;
-    if (!strcmp(argv[i], "--weight")) byweight = 1; }
+    if (!strcmp(argv[i], "--weight")) byweight = 1; if (!strcmp(argv[i], "--selfdual")) selfdual = 1; }
   FILE *f = fopen(argv[1], "rb"); int hdr[5]; if (!f || fread(hdr, 4, 5, f) != 5) return 1;
   K = hdr[0]; C = hdr[1]; root = hdr[2]; cE = hdr[3]; cF = hdr[4];
   edges = malloc(4 * C); if (fread(edges, 4, C, f) != (size_t)C) return 1;
@@ -90,6 +96,8 @@ int main(int argc, char **argv){
     for (int j = 0; j < R; j++) { prow[j] = malloc(4 * C);
       if (fread(&rorb[j], 4, 1, g) != 1 || fread(prow[j], 4, C, g) != (size_t)C) return 1;
       for (int c = 0; c < C; c++) { if (prow[j][c] > 0) pmax[j] += prow[j][c]; else pmin[j] += prow[j][c]; } } }
+  if (selfdual) { char cn[4096]; snprintf(cn, sizeof cn, "%s.comp", argv[1]); FILE *g = fopen(cn, "rb"); comp = malloc(4 * C);
+    if (!g || fread(comp, 4, C, g) != (size_t)C) return 1; }
   fv = malloc(C); memset(fv, -1, C); c1 = malloc(K); c0 = malloc(K); ne = malloc(K);
   heap = malloc(4 * K); inq = calloc(K, 1); hn = 0;
   for (int r = 0; r < K; r++) { c1[r] = c0[r] = ne[r] = 0; }

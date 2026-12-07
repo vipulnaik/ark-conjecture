@@ -131,6 +131,20 @@ It is not monotone. Neither Sylow subgroup of A₄ is transitive on the 6 points
 
 **Infinite families come for free, by composition.** If f is a counterexample on k variables under G, then f(AND(B₁), …, AND(B_k)) on blocks of size m is invariant under the transitive group G ≀ S_m, keeps f(∅) ≠ f(X), and has D ≤ D(f)·m < km. The same holds for an outer g with g(∅) ≠ g(X) applied to copies of f. So **every multiple of 6 carries a counterexample** (checked at n = 12: both compositions have D = 10). This is presumably the "infinite family" the literature alludes to; the sentence in these notes saying so has no recorded source. The open question is which degrees *not* divisible by 6 carry one: none at the prime powers (Rivest–Vuillemin), none at degree 10 among the groups with at most 26 subset orbits, and Lovász–Young's unconstructed 14. **Degree 10 does carry one**: A₅ acting on the 10 pairs of [5], a group with 40 subset orbits and so outside that search, admits a non-evasive invariant f with f(∅) = 1, f(X) = 0 and D = 9. It is 23 of the 40 classes, 592 sets. It was found by `nonevasive_search.py 5 --chiral` and checked by an exact depth computation (`depth_verify.py`, `outputs/rv_chiral5_mismatched.txt`). In graph language it is a chiral graph property on 5 vertices; no S₅-invariant one exists (Adamaszek). By composition, every multiple of 10 also carries one.
 
+**Degree 15: reduced to two groups.** There is a cheap filter for any degree: necessary counting conditions for an invariant f with f(∅) = 1, f(X) = 0 to be non-evasive (`rv_counting_degree.g`, `rv_counting_degree.py`; outputs `outputs/rv_counting_degree{6,10,12,15}.txt`). The conditions are:
+- the signed count is 0 on the cube and on both halves of the first query;
+- for each cyclic p-subgroup, the signed count over its fixed sets is ≡ 0 (mod p), on the cube and, for elements that fix a point, on each half.
+
+Infeasibility rules a group out; feasibility decides nothing.
+- **Degree 15.** 86 of the 104 transitive groups are ruled out.
+  - Every group containing a regular C₁₅ is ruled out by hand. The 5-element's three orbits are permuted cyclically, so f(∅) − 3a + 3b − f(X) ≡ 0 (mod 5), which has no mismatched solution, exactly as at graph n = 7.
+  - A counterexample under a group is one under each of its transitive subgroups, so only the **minimal survivors** matter: **T(15,5) = A₅ (order 60) and T(15,26) = 3⁴:5 (order 405)**, neither of which has a transitive proper subgroup (`outputs/rv_degree15_survivors.txt`).
+  - An exact search at T(15,26) (`nonevasive_search.py 15 --group`, 45,339 restriction orbits) was UNKNOWN after about 8 minutes, with and without the parity constraints. T(15,5) has about 240,000 orbits and has not been attempted.
+- **Calibration at the other degrees.**
+  - At degree 6 the filter leaves A₄ and two more groups, where the exhaustive search finds nothing.
+  - At degree 10 it leaves 8 of 45, including A₅ on pairs, where the counterexample above lives.
+  - At degree 12 it leaves 289 of 301. There it says almost nothing.
+
 **Why 3 and 4: two counting constraints, and a coincidence.** Generalise to an a × b torus grid with rows of length b and columns of length a, each line either a cycle or a complete graph, and F = {∅} ∪ {S inside one line, connected there}. Two necessary conditions for non-evasiveness can be read off directly.
 
 1. **Global parity.** A non-evasive function has Σ_{S∈F} (−1)^{|S|} = 0. Counting by lines (singletons lie on two lines), the sum is 1 + a·s(b) + b·s(a) + ab. Here s(m) is the signed count of nonempty connected subsets of one line: s = 1 − m for an even cycle, and s = −1 for an odd cycle or a complete graph. So the sum vanishes **only for b = a + 1 with b even and the b-lines cycles** (or symmetrically). Both lines complete gives (a − 1)(b − 1), and two even cycles give 1 + a + b − ab. Candidates are 3 × 4, 5 × 6, 7 × 8, ….

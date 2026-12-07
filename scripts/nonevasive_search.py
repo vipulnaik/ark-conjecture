@@ -10,6 +10,7 @@ Unknowns f: one per isomorphism class of complete graphs.  Constraint: not E(roo
 (--matched instead asks for f(empty) = f(K_n) and f nontrivial, as a control: Adamaszek-type examples exist at 5).
 Orbit labels come from an S_n-minimum over all images of the base-3 codes (lab.npy, built here if absent).
 (SOLVER_SECONDS=t sets the solver time limit.  --parity adds, for every restriction, 'non-evasive on this subcube => balanced on it': redundant, prunes hard.)
+--group FILE: any permutation group on N coordinates (all elements listed, 0-based); N is then the degree.
 --chiral uses A_n in place of S_n; --arcs uses ordered pairs (digraph properties).  Both added in session log 126.
 usage: python3 nonevasive_search.py N [--matched] [--chiral] [--arcs] [--lab FILE] [--parity]"""
 import sys, itertools, os, time
@@ -20,8 +21,13 @@ N = int(sys.argv[1]); ARCS = '--arcs' in sys.argv; CHIRAL = '--chiral' in sys.ar
 X = list(itertools.permutations(range(N), 2)) if ARCS else list(itertools.combinations(range(N), 2)); m = len(X); idx = {x: i for i, x in enumerate(X)}
 def img_of(g, a, b): return (g[a], g[b]) if ARCS else tuple(sorted((g[a], g[b])))
 def even(g): return sum(1 for i in range(N) for j in range(i + 1, N) if g[i] > g[j]) % 2 == 0
-GROUP = [g for g in itertools.permutations(range(N)) if not CHIRAL or even(g)]
-LAB = sys.argv[sys.argv.index('--lab') + 1] if '--lab' in sys.argv else f"/tmp/nonevasive_lab{N}{'a' if ARCS else ''}{'c' if CHIRAL else ''}.npy"
+GFILE = sys.argv[sys.argv.index('--group') + 1] if '--group' in sys.argv else None
+GROUP = [] if GFILE else [g for g in itertools.permutations(range(N)) if not CHIRAL or even(g)]
+if GFILE:   # an arbitrary permutation group on N coordinates: every element, one per line as 0-based images
+    import ast
+    GROUP = [list(ast.literal_eval(l)) for l in open(GFILE) if l.strip()]
+    X = list(range(N)); m = N; idx = {x: i for i, x in enumerate(X)}
+LAB = sys.argv[sys.argv.index('--lab') + 1] if '--lab' in sys.argv else (f"/tmp/nonevasive_lab_{os.path.basename(GFILE)}.npy" if GFILE else f"/tmp/nonevasive_lab{N}{'a' if ARCS else ''}{'c' if CHIRAL else ''}.npy")
 P3 = np.array([3 ** i for i in range(m)], dtype=np.int64); T = 3 ** m; t0 = time.time()
 if os.path.exists(LAB): lab = np.load(LAB)
 else:
@@ -29,7 +35,7 @@ else:
     for i in range(m): dig[i] = x % 3; x //= 3
     lab = R.copy()
     for g in GROUP:
-        p = [idx[img_of(g, a, b)] for a, b in X]
+        p = g if GFILE else [idx[img_of(g, a, b)] for a, b in X]
         img = np.zeros(T, dtype=np.int64)
         for i in range(m): img += dig[i].astype(np.int64) * P3[p[i]]
         np.minimum(lab, img, out=lab)
@@ -78,8 +84,45 @@ if '--matched' in sys.argv:
     M.Add(empty == full); M.Add(ONE[root] == 0); M.Add(ZERO[root] == 0)
 else:
     M.Add(empty == 1); M.Add(full == 0)   # WLOG: negation f -> 1 - f preserves evasiveness and swaps the two cases
+# optional shape conditions (session log 127): SELFDUAL=plain|twist asks f(complement(x)) = 1 - f(x), the complement
+# composed with a fixed transposition for "twist" (an odd map, so it swaps the two hands of each chiral class).
+# MINONES=1 minimises the number of labelled members of the 1-set; MINVIOL=1 the number of down-closure violations
+# among labelled sets (both by class weights).  COUNT=k enumerates solutions (num_workers 1) and reports how many, up to k; OUTALL=FILE appends each one.
+def code(bits): return int(lab[sum(3 ** i for i in range(m) if bits >> i & 1)])
+if 'SELFDUAL' in os.environ:
+    tw = list(range(N)); tw[0], tw[1] = 1, 0
+    perm = [idx[img_of(tw, a, b)] for a, b in X] if os.environ['SELFDUAL'] == 'twist' else list(range(m))
+    for r, v in fvar.items():
+        bits = sum(1 << i for i in range(m) if (r // 3 ** i) % 3 == 1)
+        cb = sum(1 << perm[i] for i in range(m) if not bits >> i & 1)
+        M.Add(v + fvar[code(cb)] == 1)
+if 'MINONES' in os.environ or 'MINVIOL' in os.environ:
+    allb = {}
+    for x in range(1 << m): c = code(x); allb[c] = allb.get(c, 0) + 1
+    if 'MINONES' in os.environ: M.Minimize(sum(w * fvar[c] for c, w in allb.items()))
+    else:
+        terms = []
+        for r, v in fvar.items():
+            bits = sum(1 << i for i in range(m) if (r // 3 ** i) % 3 == 1)
+            for i in range(m):
+                if bits >> i & 1:
+                    u = fvar[code(bits & ~(1 << i))]; z = M.NewBoolVar(''); M.AddBoolAnd([v, u.Not()]).OnlyEnforceIf(z)
+                    M.AddBoolOr([v.Not(), u, z]); terms.append(allb[r] * z)
+        M.Minimize(sum(terms))
 S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = float(os.environ.get('SOLVER_SECONDS', 3000)); S.parameters.num_workers = 2
-st = S.Solve(M)
+if 'COUNT' in os.environ:
+    class CB(cp_model.CpSolverSolutionCallback):
+        def __init__(s): super().__init__(); s.n = 0
+        def on_solution_callback(s):
+            s.n += 1
+            if 'OUTALL' in os.environ:   # one line per solution: the 1-set's class representatives
+                with open(os.environ['OUTALL'], 'a') as fo:
+                    fo.write(repr([[X[i] for i, x in enumerate(digits(r)) if x == 1] for r, v in fvar.items() if s.Value(v)]) + '\n')
+            if s.n >= int(os.environ['COUNT']): s.StopSearch()
+    cb = CB(); S.parameters.num_workers = 1; S.parameters.enumerate_all_solutions = True
+    st = S.Solve(M, cb); print(f"COUNT: {cb.n} solutions found, status {S.StatusName(st)}")
+else:
+    st = S.Solve(M)
 print(f"{'matched' if '--matched' in sys.argv else 'mismatched'} endpoints: {S.StatusName(st)} ({time.time()-t0:.0f}s)")
 if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
     ones = [r for r, v in fvar.items() if S.Value(v)]

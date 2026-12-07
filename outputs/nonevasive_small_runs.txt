@@ -8,3 +8,9 @@ digraphs n=3 (S3, arcs)           INFEASIBLE (0 s)
 directed chiral n=3 (A3, arcs)    FOUND, D=3 of 6   -- A3 is not transitive on the arcs (rv_dirchiral3_mismatched.txt)
 digraphs n=4 (S4, arcs)           UNKNOWN after 250 s, and after 240 s with --parity
 directed chiral n=4 (A4, arcs)    UNKNOWN after 250 s, and after 240 s with --parity
+# n = 6 runs with the anti-self-dual restriction f(complement) = 1 - f (no self-complementary graphs exist at n = 6)
+graphs n=6, SELFDUAL                 UNKNOWN after 526 s (CP-SAT); 405 s with --parity; nonevasive_dfs --selfdual: no result in 500 s
+graphs n=6, SELFDUAL, counting       feasible at the root and at all four second-level shapes (nonevasive_counting6.py)
+chiral n=6 (A6, pairs)               UNKNOWN after 526 s
+chiral n=6, SELFDUAL                 UNKNOWN after 527 s
+graphs n=5, SELFDUAL (dfs control)   none (2,044 nodes), as Adamaszek implies; unrestricted dfs at n=5: none (169,643 nodes)

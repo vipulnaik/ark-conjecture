@@ -23,6 +23,11 @@ for r, c in cls.items(): edges[c] = sum(1 for i in range(m) if (r // 3 ** i) % 3
 root = pos[int(lab[T - 1])]
 data = np.array([len(reps), len(cls), root, empty, full] + edges + out, dtype=np.int32)
 data.tofile(sys.argv[3]); print(len(reps), "orbits,", len(cls), "classes; root", root)
+# OUT.comp: the complement class of each class (for nonevasive_dfs.c --selfdual)
+comp = [0] * len(cls)
+for r, c in cls.items():
+    rc = sum((1 - (r // 3 ** i) % 3) * 3 ** i for i in range(m)); comp[c] = cls[int(lab[rc])]
+np.array(comp, dtype=np.int32).tofile(sys.argv[3] + '.comp')
 # required subcubes: the root and both halves along edge 0 (all first queries are equivalent under S_n), plus an optional
 # guessed second level: --second A B with A, B in {a, d} = the second query in the absent / present half is adjacent (a)
 # or disjoint (d) to edge 0 (the two orbits of the edge stabiliser).  A non-evasive tree may be assumed to have one of

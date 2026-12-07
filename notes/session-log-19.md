@@ -1016,3 +1016,47 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - `threshold-beyond-mu.md`'s header maps old section numbers for readers of older logs.
   - `pending-checks.md` is a tracking file whose history table points to logs by design.
   - `shparlinski-constants.md` §6 says its numerical checks exist only as snippets in a session log. Removing that would lose the only record of where they are, and the real fix is to wrap them in a script.
+
+### §128 The chiral n = 5 mismatched examples, understood
+
+- **New options on `nonevasive_search.py`:**
+  - SELFDUAL=plain|twist: f(complement) = 1 − f, with or without an odd twist;
+  - MINONES and MINVIOL: minimise the number of members, or of down-closure violations;
+  - COUNT=k with OUTALL=FILE: enumerate the solutions.
+- **Complete enumeration.** There are 254 solutions with f(∅) = 1, f(K₅) = 0 (status OPTIMAL). They form 127 mirror pairs, and none is mirror-invariant. All 254 were rechecked with `depth_verify.py`: D = 9 each. Saved in `outputs/rv_chiral5_all.txt`.
+- **Invariant across all 254:** exactly one hand of the pentagon class.
+  - The reason is the 5-cycle congruence f(∅) − f(P) − f(P′) + f(K₅) = 0. It needs f(P) ≠ f(P′), and that is possible only because x ↦ 2x is odd, which puts P and P′ in different A₅-classes.
+- **Anti-self-dual solutions.** SELFDUAL=plain gives 18 solutions, all with 512 members; SELFDUAL=twist gives none.
+  - In 4 of the 18, f contains every disconnected graph: f is "disconnected", except on pairs where G and Ḡ are both connected, where it makes a chiral choice.
+  - MINVIOL finds one of these (120 labelled down-closure violations). MINONES finds a solution with 232 members.
+- **Written up** in `chi` §6 (new sub-bullets), `oen` §7.14 and `small-numbers.md` n = 5.
+- **Speculative remark recorded in `chi` §6.** The mechanism (non-residue multipliers are odd) exists at every prime ≡ 1 (mod 4). It is untested beyond 5.
+
+### §129 n = 6 mismatched endpoints under the anti-self-dual restriction: still undecided
+
+- **The idea, from §128.** Anti-self-dual f (f(Ḡ) = 1 − f(G)) has mismatched endpoints automatically, and at n = 6 no graph is self-complementary, so the restriction pairs up all 156 classes.
+- **New options.** `nonevasive_dfs_export.py` writes `OUT.comp`, the complement class of each class. `nonevasive_dfs.c --selfdual` sets each class and its complement together. `nonevasive_counting6.py` takes SELFDUAL=1.
+- **Controls at n = 5 (graphs):** none with `--selfdual` (2,044 nodes) and none unrestricted (169,643 nodes), as Adamaszek implies.
+- **n = 6 runs:**
+  - graphs with SELFDUAL: CP-SAT UNKNOWN after 526 s, and after 405 s with --parity;
+  - `nonevasive_dfs --selfdual`: no result in 500 s;
+  - SELFDUAL counting is feasible at all five levels tried;
+  - chiral, unrestricted and SELFDUAL: UNKNOWN after about 527 s each.
+- **Verdict:** undecided. The restriction does not make n = 6 tractable for these methods. Recorded in `oen` §7.14, `small-numbers.md` and `outputs/nonevasive_small_runs.txt`.
+
+### §130 Rivest–Vuillemin at degree 15: reduced to two groups
+
+- **Motivation.** The user's analogy: RV's prime-power proof is the class-equation argument, so expecting mismatched endpoints to force evasiveness everywhere is like expecting every group to be nilpotent. Nilpotent numbers, such as 15, suggest some composite degrees might carry no counterexample for arithmetic reasons. The RV 1976 abstract states the general statement as a conjecture "for which we present evidence"; the paper's body was not reachable.
+- **New scripts.**
+  - `rv_counting_degree.g` lists every transitive group of degree n with its prime-power element classes.
+  - `rv_counting_degree.py` checks necessary counting conditions per group: balance on the cube and on both halves; cyclic p-subgroup congruences on the cube and halves.
+- **Results.**
+  - Degree 6: 3 survivors of 16, including A₄.
+  - Degree 10: 8 of 45, including A₅ on pairs.
+  - Degree 12: 289 of 301.
+  - **Degree 15: 18 of 104.** Every group with a regular C₁₅ is excluded (hand argument recorded in `mtn` §5b).
+- **Minimal survivors at 15.** GAP lists the transitive subgroups of each survivor (`outputs/rv_degree15_survivors.txt`). Only **T(15,5) = A₅** and **T(15,26) = 3⁴:5** are minimal.
+- **Exact search.** `nonevasive_search.py --group FILE` takes any permutation group given by all its elements. The default S_N element list is now built only without --group; it had run out of memory at N = 15. The A₄ control at degree 6 finds a counterexample at once.
+  - T(15,26), 45,339 orbits: UNKNOWN after 486 s, and after 461 s with --parity.
+  - T(15,5): not attempted (about 240,000 orbits).
+- **Status.** Degree 15 is open and comes down to these two groups. Written up in `mtn` §5b and `small-numbers.md`.

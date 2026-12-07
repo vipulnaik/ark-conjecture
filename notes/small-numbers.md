@@ -53,7 +53,7 @@
 | **12** | evasive. T(12,162) is settled by bi-resistance (`mtn` §4) | **counterexample**: Illies (1978), ℤ/12 on a 3 × 4 torus grid (`mtn` §5b, `illies12.py`). Often misquoted as monotone; it is not. The composition of the N = 6 example with blocks of size 2 also works (D = 10). |
 | 13 | evasive (RV) | evasive (RV) |
 | **14** | **open by these methods** at T(14,10) = PSL(3,2) and T(14,30) = PSL(2,13), which admit bi-resistant properties. `mtn` §3 records the literature's verification range as N ≤ 14. | Lovász–Young assert one; it has not been constructed (`mtn` §5b) |
-| 15 | beyond the `mtn` scan (degrees 4–14) | not recorded |
+| 15 | beyond the `mtn` scan (degrees 4–14) | **reduced to two groups**: counting rules out 86 of the 104 transitive groups, including every group with a regular C₁₅; only T(15,5) = A₅ and T(15,26) = 3⁴:5 remain to be searched (`mtn` §5b) |
 | 16 | evasive (RV) | evasive (RV) |
 | 17 | evasive (RV) | evasive (RV) |
 | 18 | beyond the scan | **counterexample**: every multiple of 6 carries one, by composing the N = 6 example with AND-blocks (`mtn` §5b) |
@@ -108,7 +108,7 @@ The KSS argument transfers only where A_n contains a suitable Oliver group (`chi
 | 3 | evasive: A₃ = C₃ is transitive on 3 coordinates (RV) | none: RV on 3 coordinates |
 | 4 | evasive: AGL(1,4) ≤ A₄ is 2-transitive and Oliver (`chi` §4) | **counterexample**: A₄ on the 6 edges of K₄, eight systems with D = 5 (`mtn` §5b; this is §1's N = 6 example) |
 | **5** | evasive, **closed** by exhaustion: A₅ on the 10 pairs (`chi` §6 item 5; `mtn` §3 table). The first case where the KSS argument fails (5 ≡ 1 mod 4). | **counterexample**: 23 of the 40 A₅-classes, D = 9 of 10 (`chi` §6; `nonevasive_search.py --chiral`, checked by `depth_verify.py`). No S₅-invariant one exists. |
-| **6** | evasive, **closed** by census (`chi` §6; `oen` §7.9). 7,894 OCR properties; all 860 𝔽₂-acyclic ones are evasive. 336 are contractible (168 mirror pairs; 336 = 4·84). 12 of the pairs are certified non-collapsible and 156 are undecided. | not examined |
+| **6** | evasive, **closed** by census (`chi` §6; `oen` §7.9). 7,894 OCR properties; all 860 𝔽₂-acyclic ones are evasive. 336 are contractible (168 mirror pairs; 336 = 4·84). 12 of the pairs are certified non-collapsible and 156 are undecided. | undecided: CP-SAT UNKNOWN after about 9 minutes, also when restricted to anti-self-dual f (`oen` §7.14) |
 | 7 | evasive (Theorem 2; 7 ≡ 3 mod 4) | not examined |
 | 8 | evasive (Theorem 2; 2³) | not examined |
 | 9 | evasive, closed twice (`chi` §4 box and §6 item 5) | not examined |
@@ -290,7 +290,7 @@ Each entry runs through the settings in the order of §§1–6: weakly symmetric
 **n = 5 (prime, ≡ 1 mod 4).**
 - W, G, D: evasive.
 - G: Adamaszek's non-evasive property is unique and has matched endpoints, so there is no mismatched example.
-- C: closed by exhaustion, although the KSS argument fails. Mismatched: a **non-evasive chiral property with f(∅) ≠ f(K₅) exists** (D = 9). It is also the first weakly symmetric counterexample at a degree not divisible by 6 (N = 10).
+- C: closed by exhaustion, although the KSS argument fails. Mismatched: **254 non-evasive chiral properties with f(∅) = 1 ≠ f(K₅) exist** (D = 9). Each splits the pentagon class by hand, which is exactly what defeats the counting obstruction for graph properties (`chi` §6). It is also the first weakly symmetric counterexample at a degree not divisible by 6 (N = 10).
 - D: no nontrivial OCR property.
 - DC: OCR candidates exist, unchecked.
 - 3U: the same as G, so evasive.
@@ -443,7 +443,7 @@ Each entry runs through the settings in the order of §§1–6: weakly symmetric
 | 3-uniform | 364 | ≥ 42 ᴸ | not recorded | not computed |
 
 **n = 15.**
-- W: beyond the `mtn` scan.
+- W: monotone beyond the `mtn` scan. Mismatched: open, and reduced to two groups, A₅ and 3⁴:5 (`mtn` §5b).
 - G, C: open.
 - D, DC: not examined.
 - 3U: not settled.

@@ -1,0 +1,25 @@
+# Degree 15: the 18 transitive groups that survive rv_counting_degree.py (outputs/rv_counting_degree15.txt), with their
+# transitive proper subgroups (GAP: ConjugacyClassesSubgroups + TransitiveIdentification).  A counterexample under G is
+# one under every transitive subgroup, so degree 15 carries a counterexample iff a MINIMAL survivor does.
+# Minimal survivors: T(15,5) = A5 (order 60) and T(15,26) = 3^4:5 (order 405); both have no transitive proper subgroup.
+5 60 A5                          -> []
+10 120 S5                        -> [5]
+20 360 A6                        -> [5]
+26 405 3^4:C5                    -> []
+28 720 S6                        -> [5, 10, 20]
+33 810 3^4:C10                   -> [26]
+34 810 3^4:D10                   -> [26]
+35 810 3^4:D10                   -> [26]
+41 1620 3^4:(C5:C4)              -> [26, 34]
+42 1620 3^4:(C5:C4)              -> [26, 34]
+43 1620 3^4:D20                  -> [26, 33, 34, 35]
+47 2520 A7                       -> [5, 10, 20]
+52 3240 3^4:(C2 x (C5:C4))       -> [26, 33, 34, 35, 41, 42, 43]
+53 4860 3^4:A5                   -> [5, 26, 34]
+61 9720 3^4:(C2 x A5)            -> [5, 26, 33, 34, 35, 43, 53]
+62 9720 3^4:S5                   -> [5, 10, 26, 34, 42, 53]
+63 9720 3^4:S5                   -> [5, 26, 34, 41, 53]
+70 19440 3^4:(C2 x S5)           -> [5, 10, 26, 33, 34, 35, 41, 42, 43, 52, 53, 61, 62, 63]
+# Exact search (nonevasive_search.py 15 --group, all 405 elements; 45,339 restriction orbits) at T(15,26):
+#   UNKNOWN after 486 s; UNKNOWN after 461 s with --parity.  T(15,5) (about 240,000 orbits) not attempted.
+# Control: nonevasive_search.py 6 --group (A4 = T(6,4)) finds a counterexample at once.

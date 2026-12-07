@@ -818,9 +818,14 @@ So for n = 3, 5 and 7, non-evasive graph properties have matched endpoints by co
 
 *Chiral and directed, small n* (`outputs/nonevasive_small_runs.txt`). `nonevasive_search.py` now takes `--chiral` (A_n) and `--arcs` (ordered pairs). Results:
 - **Chiral n = 4:** a mismatched example exists. This is the known A₄ example, a control.
-- **Chiral n = 5:** **a mismatched example exists, with D = 9**. So the counting obstruction that forces matched endpoints for graph properties at n = 5 does not hold for A₅.
+- **Chiral n = 5:** **a mismatched example exists, with D = 9**. There are exactly 254 such examples, and every one takes one hand of the pentagon, which is what the 5-cycle congruence above requires once the two pentagons are no longer identified (`chiral-graph-properties.md` §6). So the counting obstruction that forces matched endpoints for graph properties at n = 5 does not hold for A₅.
 - **Digraphs n = 3:** none, exhaustively.
 - **Digraphs and directed chiral, n = 4:** undecided after 250 s.
+- **Anti-self-dual properties at n = 6.** If f(Ḡ) = 1 − f(G), then f(∅) ≠ f(K₆) automatically. At n = 6 there are no self-complementary graphs, so this restriction is always available, and it halves the free classes. Even so, the search did not finish:
+  - for graphs, CP-SAT ended UNKNOWN after about 9 minutes, with or without parity, and the depth-first search with `--selfdual` gave no answer in 500 s;
+  - the counting conditions remain satisfiable;
+  - chiral n = 6, with and without the restriction, is also UNKNOWN after about 9 minutes.
+  - Runs listed in `outputs/nonevasive_small_runs.txt`.
 
 ## 8. Exact computation at small degree: what §§1–6 draw on
 
