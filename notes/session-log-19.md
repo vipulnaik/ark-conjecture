@@ -1080,3 +1080,19 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - Speculation recorded in `mtn` §5b: 2^{q−1}:q carries a counterexample for every odd prime q. True at q = 3 and 5; q = 7 is undecided.
 - **`scripts/LONG_RUNS.md`** collects the runs to do on a laptop: degree 15 (two groups), degree 14, graphs and chiral n = 6, digraphs n = 4.
 - **Docs updated:** `mtn` §5b and `small-numbers.md` (the N = 10 and 14 rows).
+
+### §132 Group element files committed under `outputs/groups/`
+
+- **`group_elements.g`** now writes `../outputs/groups/grp_N_I.txt` by default; FILE still overrides.
+- **Committed:** 17 files, 2.2 MB, written by GAP in 26 s.
+  - Degree 6: A₄.
+  - Degree 10: all eight counting survivors.
+  - Degree 14: T(14,6), 10, 21, 30.
+  - Degree 15: T(15,5), 26.
+  - Degree 21: T(21,39), 67.
+  - The five that had been used from /tmp are identical as sets to the committed ones.
+- **Orbit labels** are a derived cache (115 MB at 15 coordinates). They stay in /tmp, not the repo.
+  - `nonevasive_search.py` now builds them with the lean int32 method itself; the int64 build had run out of memory at 15 coordinates.
+  - `nonevasive_buildlab.py` takes an optional output path.
+  - Rechecked from scratch on A₄: a counterexample with D = 5.
+- **`LONG_RUNS.md`** now uses the committed paths.

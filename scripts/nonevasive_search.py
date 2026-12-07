@@ -31,14 +31,15 @@ LAB = sys.argv[sys.argv.index('--lab') + 1] if '--lab' in sys.argv else (f"/tmp/
 P3 = np.array([3 ** i for i in range(m)], dtype=np.int64); T = 3 ** m; t0 = time.time()
 if os.path.exists(LAB): lab = np.load(LAB)
 else:
-    R = np.arange(T, dtype=np.int64); dig = np.empty((m, T), dtype=np.int8); x = R.copy()
-    for i in range(m): dig[i] = x % 3; x //= 3
-    lab = R.copy()
+    dig = []; x = np.arange(T, dtype=np.int32)          # int32 throughout: 3^15 < 2^31
+    for i in range(m): dig.append((x % 3).astype(np.int8)); x //= 3
+    lab = np.arange(T, dtype=np.int32); del x
     for g in GROUP:
         p = g if GFILE else [idx[img_of(g, a, b)] for a, b in X]
-        img = np.zeros(T, dtype=np.int64)
-        for i in range(m): img += dig[i].astype(np.int64) * P3[p[i]]
+        img = np.zeros(T, dtype=np.int32)
+        for i in range(m): img += dig[i].astype(np.int32) * np.int32(3 ** p[i])
         np.minimum(lab, img, out=lab)
+    lab = lab.astype(np.int64)
     np.save(LAB, lab)
 reps = np.unique(lab); pos = {int(r): k for k, r in enumerate(reps)}
 print(f"n={N}: {len(reps)} restriction orbits ({time.time()-t0:.0f}s)", flush=True)
