@@ -929,3 +929,9 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **What:** one page listing, for each small n, what is known about monotone evasiveness and mismatched endpoints in each setting: weakly symmetric, graph, chiral, directed, directed chiral, oriented, 3-uniform and k-uniform. It also gives the thresholds at which each setting stops being degenerate.
 - **Sources:** every entry cites `mtn`, `chi`, `dir`, `3u`, `gk`, `oen` §§7.9/7.14, `bsr` or `sdv`; nothing new is proved.
 - **Two short derivations, marked as such:** directed chiral is evasive at n = 2^a (a ≥ 2), because AGL(1,2^a) ≤ A_n is 2-transitive; and the N = 6 RV counterexample (A₄ on K₄'s edges) is noted as a chiral graph property on 4 vertices.
+
+### §122 `small-numbers.md` restructured
+
+- Every n now has its own row in each per-setting table (n = 1–19, plus 34, 50, 98 for graphs).
+- New §7 runs number by number, summarising across all settings for each n.
+- Directed chiral at n = 9 added under the same short derivation as for 2^a: the 2-transitive Oliver group in A₉ from `chi` §4 is arc-transitive.
