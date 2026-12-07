@@ -13,14 +13,42 @@
    Every complete assignment reached is reported (with --all, all of them).
    build: gcc -O2 -o nonevasive_dfs nonevasive_dfs.c
    --selfdual (with FILE.comp from the exporter) restricts to anti-self-dual f: f(complement) = 1 - f.
-   usage: ./nonevasive_dfs FILE [--matched] [--all] [--weight] [--selfdual]   (--weight: classes with the largest parity weights first) */
+   PROGRESS: every 30 s a timestamped heartbeat on stderr: nodes, rate, current depth, and a rough "explored" fraction (the
+   current branch path read as a binary fraction; it ignores pruning, so it is only a monotone progress indicator).
+   CHECKPOINT/RESUME: with --ckpt CK the current branch path is written to CK every 60 s (atomically: CK.tmp then rename),
+   and on SIGINT/SIGTERM (Ctrl-C, kill) before exiting.  Reissuing the same command with --ckpt CK resumes at that node:
+   the search order is deterministic, so the node's subtree is redone and every earlier branch is skipped; nothing is
+   missed.  Delete CK to start over.  FOUND lines are flushed as they appear.
+   usage: ./nonevasive_dfs FILE [--matched] [--all] [--weight] [--selfdual] [--ckpt CK]
+          (--weight: classes with the largest parity weights first) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <signal.h>
+#include <time.h>
+#include <unistd.h>
 static int K, C, root, cE, cF, *edges, *kk, *leafc, **ch, *leafof, *npar, **par, R, *rorb, **prow;
 static signed char *fv; static unsigned char *c1, *c0, *ne;
 static long nodes = 0, found = 0, *pmin, *pmax; static int matched = 0, all = 0, *order, selfdual = 0, *comp;
 static int *heap, hn; static unsigned char *inq;
+/* progress / checkpoint state: cur[b] = value being explored at the b-th branching level (b < C) */
+static int *cur, nb = 0, *rpath, rlen = 0, resuming = 0; static const char *ckpt = 0; static long nodes0 = 0;
+static volatile sig_atomic_t stop = 0; static long stopat = 0; static time_t t0, tlast, tck;
+static void onsig(int s){ (void)s; stop = 1; }
+static void stamp(FILE *o){ time_t t = time(0); char b[32]; strftime(b, sizeof b, "%Y-%m-%d %H:%M:%S", localtime(&t)); fprintf(o, "[%s] ", b); }
+static void save_ckpt(void){
+  if (!ckpt) return;
+  char tmp[4200]; snprintf(tmp, sizeof tmp, "%s.tmp", ckpt); FILE *o = fopen(tmp, "w"); if (!o) return;
+  fprintf(o, "%ld %d", nodes, nb); for (int b = 0; b < nb; b++) fprintf(o, " %d", cur[b]); fprintf(o, "\n"); fclose(o); rename(tmp, ckpt);
+}
+static double explored(void){ double x = 0, w = 0.5; for (int b = 0; b < nb && b < 50; b++, w /= 2) x += cur[b] * w; return x; }
+static void heartbeat(int t){
+  time_t now = time(0);
+  if (now - tlast >= 30) { tlast = now; double el = difftime(now, t0);
+    stamp(stderr); fprintf(stderr, "%ld nodes (%.0f/s this run), depth %d, branch level %d, explored ~%.6f, found %ld\n",
+      nodes, el > 0 ? (nodes - nodes0) / el : 0.0, t, nb, explored(), found); fflush(stderr); }
+  if (ckpt && now - tck >= 60) { tck = now; save_ckpt(); }
+}
 static void push(int r){ if (inq[r]) return; inq[r] = 1; int i = hn++; heap[i] = r;
   while (i > 0) { int p = (i - 1) / 2; if (heap[p] <= heap[i]) break; int t = heap[p]; heap[p] = heap[i]; heap[i] = t; i = p; } }
 static int pop(void){ int r = heap[0]; heap[0] = heap[--hn]; int i = 0;
@@ -51,7 +79,9 @@ static int ok(void){
 }
 static void dfs(int t){
   nodes++;
-  if (nodes % 10000000 == 0) { fprintf(stderr, "%ld nodes, depth %d\n", nodes, t); }
+  if ((nodes & 0xfff) == 0) heartbeat(t);
+  if (stopat && nodes == stopat) stop = 1;               /* --stopat N: simulate an interrupt (resume testing) */
+  if (stop) { save_ckpt(); stamp(stderr); fprintf(stderr, "interrupted at %ld nodes%s\n", nodes, ckpt ? "; checkpoint written, rerun with the same --ckpt to resume" : " (no --ckpt: not resumable)"); fflush(stdout); exit(2); }
   if (!ok()) return;
   if (t == C) {
     if (matched && (c1[root] || c0[root])) return;     /* nontrivial */
@@ -64,18 +94,23 @@ static void dfs(int t){
   }
   int c = order[t];
   if (fv[c] >= 0) { dfs(t + 1); return; }
+  int b = nb++, v0 = 0;                             /* branching level b */
+  if (resuming) { if (b < rlen) v0 = rpath[b]; if (b + 1 >= rlen) resuming = 0; }
   if (selfdual) {                                   /* f(complement) = 1 - f */
     int d = comp[c];
-    for (int v = 0; v <= 1; v++) { setv(c, v); setv(d, 1 - v); dfs(t + 1); }
-    setv(c, -1); setv(d, -1); return;
+    for (int v = v0; v <= 1; v++) { cur[b] = v; setv(c, v); setv(d, 1 - v); dfs(t + 1); }
+    setv(c, -1); setv(d, -1); nb--; return;
   }
-  for (int v = 0; v <= 1; v++) { setv(c, v); dfs(t + 1); }
-  setv(c, -1);
+  for (int v = v0; v <= 1; v++) { cur[b] = v; setv(c, v); dfs(t + 1); }
+  setv(c, -1); nb--;
 }
 int main(int argc, char **argv){
   int byweight = 0;
   for (int i = 2; i < argc; i++) { if (!strcmp(argv[i], "--matched")) matched = 1; if (!strcmp(argv[i], "--all")) all = 1;
-    if (!strcmp(argv[i], "--weight")) byweight = 1; if (!strcmp(argv[i], "--selfdual")) selfdual = 1; }
+    if (!strcmp(argv[i], "--weight")) byweight = 1;
+    if (!strcmp(argv[i], "--selfdual")) selfdual = 1;
+    if (!strcmp(argv[i], "--ckpt") && i + 1 < argc) ckpt = argv[++i];
+    if (!strcmp(argv[i], "--stopat") && i + 1 < argc) stopat = atol(argv[++i]); }
   FILE *f = fopen(argv[1], "rb"); int hdr[5]; if (!f || fread(hdr, 4, 5, f) != 5) return 1;
   K = hdr[0]; C = hdr[1]; root = hdr[2]; cE = hdr[3]; cF = hdr[4];
   edges = malloc(4 * C); if (fread(edges, 4, C, f) != (size_t)C) return 1;
@@ -110,7 +145,15 @@ int main(int argc, char **argv){
     if (byweight) { key[c] = 0; for (int j = 0; j < R; j++) key[c] += abs(prow[j][c]); } }
   for (int i = 0; i < C; i++) for (int j = i + 1; j < C; j++) if (key[order[j]] > key[order[i]]) { int t = order[i]; order[i] = order[j]; order[j] = t; }
   if (matched) { setv(cE, 1); setv(cF, 1); } else { setv(cE, 1); setv(cF, 0); }
+  cur = calloc(C + 1, sizeof(int)); rpath = calloc(C + 1, sizeof(int));
+  if (ckpt) { FILE *g = fopen(ckpt, "r");
+    if (g) { if (fscanf(g, "%ld %d", &nodes0, &rlen) == 2) { for (int b = 0; b < rlen; b++) if (fscanf(g, "%d", &rpath[b]) != 1) return 1;
+        nodes = nodes0; resuming = rlen > 0; stamp(stderr); fprintf(stderr, "resuming from %s: branch level %d, %ld nodes so far\n", ckpt, rlen, nodes0); }
+      fclose(g); } }
+  signal(SIGINT, onsig); signal(SIGTERM, onsig); t0 = tlast = tck = time(0);
+  stamp(stderr); fprintf(stderr, "start: %d orbits, %d classes, %d required subcubes%s\n", K, C, R, selfdual ? ", selfdual" : ""); fflush(stderr);
   dfs(0);
+  if (ckpt) remove(ckpt);
   printf("done: %ld nodes, %ld found (%s; %d required subcubes)\n", nodes, found,
          matched ? "matched, f(empty) = f(K) = 1" : "mismatched, f(empty) = 1, f(K) = 0", R);
   return 0;

@@ -1096,3 +1096,19 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - `nonevasive_buildlab.py` takes an optional output path.
   - Rechecked from scratch on A₄: a counterexample with D = 5.
 - **`LONG_RUNS.md`** now uses the committed paths.
+
+### §133 Progress, stopping and resuming for the long searches
+
+- **`nonevasive_search.py` (CP-SAT).**
+  - Progress: timestamped stderr logging (setup phases with ETAs, CP-SAT's search log forwarded, a 60 s heartbeat).
+  - `WORKERS` (default: all cores) and `QUIET`.
+  - Stopping: Ctrl-C, which CP-SAT catches itself, or a STOPFILE polled every 5 s. Python signal handlers cannot run during the C++ solve, so a STOPFILE is the way to stop a run that isn't in your terminal.
+  - Tested: the STOPFILE stopped a degree-15 run during presolve within about 25 s, with a clean UNKNOWN.
+  - Not resumable, since CP-SAT keeps no search state; restarting costs only seconds of setup.
+- **`nonevasive_dfs.c` (exhaustive).**
+  - Progress: 30 s timestamped heartbeat (nodes, rate, depth, a binary "explored" fraction).
+  - Resuming: `--ckpt CK` writes the branch path every 60 s and on SIGINT/SIGTERM, atomically; rerunning resumes at that node. `--stopat N` simulates an interrupt, for testing.
+  - Tested on graphs n = 5 --matched --all:
+    - interrupted at 20,000 and at 90,000 nodes, then resumed: same single FOUND, 166,866 nodes in total against 166,809 uninterrupted (the difference is subtrees redone);
+    - interrupted once at each of 1,000, 5,000, 100,000 and 150,000 nodes: the found count on resuming is 1, 1, 1 and 0. The 0 is because the solution had already been printed before node 150,000.
+- **`LONG_RUNS.md`** gains a monitoring section and parallel CP-SAT and depth-first commands for degree 15.

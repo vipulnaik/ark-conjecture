@@ -12,7 +12,8 @@ Orbit labels come from an S_n-minimum over all images of the base-3 codes (lab.n
 (SOLVER_SECONDS=t sets the solver time limit.  --parity adds, for every restriction, 'non-evasive on this subcube => balanced on it': redundant, prunes hard.)
 --group FILE: any permutation group on N coordinates (all elements listed, 0-based); N is then the degree.
 --chiral uses A_n in place of S_n; --arcs uses ordered pairs (digraph properties).  Both added in session log 126.
-usage: python3 nonevasive_search.py N [--matched] [--chiral] [--arcs] [--lab FILE] [--parity]"""
+Progress goes to stderr with timestamps (see SOLVING below); results to stdout.  WORKERS=k, QUIET=1.
+usage: python3 nonevasive_search.py N [--matched] [--chiral] [--arcs] [--group FILE] [--lab FILE] [--parity]"""
 import sys, itertools, os, time
 import numpy as np
 from ortools.sat.python import cp_model
@@ -29,12 +30,17 @@ if GFILE:   # an arbitrary permutation group on N coordinates: every element, on
     X = list(range(N)); m = N; idx = {x: i for i, x in enumerate(X)}
 LAB = sys.argv[sys.argv.index('--lab') + 1] if '--lab' in sys.argv else (f"/tmp/nonevasive_lab_{os.path.basename(GFILE)}.npy" if GFILE else f"/tmp/nonevasive_lab{N}{'a' if ARCS else ''}{'c' if CHIRAL else ''}.npy")
 P3 = np.array([3 ** i for i in range(m)], dtype=np.int64); T = 3 ** m; t0 = time.time()
+def log(msg):   # timestamped progress on stderr (stdout keeps only results)
+    print(time.strftime('[%Y-%m-%d %H:%M:%S] ') + f'(+{time.time() - t0:.0f}s) ' + msg, file=sys.stderr, flush=True)
+log(f'start: N={N}, {m} coordinates, group of {len(GROUP)} elements' + (f' from {GFILE}' if GFILE else '') + f'; labels {LAB}')
 if os.path.exists(LAB): lab = np.load(LAB)
 else:
     dig = []; x = np.arange(T, dtype=np.int32)          # int32 throughout: 3^15 < 2^31
     for i in range(m): dig.append((x % 3).astype(np.int8)); x //= 3
     lab = np.arange(T, dtype=np.int32); del x
-    for g in GROUP:
+    log(f'building orbit labels over 3^{m} = {T} restrictions (cached afterwards)'); tl = time.time()
+    for gi, g in enumerate(GROUP):
+        if time.time() - tl > 30: tl = time.time(); el = tl - t0; log(f'  labels: {gi}/{len(GROUP)} group elements, eta {el / gi * (len(GROUP) - gi):.0f}s')
         p = g if GFILE else [idx[img_of(g, a, b)] for a, b in X]
         img = np.zeros(T, dtype=np.int32)
         for i in range(m): img += dig[i].astype(np.int32) * np.int32(3 ** p[i])
@@ -67,7 +73,9 @@ if '--parity' in sys.argv:
     cmask = np.array([int(lab[sum(((c >> i) & 1) * 3 ** i for i in range(m))]) for c in range(1 << m)], dtype=np.int64)
     pcs = np.array([bin(c).count('1') for c in range(1 << m)])
     added = 0
+    tl = time.time()
     for k, r in enumerate(reps):
+        if time.time() - tl > 30: tl = time.time(); log(f'  parity: {k}/{len(reps)} orbits, {added} constraints so far')
         r = int(r); d = digits(r); free = [i for i in range(m) if d[i] == 2]
         if not free: continue
         base = sum(1 << i for i in range(m) if d[i] == 1)
@@ -110,7 +118,29 @@ if 'MINONES' in os.environ or 'MINVIOL' in os.environ:
                     u = fvar[code(bits & ~(1 << i))]; z = M.NewBoolVar(''); M.AddBoolAnd([v, u.Not()]).OnlyEnforceIf(z)
                     M.AddBoolOr([v.Not(), u, z]); terms.append(allb[r] * z)
         M.Minimize(sum(terms))
-S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = float(os.environ.get('SOLVER_SECONDS', 3000)); S.parameters.num_workers = 2
+# SOLVING.  Progress: CP-SAT's own search log is forwarded to stderr with timestamps (QUIET=1 turns it off), and a
+# heartbeat line appears every 60 s regardless.  WORKERS (default: all cores) sets the parallel workers.
+# Interrupting: Ctrl-C (SIGINT) is caught by CP-SAT itself, which stops the search cleanly at its next check (during
+# presolve this can take a minute); the run then reports UNKNOWN.  Python signal handlers cannot run while the solver
+# holds the main thread, so for a remote or scripted stop create the file named by STOPFILE (default
+# ./nonevasive_search.stop): a watcher thread checks for it every 5 s and stops the search the same way.  CP-SAT cannot
+# save its search state, so a rerun starts the search afresh; only the orbit labels are cached (the rest of the setup
+# takes seconds).  For a resumable exhaustive search use nonevasive_dfs.c --ckpt instead.
+import threading
+S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = float(os.environ.get('SOLVER_SECONDS', 3000))
+S.parameters.num_workers = int(os.environ.get('WORKERS', os.cpu_count() or 2))
+if not os.environ.get('QUIET'):
+    S.parameters.log_search_progress = True; S.parameters.log_to_stdout = False
+    S.log_callback = lambda line: line.strip() and log('cp-sat: ' + line.rstrip())
+STOPFILE = os.environ.get('STOPFILE', 'nonevasive_search.stop'); _stopped = []; _done = threading.Event()
+def _watch():
+    k = 0
+    while not _done.wait(5):
+        k += 1
+        if os.path.exists(STOPFILE) and not _stopped: _stopped.append(1); log(f'{STOPFILE} found: stopping the search'); S.stop_search()
+        if k % 12 == 0: log('heartbeat: still solving')
+threading.Thread(target=_watch, daemon=True).start()
+log(f'model built: {len(M.Proto().variables)} variables, {len(M.Proto().constraints)} constraints; solving with {S.parameters.num_workers} workers')
 if 'COUNT' in os.environ:
     class CB(cp_model.CpSolverSolutionCallback):
         def __init__(s): super().__init__(); s.n = 0
@@ -124,6 +154,9 @@ if 'COUNT' in os.environ:
     st = S.Solve(M, cb); print(f"COUNT: {cb.n} solutions found, status {S.StatusName(st)}")
 else:
     st = S.Solve(M)
+_done.set()
+if _stopped or (S.StatusName(st) == 'UNKNOWN' and S.wall_time < S.parameters.max_time_in_seconds - 1):
+    log('stopped early (Ctrl-C or STOPFILE): UNKNOWN below means interrupted, not timed out')
 print(f"{'matched' if '--matched' in sys.argv else 'mismatched'} endpoints: {S.StatusName(st)} ({time.time()-t0:.0f}s)")
 if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
     ones = [r for r, v in fvar.items() if S.Value(v)]
