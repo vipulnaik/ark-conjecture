@@ -12,6 +12,8 @@ Orbit labels come from an S_n-minimum over all images of the base-3 codes (lab.n
 (SOLVER_SECONDS=t sets the solver time limit.  --parity adds, for every restriction, 'non-evasive on this subcube => balanced on it': redundant, prunes hard.)
 --group FILE: any permutation group on N coordinates (all elements listed, 0-based); N is then the degree.
 --chiral uses A_n in place of S_n; --arcs uses ordered pairs (digraph properties).  Both added in session log 126.
+FIX="code:v,..." fixes f on the classes of the given complete restrictions (base-3 codes); BUILDONLY=1 builds the
+orbit labels and exits.  Both are used by nonevasive_split.py.
 Progress goes to stderr with timestamps (see SOLVING below); results to stdout.  WORKERS=k, QUIET=1.
 usage: python3 nonevasive_search.py N [--matched] [--chiral] [--arcs] [--group FILE] [--lab FILE] [--parity]"""
 import sys, itertools, os, time
@@ -47,6 +49,7 @@ else:
         np.minimum(lab, img, out=lab)
     lab = lab.astype(np.int64)
     np.save(LAB, lab)
+if os.environ.get('BUILDONLY'): log('BUILDONLY: labels ready, exiting'); sys.exit(0)
 reps = np.unique(lab); pos = {int(r): k for k, r in enumerate(reps)}
 print(f"n={N}: {len(reps)} restriction orbits ({time.time()-t0:.0f}s)", flush=True)
 def digits(r): return [(r // 3 ** i) % 3 for i in range(m)]
@@ -93,6 +96,9 @@ if '--matched' in sys.argv:
     M.Add(empty == full); M.Add(ONE[root] == 0); M.Add(ZERO[root] == 0)
 else:
     M.Add(empty == 1); M.Add(full == 0)   # WLOG: negation f -> 1 - f preserves evasiveness and swaps the two cases
+if os.environ.get('FIX'):   # FIX="code:value,code:value": fix f on complete-restriction classes (nonevasive_split.py's cubes)
+    for kv in os.environ['FIX'].split(','):
+        c, v = kv.split(':'); M.Add(fvar[int(lab[int(c)])] == int(v))
 # optional shape conditions (session log 127): SELFDUAL=plain|twist asks f(complement(x)) = 1 - f(x), the complement
 # composed with a fixed transposition for "twist" (an odd map, so it swaps the two hands of each chiral class).
 # MINONES=1 minimises the number of labelled members of the 1-set; MINVIOL=1 the number of down-closure violations

@@ -23,7 +23,14 @@ There are two kinds of search, and they behave differently.
 
 OPTIMAL or FOUND means a counterexample, written to OUT or printed; INFEASIBLE or "0 found" means none under that group. Check a counterexample with `python3 depth_verify.py OUT N points GROUPFILE`.
 
-**Degree 15.** These two minimal survivors settle it.
+**Degree 15, recommended: split into cubes** (`nonevasive_split.py`). Each cube fixes f on the 10 most extreme complete-set classes and runs as its own single-worker CP-SAT job, in parallel. Settled cubes go to a ledger in outputs/, which is the resume point, so commit it.
+- To resume 3⁴:5, where 751 of 1,024 cubes are already INFEASIBLE:
+  `python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_26.txt --k 10 --parity --cube-seconds 600 2> split15_26.log`
+  Keep `--k 10` so the cube list matches. It runs the 267 unattempted cubes first, then retries the 6 that hit the earlier 240 s limit.
+- For A₅: the same with `grp_15_5.txt`; consider `--k 12`.
+- Verdict line on stdout: "NO COUNTEREXAMPLE under this group" (all cubes INFEASIBLE), "COUNTEREXAMPLE FOUND" (copied next to the ledger), or "UNDECIDED" (rerun, raising --cube-seconds).
+
+**Degree 15, monolithic (not recommended).** A 2 h 22 min 8-worker run on 3⁴:5 stalled; see `outputs/ce15_26.log`. These two minimal survivors settle it.
 - **CP-SAT:** `SOLVER_SECONDS=1e9 OUT=ce15_26.txt python3 nonevasive_search.py 15 --group ../outputs/groups/grp_15_26.txt --parity 2> ce15_26.log`
 - **Depth-first, resumable.** It needs the cached labels, so run the CP-SAT command once first (Ctrl-C after "model built" is fine):
   - `gcc -O2 -o nonevasive_dfs nonevasive_dfs.c`

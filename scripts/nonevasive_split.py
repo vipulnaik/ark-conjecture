@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""nonevasive_split.py -- cube-and-conquer driver for nonevasive_search.py: split the search for a non-evasive
+f with f(empty) = 1, f(X) = 0 (mismatched endpoints) into 2^K sub-problems ("cubes") by fixing f on the K complete-set
+classes with the most extreme sizes (closest to empty or full, other than the endpoints themselves), and solve each
+cube as its own nonevasive_search.py job.
+
+Why: one monolithic CP-SAT search gives no usable progress measure, cannot be resumed, and shares its workers across
+one search.  Cubes give progress (k of 2^K settled), resumability, and one job per core.
+
+LEDGER (the resume point).  One line per settled cube, appended and flushed as each finishes:
+    <cube index> <FIX string> <status> <seconds>
+Rerunning the same command skips every cube already in the ledger with status INFEASIBLE or OPTIMAL; it runs the
+never-attempted cubes first and then retries the UNKNOWN ones (time limit hit), with the --cube-seconds in force, so
+raise --cube-seconds when only UNKNOWN cubes remain.  The ledger lives in outputs/ by default (commit it: it is the
+resume point); per-cube logs and OUT files go to /tmp/nonevasive_split/ (scratch), and a counterexample is copied next
+to the ledger.  Kill the driver at any time (Ctrl-C): running cubes
+are lost, settled ones are kept.  The cube list depends only on the group and K, so keep K fixed across reruns.
+VERDICT: any cube OPTIMAL -> a counterexample exists (that job's OUT file holds it; check with depth_verify.py);
+all 2^K cubes INFEASIBLE -> no counterexample under this group.
+
+usage: python3 nonevasive_split.py N --group GROUPFILE [--parity] [--k K] [--jobs J] [--cube-seconds S] [--ledger FILE]
+  defaults: K = 8, J = number of cores, S = 3600, ledger = ../outputs/split_<groupfile basename>_k<K>.ledger."""
+import sys, os, time, subprocess, itertools, argparse
+import numpy as np
+from concurrent.futures import ThreadPoolExecutor, as_completed
+ap = argparse.ArgumentParser(); ap.add_argument('N', type=int); ap.add_argument('--group', required=True)
+ap.add_argument('--parity', action='store_true'); ap.add_argument('--k', type=int, default=8)
+ap.add_argument('--jobs', type=int, default=os.cpu_count() or 2); ap.add_argument('--cube-seconds', type=float, default=3600)
+ap.add_argument('--ledger'); a = ap.parse_args()
+HERE = os.path.dirname(os.path.abspath(__file__)); SEARCH = os.path.join(HERE, 'nonevasive_search.py')
+NAME = f'split_{os.path.basename(a.group)}_k{a.k}'
+LEDGER = a.ledger or os.path.join(HERE, '..', 'outputs', NAME + '.ledger')        # committed: it is the resume point
+LDIR = os.path.join('/tmp', 'nonevasive_split', os.path.basename(LEDGER) + '.d'); os.makedirs(LDIR, exist_ok=True)   # per-cube logs: scratch
+t0 = time.time()
+def log(msg): print(time.strftime('[%Y-%m-%d %H:%M:%S] ') + f'(+{time.time() - t0:.0f}s) ' + msg, file=sys.stderr, flush=True)
+LAB = f"/tmp/nonevasive_lab_{os.path.basename(a.group)}.npy"
+if not os.path.exists(LAB):
+    log('building orbit labels'); subprocess.run([sys.executable, SEARCH, str(a.N), '--group', a.group], env={**os.environ, 'BUILDONLY': '1'}, check=True)
+lab = np.load(LAB, mmap_mode='r'); m = a.N
+# complete restrictions (digits 0/1) -> classes; one representative code per class, with its subset size
+seen = {}
+for bits in range(1 << m):
+    code = sum(3 ** i for i in range(m) if bits >> i & 1); c = int(lab[code])
+    if c not in seen: seen[c] = (code, bin(bits).count('1'))
+cls = [v for v in seen.values() if v[1] not in (0, m)]
+cls.sort(key=lambda v: (-abs(2 * v[1] - m), v[0]))          # most extreme sizes first, deterministic
+chosen = cls[:a.k]; K = len(chosen)
+cubes = [','.join(f'{code}:{bit}' for (code, _), bit in zip(chosen, bits)) for bits in itertools.product((0, 1), repeat=K)]
+log(f'{len(seen)} complete classes; splitting on {K} of sizes {[s for _, s in chosen]} -> {len(cubes)} cubes; ledger {LEDGER}')
+done, tried = {}, set()
+if os.path.exists(LEDGER):
+    for line in open(LEDGER):
+        p = line.split()
+        if len(p) < 3: continue
+        tried.add(int(p[0]))
+        if p[2] in ('INFEASIBLE', 'OPTIMAL'): done[int(p[0])] = p[2]
+if any(v == 'OPTIMAL' for v in done.values()): log('ledger already has an OPTIMAL cube: a counterexample exists'); sys.exit(0)
+todo = [i for i in range(len(cubes)) if i not in tried] + [i for i in range(len(cubes)) if i in tried and i not in done]
+# never-attempted cubes first; cubes that hit the time limit before (UNKNOWN) are retried last
+log(f'{len(done)} cubes already settled; {len(todo)} to run with {a.jobs} parallel jobs, {a.cube_seconds:.0f}s each')
+def run(i):
+    env = {**os.environ, 'FIX': cubes[i], 'SOLVER_SECONDS': str(a.cube_seconds), 'WORKERS': '1', 'QUIET': '1',
+           'OUT': os.path.join(LDIR, f'cube{i}.out'), 'STOPFILE': os.path.join(LDIR, 'STOP')}
+    ts = time.time()
+    with open(os.path.join(LDIR, f'cube{i}.log'), 'w') as lf:
+        r = subprocess.run([sys.executable, SEARCH, str(a.N), '--group', a.group] + (['--parity'] if a.parity else []),
+                           env=env, stdout=subprocess.PIPE, stderr=lf, text=True)
+    st = 'ERROR'
+    for line in r.stdout.splitlines():
+        if 'endpoints:' in line: st = line.split('endpoints:')[1].split()[0]
+    return i, st, time.time() - ts
+counts = {'INFEASIBLE': sum(v == 'INFEASIBLE' for v in done.values())}
+with open(LEDGER, 'a') as led, ThreadPoolExecutor(a.jobs) as ex:
+    futs = [ex.submit(run, i) for i in todo]
+    try:
+        for fu in as_completed(futs):
+            i, st, dt = fu.result(); led.write(f'{i} {cubes[i]} {st} {dt:.0f}\n'); led.flush()
+            counts[st] = counts.get(st, 0) + 1
+            log(f'cube {i}: {st} ({dt:.0f}s); totals {counts} of {len(cubes)}')
+            if st == 'OPTIMAL':
+                keep = os.path.splitext(LEDGER)[0] + f'_cube{i}.out'
+                import shutil; shutil.copy(os.path.join(LDIR, f'cube{i}.out'), keep)
+                log(f'COUNTEREXAMPLE in cube {i}: copied to {keep}; stopping the other jobs')
+                open(os.path.join(LDIR, 'STOP'), 'w').close(); break
+    except KeyboardInterrupt:
+        log('interrupted: touching STOP so running cubes end; settled cubes are in the ledger'); open(os.path.join(LDIR, 'STOP'), 'w').close()
+if os.path.exists(os.path.join(LDIR, 'STOP')): os.remove(os.path.join(LDIR, 'STOP'))
+n_inf = counts.get('INFEASIBLE', 0)
+verdict = ('COUNTEREXAMPLE FOUND' if counts.get('OPTIMAL') else
+           'NO COUNTEREXAMPLE under this group (all cubes INFEASIBLE)' if n_inf == len(cubes) else
+           f'UNDECIDED: {n_inf} of {len(cubes)} cubes INFEASIBLE; rerun to retry the rest')
+print(verdict); log(verdict)

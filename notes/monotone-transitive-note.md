@@ -139,7 +139,11 @@ Infeasibility rules a group out; feasibility decides nothing.
 - **Degree 15.** 86 of the 104 transitive groups are ruled out.
   - Every group containing a regular C₁₅ is ruled out by hand. The 5-element's three orbits are permuted cyclically, so f(∅) − 3a + 3b − f(X) ≡ 0 (mod 5), which has no mismatched solution, exactly as at graph n = 7.
   - A counterexample under a group is one under each of its transitive subgroups, so only the **minimal survivors** matter: **T(15,5) = A₅ (order 60) and T(15,26) = 3⁴:5 (order 405)**, neither of which has a transitive proper subgroup (`outputs/rv_degree15_survivors.txt`).
-  - An exact search at T(15,26) (`nonevasive_search.py 15 --group`, 45,339 restriction orbits) was UNKNOWN after about 8 minutes, with and without the parity constraints. T(15,5) has about 240,000 orbits and has not been attempted.
+  - **T(15,26) is partly searched.**
+    - A monolithic CP-SAT run (`nonevasive_search.py 15 --group … --parity`, 8 workers) was stopped cleanly after 2 h 22 min with status UNKNOWN (`outputs/ce15_26.log`). CP-SAT fixed about 9,800 of 269,737 variables in its first 23 minutes, then almost none.
+    - Split into cubes instead (`nonevasive_split.py --k 10 --parity`: f fixed on the 10 complete-set classes of most extreme size, so 1,024 sub-problems): **751 cubes are INFEASIBLE**, most in about 13 s each; 6 hit the 240 s limit; 267 have not been run. The ledger `outputs/split_grp_15_26.txt_k10.ledger` is the resume point.
+    - No counterexample has appeared. The question is settled for 3⁴:5 once the remaining cubes are run.
+  - T(15,5) has about 240,000 orbits and has not been attempted.
 - **Calibration at the other degrees.**
   - At degree 6 the filter leaves A₄ and two more groups, where the exhaustive search finds nothing.
   - At degree 10 it leaves 8 of 45, including A₅ on pairs, where the counterexample above lives.

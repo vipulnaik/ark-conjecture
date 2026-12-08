@@ -1112,3 +1112,19 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
     - interrupted at 20,000 and at 90,000 nodes, then resumed: same single FOUND, 166,866 nodes in total against 166,809 uninterrupted (the difference is subtrees redone);
     - interrupted once at each of 1,000, 5,000, 100,000 and 150,000 nodes: the found count on resuming is 1, 1, 1 and 0. The 0 is because the solution had already been printed before node 150,000.
 - **`LONG_RUNS.md`** gains a monitoring section and parallel CP-SAT and depth-first commands for degree 15.
+
+### §134 Cube-and-conquer for the degree-15 search; 3⁴:5 three-quarters done
+
+- **The user's monolithic run.** CP-SAT on T(15,26) with --parity and 8 workers was stopped cleanly with Ctrl-C after 2 h 22 min (`outputs/ce15_26.log`, committed by the user). Presolve took 2 minutes. About 9,800 of 269,737 variables were fixed within 23 minutes; then the count was flat for over an hour.
+- **`nonevasive_split.py`.**
+  - It splits the search into 2^K cubes by fixing f on the K complete-set classes of most extreme size, and runs each cube as a single-worker `nonevasive_search.py` job, in parallel.
+  - The ledger in outputs/ is appended and flushed per cube, and is the resume point. Never-attempted cubes run before UNKNOWN retries. Per-cube logs go to /tmp, and a counterexample is copied next to the ledger.
+  - Supporting options on `nonevasive_search.py`: `FIX=code:v,...` and `BUILDONLY=1`.
+- **Controls.**
+  - A₄ (degree 6, K = 3): counterexample found.
+  - 2⁴:5 (degree 10, K = 6): counterexample found, rechecked by `depth_verify.py` (D = 9).
+  - 2⁴:D10 (degree 10, K = 6): all 64 cubes INFEASIBLE, as the monolithic search had found.
+  - Resume: after truncating the ledger to 40 lines, the rerun did only the other 24 cubes.
+- **T(15,26) = 3⁴:5, K = 10, --parity, 240 s per cube, 2 jobs, about 85 minutes in the cloud.** 751 of 1,024 cubes INFEASIBLE, most in 12–14 s; 6 UNKNOWN; 267 not attempted. Ledger: `outputs/split_grp_15_26.txt_k10.ledger`.
+  - The cubes take seconds each where the monolithic search made no progress in hours, but the later cubes are slower.
+- **Updated:** `mtn` §5b and `LONG_RUNS.md`.
