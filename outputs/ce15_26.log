@@ -333,3 +333,198 @@
 [2026-12-07 16:53:11] (+7736s) heartbeat: still solving
 [2026-12-07 16:54:12] (+7796s) heartbeat: still solving
 [2026-12-07 16:55:13] (+7857s) heartbeat: still solving
+[2026-12-07 16:56:13] (+7918s) heartbeat: still solving
+[2026-12-07 16:57:14] (+7978s) heartbeat: still solving
+[2026-12-07 16:58:15] (+8039s) heartbeat: still solving
+[2026-12-07 16:59:16] (+8100s) heartbeat: still solving
+[2026-12-07 17:00:16] (+8160s) heartbeat: still solving
+[2026-12-07 17:01:17] (+8222s) heartbeat: still solving
+[2026-12-07 17:02:18] (+8283s) heartbeat: still solving
+[2026-12-07 17:03:19] (+8343s) heartbeat: still solving
+[2026-12-07 17:03:43] (+8367s) cp-sat: #Model 8348.23s var:259935/269737 constraints:548840/573682
+[2026-12-07 17:04:20] (+8404s) heartbeat: still solving
+[2026-12-07 17:04:47] (+8431s) cp-sat: #Model 8412.00s var:259932/269737 constraints:548834/573682
+[2026-12-07 17:05:21] (+8465s) heartbeat: still solving
+[2026-12-07 17:06:16] (+8520s) cp-sat: #Model 8501.15s var:259931/269737 constraints:548832/573682
+[2026-12-07 17:06:20] (+8525s) cp-sat: Task timing                      n [     min,      max]      avg      dev     time         n [     min,      max]      avg      dev    dtime
+           'default_lp':         1 [   2.33h,    2.33h]    2.33h   0.00ns    2.33h         2 [   2.06s,    1.34m]   41.11s   39.05s    1.37m
+     'feasibility_pump':        43 [   1.25s,    3.69m]    1.06m   36.11s   45.76m        42 [724.09us, 562.86ms]  77.73ms 130.46ms    3.26s
+                   'fj':        71 [   8.88s,    2.29m]   38.93s   20.26s   46.07m        71 [100.14ms, 115.29ms] 108.01ms   4.03ms    7.67s
+      'fs_random_no_lp':         1 [   2.33h,    2.33h]    2.33h   0.00ns    2.33h         2 [   2.06s,   14.72s]    8.39s    6.33s   16.78s
+               'max_lp':         1 [   2.33h,    2.33h]    2.33h   0.00ns    2.33h         2 [   2.28s,    1.31m]   40.48s   38.20s    1.35m
+                'no_lp':         1 [   2.33h,    2.33h]    2.33h   0.00ns    2.33h         2 [   2.06s,    1.03m]   32.05s   29.99s    1.07m
+              'probing':         1 [   2.33h,    2.33h]    2.33h   0.00ns    2.33h         2 [   2.06s,   10.21s]    6.14s    4.07s   12.27s
+        'quick_restart':         1 [   2.33h,    2.33h]    2.33h   0.00ns    2.33h         2 [   2.06s,    1.22m]   37.75s   35.69s    1.26m
+  'quick_restart_no_lp':         1 [   2.33h,    2.33h]    2.33h   0.00ns    2.33h         2 [   2.06s,   29.92s]   15.99s   13.93s   31.98s
+            'rins/rens':       362 [446.41ms,   58.31s]    7.59s    6.06s   45.77m         0 [  0.00ns,   0.00ns]   0.00ns   0.00ns   0.00ns
+[2026-12-07 17:06:20] (+8525s) cp-sat: Search stats                Bools  Conflicts  Branches  Restarts  BacktrackToRoot  Backtrack   BoolPropag  IntegerPropag
+           'default_lp':  267'584     23'199   225'671       108           93'561    118'233  176'791'878     12'480'846
+      'fs_random_no_lp':  267'604      4'672   114'338        15           91'633     96'768   59'628'479      4'522'612
+               'max_lp':  267'582      5'044   116'383         8           93'547     99'893   69'394'423     56'460'639
+                'no_lp':  267'582     49'699   307'050       149           93'699    144'429  240'458'967     18'074'366
+              'probing':  267'855          0    91'680         0           91'674     91'674    9'174'974        534'102
+        'quick_restart':  267'726      3'103   237'782       229           94'219     98'994   73'618'809      8'245'986
+  'quick_restart_no_lp':  267'614      3'842   310'484       340           93'289     97'997  101'282'941      8'420'913
+[2026-12-07 17:06:20] (+8525s) cp-sat: SAT formula               Fixed   Equiv    Total  VarLeft  BinaryClauses  PermanentClauses  TemporaryClauses
+           'default_lp':  9'799  21'546  267'584  236'239      2'825'350           380'903            12'457
+      'fs_random_no_lp':  9'800     138  267'604  257'666      6'489'780           406'609             3'556
+               'max_lp':  9'787  21'445  267'582  236'350      3'076'752           378'131             4'031
+                'no_lp':  9'798  21'516  267'582  236'268      3'701'086           384'092             9'544
+              'probing':  9'796       0  267'855  258'059      6'406'228           406'158                 0
+        'quick_restart':  9'803  21'542  267'726  236'381      2'821'508           378'980             1'608
+  'quick_restart_no_lp':  9'805  21'535  267'614  236'274      3'822'324           356'988             2'335
+[2026-12-07 17:06:20] (+8525s) cp-sat: SAT stats                 ClassicMinim  LitRemoved  LitRemovedBinary  LitLearned  LitForgotten  Subsumed
+           'default_lp':        16'558   1'313'706           536'473   4'494'301       258'215     1'224
+      'fs_random_no_lp':         3'599     512'428           156'842   1'625'995             0        97
+               'max_lp':         3'771     683'024           237'595   1'363'295             0       452
+                'no_lp':        36'393   1'893'032           874'649   7'467'992     4'096'376     2'912
+              'probing':             0           0                 0           0             0         0
+        'quick_restart':         1'756     321'199           100'123     896'661             0       568
+  'quick_restart_no_lp':         2'662   1'136'357           303'471   2'309'419             0       205
+[2026-12-07 17:06:20] (+8525s) cp-sat: Vivification              Clauses  Decisions  LitTrue  Subsumed  LitRemoved  DecisionReused  Conflicts
+           'default_lp':    2'854     14'900        0       521       5'336             391        143
+      'fs_random_no_lp':      827      2'031        8        34         407              64          2
+               'max_lp':    2'851     11'087        0       426       2'894             176         73
+                'no_lp':    2'917     16'870        0       512       5'255             377        106
+              'probing':        6         12        0         2           6               0          0
+        'quick_restart':    3'329     14'443        3       459       4'131             261         70
+  'quick_restart_no_lp':    2'253     10'521        0       528       2'709             204         25
+[2026-12-07 17:06:20] (+8525s) cp-sat: Clause deletion           at_true  l_and_not(l)  to_binary  sub_conflict  sub_extra  sub_decisions  sub_eager  sub_vivify  sub_probing  sub_inpro  blocked  eliminated  forgotten  promoted  conflicts
+           'default_lp':   16'288           288      1'824         1'171        166             24         53         521           87     25'398        0           0      4'482    44'145     23'199
+      'fs_random_no_lp':   16'222             2      1'203            86         19              0         11          34          126         29        0           0          0     8'998      4'672
+               'max_lp':   16'245           231      1'790           441         42             10         11         426          107     24'209        0           0          0    10'116      5'044
+                'no_lp':   16'367           261      1'908         2'774        381             25        138         512           14     24'496        0           0     27'265   107'235     49'699
+              'probing':   16'413             0      1'084             0          0              0          0           2            0          0        0           0          0         0          0
+        'quick_restart':   16'206           313      1'849           560         30             12          8         459           93     25'255        0           0          0     3'236      3'103
+  'quick_restart_no_lp':   16'242           360      1'712           187         24              3         18         528          118     24'977        0           0          0     5'072      3'842
+[2026-12-07 17:06:20] (+8525s) cp-sat: Lp stats            Component  Iterations  AddedCuts  OPTIMAL  DUAL_F.  DUAL_U.
+     'default_lp':          1      53'978      7'278   13'376        0        2
+         'max_lp':          1      81'399     10'908       64    7'237        0
+        'probing':          1       9'930      9'508    1'069        0        0
+  'quick_restart':          1     115'356      9'750   10'254        0      341
+[2026-12-07 17:06:20] (+8525s) cp-sat: Lp dimension              Final dimension of first component
+     'default_lp':    2952 rows, 3027 columns, 42487 entries
+         'max_lp':  3747 rows, 269737 columns, 20699 entries
+        'probing':   3466 rows, 3027 columns, 156182 entries
+  'quick_restart':    2893 rows, 3027 columns, 34754 entries
+[2026-12-07 17:06:20] (+8525s) cp-sat: Lp debug            CutPropag  CutEqPropag  Adjust  Overflow      Bad  BadScaling
+     'default_lp':        173          964       2         0  606'620           0
+         'max_lp':          0            0       0         0   63'904           0
+        'probing':        160        4'424       0         0  671'516           0
+  'quick_restart':        507        2'634     337         0  988'731           0
+[2026-12-07 17:06:20] (+8525s) cp-sat: Lp pool             Constraints  Updates  Simplif  Merged  Shortened   Split  Strengthened      Cuts/Call
+     'default_lp':       10'089    5'611   18'187       0        989  18'218            23   7'278/13'098
+         'max_lp':    1'190'357      166  446'036     365     92'946       0        45'696  10'908/21'001
+        'probing':       12'319   13'665    7'771       0      2'559  14'392           158   9'508/15'596
+  'quick_restart':       12'561   10'565   35'699       0      3'186  58'306           573   9'750/18'655
+[2026-12-07 17:06:20] (+8525s) cp-sat: Lp Cut            max_lp  probing  default_lp  quick_restart
+          CG_FF:      44      105          85            109
+           CG_K:      16      117         103            140
+          CG_KL:       1        -           -              -
+           CG_R:       6    1'640       1'480          2'831
+          CG_RB:      52    1'973       1'411          1'724
+         CG_RBP:      28      947       1'024            703
+         Clique:      44        -           -              -
+             IB:   1'433      448         441            461
+       MIR_1_FF:     329       11           3              -
+        MIR_1_K:     278       11           2              1
+       MIR_1_KL:      18        -           -              -
+        MIR_1_R:      47      583         237            405
+       MIR_1_RB:     760      149          45             72
+      MIR_1_RBP:     130       36          16             13
+      MIR_1_RLT:   2'197        -           -              -
+       MIR_2_FF:     465       24          13              2
+        MIR_2_K:     398       23           8              1
+       MIR_2_KL:      22        -           -              -
+        MIR_2_R:     349      760         721            909
+       MIR_2_RB:     974      341          95            155
+      MIR_2_RBP:     332      104          37             49
+       MIR_3_FF:     105       15           2              -
+        MIR_3_K:     109       11           5              1
+       MIR_3_KL:      11        -           -              -
+        MIR_3_R:      70      552         445            573
+       MIR_3_RB:     449      292          68            127
+      MIR_3_RBP:     118      118          19             61
+       MIR_4_FF:      44        6           3              2
+        MIR_4_K:      36        6           -              -
+       MIR_4_KL:       2        -           -              -
+        MIR_4_R:      58      361         326            452
+       MIR_4_RB:     245      180          49             98
+      MIR_4_RBP:      52       64          15             49
+       MIR_5_FF:      13        3           1              1
+        MIR_5_K:      14        1           -              1
+       MIR_5_KL:       1        -           -              -
+        MIR_5_R:      25      180         264            301
+       MIR_5_RB:     127      117          39             84
+      MIR_5_RBP:      24       37          11             42
+       MIR_6_FF:       9        1           1              1
+        MIR_6_K:       6        1           -              -
+       MIR_6_KL:       1        -           -              -
+        MIR_6_R:      18      133         230            241
+       MIR_6_RB:      85       67          33             47
+      MIR_6_RBP:      12       15          12             24
+   ZERO_HALF_FF:     331       24           1              -
+    ZERO_HALF_K:     144        -           -              -
+   ZERO_HALF_KL:      12        -           -              -
+    ZERO_HALF_R:     670       46          33             70
+   ZERO_HALF_RB:     151        4           -              -
+  ZERO_HALF_RBP:      43        2           -              -
+[2026-12-07 17:06:20] (+8525s) cp-sat: LNS stats       Improv/Calls  Closed  Difficulty  TimeLimit
+  'rins/rens':           0/0      0%    5.00e-01       0.10
+[2026-12-07 17:06:20] (+8525s) cp-sat: LS stats                                    Batches  Restarts/Perturbs  LinMoves  GenMoves  CompoundMoves  Bactracks  WeightUpdates  ScoreComputed
+                             'fj_restart':        3                  3    11'583         0              0          0              5        163'622
+                    'fj_restart_compound':        8                  2         0    25'550         20'884      2'296              0        593'131
+                'fj_restart_compound_obj':        2                  1         0     8'374          8'294         28              0        170'828
+            'fj_restart_compound_perturb':        1                  1         0    12'102         12'097          0              0        142'921
+        'fj_restart_compound_perturb_obj':        3                  2         0    34'536         34'389         49              0        417'016
+                       'fj_restart_decay':        3                  2    17'406         0              0          0              4        168'368
+              'fj_restart_decay_compound':        2                  2         0     8'983          8'982          0              0        170'887
+          'fj_restart_decay_compound_obj':        1                  1         0     4'941          4'937          0              0         95'885
+      'fj_restart_decay_compound_perturb':        6                  5         0    74'778         74'749          0              0        862'033
+  'fj_restart_decay_compound_perturb_obj':       11                  5         0    79'731         78'275        622              0      1'200'107
+                   'fj_restart_decay_obj':        3                  2    14'466         0              0          0              6        151'577
+               'fj_restart_decay_perturb':        4                  3    19'915         0              0          0              1        270'670
+           'fj_restart_decay_perturb_obj':        9                  3    94'931         0              0          0             25        519'265
+                         'fj_restart_obj':        5                  2    32'962         0              0          0              8        282'251
+                     'fj_restart_perturb':        3                  2    18'147         0              0          0              5        189'854
+                 'fj_restart_perturb_obj':        7                  3    57'501         0              0          0              7        506'392
+[2026-12-07 17:06:20] (+8525s) cp-sat: Solution repositories    Added  Queried  Synchro
+    'alternative_path':      0        0        0
+      'best_solutions':      0        0        0
+   'fj solution hints':     31        0       31
+        'lp solutions':    131      362      118
+                'pump':      0        0
+[2026-12-07 17:06:20] (+8525s) cp-sat: Improving bounds shared      Num  Sym
+            'default_lp':    354    0
+                'max_lp':  2'607    0
+                 'no_lp':  5'788    0
+               'probing':     79    0
+         'quick_restart':  2'311    0
+   'quick_restart_no_lp':     12    0
+[2026-12-07 17:06:20] (+8525s) cp-sat: Clauses shared            #Exported  #Imported  #BinaryRead  #BinaryTotal
+           'default_lp':  1'271'826      5'416    3'074'999     3'237'087
+      'fs_random_no_lp':      5'570      7'236    3'218'326     3'237'087
+               'max_lp':    336'067      5'304    2'697'448     3'237'087
+                'no_lp':    998'726      3'961    3'236'990     3'237'087
+              'probing':      1'647      7'608    3'074'999     3'237'087
+        'quick_restart':    262'263      6'906    3'074'977     3'237'087
+  'quick_restart_no_lp':    372'098      7'254    3'237'031     3'237'087
+[2026-12-07 17:06:20] (+8525s) cp-sat: LRAT_status: NA
+[2026-12-07 17:06:20] (+8525s) cp-sat: CpSolverResponse summary:
+status: UNKNOWN
+objective: NA
+best_bound: NA
+integers: 4507
+booleans: 267582
+conflicts: 49699
+branches: 307050
+propagations: 240458967
+integer_propagations: 18074366
+restarts: 149
+lp_iterations: 0
+walltime: 8505.63
+usertime: 8505.63
+deterministic_time: 389.24
+gap_integral: 0
+[2026-12-07 17:06:22] (+8526s) heartbeat: still solving
+[2026-12-07 17:06:22] (+8526s) stopped early (Ctrl-C or STOPFILE): UNKNOWN below means interrupted, not timed out
