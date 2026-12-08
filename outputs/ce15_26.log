@@ -1,0 +1,335 @@
+[2026-12-07 14:44:16] (+0s) start: N=15, 15 coordinates, group of 405 elements from ../outputs/groups/grp_15_26.txt; labels /tmp/nonevasive_lab_grp_15_26.txt.npy
+[2026-12-07 14:44:35] (+19s) model built: 362712 variables, 996341 constraints; solving with 8 workers
+[2026-12-07 14:44:35] (+19s) cp-sat: Starting CP-SAT solver v9.15.6755
+[2026-12-07 14:44:35] (+19s) cp-sat: Parameters: max_time_in_seconds: 1000000000 log_search_progress: true log_to_stdout: false num_workers: 8
+[2026-12-07 14:44:35] (+20s) cp-sat: Initial satisfaction model '': (model_fingerprint: 0xee094c69fef376bd)
+#Variables: 362'712 (362'261 primary variables)
+  - 362'712 Booleans in [0,1]
+#kBoolAnd: 588'735 (#enforced: 588'735) (#literals: 1'539'510)
+#kBoolOr: 362'040 (#enforced: 226'695) (#literals: 1'086'120)
+#kLinear1: 227
+#kLinear2: 1'376 (#enforced: 1'152)
+#kLinear3: 552 (#enforced: 552)
+#kLinearN: 43'411 (#enforced: 43'411) (#terms: 1'325'372)
+[2026-12-07 14:44:35] (+20s) cp-sat: Starting presolve at 0.62s
+[2026-12-07 14:44:39] (+23s) cp-sat:   2.91e-01s  0.00e+00d  [DetectDominanceRelations]
+[2026-12-07 14:44:39] (+23s) cp-sat:   2.34e+00s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1
+[2026-12-07 14:44:39] (+23s) cp-sat:   6.62e-03s  0.00e+00d  [ExtractEncodingFromLinear]
+[2026-12-07 14:44:39] (+23s) cp-sat:   4.37e-02s  0.00e+00d  [DetectDuplicateColumns]
+[2026-12-07 14:44:39] (+23s) cp-sat:   2.76e-01s  0.00e+00d  [DetectDuplicateConstraints]
+[2026-12-07 14:44:40] (+24s) cp-sat: [Symmetry] Graph for symmetry has 1'502'982 nodes and 5'317'597 arcs.
+[2026-12-07 14:44:40] (+24s) cp-sat: [Symmetry] Graph too large. Skipping. You can use symmetry_level:3 or more to force it.
+[2026-12-07 14:44:41] (+25s) cp-sat: [SAT presolve] num removable Booleans: 317'033 / 360'663
+[2026-12-07 14:44:41] (+25s) cp-sat: [SAT presolve] num trivial clauses: 0
+[2026-12-07 14:44:41] (+25s) cp-sat: [SAT presolve] [0s] clauses:1'312'008 literals:3'218'428 vars:360'663 one_side_vars:0 simple_definition:0 singleton_clauses:0
+[2026-12-07 14:44:42] (+26s) cp-sat: [SAT presolve] [0.48493s] clauses:1'311'456 literals:3'213'482 vars:360'663 one_side_vars:0 simple_definition:0 singleton_clauses:0
+[2026-12-07 14:44:42] (+26s) cp-sat: [SAT presolve] [1.00803s] clauses:1'223'325 literals:3'297'797 vars:316'860 one_side_vars:0 simple_definition:0 singleton_clauses:0
+[2026-12-07 14:44:45] (+29s) cp-sat:   8.68e-02s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=9'903
+[2026-12-07 14:44:45] (+29s) cp-sat:   2.54e+00s  1.04e+00d *[Probe] #probed=90'754 #fixed_bools=1'148 #equiv=624 #new_binary_clauses=3'499
+[2026-12-07 14:44:49] (+33s) cp-sat:   3.67e+00s  1.63e+00d *[MaxClique] Merged 814'575 constraints with 1'629'150 literals into 812'870 constraints with 1'627'370 literals
+[2026-12-07 14:44:50] (+35s) cp-sat:   3.33e-01s  0.00e+00d  [DetectDominanceRelations]
+[2026-12-07 14:44:50] (+35s) cp-sat:   1.54e+00s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1
+[2026-12-07 14:44:52] (+36s) cp-sat:   1.44e+00s  0.00e+00d  [ProcessAtMostOneAndLinear]
+[2026-12-07 14:44:52] (+36s) cp-sat:   1.33e-01s  0.00e+00d  [DetectDuplicateConstraints] #duplicates=1'116
+[2026-12-07 14:44:52] (+36s) cp-sat:   1.76e-01s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=9'840
+[2026-12-07 14:44:54] (+39s) cp-sat:   2.06e+00s  1.00e-01d  [DetectDominatedLinearConstraints] #relevant_constraints=43'388 #num_inclusions=2'000'794
+[2026-12-07 14:44:54] (+39s) cp-sat:   2.46e-02s  0.00e+00d  [DetectDifferentVariables]
+[2026-12-07 14:44:55] (+40s) cp-sat:   1.01e+00s  4.33e-02d  [ProcessSetPPC] #relevant_constraints=1'257'676 #num_inclusions=931'561
+[2026-12-07 14:44:59] (+43s) cp-sat:   3.87e+00s  2.69e-01d  [TransformClausesToExactlyOne] #num_amos=809'010 #num_clauses=405'796 #num_transformed=927 #num_checked=405'796
+[2026-12-07 14:44:59] (+43s) cp-sat:   2.51e-02s  0.00e+00d  [DetectEncodedComplexDomains]
+[2026-12-07 14:44:59] (+44s) cp-sat:   7.60e-02s  0.00e+00d  [FindAlmostIdenticalLinearConstraints]
+[2026-12-07 14:45:00] (+45s) cp-sat:   1.10e+00s  8.36e-01d  [FindBigAtMostOneAndLinearOverlap]
+[2026-12-07 14:45:03] (+47s) cp-sat:   2.50e+00s  7.83e-01d  [FindBigVerticalLinearOverlap] #blocks=812 #saved_nz=318'137
+[2026-12-07 14:45:04] (+48s) cp-sat:   8.35e-01s  1.00e+00d *[FindBigHorizontalLinearOverlap] #blocks=109 #saved_nz=13'944 #linears=39'839
+[2026-12-07 14:45:04] (+48s) cp-sat:   3.17e-01s  7.59e-03d  [MergeClauses] #num_collisions=66'851 #num_merges=66'851 #num_saved_literals=257'224
+[2026-12-07 14:45:06] (+50s) cp-sat:   3.34e-01s  0.00e+00d  [DetectDominanceRelations]
+[2026-12-07 14:45:06] (+50s) cp-sat:   1.62e+00s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1
+[2026-12-07 14:45:07] (+52s) cp-sat:   3.24e-01s  0.00e+00d  [DetectDominanceRelations]
+[2026-12-07 14:45:07] (+52s) cp-sat:   1.16e+00s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1
+[2026-12-07 14:45:07] (+52s) cp-sat:   8.97e-02s  0.00e+00d  [DetectDuplicateColumns]
+[2026-12-07 14:45:08] (+52s) cp-sat:   1.03e-01s  0.00e+00d  [DetectDuplicateConstraints]
+[2026-12-07 14:45:08] (+53s) cp-sat: [Symmetry] Graph for symmetry has 1'394'958 nodes and 4'566'587 arcs.
+[2026-12-07 14:45:08] (+53s) cp-sat: [Symmetry] Graph too large. Skipping. You can use symmetry_level:3 or more to force it.
+[2026-12-07 14:45:10] (+54s) cp-sat: [SAT presolve] num removable Booleans: 265'311 / 315'340
+[2026-12-07 14:45:10] (+54s) cp-sat: [SAT presolve] num trivial clauses: 0
+[2026-12-07 14:45:10] (+54s) cp-sat: [SAT presolve] [0s] clauses:1'212'866 literals:3'135'658 vars:315'340 one_side_vars:42 simple_definition:17'523 singleton_clauses:0
+[2026-12-07 14:45:10] (+54s) cp-sat: [SAT presolve] [0.399751s] clauses:1'212'824 literals:3'135'406 vars:315'340 one_side_vars:42 simple_definition:17'524 singleton_clauses:0
+[2026-12-07 14:45:10] (+55s) cp-sat: [SAT presolve] [0.898874s] clauses:1'105'921 literals:2'985'305 vars:270'990 one_side_vars:42 simple_definition:313 singleton_clauses:0
+[2026-12-07 14:45:16] (+61s) cp-sat:   1.01e-01s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=9'774
+[2026-12-07 14:45:16] (+61s) cp-sat:   5.42e+00s  1.04e+00d *[Probe] #probed=90'923 #fixed_bools=1'012 #new_bounds=28 #equiv=65 #new_binary_clauses=1'870
+[2026-12-07 14:45:20] (+64s) cp-sat:   3.29e+00s  1.39e+00d *[MaxClique] Merged 691'968 constraints with 1'385'349 literals into 691'394 constraints with 1'384'757 literals
+[2026-12-07 14:45:22] (+66s) cp-sat:   4.48e-01s  0.00e+00d  [DetectDominanceRelations]
+[2026-12-07 14:45:22] (+66s) cp-sat:   2.02e+00s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1
+[2026-12-07 14:45:23] (+67s) cp-sat:   8.49e-01s  0.00e+00d  [ProcessAtMostOneAndLinear]
+[2026-12-07 14:45:23] (+67s) cp-sat:   1.93e-01s  0.00e+00d  [DetectDuplicateConstraints] #duplicates=29
+[2026-12-07 14:45:23] (+67s) cp-sat:   1.84e-01s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=9'762
+[2026-12-07 14:45:25] (+69s) cp-sat:   1.86e+00s  1.00e-01d  [DetectDominatedLinearConstraints] #relevant_constraints=43'730 #num_inclusions=1'373'936 #num_redundant=8
+[2026-12-07 14:45:25] (+69s) cp-sat:   2.25e-02s  0.00e+00d  [DetectDifferentVariables]
+[2026-12-07 14:45:26] (+70s) cp-sat:   9.22e-01s  3.18e-02d  [ProcessSetPPC] #relevant_constraints=1'144'450 #num_inclusions=844'515
+[2026-12-07 14:45:28] (+73s) cp-sat:   2.33e+00s  1.50e-01d  [TransformClausesToExactlyOne] #num_amos=686'164 #num_clauses=407'185 #num_checked=407'185
+[2026-12-07 14:45:31] (+75s) cp-sat:   2.49e+00s  0.00e+00d  [DetectEncodedComplexDomains]
+[2026-12-07 14:45:31] (+75s) cp-sat:   1.04e-01s  1.75e-05d  [FindAlmostIdenticalLinearConstraints] #num_tested_pairs=693
+[2026-12-07 14:45:32] (+76s) cp-sat:   6.36e-01s  3.92e-01d  [FindBigAtMostOneAndLinearOverlap]
+[2026-12-07 14:45:33] (+77s) cp-sat:   1.55e+00s  4.61e-01d  [FindBigVerticalLinearOverlap] #blocks=1'069 #saved_nz=173'173
+[2026-12-07 14:45:34] (+78s) cp-sat:   9.29e-01s  1.00e+00d *[FindBigHorizontalLinearOverlap] #linears=38'476
+[2026-12-07 14:45:35] (+79s) cp-sat:   5.23e-01s  7.75e-03d  [MergeClauses] #num_collisions=61'301 #num_merges=61'301 #num_saved_literals=245'491
+[2026-12-07 14:45:35] (+79s) heartbeat: still solving
+[2026-12-07 14:45:38] (+82s) cp-sat:   6.21e-01s  0.00e+00d  [DetectDominanceRelations]
+[2026-12-07 14:45:38] (+82s) cp-sat:   2.45e+00s  0.00e+00d  [PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1
+[2026-12-07 14:45:39] (+83s) cp-sat:   4.17e-01s  0.00e+00d  [DetectDominanceRelations]
+[2026-12-07 14:45:39] (+83s) cp-sat:   1.33e+00s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1
+[2026-12-07 14:45:39] (+83s) cp-sat:   1.05e-01s  0.00e+00d  [DetectDuplicateColumns]
+[2026-12-07 14:45:39] (+83s) cp-sat:   1.19e-01s  0.00e+00d  [DetectDuplicateConstraints] #duplicates=4
+[2026-12-07 14:45:40] (+84s) cp-sat: [Symmetry] Graph for symmetry has 1'321'612 nodes and 4'106'911 arcs.
+[2026-12-07 14:45:40] (+84s) cp-sat: [Symmetry] Graph too large. Skipping. You can use symmetry_level:3 or more to force it.
+[2026-12-07 14:45:41] (+86s) cp-sat: [SAT presolve] num removable Booleans: 219'092 / 270'325
+[2026-12-07 14:45:41] (+86s) cp-sat: [SAT presolve] num trivial clauses: 0
+[2026-12-07 14:45:41] (+86s) cp-sat: [SAT presolve] [0s] clauses:1'092'918 literals:2'921'799 vars:270'323 one_side_vars:132 simple_definition:756 singleton_clauses:0
+[2026-12-07 14:45:42] (+86s) cp-sat: [SAT presolve] [0.491542s] clauses:1'092'876 literals:2'920'431 vars:270'323 one_side_vars:132 simple_definition:756 singleton_clauses:0
+[2026-12-07 14:45:42] (+86s) cp-sat: [SAT presolve] [0.717467s] clauses:1'087'720 literals:2'924'632 vars:266'545 one_side_vars:132 simple_definition:405 singleton_clauses:0
+[2026-12-07 14:45:49] (+93s) cp-sat:   4.18e-01s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=9'670
+[2026-12-07 14:45:49] (+93s) cp-sat:   6.02e+00s  1.04e+00d *[Probe] #probed=91'038 #equiv=25 #new_binary_clauses=2'229
+[2026-12-07 14:45:52] (+97s) cp-sat:   3.61e+00s  1.35e+00d *[MaxClique] Merged 675'149 constraints with 1'352'236 literals into 675'142 constraints with 1'352'229 literals
+[2026-12-07 14:45:55] (+99s) cp-sat:   7.97e-01s  0.00e+00d  [DetectDominanceRelations]
+[2026-12-07 14:45:55] (+99s) cp-sat:   2.35e+00s  0.00e+00d  [PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1
+[2026-12-07 14:45:56] (+100s) cp-sat:   8.94e-01s  0.00e+00d  [ProcessAtMostOneAndLinear]
+[2026-12-07 14:45:56] (+100s) cp-sat:   2.17e-01s  0.00e+00d  [DetectDuplicateConstraints] #duplicates=28
+[2026-12-07 14:45:56] (+100s) cp-sat:   2.01e-01s  0.00e+00d  [DetectDuplicateConstraintsWithDifferentEnforcements] #without_enforcements=9'653
+[2026-12-07 14:45:58] (+102s) cp-sat:   1.54e+00s  7.32e-02d  [DetectDominatedLinearConstraints] #relevant_constraints=44'118 #num_inclusions=697'820 #num_redundant=128
+[2026-12-07 14:45:58] (+102s) cp-sat:   1.03e-01s  0.00e+00d  [DetectDifferentVariables]
+[2026-12-07 14:45:59] (+103s) cp-sat:   9.42e-01s  2.81e-02d  [ProcessSetPPC] #relevant_constraints=1'128'626 #num_inclusions=822'257
+[2026-12-07 14:46:01] (+105s) cp-sat:   2.44e+00s  1.40e-01d  [TransformClausesToExactlyOne] #num_amos=675'105 #num_clauses=413'186 #num_checked=413'186
+[2026-12-07 14:46:04] (+108s) cp-sat:   2.66e+00s  0.00e+00d  [DetectEncodedComplexDomains]
+[2026-12-07 14:46:04] (+108s) cp-sat:   2.36e-01s  5.22e-05d  [FindAlmostIdenticalLinearConstraints] #num_tested_pairs=3'177
+[2026-12-07 14:46:05] (+109s) cp-sat:   5.65e-01s  2.46e-01d  [FindBigAtMostOneAndLinearOverlap]
+[2026-12-07 14:46:06] (+110s) cp-sat:   1.23e+00s  3.19e-01d  [FindBigVerticalLinearOverlap] #blocks=886 #saved_nz=101'093
+[2026-12-07 14:46:07] (+111s) cp-sat:   9.29e-01s  1.00e+00d *[FindBigHorizontalLinearOverlap] #linears=37'047
+[2026-12-07 14:46:08] (+112s) cp-sat:   4.97e-01s  7.86e-03d  [MergeClauses] #num_collisions=61'763 #num_merges=61'763 #num_saved_literals=247'026
+[2026-12-07 14:46:11] (+115s) cp-sat:   9.51e-01s  0.00e+00d  [DetectDominanceRelations]
+[2026-12-07 14:46:11] (+115s) cp-sat:   2.97e+00s  0.00e+00d  [PresolveToFixPoint] #num_loops=3 #num_dual_strengthening=1
+[2026-12-07 14:46:11] (+116s) cp-sat:   3.86e-01s  0.00e+00d  [MergeNoOverlap]
+[2026-12-07 14:46:12] (+116s) cp-sat:   4.04e-01s  0.00e+00d  [MergeNoOverlap2D]
+[2026-12-07 14:46:14] (+118s) cp-sat: Presolve summary:
+[2026-12-07 14:46:14] (+118s) cp-sat:   - 936 affine relations were detected.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'TODO dual: make linear1 equiv' was applied 1 time.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'TODO dual: only one blocking constraint?' was applied 36'537 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'TODO linear2: convert implied ax + by == cte to clauses for large domains' was applied 1'766 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'affine: new relation' was applied 936 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'at_most_one: empty or all false' was applied 1 time.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'at_most_one: removed literals' was applied 4'684 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'at_most_one: satisfied' was applied 2'174 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'at_most_one: size one' was applied 4'683 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'at_most_one: transformed into max clique' was applied 3 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'bool_and: always false' was applied 446 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'bool_and: cannot be enforced' was applied 6 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'bool_and: fixed literals' was applied 446 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'bool_and: non-reified' was applied 2'304 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'bool_or: always true' was applied 4'035 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'bool_or: fixed literals' was applied 2'987 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'bool_or: implications' was applied 1'052 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'bool_or: only one literal' was applied 446 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'bool_or: removed enforcement literal' was applied 9'246 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'clauses: transformed into exactly one' was applied 927 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'deductions: 5681 stored' was applied 1 time.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'diophantine: reformulated equality' was applied 1 time.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'dual: make encoding equiv' was applied 766 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'duplicate: removed constraint' was applied 1'177 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'duplicate: removed enforced constraint' was applied 80 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'enforcement: false literal' was applied 1 time.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'enforcement: true literal' was applied 2 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'exactly_one: x and not(x)' was applied 6 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'linear inclusion: sparsify superset' was applied 136 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'linear matrix: common horizontal rectangle' was applied 109 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'linear matrix: common vertical rectangle' was applied 2'767 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'linear1: transformed to implication' was applied 5 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'linear1: x in domain' was applied 227 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'linear2: convert implied ax + by == cte to clauses' was applied 1'813 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'linear2: implied ax + by = cte has only one solution' was applied 18 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'linear: empty' was applied 2 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'linear: fixed or dup variables' was applied 3'134 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'linear: reduced variable domains' was applied 284 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'linear: remapped using affine relations' was applied 8'492 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'linear: simplified rhs' was applied 4 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'linear: small Boolean expression' was applied 583 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'linear: variable substitution 2' was applied 39 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'linear: variable substitution 3' was applied 30 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'new_bool: integer encoding' was applied 1'073 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'new_bool: with clause' was applied 1 time.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'presolve: 3988 unused variables removed.' was applied 1 time.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'presolve: iteration' was applied 3 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'probing: bool_or reduced to implication' was applied 1'199 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'probing: simplified clauses' was applied 62'959 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'setppc: bool_or in at_most_one' was applied 248 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'setppc: removed dominated constraints' was applied 10'135 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'variables: add encoding constraint' was applied 1'073 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'variables: detect half reified value encoding' was applied 734 times.
+[2026-12-07 14:46:14] (+118s) cp-sat:   - rule 'variables: detected encoding of a complex domain with multiple linear1' was applied 1 time.
+[2026-12-07 14:46:14] (+119s) cp-sat: Presolved satisfaction model '': (model_fingerprint: 0x49e2a1361c6d4d4d)
+#Variables: 269'737 (266'496 primary variables)
+  - 266'930 Booleans in [0,1]
+  - 301 different domains in [-4055,4108] with a largest complexity of 19.
+#kAtMostOne: 1'944 (#literals: 5'832)
+#kBoolAnd: 170'166 (#enforced: 170'166) (#literals: 843'557)
+#kBoolAndClauses: 55'912 (#enforced: 55'912 #multi: 55'912) (#literals: 352'999)
+#kBoolOr: 296'855 (#literals: 975'389)
+#kExactlyOne: 1'138 (#literals: 3'414)
+#kLinear1: 2'878 (#enforced: 2'878)
+#kLinear2: 421 (#enforced: 421)
+#kLinear3: 4'523 (#enforced: 2'097)
+#kLinearN: 39'845 (#enforced: 39'460) (#terms: 699'029)
+[2026-12-07 14:46:15] (+119s) cp-sat: [Symmetry] Graph for symmetry has 1'231'369 nodes and 4'003'692 arcs.
+[2026-12-07 14:46:15] (+119s) cp-sat: [Symmetry] Graph too large. Skipping. You can use symmetry_level:3 or more to force it.
+[2026-12-07 14:46:15] (+119s) cp-sat: Preloading model.
+[2026-12-07 14:46:15] (+120s) cp-sat: #Model 100.75s var:269737/269737 constraints:573682/573682
+[2026-12-07 14:46:15] (+120s) cp-sat: Starting search at 100.76s with 8 workers.
+[2026-12-07 14:46:15] (+120s) cp-sat: 6 full problem subsolvers: [default_lp, max_lp, no_lp, probing, quick_restart, quick_restart_no_lp]
+[2026-12-07 14:46:15] (+120s) cp-sat: 2 first solution subsolvers: [fj, fs_random_no_lp]
+[2026-12-07 14:46:15] (+120s) cp-sat: 2 interleaved subsolvers: [feasibility_pump, rins/rens]
+[2026-12-07 14:46:15] (+120s) cp-sat: 2 helper subsolvers: [neighborhood_helper, synchronization_agent]
+[2026-12-07 14:46:35] (+140s) heartbeat: still solving
+[2026-12-07 14:47:36] (+200s) heartbeat: still solving
+[2026-12-07 14:48:37] (+261s) heartbeat: still solving
+[2026-12-07 14:49:37] (+322s) heartbeat: still solving
+[2026-12-07 14:50:28] (+372s) cp-sat: #Model 352.85s var:269735/269737 constraints:573677/573682
+[2026-12-07 14:50:38] (+382s) heartbeat: still solving
+[2026-12-07 14:51:39] (+443s) heartbeat: still solving
+[2026-12-07 14:51:49] (+454s) cp-sat: #Model 434.75s var:269447/269737 constraints:572955/573682
+[2026-12-07 14:52:39] (+504s) heartbeat: still solving
+[2026-12-07 14:53:37] (+561s) cp-sat: #Model 542.11s var:269204/269737 constraints:572351/573682
+[2026-12-07 14:53:40] (+564s) heartbeat: still solving
+[2026-12-07 14:54:41] (+625s) heartbeat: still solving
+[2026-12-07 14:55:42] (+686s) heartbeat: still solving
+[2026-12-07 14:56:42] (+747s) heartbeat: still solving
+[2026-12-07 14:57:11] (+775s) cp-sat: #Model 756.23s var:269127/269737 constraints:572192/573682
+[2026-12-07 14:57:43] (+807s) heartbeat: still solving
+[2026-12-07 14:58:43] (+868s) heartbeat: still solving
+[2026-12-07 14:59:44] (+928s) heartbeat: still solving
+[2026-12-07 15:00:15] (+959s) cp-sat: #Model 940.25s var:269125/269737 constraints:572185/573682
+[2026-12-07 15:00:31] (+975s) cp-sat: #Model 955.97s var:266698/269737 constraints:566226/573682
+[2026-12-07 15:00:45] (+989s) heartbeat: still solving
+[2026-12-07 15:01:45] (+1050s) heartbeat: still solving
+[2026-12-07 15:01:46] (+1050s) cp-sat: #Model 1030.88s var:264227/269737 constraints:560500/573682
+[2026-12-07 15:01:59] (+1063s) cp-sat: #Model 1044.51s var:262535/269737 constraints:555573/573682
+[2026-12-07 15:02:10] (+1074s) cp-sat: #Model 1055.20s var:261593/269737 constraints:553104/573682
+[2026-12-07 15:02:22] (+1086s) cp-sat: #Model 1067.22s var:260257/269737 constraints:549854/573682
+[2026-12-07 15:02:46] (+1111s) heartbeat: still solving
+[2026-12-07 15:03:47] (+1171s) heartbeat: still solving
+[2026-12-07 15:03:48] (+1173s) cp-sat: #Model 1153.31s var:260212/269737 constraints:549620/573682
+[2026-12-07 15:04:48] (+1232s) heartbeat: still solving
+[2026-12-07 15:05:49] (+1293s) heartbeat: still solving
+[2026-12-07 15:06:49] (+1354s) heartbeat: still solving
+[2026-12-07 15:07:30] (+1394s) cp-sat: #Model 1375.07s var:259948/269737 constraints:548868/573682
+[2026-12-07 15:07:50] (+1414s) heartbeat: still solving
+[2026-12-07 15:08:51] (+1475s) heartbeat: still solving
+[2026-12-07 15:09:52] (+1536s) heartbeat: still solving
+[2026-12-07 15:10:52] (+1597s) heartbeat: still solving
+[2026-12-07 15:11:53] (+1658s) heartbeat: still solving
+[2026-12-07 15:12:54] (+1719s) heartbeat: still solving
+[2026-12-07 15:13:56] (+1780s) heartbeat: still solving
+[2026-12-07 15:14:56] (+1841s) heartbeat: still solving
+[2026-12-07 15:15:57] (+1901s) heartbeat: still solving
+[2026-12-07 15:16:58] (+1962s) heartbeat: still solving
+[2026-12-07 15:17:59] (+2023s) heartbeat: still solving
+[2026-12-07 15:18:59] (+2084s) heartbeat: still solving
+[2026-12-07 15:20:00] (+2144s) heartbeat: still solving
+[2026-12-07 15:21:01] (+2205s) heartbeat: still solving
+[2026-12-07 15:22:02] (+2266s) heartbeat: still solving
+[2026-12-07 15:23:02] (+2327s) heartbeat: still solving
+[2026-12-07 15:24:03] (+2387s) heartbeat: still solving
+[2026-12-07 15:25:04] (+2448s) heartbeat: still solving
+[2026-12-07 15:26:05] (+2509s) heartbeat: still solving
+[2026-12-07 15:27:06] (+2570s) heartbeat: still solving
+[2026-12-07 15:28:07] (+2631s) heartbeat: still solving
+[2026-12-07 15:29:08] (+2692s) heartbeat: still solving
+[2026-12-07 15:30:01] (+2745s) cp-sat: #Model 2726.16s var:259947/269737 constraints:548866/573682
+[2026-12-07 15:30:09] (+2753s) heartbeat: still solving
+[2026-12-07 15:31:09] (+2814s) heartbeat: still solving
+[2026-12-07 15:32:10] (+2874s) heartbeat: still solving
+[2026-12-07 15:33:11] (+2935s) heartbeat: still solving
+[2026-12-07 15:34:11] (+2996s) heartbeat: still solving
+[2026-12-07 15:35:02] (+3046s) cp-sat: #Model 3026.63s var:259945/269737 constraints:548862/573682
+[2026-12-07 15:35:12] (+3057s) heartbeat: still solving
+[2026-12-07 15:36:13] (+3117s) heartbeat: still solving
+[2026-12-07 15:37:14] (+3178s) heartbeat: still solving
+[2026-12-07 15:38:15] (+3239s) heartbeat: still solving
+[2026-12-07 15:39:16] (+3300s) heartbeat: still solving
+[2026-12-07 15:40:16] (+3361s) heartbeat: still solving
+[2026-12-07 15:41:17] (+3421s) heartbeat: still solving
+[2026-12-07 15:42:18] (+3482s) heartbeat: still solving
+[2026-12-07 15:43:18] (+3542s) heartbeat: still solving
+[2026-12-07 15:44:19] (+3603s) heartbeat: still solving
+[2026-12-07 15:45:20] (+3664s) heartbeat: still solving
+[2026-12-07 15:46:20] (+3725s) heartbeat: still solving
+[2026-12-07 15:47:21] (+3785s) heartbeat: still solving
+[2026-12-07 15:48:22] (+3846s) heartbeat: still solving
+[2026-12-07 15:49:22] (+3907s) heartbeat: still solving
+[2026-12-07 15:50:23] (+3967s) heartbeat: still solving
+[2026-12-07 15:51:24] (+4028s) heartbeat: still solving
+[2026-12-07 15:52:25] (+4089s) heartbeat: still solving
+[2026-12-07 15:53:25] (+4150s) heartbeat: still solving
+[2026-12-07 15:54:26] (+4211s) heartbeat: still solving
+[2026-12-07 15:55:27] (+4271s) heartbeat: still solving
+[2026-12-07 15:56:28] (+4332s) heartbeat: still solving
+[2026-12-07 15:57:29] (+4393s) heartbeat: still solving
+[2026-12-07 15:58:29] (+4454s) heartbeat: still solving
+[2026-12-07 15:59:30] (+4515s) heartbeat: still solving
+[2026-12-07 16:00:31] (+4575s) heartbeat: still solving
+[2026-12-07 16:01:32] (+4636s) heartbeat: still solving
+[2026-12-07 16:02:33] (+4697s) heartbeat: still solving
+[2026-12-07 16:03:34] (+4758s) heartbeat: still solving
+[2026-12-07 16:04:34] (+4819s) heartbeat: still solving
+[2026-12-07 16:05:35] (+4880s) heartbeat: still solving
+[2026-12-07 16:06:36] (+4940s) heartbeat: still solving
+[2026-12-07 16:07:37] (+5002s) heartbeat: still solving
+[2026-12-07 16:08:38] (+5063s) heartbeat: still solving
+[2026-12-07 16:09:39] (+5123s) heartbeat: still solving
+[2026-12-07 16:10:40] (+5185s) heartbeat: still solving
+[2026-12-07 16:11:41] (+5245s) heartbeat: still solving
+[2026-12-07 16:12:42] (+5306s) heartbeat: still solving
+[2026-12-07 16:13:43] (+5367s) heartbeat: still solving
+[2026-12-07 16:14:26] (+5410s) cp-sat: #Model 5391.24s var:259943/269737 constraints:548858/573682
+[2026-12-07 16:14:43] (+5428s) heartbeat: still solving
+[2026-12-07 16:15:44] (+5488s) heartbeat: still solving
+[2026-12-07 16:16:45] (+5549s) heartbeat: still solving
+[2026-12-07 16:17:46] (+5610s) heartbeat: still solving
+[2026-12-07 16:18:46] (+5670s) heartbeat: still solving
+[2026-12-07 16:19:47] (+5731s) heartbeat: still solving
+[2026-12-07 16:20:48] (+5792s) heartbeat: still solving
+[2026-12-07 16:21:49] (+5853s) heartbeat: still solving
+[2026-12-07 16:22:49] (+5914s) heartbeat: still solving
+[2026-12-07 16:23:50] (+5974s) heartbeat: still solving
+[2026-12-07 16:24:51] (+6035s) heartbeat: still solving
+[2026-12-07 16:25:51] (+6096s) heartbeat: still solving
+[2026-12-07 16:26:52] (+6156s) heartbeat: still solving
+[2026-12-07 16:27:52] (+6217s) heartbeat: still solving
+[2026-12-07 16:28:53] (+6278s) heartbeat: still solving
+[2026-12-07 16:29:54] (+6338s) heartbeat: still solving
+[2026-12-07 16:30:55] (+6399s) heartbeat: still solving
+[2026-12-07 16:31:55] (+6460s) heartbeat: still solving
+[2026-12-07 16:32:56] (+6520s) heartbeat: still solving
+[2026-12-07 16:33:57] (+6581s) heartbeat: still solving
+[2026-12-07 16:34:57] (+6642s) heartbeat: still solving
+[2026-12-07 16:35:58] (+6702s) heartbeat: still solving
+[2026-12-07 16:36:59] (+6763s) heartbeat: still solving
+[2026-12-07 16:38:00] (+6824s) heartbeat: still solving
+[2026-12-07 16:39:00] (+6885s) heartbeat: still solving
+[2026-12-07 16:40:01] (+6945s) heartbeat: still solving
+[2026-12-07 16:41:02] (+7006s) heartbeat: still solving
+[2026-12-07 16:41:21] (+7026s) cp-sat: #Model 7006.55s var:259942/269737 constraints:548855/573682
+[2026-12-07 16:41:42] (+7046s) cp-sat: #Model 7027.50s var:259941/269737 constraints:548854/573682
+[2026-12-07 16:42:02] (+7067s) heartbeat: still solving
+[2026-12-07 16:42:09] (+7074s) cp-sat: #Model 7054.64s var:259940/269737 constraints:548852/573682
+[2026-12-07 16:43:03] (+7127s) heartbeat: still solving
+[2026-12-07 16:44:04] (+7188s) heartbeat: still solving
+[2026-12-07 16:45:05] (+7249s) heartbeat: still solving
+[2026-12-07 16:46:05] (+7310s) heartbeat: still solving
+[2026-12-07 16:47:07] (+7371s) heartbeat: still solving
+[2026-12-07 16:48:07] (+7432s) heartbeat: still solving
+[2026-12-07 16:48:34] (+7458s) cp-sat: #Model 7438.98s var:259936/269737 constraints:548843/573682
+[2026-12-07 16:49:09] (+7493s) heartbeat: still solving
+[2026-12-07 16:50:09] (+7554s) heartbeat: still solving
+[2026-12-07 16:51:10] (+7614s) heartbeat: still solving
+[2026-12-07 16:52:11] (+7675s) heartbeat: still solving
+[2026-12-07 16:53:11] (+7736s) heartbeat: still solving
+[2026-12-07 16:54:12] (+7796s) heartbeat: still solving
+[2026-12-07 16:55:13] (+7857s) heartbeat: still solving
