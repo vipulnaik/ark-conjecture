@@ -14,6 +14,7 @@ Orbit labels come from an S_n-minimum over all images of the base-3 codes (lab.n
 --chiral uses A_n in place of S_n; --arcs uses ordered pairs (digraph properties).  Both added in session log 126.
 FIX="code:v,..." fixes f on the classes of the given complete restrictions (base-3 codes); BUILDONLY=1 builds the
 orbit labels and exits.  Both are used by nonevasive_split.py.
+SENS=1 adds, for every complete class x, 'f(x + e_i) = f(x) for some i' (non-evasive => sensitivity < m): redundant, may prune.
 TIE=FILE (one JSON list of base-3 codes per line) forces f equal on those classes: for structured sub-searches.
 Progress goes to stderr with timestamps (see SOLVING below); results to stdout.  WORKERS=k, QUIET=1.
 usage: python3 nonevasive_search.py N [--matched] [--chiral] [--arcs] [--group FILE] [--lab FILE] [--parity]"""
@@ -110,6 +111,16 @@ if os.environ.get('FIX'):   # FIX="code:value,code:value": fix f on complete-res
 # MINONES=1 minimises the number of labelled members of the 1-set; MINVIOL=1 the number of down-closure violations
 # among labelled sets (both by class weights).  COUNT=k enumerates solutions (num_workers 1) and reports how many, up to k; OUTALL=FILE appends each one.
 def code(bits): return int(lab[sum(3 ** i for i in range(m) if bits >> i & 1)])
+if os.environ.get('SENS'):   # redundant: D >= sensitivity, so non-evasive => no point is sensitive to every coordinate
+    nsens = 0
+    for r, v in list(fvar.items()):
+        bits = sum(1 << i for i in range(m) if (r // 3 ** i) % 3 == 1)
+        same = []
+        for i in range(m):
+            u = fvar[code(bits ^ (1 << i))]; z = M.NewBoolVar('')     # z -> f(x + e_i) == f(x)
+            M.Add(u == v).OnlyEnforceIf(z); same.append(z)
+        M.AddBoolOr(same); nsens += 1
+    log(f'SENS: {nsens} sensitivity clauses (one per complete class)')
 if 'SELFDUAL' in os.environ:
     tw = list(range(N)); tw[0], tw[1] = 1, 0
     perm = [idx[img_of(tw, a, b)] for a, b in X] if os.environ['SELFDUAL'] == 'twist' else list(range(m))

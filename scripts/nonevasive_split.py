@@ -18,7 +18,8 @@ are lost, settled ones are kept.  The cube list depends only on the group and K,
 VERDICT: any cube OPTIMAL -> a counterexample exists (that job's OUT file holds it; check with depth_verify.py);
 all 2^K cubes INFEASIBLE -> no counterexample under this group.
 
-usage: python3 nonevasive_split.py N --group GROUPFILE [--parity] [--k K] [--jobs J] [--cube-seconds S] [--ledger FILE]
+--extra-fix code:v,... adds fixed values to every cube (for a WLOG normalisation; it is part of the ledger name).
+usage: python3 nonevasive_split.py N --group GROUPFILE [--parity] [--k K] [--extra-fix F] [--jobs J] [--cube-seconds S] [--ledger FILE]
   defaults: K = 8, J = number of cores, S = 3600, ledger = ../outputs/split_<groupfile basename>_k<K>.ledger."""
 import sys, os, time, subprocess, itertools, argparse
 import numpy as np
@@ -26,9 +27,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 ap = argparse.ArgumentParser(); ap.add_argument('N', type=int); ap.add_argument('--group', required=True)
 ap.add_argument('--parity', action='store_true'); ap.add_argument('--k', type=int, default=8)
 ap.add_argument('--jobs', type=int, default=os.cpu_count() or 2); ap.add_argument('--cube-seconds', type=float, default=3600)
-ap.add_argument('--ledger'); a = ap.parse_args()
+ap.add_argument('--ledger'); ap.add_argument('--extra-fix', default='', help='code:v,... fixed in every cube (a WLOG choice)')
+a = ap.parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__)); SEARCH = os.path.join(HERE, 'nonevasive_search.py')
-NAME = f'split_{os.path.basename(a.group)}_k{a.k}'
+NAME = f'split_{os.path.basename(a.group)}_k{a.k}' + ('_fix' + a.extra_fix.replace(':', '-').replace(',', '_') if a.extra_fix else '')
 LEDGER = a.ledger or os.path.join(HERE, '..', 'outputs', NAME + '.ledger')        # committed: it is the resume point
 LDIR = os.path.join('/tmp', 'nonevasive_split', os.path.basename(LEDGER) + '.d'); os.makedirs(LDIR, exist_ok=True)   # per-cube logs: scratch
 t0 = time.time()
@@ -59,7 +61,7 @@ todo = [i for i in range(len(cubes)) if i not in tried] + [i for i in range(len(
 # never-attempted cubes first; cubes that hit the time limit before (UNKNOWN) are retried last
 log(f'{len(done)} cubes already settled; {len(todo)} to run with {a.jobs} parallel jobs, {a.cube_seconds:.0f}s each')
 def run(i):
-    env = {**os.environ, 'FIX': cubes[i], 'SOLVER_SECONDS': str(a.cube_seconds), 'WORKERS': '1', 'QUIET': '1',
+    env = {**os.environ, 'FIX': cubes[i] + (',' + a.extra_fix if a.extra_fix else ''), 'SOLVER_SECONDS': str(a.cube_seconds), 'WORKERS': '1', 'QUIET': '1',
            'OUT': os.path.join(LDIR, f'cube{i}.out'), 'STOPFILE': os.path.join(LDIR, 'STOP')}
     ts = time.time()
     with open(os.path.join(LDIR, f'cube{i}.log'), 'w') as lf:

@@ -1157,3 +1157,17 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - f depending only on block counts: INFEASIBLE at q = 3 and 5.
   - f invariant under reversing the cyclic order: INFEASIBLE at q = 3 and 5, consistent with 2⁴:D₁₀ admitting none.
 - **No closed-form construction for q = 7 yet.** Written up in `mtn` §5b.
+
+### §138 Sensitivity explains the easy half of every split; more inconclusive runs
+
+- **Lemma (trivial, but it explains the data).** D ≥ s, so a non-evasive f has no point sensitive to every coordinate. At ∅ and X, under a transitive group, this gives f(singleton) = f(∅) and f(co-singleton) = f(X).
+  - Every split so far took the singleton and co-singleton classes as its first two split classes. The cubes violating this die in seconds; the real search is the quarter with f = 1 on singletons and 0 on co-singletons.
+  - Degree 15, K = 10: cubes 512–767, which contain the four open ones. The K = 8 splits: cubes 128–191.
+- **`SENS=1`** (new option on `nonevasive_search.py`): explicit no-fully-sensitive-point clauses for every class. No speed-up on digraphs at n = 4 (UNKNOWN at 244 s with and without).
+- **`nonevasive_split.py --extra-fix`** adds fixed values to every cube (they are part of the ledger name).
+  - Used for the WLOG transversal choice at q = 7, `--extra-fix 1093:1` (T₀ = {0..6}; an odd block flip normalises 2⁶:7 and swaps T₀, T₁).
+  - Result: 136 cubes INFEASIBLE, and cubes 136–145 timed out at 60 s, the same hard region as without the fix. Ledger `outputs/split_grp_14_21.txt_k8_fix1093-1.ledger`.
+- **Digraphs at n = 4 as groups on 12 arcs** (`outputs/groups/grp_arcs4_S4.txt`, `grp_arcs4_A4.txt`):
+  - monolithic search UNKNOWN at 255 s (S₄) and 258 s (A₄);
+  - S₄ split with K = 8: 134 INFEASIBLE, 134–139 UNKNOWN at 60 s. Ledger `outputs/split_grp_arcs4_S4.txt_k8.ledger`.
+- **Written up** in `mtn` §5b.
