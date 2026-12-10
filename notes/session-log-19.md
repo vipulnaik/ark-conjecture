@@ -1146,3 +1146,14 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **Cubes 164–255:** not run.
 - **The hard region** is f = 1 on singletons with the fifth split class set to 1. Any counterexample under 2⁶:7 lies in cubes 136–255.
 - **Ledger** `outputs/split_grp_14_21.txt_k8.ledger`. `mtn` §5b and `LONG_RUNS.md` updated with the continuation command.
+
+### §137 Structure of the 2^{q−1}:q counterexamples (q = 3, 5): transversals and chirality
+
+- **Enumeration.**
+  - q = 3 (A₄): 4 counterexamples with f(∅) = 1. Enumeration complete.
+  - q = 5 (2⁴:5): at least 54,816, from COUNT stopped at 500 s with status FEASIBLE.
+- **Transversal mechanism.** The q-cycle congruence forces f to take exactly one of the two transversal classes (side parity 0 or 1), as with the pentagon under A₅. Confirmed on all 4 examples at q = 3 and 300 at q = 5. Consequence: the full C₂ ≀ C_q never carries a counterexample.
+- **Ansatz tests,** via the new `nonevasive_search.py TIE=FILE` option and `rv_wreath_ties.py`:
+  - f depending only on block counts: INFEASIBLE at q = 3 and 5.
+  - f invariant under reversing the cyclic order: INFEASIBLE at q = 3 and 5, consistent with 2⁴:D₁₀ admitting none.
+- **No closed-form construction for q = 7 yet.** Written up in `mtn` §5b.

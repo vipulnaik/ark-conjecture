@@ -14,6 +14,7 @@ Orbit labels come from an S_n-minimum over all images of the base-3 codes (lab.n
 --chiral uses A_n in place of S_n; --arcs uses ordered pairs (digraph properties).  Both added in session log 126.
 FIX="code:v,..." fixes f on the classes of the given complete restrictions (base-3 codes); BUILDONLY=1 builds the
 orbit labels and exits.  Both are used by nonevasive_split.py.
+TIE=FILE (one JSON list of base-3 codes per line) forces f equal on those classes: for structured sub-searches.
 Progress goes to stderr with timestamps (see SOLVING below); results to stdout.  WORKERS=k, QUIET=1.
 usage: python3 nonevasive_search.py N [--matched] [--chiral] [--arcs] [--group FILE] [--lab FILE] [--parity]"""
 import sys, itertools, os, time
@@ -96,6 +97,11 @@ if '--matched' in sys.argv:
     M.Add(empty == full); M.Add(ONE[root] == 0); M.Add(ZERO[root] == 0)
 else:
     M.Add(empty == 1); M.Add(full == 0)   # WLOG: negation f -> 1 - f preserves evasiveness and swaps the two cases
+if os.environ.get('TIE'):   # TIE=FILE: each line a list of complete-restriction codes whose classes must share one f value
+    import json
+    for line in open(os.environ['TIE']):
+        cs = json.loads(line)
+        for c in cs[1:]: M.Add(fvar[int(lab[cs[0]])] == fvar[int(lab[c])])
 if os.environ.get('FIX'):   # FIX="code:value,code:value": fix f on complete-restriction classes (nonevasive_split.py's cubes)
     for kv in os.environ['FIX'].split(','):
         c, v = kv.split(':'); M.Add(fvar[int(lab[int(c)])] == int(v))
