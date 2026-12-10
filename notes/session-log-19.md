@@ -1171,3 +1171,38 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - monolithic search UNKNOWN at 255 s (S₄) and 258 s (A₄);
   - S₄ split with K = 8: 134 INFEASIBLE, 134–139 UNKNOWN at 60 s. Ledger `outputs/split_grp_arcs4_S4.txt_k8.ledger`.
 - **Written up** in `mtn` §5b.
+
+### §139 `rv-mismatched-endpoints.md`, a consolidated note; splitter `--ends` and `--order`
+
+- **New note `notes/rv-mismatched-endpoints.md`.** It collects the Rivest–Vuillemin material:
+  - a status table by degree, plus the graph-shaped variants;
+  - the known counterexamples (6, 10 complete, 12, composition);
+  - the single congruence mechanism, with chirality, balance and sensitivity;
+  - the open degrees 14, 15 and 21, with the 2^{q−1}:q guess;
+  - the tools.
+  - It states the regular-C_{3p} exclusion precisely (three orbits, p ≥ 5); the general many-orbit case is noted as not analysed.
+- **`monotone-transitive-note.md` §5b.** The material after Illies's construction (A₄ at 6 through the higher-level counting) is replaced by a short summary pointing to the new note; the Illies analysis ("Why 3 and 4") stays. `small-numbers.md` and `chiral-graph-properties.md` now point to the new note for the moved material.
+- **`nonevasive_split.py` options:**
+  - `--ends` fixes f(singleton) = 1 and f(co-singleton) = 0, which the sensitivity bound forces under a transitive group, and leaves those classes out of the split.
+  - `--order middle` splits on half-size classes instead of extreme ones.
+  - Both are part of the ledger name.
+- **Controls with `--ends`, K = 4:** A₄ found; 2⁴:5 found, with both orders; 2⁴:D₁₀ all INFEASIBLE.
+- **Comparison on 2⁶:7, K = 6, --ends, --parity, 60 s cubes, about 4.5 min each:** extreme order gave 8 INFEASIBLE and 6 UNKNOWN; middle order gave 8 UNKNOWN and nothing settled. Extreme stays the default. `LONG_RUNS.md` recommends `--ends` for fresh runs.
+
+### §140 G\*(22) and G\*(26): what the Smith congruence forces; the upper-bound search at 22 fails
+
+- **`gstar_forced_faces.py p`** works on the translations Z_p × Z_p on two blocks of p (n = 2p), at budget 2p:
+  - single forced 2-orbital faces;
+  - all minimal feasible choices of 2-orbital face orbits;
+  - **graph-closed** choices: faces whose orbital unions are isomorphic graphs must come together, since a property contains a face iff it contains its graph.
+- **Results:**
+  - p = 7: no graph-closed choice is feasible, consistent with the known Smith bound of 42.
+  - p = 11: every feasible graph-closed choice contains C₁₁(1,2) and C₁₁(1,3), and none contains 2C₁₁.
+  - p = 13: every one contains C₁₃(1,2) and C₁₃(1,3), and none contains C₁₃(1,5) or 2C₁₃.
+- **`global_chi_forced.py circ` with the forced part C₁₁(1,2) ∪ C₁₁(1,3) at n = 22:**
+  - infeasible at E = 9, 10, 11;
+  - infeasible at E = 10 also with the optional C₁₁ + cross matching, or with the 22-cycle (new: explicit edge lists in CIRC, `E0-1,...`);
+  - not a gcd obstruction: the gcd is 209 = 11·19, and it divides c₀ − 1;
+  - E = 12 not tried.
+- **Single-face Smith tests** at Z₁₉, Z₁₇, Z₁₃, Z₇ on 22 points force no face of 12 or more edges.
+- **Conclusion:** G\*(22) ≥ 22 only. Recorded in `threshold-beyond-mu.md` §10; no change to the main documents, as requested.

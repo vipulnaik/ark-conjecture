@@ -19,6 +19,9 @@ VERDICT: any cube OPTIMAL -> a counterexample exists (that job's OUT file holds 
 all 2^K cubes INFEASIBLE -> no counterexample under this group.
 
 --extra-fix code:v,... adds fixed values to every cube (for a WLOG normalisation; it is part of the ledger name).
+--ends fixes f = 1 on singletons and 0 on co-singletons (forced: D >= sensitivity, G transitive), so no cube is wasted
+  on them; recommended for every new run.  --order middle splits on the classes closest to half size instead.
+  Both change the cube list, so they are part of the ledger name.
 usage: python3 nonevasive_split.py N --group GROUPFILE [--parity] [--k K] [--extra-fix F] [--jobs J] [--cube-seconds S] [--ledger FILE]
   defaults: K = 8, J = number of cores, S = 3600, ledger = ../outputs/split_<groupfile basename>_k<K>.ledger."""
 import sys, os, time, subprocess, itertools, argparse
@@ -28,9 +31,11 @@ ap = argparse.ArgumentParser(); ap.add_argument('N', type=int); ap.add_argument(
 ap.add_argument('--parity', action='store_true'); ap.add_argument('--k', type=int, default=8)
 ap.add_argument('--jobs', type=int, default=os.cpu_count() or 2); ap.add_argument('--cube-seconds', type=float, default=3600)
 ap.add_argument('--ledger'); ap.add_argument('--extra-fix', default='', help='code:v,... fixed in every cube (a WLOG choice)')
+ap.add_argument('--ends', action='store_true', help='fix f(singleton) = 1 and f(co-singleton) = 0 (forced by sensitivity, G transitive) and split on other classes')
+ap.add_argument('--order', choices=['extreme', 'middle'], default='extreme', help='split classes: most extreme sizes first (default) or closest to half first')
 a = ap.parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__)); SEARCH = os.path.join(HERE, 'nonevasive_search.py')
-NAME = f'split_{os.path.basename(a.group)}_k{a.k}' + ('_fix' + a.extra_fix.replace(':', '-').replace(',', '_') if a.extra_fix else '')
+NAME = f'split_{os.path.basename(a.group)}_k{a.k}' + ('_ends' if a.ends else '') + ('_middle' if a.order == 'middle' else '') + ('_fix' + a.extra_fix.replace(':', '-').replace(',', '_') if a.extra_fix else '')
 LEDGER = a.ledger or os.path.join(HERE, '..', 'outputs', NAME + '.ledger')        # committed: it is the resume point
 LDIR = os.path.join('/tmp', 'nonevasive_split', os.path.basename(LEDGER) + '.d'); os.makedirs(LDIR, exist_ok=True)   # per-cube logs: scratch
 t0 = time.time()
@@ -45,7 +50,13 @@ for bits in range(1 << m):
     code = sum(3 ** i for i in range(m) if bits >> i & 1); c = int(lab[code])
     if c not in seen: seen[c] = (code, bin(bits).count('1'))
 cls = [v for v in seen.values() if v[1] not in (0, m)]
-cls.sort(key=lambda v: (-abs(2 * v[1] - m), v[0]))          # most extreme sizes first, deterministic
+if a.ends:   # sensitivity: no point of a non-evasive f is sensitive to all m coordinates, so with G transitive
+             # f(singleton) = f(empty) = 1 and f(co-singleton) = f(X) = 0; fix them and keep them out of the split
+    ends = [f'{c}:1' for c, s_ in cls if s_ == 1] + [f'{c}:0' for c, s_ in cls if s_ == m - 1]
+    a.extra_fix = ','.join(([a.extra_fix] if a.extra_fix else []) + ends)
+    cls = [v for v in cls if v[1] not in (1, m - 1)]
+sign = -1 if a.order == 'extreme' else 1
+cls.sort(key=lambda v: (sign * abs(2 * v[1] - m), v[0]))   # deterministic order
 chosen = cls[:a.k]; K = len(chosen)
 cubes = [','.join(f'{code}:{bit}' for (code, _), bit in zip(chosen, bits)) for bits in itertools.product((0, 1), repeat=K)]
 log(f'{len(seen)} complete classes; splitting on {K} of sizes {[s for _, s in chosen]} -> {len(cubes)} cubes; ledger {LEDGER}')

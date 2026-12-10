@@ -23,6 +23,8 @@ There are two kinds of search, and they behave differently.
 
 OPTIMAL or FOUND means a counterexample, written to OUT or printed; INFEASIBLE or "0 found" means none under that group. Check a counterexample with `python3 depth_verify.py OUT N points GROUPFILE`.
 
+**Splitter options for fresh runs.** Add `--ends`. It fixes f = 1 on singletons and 0 on co-singletons, which the sensitivity bound forces (see `notes/rv-mismatched-endpoints.md` §3). Without it, three quarters of the cubes are trivially infeasible. Keep the default `--order extreme`: in a 4.5-minute test on 2⁶:7 with K = 6, extreme order settled 8 cubes and middle order (classes of half size) none. Existing ledgers were made without `--ends`, so resume them without it.
+
 **Degree 15, recommended: split into cubes** (`nonevasive_split.py`). Each cube fixes f on the 10 most extreme complete-set classes and runs as its own single-worker CP-SAT job, in parallel. Settled cubes go to a ledger in outputs/, which is the resume point, so commit it.
 - To finish 3⁴:5, where 1,020 of 1,024 cubes are INFEASIBLE and only cubes 707, 711, 739 and 743 remain (each over 250 s):
   `python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_26.txt --k 10 --parity --jobs 4 --cube-seconds 14400 2> split15_26.log`

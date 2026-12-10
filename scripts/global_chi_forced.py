@@ -12,7 +12,7 @@ the graph some p-subgroup forces into every property with chi = 1:
    circ: the forced graphs are given in the environment, separated by ';', each as
          CIRC="m:c_1,...,c_r:j" = j disjoint copies of the circulant C_m(c_1, ..., c_r),
          with '+' joining such parts on disjoint vertices.  n = 21:
-         CIRC="7:1,2:1;7:1:2" (forced by the translations of three blocks of 7)
+         CIRC="7:1,2:1;7:1:2" (forced by the translations of three blocks of 7).  A part 'E0-1,1-2,...' is an explicit edge list.
 D is found by CP-SAT with
     chi = sum over classes H in P of (-1)^(e(H)-1) n!/((n-v(H))! |Aut H|) = 1,
 imposed modulo enough primes.  e_max(P) = max(e(H0), largest member of D).
@@ -119,7 +119,10 @@ if MODE.startswith("tri") or MODE.startswith("circ"):   # H0 listed down by edge
         import os
         H0S = []
         for spec in os.environ["CIRC"].split(";"):
-            H0S.append(tuple(circ_spec(spec)))
+            if spec.startswith("E"):       # explicit edge list: E0-1,1-2,...
+                H0S.append(tuple(tuple(sorted(int(x) for x in e.split("-"))) for e in spec[1:].split(",")))
+            else:
+                H0S.append(tuple(circ_spec(spec)))
     H0 = max(H0S, key=len)
     layer = set()
     for G0 in H0S:

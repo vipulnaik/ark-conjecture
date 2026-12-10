@@ -35,7 +35,7 @@
 
 *Monotone.* Proposition 1 of `mtn` says a transitive Oliver subgroup forces evasiveness. Proposition 2 is the Rivest–Vuillemin (RV) Sylow argument, which covers every prime power N. The scan in `mtn` §3 covers degrees 4–14.
 
-*Mismatched endpoints, not monotone.* This is Rivest–Vuillemin's original question. At prime powers their counting makes every such f evasive. Elsewhere counterexamples exist, including infinite families (`mtn` §5b).
+*Mismatched endpoints, not monotone.* This is Rivest–Vuillemin's original question; the consolidated picture is `rv-mismatched-endpoints.md`. At prime powers their counting makes every such f evasive. Elsewhere counterexamples exist, including infinite families (`rv-mismatched-endpoints.md`).
 
 | N | monotone | mismatched endpoints (not monotone) |
 |---|---|---|
@@ -44,19 +44,19 @@
 | 3 | evasive (RV) | evasive (RV) |
 | 4 | evasive (RV) | evasive (RV) |
 | 5 | evasive (RV) | evasive (RV) |
-| **6** | evasive: the scan finds a transitive Oliver subgroup in every transitive group | **counterexample**, the smallest: A₄ on the 6 edges of K₄ (T(6,4)), eight non-evasive systems with D = 5 (`mtn` §5b, `rv6_a4.py`) |
+| **6** | evasive: the scan finds a transitive Oliver subgroup in every transitive group | **counterexample**, the smallest: A₄ on the 6 edges of K₄ (T(6,4)), eight non-evasive systems with D = 5 (`rv-mismatched-endpoints.md` §2.1, `rv6_a4.py`) |
 | 7 | evasive (RV) | evasive (RV) |
 | 8 | evasive (RV) | evasive (RV) |
 | 9 | evasive (RV) | evasive (RV) |
-| **10** | evasive. A₅, A₆ and M₁₀ on 10 points lack a transitive Oliver subgroup, but an exhaustive search at A₅ finds no non-evasive property, and A₆ and M₁₀ both contain that A₅ (`mtn` §3 table, §6 items 0 and 3) | **counterexample**, and degree 10 is now **complete**: exactly two groups carry one, A₅ (on the 10 pairs of [5]) and 2⁴:5, each with D = 9. The other 43 groups admit none, 37 by counting and 6 by exact search (`mtn` §5b). |
+| **10** | evasive. A₅, A₆ and M₁₀ on 10 points lack a transitive Oliver subgroup, but an exhaustive search at A₅ finds no non-evasive property, and A₆ and M₁₀ both contain that A₅ (`mtn` §3 table, §6 items 0 and 3) | **counterexample**, and degree 10 is now **complete**: exactly two groups carry one, A₅ (on the 10 pairs of [5]) and 2⁴:5, each with D = 9. The other 43 groups admit none, 37 by counting and 6 by exact search (`rv-mismatched-endpoints.md`). |
 | 11 | evasive (RV) | evasive (RV) |
 | **12** | evasive. T(12,162) is settled by bi-resistance (`mtn` §4) | **counterexample**: Illies (1978), ℤ/12 on a 3 × 4 torus grid (`mtn` §5b, `illies12.py`). Often misquoted as monotone; it is not. The composition of the N = 6 example with blocks of size 2 also works (D = 10). |
 | 13 | evasive (RV) | evasive (RV) |
-| **14** | **open by these methods** at T(14,10) = PSL(3,2) and T(14,30) = PSL(2,13), which admit bi-resistant properties. `mtn` §3 records the literature's verification range as N ≤ 14. | Lovász–Young assert one; it has not been constructed. Counting leaves 13 of 63 groups; the minimal ones are 2³:7, PSL(3,2) and PSL(2,13) (`mtn` §5b). |
-| 15 | beyond the `mtn` scan (degrees 4–14) | **reduced to two groups**: counting rules out 86 of the 104 transitive groups, including every group with a regular C₁₅; only T(15,5) = A₅ and T(15,26) = 3⁴:5 remain to be searched (`mtn` §5b) |
+| **14** | **open by these methods** at T(14,10) = PSL(3,2) and T(14,30) = PSL(2,13), which admit bi-resistant properties. `mtn` §3 records the literature's verification range as N ≤ 14. | Lovász–Young assert one; it has not been constructed. Counting leaves 13 of 63 groups; the minimal ones are 2³:7, PSL(3,2) and PSL(2,13) (`rv-mismatched-endpoints.md`). |
+| 15 | beyond the `mtn` scan (degrees 4–14) | **reduced to two groups**: counting rules out 86 of the 104 transitive groups, including every group with a regular C₁₅; only T(15,5) = A₅ and T(15,26) = 3⁴:5 remain to be searched (`rv-mismatched-endpoints.md`) |
 | 16 | evasive (RV) | evasive (RV) |
 | 17 | evasive (RV) | evasive (RV) |
-| 18 | beyond the scan | **counterexample**: every multiple of 6 carries one, by composing the N = 6 example with AND-blocks (`mtn` §5b) |
+| 18 | beyond the scan | **counterexample**: every multiple of 6 carries one, by composing the N = 6 example with AND-blocks (`rv-mismatched-endpoints.md`) |
 | 19 | evasive (RV) | evasive (RV) |
 
 *The general shape.* Monotone failures of Proposition 1 can occur only at composite degrees that are not prime powers. Through N = 14 only 10, 12 and 14 have any.
@@ -106,7 +106,7 @@ The KSS argument transfers only where A_n contains a suitable Oliver group (`chi
 | 1 | no coordinates | — |
 | 2 | degenerate | none (degenerate) |
 | 3 | evasive: A₃ = C₃ is transitive on 3 coordinates (RV) | none: RV on 3 coordinates |
-| 4 | evasive: AGL(1,4) ≤ A₄ is 2-transitive and Oliver (`chi` §4) | **counterexample**: A₄ on the 6 edges of K₄, eight systems with D = 5 (`mtn` §5b; this is §1's N = 6 example) |
+| 4 | evasive: AGL(1,4) ≤ A₄ is 2-transitive and Oliver (`chi` §4) | **counterexample**: A₄ on the 6 edges of K₄, eight systems with D = 5 (`rv-mismatched-endpoints.md` §2.1; this is §1's N = 6 example) |
 | **5** | evasive, **closed** by exhaustion: A₅ on the 10 pairs (`chi` §6 item 5; `mtn` §3 table). The first case where the KSS argument fails (5 ≡ 1 mod 4). | **counterexample**: 23 of the 40 A₅-classes, D = 9 of 10 (`chi` §6; `nonevasive_search.py --chiral`, checked by `depth_verify.py`). No S₅-invariant one exists. |
 | **6** | evasive, **closed** by census (`chi` §6; `oen` §7.9). 7,894 OCR properties; all 860 𝔽₂-acyclic ones are evasive. 336 are contractible (168 mirror pairs; 336 = 4·84). 12 of the pairs are certified non-collapsible and 156 are undecided. | undecided: CP-SAT UNKNOWN after about 9 minutes, also when restricted to anti-self-dual f (`oen` §7.14) |
 | 7 | evasive (Theorem 2; 7 ≡ 3 mod 4) | not examined |
@@ -123,7 +123,7 @@ The KSS argument transfers only where A_n contains a suitable Oliver group (`chi
 | 18 | open | not examined |
 | 19 | evasive (Theorem 2) | not examined |
 
-*Mismatched endpoints, not monotone.* The N = 6 counterexample of §1 *is* a chiral object. It lives under A₄ on the edges of K₄, so it is a non-evasive chiral graph property on 4 vertices with mismatched endpoints (`mtn` §5b). The chirality is essential: S₄ on the same 6 edges gives graph properties at n = 4, and those are all evasive. `mtn` §5b already says this in graph language.
+*Mismatched endpoints, not monotone.* The N = 6 counterexample of §1 *is* a chiral object. It lives under A₄ on the edges of K₄, so it is a non-evasive chiral graph property on 4 vertices with mismatched endpoints (`rv-mismatched-endpoints.md`). The chirality is essential: S₄ on the same 6 edges gives graph properties at n = 4, and those are all evasive. `rv-mismatched-endpoints.md` §2.1 already says this in graph language.
 
 ---
 
@@ -443,7 +443,7 @@ Each entry runs through the settings in the order of §§1–6: weakly symmetric
 | 3-uniform | 364 | ≥ 42 ᴸ | not recorded | not computed |
 
 **n = 15.**
-- W: monotone beyond the `mtn` scan. Mismatched: open, and reduced to two groups, A₅ and 3⁴:5 (`mtn` §5b).
+- W: monotone beyond the `mtn` scan. Mismatched: open, and reduced to two groups, A₅ and 3⁴:5 (`rv-mismatched-endpoints.md`).
 - G, C: open.
 - D, DC: not examined.
 - 3U: not settled.
