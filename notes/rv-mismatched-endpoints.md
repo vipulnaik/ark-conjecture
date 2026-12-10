@@ -110,6 +110,8 @@ Its outputs are in `outputs/rv_counting_degree{6,10,12,14,15,21}.txt`. A counter
 - **3⁴:5 (T(15,26)).**
   - A monolithic CP-SAT run stalled after 2 h 22 min (`outputs/ce15_26.log`).
   - The K = 10 split (`outputs/split_grp_15_26.txt_k10.ledger`) has 1,020 of 1,024 cubes INFEASIBLE. Only 707, 711, 739 and 743 remain, each over 250 s, all inside the 256 genuine cubes 512–767.
+  - A 4-hour laptop run (4 parallel jobs) left all four still UNKNOWN.
+  - They are now being sub-split, 64 sub-cubes each. In cube 707, 7 of the first 14 sub-cubes were INFEASIBLE within 120 s (`outputs/split_grp_15_26.txt_k10_cube707_k6.ledger`).
   - If 3⁴:5 has a counterexample, it is in one of these four.
 - **A₅ (T(15,5)):** about 240,000 orbits; not attempted.
 - If both are INFEASIBLE, **15 is the first composite degree that is not a multiple of 6 or 10 with no counterexample**. 15 is a nilpotent number: every group of order 15 is cyclic.

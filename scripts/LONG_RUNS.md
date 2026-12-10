@@ -29,6 +29,15 @@ OPTIMAL or FOUND means a counterexample, written to OUT or printed; INFEASIBLE o
 - To finish 3⁴:5, where 1,020 of 1,024 cubes are INFEASIBLE and only cubes 707, 711, 739 and 743 remain (each over 250 s):
   `python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_26.txt --k 10 --parity --jobs 4 --cube-seconds 14400 2> split15_26.log`
   Keep `--k 10` so the cube list matches. Only the four open cubes run. A FOUND there is a counterexample; four INFEASIBLEs settle 3⁴:5.
+  **Update:** the 4-hour run ended with all four still UNKNOWN (14,413 s each). Next, **sub-split each hard cube.** `--extra-fix` takes a cube's FIX string from the ledger; classes fixed there are never split on again:
+  ```
+  for c in 707 711 739 743; do
+    F=$(awk -v c=$c '$1==c{print $2; exit}' ../outputs/split_grp_15_26.txt_k10.ledger)
+    python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_26.txt --k 6 --parity --cube-seconds 3600 \
+      --extra-fix "$F" --ledger ../outputs/split_grp_15_26.txt_k10_cube${c}_k6.ledger 2>> split15_sub.log
+  done
+  ```
+  Cube 707's sub-ledger already exists, from a 9-minute cloud run: of its 64 sub-cubes, 7 are INFEASIBLE and 7 UNKNOWN at 120 s. Rerunning resumes it.
 - For A₅: the same with `grp_15_5.txt`; consider `--k 12`.
 - Verdict line on stdout: "NO COUNTEREXAMPLE under this group" (all cubes INFEASIBLE), "COUNTEREXAMPLE FOUND" (copied next to the ledger), or "UNDECIDED" (rerun, raising --cube-seconds).
 

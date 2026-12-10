@@ -18,7 +18,9 @@ are lost, settled ones are kept.  The cube list depends only on the group and K,
 VERDICT: any cube OPTIMAL -> a counterexample exists (that job's OUT file holds it; check with depth_verify.py);
 all 2^K cubes INFEASIBLE -> no counterexample under this group.
 
---extra-fix code:v,... adds fixed values to every cube (for a WLOG normalisation; it is part of the ledger name).
+--extra-fix code:v,... adds fixed values to every cube (for a WLOG normalisation, or to sub-split one hard cube by
+  passing its FIX string from a ledger; classes fixed there are never split on).  It is part of the ledger name
+  (hashed when long).
 --ends fixes f = 1 on singletons and 0 on co-singletons (forced: D >= sensitivity, G transitive), so no cube is wasted
   on them; recommended for every new run.  --order middle splits on the classes closest to half size instead.
   Both change the cube list, so they are part of the ledger name.
@@ -35,7 +37,8 @@ ap.add_argument('--ends', action='store_true', help='fix f(singleton) = 1 and f(
 ap.add_argument('--order', choices=['extreme', 'middle'], default='extreme', help='split classes: most extreme sizes first (default) or closest to half first')
 a = ap.parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__)); SEARCH = os.path.join(HERE, 'nonevasive_search.py')
-NAME = f'split_{os.path.basename(a.group)}_k{a.k}' + ('_ends' if a.ends else '') + ('_middle' if a.order == 'middle' else '') + ('_fix' + a.extra_fix.replace(':', '-').replace(',', '_') if a.extra_fix else '')
+import hashlib
+NAME = f'split_{os.path.basename(a.group)}_k{a.k}' + ('_ends' if a.ends else '') + ('_middle' if a.order == 'middle' else '') + (('_fix' + a.extra_fix.replace(':', '-').replace(',', '_')) if a.extra_fix and len(a.extra_fix) < 40 else ('_fix' + hashlib.sha1(a.extra_fix.encode()).hexdigest()[:10] if a.extra_fix else ''))
 LEDGER = a.ledger or os.path.join(HERE, '..', 'outputs', NAME + '.ledger')        # committed: it is the resume point
 LDIR = os.path.join('/tmp', 'nonevasive_split', os.path.basename(LEDGER) + '.d'); os.makedirs(LDIR, exist_ok=True)   # per-cube logs: scratch
 t0 = time.time()
@@ -55,6 +58,9 @@ if a.ends:   # sensitivity: no point of a non-evasive f is sensitive to all m co
     ends = [f'{c}:1' for c, s_ in cls if s_ == 1] + [f'{c}:0' for c, s_ in cls if s_ == m - 1]
     a.extra_fix = ','.join(([a.extra_fix] if a.extra_fix else []) + ends)
     cls = [v for v in cls if v[1] not in (1, m - 1)]
+if a.extra_fix:   # never split on a class that is already fixed in every cube (sub-splitting a hard cube)
+    fixed = {int(lab[int(kv.split(':')[0])]) for kv in a.extra_fix.split(',')}
+    cls = [v for v in cls if int(lab[v[0]]) not in fixed]
 sign = -1 if a.order == 'extreme' else 1
 cls.sort(key=lambda v: (sign * abs(2 * v[1] - m), v[0]))   # deterministic order
 chosen = cls[:a.k]; K = len(chosen)

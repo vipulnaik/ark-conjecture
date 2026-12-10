@@ -1213,3 +1213,10 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **`global_chi_forced.py`** now takes SOLVER_SECONDS and WORKERS.
 - **`LONG_RUNS.md`** has the continuation command.
 - **`threshold-beyond-mu.md` §10** updated.
+
+### §142 The four degree-15 cubes survive four hours; sub-splitting
+
+- **User's laptop run.** Cubes 707, 711, 739 and 743 (K = 10, --parity, 4 jobs, 14,400 s limit) all ended UNKNOWN after 14,413 s. Ledger and log pushed in e729270.
+- **`nonevasive_split.py --extra-fix`** now never splits on a class that is already fixed, so a cube's FIX string from a ledger can be passed to sub-split that cube. Long fix strings are hashed in the ledger name.
+- **Cloud run on cube 707,** K = 6 (classes of sizes 3, 3, 3, 3, 3, 12), 120 s per sub-cube, 9 minutes: 7 INFEASIBLE, 7 UNKNOWN, 50 not run. Ledger `outputs/split_grp_15_26.txt_k10_cube707_k6.ledger`.
+- **`LONG_RUNS.md`** has the loop for sub-splitting all four cubes. `rv-mismatched-endpoints.md` §4 updated.
