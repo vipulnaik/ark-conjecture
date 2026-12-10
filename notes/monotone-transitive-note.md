@@ -141,8 +141,9 @@ Infeasibility rules a group out; feasibility decides nothing.
   - A counterexample under a group is one under each of its transitive subgroups, so only the **minimal survivors** matter: **T(15,5) = A₅ (order 60) and T(15,26) = 3⁴:5 (order 405)**, neither of which has a transitive proper subgroup (`outputs/rv_degree15_survivors.txt`).
   - **T(15,26) is partly searched.**
     - A monolithic CP-SAT run (`nonevasive_search.py 15 --group … --parity`, 8 workers) was stopped cleanly after 2 h 22 min with status UNKNOWN (`outputs/ce15_26.log`). CP-SAT fixed about 9,800 of 269,737 variables in its first 23 minutes, then almost none.
-    - Split into cubes instead (`nonevasive_split.py --k 10 --parity`: f fixed on the 10 complete-set classes of most extreme size, so 1,024 sub-problems): **751 cubes are INFEASIBLE**, most in about 13 s each; 6 hit the 240 s limit; 267 have not been run. The ledger `outputs/split_grp_15_26.txt_k10.ledger` is the resume point.
-    - No counterexample has appeared. The question is settled for 3⁴:5 once the remaining cubes are run.
+    - Split into cubes instead (`nonevasive_split.py --k 10 --parity`: f fixed on the 10 complete-set classes of most extreme size, so 1,024 sub-problems): **1,020 of the 1,024 cubes are INFEASIBLE**, nearly all in 11–14 s each (ledger `outputs/split_grp_15_26.txt_k10.ledger`, the resume point).
+    - **Four cubes remain: 707, 711, 739 and 743.** They come in two pairs differing in a single fixed class. Each has hit its time limit (about 250 s, once or twice). Fixing 4 more classes inside them did not help: the first four of those sub-cubes also hit a 280 s limit.
+    - No counterexample has appeared. 3⁴:5 is settled once these four cubes are; if a counterexample exists under 3⁴:5, it lies in one of them.
   - T(15,5) has about 240,000 orbits and has not been attempted.
 - **Calibration at the other degrees.**
   - At degree 6 the filter leaves A₄ and two more groups, where the exhaustive search finds nothing.
@@ -156,7 +157,7 @@ Infeasibility rules a group out; feasibility decides nothing.
   - Degree 21: 19 of 164 survive. The minimal survivors are **3⁶:7** and **PSL(3,4)**.
   - Every group containing a regular C₁₅ or C₂₁ is excluded by the mod-q argument above; this also covers degree 21's four largest groups, which were not run.
 - **The pattern.** Every minimal survivor at 6, 10, 14, 15 and 21 is either almost simple or of the form **p^k : q**, a p-group extended by a cyclic group of prime order: A₄ = 2²:3, 2⁴:5, 2³:7, 3⁴:5, 3⁶:7. Both kinds carry counterexamples at 6 and 10.
-  - A natural guess is that 2^{q−1}:q, the even-weight part of C₂ ≀ C_q on 2q points, carries one for every odd prime q. It does at q = 3 and 5. At q = 7 (T(14,21), not a minimal survivor) the exact search was UNKNOWN after 5 minutes, and the depth-first search gave nothing in 8.
+  - A natural guess is that 2^{q−1}:q, the even-weight part of C₂ ≀ C_q on 2q points, carries one for every odd prime q. It does at q = 3 and 5. At q = 7 (T(14,21), not a minimal survivor) the exact search was UNKNOWN after 5 minutes, and the depth-first search gave nothing in 8. A cube split (`nonevasive_split.py --k 8 --parity`, 256 cubes; ledger `outputs/split_grp_14_21.txt_k8.ledger`) settled **cubes 0–135, all INFEASIBLE**. Every cube from 136 on that was tried (136–163) hit its limit of 45–200 s, and 164–255 have not been run. The hard region is the cubes with f = 1 on singletons and on the fifth split class; any counterexample under 2⁶:7 lies there.
 - **Higher levels of counting are too weak.** Adding the counting conditions through the second to fourth queries (`rv_counting_level2.py`) leaves both degree-15 minimal survivors feasible.
 
 **Why 3 and 4: two counting constraints, and a coincidence.** Generalise to an a × b torus grid with rows of length b and columns of length a, each line either a cycle or a complete graph, and F = {∅} ∪ {S inside one line, connected there}. Two necessary conditions for non-evasiveness can be read off directly.

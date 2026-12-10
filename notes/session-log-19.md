@@ -1128,3 +1128,21 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **T(15,26) = 3⁴:5, K = 10, --parity, 240 s per cube, 2 jobs, about 85 minutes in the cloud.** 751 of 1,024 cubes INFEASIBLE, most in 12–14 s; 6 UNKNOWN; 267 not attempted. Ledger: `outputs/split_grp_15_26.txt_k10.ledger`.
   - The cubes take seconds each where the monolithic search made no progress in hours, but the later cubes are slower.
 - **Updated:** `mtn` §5b and `LONG_RUNS.md`.
+
+### §135 3⁴:5 at degree 15: 1,020 of 1,024 cubes INFEASIBLE
+
+- **Resumed `nonevasive_split.py`** (K = 10, --parity, 2 jobs, cube limit 600 s) from the committed ledger for about 30 minutes. All 267 unattempted cubes came out INFEASIBLE, 11–14 s each. Now 1,020 of 1,024.
+- **Open: cubes 707, 711, 739 and 743**, two pairs that differ in one fixed class.
+  - Each hit its limit (about 250 s) once or twice in earlier passes. The 600 s retry did not finish inside the 10-minute cloud window.
+  - Sub-splitting each by 4 more classes (64 sub-cubes) was tried: the first four sub-cubes, all inside cube 707, also hit a 280 s limit. These four cubes are genuinely hard rather than merely large.
+- **If 3⁴:5 has a counterexample, it is in one of these four cubes.**
+- **Updated:** `mtn` §5b and `LONG_RUNS.md`. The latter now has the exact command for finishing the four cubes on a laptop: 4 jobs, a 4-hour limit each.
+
+### §136 The 2^{q−1}:q family at q = 7 (T(14,21) = 2⁶:7): half the cubes settled
+
+- **Run:** `nonevasive_split.py 14 --group grp_14_21.txt --k 8 --parity`, 256 cubes, split on classes of sizes 1, 13, 2, 2, 2, 2, 12, 12, about 40 minutes in 10-minute chunks.
+- **Cubes 0–135: INFEASIBLE.**
+- **Cubes 136–163:** every one tried hit its limit (200 s for 136–143, 45 s for the rest).
+- **Cubes 164–255:** not run.
+- **The hard region** is f = 1 on singletons with the fifth split class set to 1. Any counterexample under 2⁶:7 lies in cubes 136–255.
+- **Ledger** `outputs/split_grp_14_21.txt_k8.ledger`. `mtn` §5b and `LONG_RUNS.md` updated with the continuation command.

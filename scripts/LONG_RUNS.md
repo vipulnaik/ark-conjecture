@@ -24,9 +24,9 @@ There are two kinds of search, and they behave differently.
 OPTIMAL or FOUND means a counterexample, written to OUT or printed; INFEASIBLE or "0 found" means none under that group. Check a counterexample with `python3 depth_verify.py OUT N points GROUPFILE`.
 
 **Degree 15, recommended: split into cubes** (`nonevasive_split.py`). Each cube fixes f on the 10 most extreme complete-set classes and runs as its own single-worker CP-SAT job, in parallel. Settled cubes go to a ledger in outputs/, which is the resume point, so commit it.
-- To resume 3⁴:5, where 751 of 1,024 cubes are already INFEASIBLE:
-  `python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_26.txt --k 10 --parity --cube-seconds 600 2> split15_26.log`
-  Keep `--k 10` so the cube list matches. It runs the 267 unattempted cubes first, then retries the 6 that hit the earlier 240 s limit.
+- To finish 3⁴:5, where 1,020 of 1,024 cubes are INFEASIBLE and only cubes 707, 711, 739 and 743 remain (each over 250 s):
+  `python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_26.txt --k 10 --parity --jobs 4 --cube-seconds 14400 2> split15_26.log`
+  Keep `--k 10` so the cube list matches. Only the four open cubes run. A FOUND there is a counterexample; four INFEASIBLEs settle 3⁴:5.
 - For A₅: the same with `grp_15_5.txt`; consider `--k 12`.
 - Verdict line on stdout: "NO COUNTEREXAMPLE under this group" (all cubes INFEASIBLE), "COUNTEREXAMPLE FOUND" (copied next to the ledger), or "UNDECIDED" (rerun, raising --cube-seconds).
 
@@ -39,7 +39,9 @@ OPTIMAL or FOUND means a counterexample, written to OUT or printed; INFEASIBLE o
 - The same for `grp_15_5` (A₅, about 240,000 orbits; the harder one).
 - On a multi-core machine, run CP-SAT and the depth-first search side by side.
 
-**Degree 14.** First T(14,21) = 2⁶:7, the C₂-family candidate after A₄ at 6 and 2⁴:5 at 10; then the minimal survivors T(14,6), T(14,10), T(14,30). Use the same commands with N = 14.
+**Degree 14.** First T(14,21) = 2⁶:7, the C₂-family candidate after A₄ at 6 and 2⁴:5 at 10. Cubes 0–135 of its K = 8 split are INFEASIBLE; 136–255 are the hard part. To continue:
+`python3 nonevasive_split.py 14 --group ../outputs/groups/grp_14_21.txt --k 8 --parity --jobs 4 --cube-seconds 7200 2> split14_21.log`
+Then the minimal survivors T(14,6), T(14,10), T(14,30), the same way.
 
 ## Graph and chiral properties, mismatched endpoints
 
