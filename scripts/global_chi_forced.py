@@ -17,11 +17,12 @@ D is found by CP-SAT with
     chi = sum over classes H in P of (-1)^(e(H)-1) n!/((n-v(H))! |Aut H|) = 1,
 imposed modulo enough primes.  e_max(P) = max(e(H0), largest member of D).
 
+SOLVER_SECONDS (default 420) and WORKERS (default 8) set the CP-SAT limits.
 Usage: python3 global_chi_forced.py 2km|star|2km+star|tri|tri+star|circ n E [check]
   check: recompute chi by brute force over all graphs (n = 6 only).
 Writes D to ../outputs/global_chi_<mode>_<n>.json; `verify_global_chi.py` rechecks it.
 """
-import sys, itertools
+import sys, itertools, os
 from math import factorial
 import pynauty
 from ortools.sat.python import cp_model
@@ -164,7 +165,7 @@ for p in [2147483647, 2147483629, 2147483587, 2147483579, 2147483563]:
     if prod > 2 * tot + 2:
         break
 assert prod > 2 * tot + 2
-S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 420; S.parameters.num_workers = 8
+S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = float(os.environ.get('SOLVER_SECONDS', 420)); S.parameters.num_workers = int(os.environ.get('WORKERS', 8))
 r = S.Solve(M)
 if r not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
     print("no family D found:", "infeasible" if r == cp_model.INFEASIBLE else "solver stopped without an answer")

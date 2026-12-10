@@ -1206,3 +1206,10 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - E = 12 not tried.
 - **Single-face Smith tests** at Z₁₉, Z₁₇, Z₁₃, Z₇ on 22 points force no face of 12 or more edges.
 - **Conclusion:** G\*(22) ≥ 22 only. Recorded in `threshold-beyond-mu.md` §10; no change to the main documents, as requested.
+
+### §141 G\*(22) at E = 12: undecided
+
+- **`CIRC="11:1,2:1;11:1,3:1" global_chi_forced.py circ 22 12`:** the solver stopped without an answer after 420 s; the whole run took 8 min 19 s.
+- **`global_chi_forced.py`** now takes SOLVER_SECONDS and WORKERS.
+- **`LONG_RUNS.md`** has the continuation command.
+- **`threshold-beyond-mu.md` §10** updated.

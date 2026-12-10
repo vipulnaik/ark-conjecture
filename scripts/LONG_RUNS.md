@@ -52,3 +52,11 @@ Then the minimal survivors T(14,6), T(14,10), T(14,30), the same way.
 - **Digraphs and directed chiral, n = 4:** `python3 nonevasive_search.py 4 --arcs --parity`, and the same with `--chiral`.
 
 Record the outcomes in `small-numbers.md` and the relevant note (`monotone-transitive-note.md` §5b for the degree runs, `orbital-evasiveness-notes.md` §7.14 for the graph runs).
+
+## G\*(22) upper bound (`threshold-beyond-mu.md` §10)
+
+Look for a χ = 1 property containing C₁₁(1,2) and C₁₁(1,3), plus a family D of graphs with at most 12 edges:
+
+`CIRC="11:1,2:1;11:1,3:1" SOLVER_SECONDS=1e9 python3 global_chi_forced.py circ 22 12`
+
+Enumerating the classes takes about 4 minutes. The solve was UNKNOWN at 420 s in the cloud; E ≤ 11 is infeasible. A FOUND line gives G\*(22) = 22; recheck it with `verify_global_chi.py`.
