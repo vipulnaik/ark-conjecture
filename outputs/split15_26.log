@@ -1,0 +1,7 @@
+[2026-12-09 23:29:25] (+0s) 224 complete classes; splitting on 10 of sizes [1, 14, 2, 2, 2, 13, 13, 13, 3, 3] -> 1024 cubes; ledger /Users/vipulnaik/git/personal-public/ark-conjecture/scripts/../outputs/split_grp_15_26.txt_k10.ledger
+[2026-12-09 23:29:25] (+0s) 1020 cubes already settled; 4 to run with 4 parallel jobs, 14400s each
+[2026-12-10 03:29:38] (+14413s) cube 707: UNKNOWN (14413s); totals {'INFEASIBLE': 1020, 'UNKNOWN': 1} of 1024
+[2026-12-10 03:29:38] (+14413s) cube 743: UNKNOWN (14413s); totals {'INFEASIBLE': 1020, 'UNKNOWN': 2} of 1024
+[2026-12-10 03:29:38] (+14413s) cube 711: UNKNOWN (14413s); totals {'INFEASIBLE': 1020, 'UNKNOWN': 3} of 1024
+[2026-12-10 03:29:38] (+14413s) cube 739: UNKNOWN (14413s); totals {'INFEASIBLE': 1020, 'UNKNOWN': 4} of 1024
+[2026-12-10 03:29:38] (+14413s) UNDECIDED: 1020 of 1024 cubes INFEASIBLE; rerun to retry the rest
