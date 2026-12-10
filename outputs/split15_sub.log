@@ -1,0 +1,50 @@
+[2026-12-10 12:29:22] (+0s) 224 complete classes; splitting on 6 of sizes [3, 3, 3, 3, 3, 12] -> 64 cubes; ledger ../outputs/split_grp_15_26.txt_k10_cube707_k6.ledger
+[2026-12-10 12:29:22] (+0s) 7 cubes already settled; 57 to run with 8 parallel jobs, 3600s each
+[2026-12-10 12:29:41] (+19s) cube 17: INFEASIBLE (19s); totals {'INFEASIBLE': 8} of 64
+[2026-12-10 12:29:41] (+19s) cube 15: INFEASIBLE (19s); totals {'INFEASIBLE': 9} of 64
+[2026-12-10 12:29:42] (+20s) cube 21: INFEASIBLE (20s); totals {'INFEASIBLE': 10} of 64
+[2026-12-10 12:29:42] (+20s) cube 19: INFEASIBLE (20s); totals {'INFEASIBLE': 11} of 64
+[2026-12-10 12:30:03] (+41s) cube 23: INFEASIBLE (22s); totals {'INFEASIBLE': 12} of 64
+[2026-12-10 12:30:04] (+41s) cube 25: INFEASIBLE (21s); totals {'INFEASIBLE': 13} of 64
+[2026-12-10 12:30:30] (+68s) cube 27: INFEASIBLE (27s); totals {'INFEASIBLE': 14} of 64
+[2026-12-10 13:29:46] (+3624s) cube 18: UNKNOWN (3623s); totals {'INFEASIBLE': 14, 'UNKNOWN': 1} of 64
+[2026-12-10 13:29:47] (+3625s) cube 14: UNKNOWN (3625s); totals {'INFEASIBLE': 14, 'UNKNOWN': 2} of 64
+[2026-12-10 13:29:47] (+3625s) cube 20: UNKNOWN (3625s); totals {'INFEASIBLE': 14, 'UNKNOWN': 3} of 64
+[2026-12-10 13:29:47] (+3625s) cube 16: UNKNOWN (3625s); totals {'INFEASIBLE': 14, 'UNKNOWN': 4} of 64
+[2026-12-10 13:30:02] (+3640s) cube 22: UNKNOWN (3621s); totals {'INFEASIBLE': 14, 'UNKNOWN': 5} of 64
+[2026-12-10 13:30:04] (+3642s) cube 24: UNKNOWN (3622s); totals {'INFEASIBLE': 14, 'UNKNOWN': 6} of 64
+[2026-12-10 13:30:13] (+3651s) cube 29: INFEASIBLE (27s); totals {'INFEASIBLE': 15, 'UNKNOWN': 6} of 64
+[2026-12-10 13:30:13] (+3651s) cube 31: INFEASIBLE (26s); totals {'INFEASIBLE': 16, 'UNKNOWN': 6} of 64
+[2026-12-10 13:30:27] (+3665s) cube 33: INFEASIBLE (25s); totals {'INFEASIBLE': 17, 'UNKNOWN': 6} of 64
+[2026-12-10 13:30:29] (+3666s) cube 26: UNKNOWN (3626s); totals {'INFEASIBLE': 17, 'UNKNOWN': 7} of 64
+[2026-12-10 13:30:38] (+3676s) cube 35: INFEASIBLE (25s); totals {'INFEASIBLE': 18, 'UNKNOWN': 7} of 64
+[2026-12-10 13:30:55] (+3693s) cube 37: INFEASIBLE (28s); totals {'INFEASIBLE': 19, 'UNKNOWN': 7} of 64
+[2026-12-10 13:30:58] (+3696s) cube 28: UNKNOWN (3628s); totals {'INFEASIBLE': 19, 'UNKNOWN': 8} of 64
+[2026-12-10 13:31:08] (+3706s) cube 39: INFEASIBLE (30s); totals {'INFEASIBLE': 20, 'UNKNOWN': 8} of 64
+[2026-12-10 13:31:25] (+3723s) cube 41: INFEASIBLE (27s); totals {'INFEASIBLE': 21, 'UNKNOWN': 8} of 64
+[2026-12-10 13:31:42] (+3740s) interrupted: touching STOP so running cubes end; settled cubes are in the ledger
+Traceback (most recent call last):
+  File "/Users/vipulnaik/git/personal-public/ark-conjecture/scripts/nonevasive_split.py", line 92, in <module>
+    with open(LEDGER, 'a') as led, ThreadPoolExecutor(a.jobs) as ex:
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 673, in __exit__
+    self.shutdown(wait=True)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 273, in shutdown
+    t.join()
+    ~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1133, in join
+    self._os_thread_handle.join(timeout)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyboardInterrupt
+Exception ignored on threading shutdown:
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1577, in _shutdown
+    atexit_call()
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1548, in <lambda>
+    _threading_atexits.append(lambda: func(*arg, **kwargs))
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 31, in _python_exit
+    t.join()
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1133, in join
+    self._os_thread_handle.join(timeout)
+KeyboardInterrupt: 
