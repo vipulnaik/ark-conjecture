@@ -601,3 +601,17 @@ OSError: [Errno 5] Input/output error
 [2026-12-10 22:26:04] (+0s) 224 complete classes; splitting on 8 of sizes [3, 3, 3, 3, 3, 12, 12, 12] -> 256 cubes; ledger ../outputs/split_grp_15_26.txt_k10_cube711_hard_k8.ledger
 [2026-12-10 22:26:04] (+0s) 100 cubes already settled; 156 to run with 8 parallel jobs, 600s each
 [2026-12-10 22:26:17] (+14s) interrupted: touching STOP so running cubes end; settled cubes are in the ledger
+Traceback (most recent call last):
+  File "/Users/vipulnaik/git/personal-public/ark-conjecture/scripts/nonevasive_split.py", line 113, in <module>
+    print(verdict); log(verdict)
+    ~~~~~^^^^^^^^^
+OSError: [Errno 5] Input/output error
+Exception ignored while flushing sys.stdout:
+OSError: [Errno 5] Input/output error
+Traceback (most recent call last):
+  File "/Users/vipulnaik/git/personal-public/ark-conjecture/scripts/nonevasive_split.py", line 113, in <module>
+    print(verdict); log(verdict)
+    ~~~~~^^^^^^^^^
+OSError: [Errno 5] Input/output error
+Exception ignored while flushing sys.stdout:
+OSError: [Errno 5] Input/output error
