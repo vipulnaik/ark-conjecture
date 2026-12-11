@@ -1220,3 +1220,14 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **`nonevasive_split.py --extra-fix`** now never splits on a class that is already fixed, so a cube's FIX string from a ledger can be passed to sub-split that cube. Long fix strings are hashed in the ledger name.
 - **Cloud run on cube 707,** K = 6 (classes of sizes 3, 3, 3, 3, 3, 12), 120 s per sub-cube, 9 minutes: 7 INFEASIBLE, 7 UNKNOWN, 50 not run. Ledger `outputs/split_grp_15_26.txt_k10_cube707_k6.ledger`.
 - **`LONG_RUNS.md`** has the loop for sub-splitting all four cubes. `rv-mismatched-endpoints.md` §4 updated.
+
+### §143 Pass B on the degree-15 cubes: one more class separates fast from hard; a stale-STOP bug
+
+- **Pass B:** inside each hard cube, fix the size-12 class 265720 to 0 and split on 8 more classes, with a 600 s cube limit. User's laptop runs, ledgers `outputs/split_grp_15_26.txt_k10_cube{707,711}_hard_k8.ledger`.
+- **The deciding class.** Again a single class decides speed. With **size-12 class 620014 = 1**, every genuinely run sub-cube is INFEASIBLE in 20–30 s. With **620014 = 0**, sub-cubes time out at 600 s. None of the other seven split classes matters.
+  - Cube 711, 196 of 256 sub-cubes run: 100 INFEASIBLE, all with 620014 = 1; 96 UNKNOWN, all with 620014 = 0.
+  - Cube 707: the first pass (64 sub-cubes) shows the same pattern.
+- **Bug in `nonevasive_split.py`, fixed.** An interrupted run touches `STOP` in its scratch directory so that running jobs end. If the driver is killed before removing it, the next run's jobs all see it and stop within 5 s.
+  - That is what happened to cube 707's restart at 15:12. Its 132 UNKNOWN entries from then on took 22–38 s each and mean "stopped", not "hard". Among them are 12 sub-cubes with 620014 = 1 that would presumably have been INFEASIBLE.
+  - The driver now removes a stale STOP at startup. Rerunning cube 707's Pass B retries all its UNKNOWNs.
+- **So far, in every cube examined,** the sub-cubes left hard have f = 0 on both 265720 and 620014: two of the size-12 classes.

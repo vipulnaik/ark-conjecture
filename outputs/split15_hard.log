@@ -519,3 +519,11 @@ KeyboardInterrupt:
 [2026-12-10 17:35:07] (+0s) 224 complete classes; splitting on 8 of sizes [3, 3, 3, 3, 3, 12, 12, 12] -> 256 cubes; ledger ../outputs/split_grp_15_26.txt_k10_cube739_hard_k8.ledger
 [2026-12-10 17:35:07] (+0s) 0 cubes already settled; 256 to run with 8 parallel jobs, 600s each
 [2026-12-10 17:35:09] (+3s) interrupted: touching STOP so running cubes end; settled cubes are in the ledger
+[2026-12-10 17:41:21] (+8207s) UNDECIDED: 100 of 256 cubes INFEASIBLE; rerun to retry the rest
+Traceback (most recent call last):
+  File "/Users/vipulnaik/git/personal-public/ark-conjecture/scripts/nonevasive_split.py", line 111, in <module>
+    'NO COUNTEREXAMPLE under this group (all cubes INFEASIBLE)' if n_inf == len(cubes) else
+    ^^^
+OSError: [Errno 5] Input/output error
+Exception ignored while flushing sys.stdout:
+OSError: [Errno 5] Input/output error

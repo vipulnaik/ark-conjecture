@@ -41,6 +41,8 @@ import hashlib
 NAME = f'split_{os.path.basename(a.group)}_k{a.k}' + ('_ends' if a.ends else '') + ('_middle' if a.order == 'middle' else '') + (('_fix' + a.extra_fix.replace(':', '-').replace(',', '_')) if a.extra_fix and len(a.extra_fix) < 40 else ('_fix' + hashlib.sha1(a.extra_fix.encode()).hexdigest()[:10] if a.extra_fix else ''))
 LEDGER = a.ledger or os.path.join(HERE, '..', 'outputs', NAME + '.ledger')        # committed: it is the resume point
 LDIR = os.path.join('/tmp', 'nonevasive_split', os.path.basename(LEDGER) + '.d'); os.makedirs(LDIR, exist_ok=True)   # per-cube logs: scratch
+if os.path.exists(os.path.join(LDIR, 'STOP')):   # a STOP left by an interrupted run would stop every new job within 5 s
+    os.remove(os.path.join(LDIR, 'STOP'))
 t0 = time.time()
 def log(msg): print(time.strftime('[%Y-%m-%d %H:%M:%S] ') + f'(+{time.time() - t0:.0f}s) ' + msg, file=sys.stderr, flush=True)
 LAB = f"/tmp/nonevasive_lab_{os.path.basename(a.group)}.npy"
