@@ -113,6 +113,12 @@ Its outputs are in `outputs/rv_counting_degree{6,10,12,14,15,21}.txt`. A counter
   - A 4-hour laptop run (4 parallel jobs) left all four still UNKNOWN.
   - They are now being sub-split, 64 sub-cubes each. In cube 707, 7 of the first 14 sub-cubes were INFEASIBLE within 120 s (`outputs/split_grp_15_26.txt_k10_cube707_k6.ledger`).
   - If 3⁴:5 has a counterexample, it is in one of these four.
+  - **Inside the four cubes,** further splits (Passes A and B, `scripts/LONG_RUNS.md`) leave, in every cube, exactly the branch where two size-12 classes, 265720 and 620014, are 0: 120 sub-cubes per cube. All four cubes behave identically, but the normaliser of 3⁴:5 (order 9,720) does not relate them.
+  - **What those classes are** (`describe_classes_15_26.py`). 3⁴:5 is the sum-zero part of C₃ ≀ C₅, acting on 5 blocks of 3 points. Its classes are described by block patterns in cycle order.
+    - 265720 has pattern (3,3,2,2,2). Its complement (0,0,1,1,1) is in class 13, which every open cube fixes to 1.
+    - 620014 has pattern (3,2,3,2,2). Its complement (0,1,0,1,1) is in class 31, also fixed to 1.
+    - So the fast branches are where f agrees on a complementary pair, and **the hard core is where f is anti-self-dual on both pairs**: f(Ā) = 1 − f(A).
+  - **Anti-self-dual f, searched directly** (`SELFDUAL=plain` with `nonevasive_split.py --k 8 --ends`). This is the shape of the 18 anti-self-dual chiral examples at n = 5. **254 of the 256 cubes are INFEASIBLE**, most in about 12 s. Cubes 199 and 227 time out at 240 s; their sub-splits stand at 7 INFEASIBLE and 6 UNKNOWN, and 9 and 4 (ledgers `outputs/split_grp_15_26.txt_k8_ends_selfdual*.ledger`). An anti-self-dual counterexample under 3⁴:5 is therefore confined to two cubes.
 - **A₅ (T(15,5)):** about 240,000 orbits; not attempted.
 - If both are INFEASIBLE, **15 is the first composite degree that is not a multiple of 6 or 10 with no counterexample**. 15 is a nilpotent number: every group of order 15 is cyclic.
 

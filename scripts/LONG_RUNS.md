@@ -51,6 +51,14 @@ OPTIMAL or FOUND means a counterexample, written to OUT or printed; INFEASIBLE o
   **Cube c is settled** when its Pass A odd sub-cubes are all INFEASIBLE and its Pass B run reports "NO COUNTEREXAMPLE". The Pass B branch (265720 = 0) contains all of Pass A's even sub-cubes.
   Logs go to `../outputs/` directly, so they can be committed with the ledgers. To keep the laptop responsive, use `nice -n 19` and fewer `--jobs`, not `cpulimit`: the cube limits are wall-clock, so throttling the solver jobs would turn real results into UNKNOWN.
 
+- **Anti-self-dual f under 3⁴:5:** 254 of 256 cubes are INFEASIBLE; finish cubes 199 and 227 by resuming their sub-splits:
+  ```
+  for c in 199 227; do
+    F=$(awk -v c=$c '$1==c{print $2; exit}' ../outputs/split_grp_15_26.txt_k8_ends_selfdual.ledger)
+    SELFDUAL=plain python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_26.txt --k 6 --ends --parity --cube-seconds 1800 \
+      --extra-fix "$F" --ledger ../outputs/split_grp_15_26.txt_k8_ends_selfdual_cube${c}_k6.ledger 2>> ../outputs/split15_selfdual.log
+  done
+  ```
 - For A₅: the same with `grp_15_5.txt`; consider `--k 12`.
 - Verdict line on stdout: "NO COUNTEREXAMPLE under this group" (all cubes INFEASIBLE), "COUNTEREXAMPLE FOUND" (copied next to the ledger), or "UNDECIDED" (rerun, raising --cube-seconds).
 
