@@ -499,3 +499,23 @@ KeyboardInterrupt:
 [2026-12-10 17:22:51] (+7097s) cube 181: INFEASIBLE (21s); totals {'INFEASIBLE': 90, 'UNKNOWN': 88} of 256
 [2026-12-10 17:22:51] (+7097s) cube 182: INFEASIBLE (20s); totals {'INFEASIBLE': 91, 'UNKNOWN': 88} of 256
 [2026-12-10 17:22:51] (+7098s) cube 183: INFEASIBLE (21s); totals {'INFEASIBLE': 92, 'UNKNOWN': 88} of 256
+[2026-12-10 17:32:50] (+7696s) cube 177: UNKNOWN (622s); totals {'INFEASIBLE': 92, 'UNKNOWN': 89} of 256
+[2026-12-10 17:32:50] (+7696s) cube 178: UNKNOWN (622s); totals {'INFEASIBLE': 92, 'UNKNOWN': 90} of 256
+[2026-12-10 17:32:50] (+7696s) cube 176: UNKNOWN (622s); totals {'INFEASIBLE': 92, 'UNKNOWN': 91} of 256
+[2026-12-10 17:32:51] (+7697s) cube 179: UNKNOWN (621s); totals {'INFEASIBLE': 92, 'UNKNOWN': 92} of 256
+[2026-12-10 17:33:10] (+7716s) cube 190: INFEASIBLE (20s); totals {'INFEASIBLE': 93, 'UNKNOWN': 92} of 256
+[2026-12-10 17:33:10] (+7717s) cube 188: INFEASIBLE (21s); totals {'INFEASIBLE': 94, 'UNKNOWN': 92} of 256
+[2026-12-10 17:33:10] (+7717s) cube 189: INFEASIBLE (21s); totals {'INFEASIBLE': 95, 'UNKNOWN': 92} of 256
+[2026-12-10 17:33:11] (+7717s) cube 191: INFEASIBLE (20s); totals {'INFEASIBLE': 96, 'UNKNOWN': 92} of 256
+[2026-12-10 17:33:11] (+7717s) cube 185: UNKNOWN (620s); totals {'INFEASIBLE': 96, 'UNKNOWN': 93} of 256
+[2026-12-10 17:33:12] (+7718s) cube 186: UNKNOWN (621s); totals {'INFEASIBLE': 96, 'UNKNOWN': 94} of 256
+[2026-12-10 17:33:12] (+7718s) cube 187: UNKNOWN (620s); totals {'INFEASIBLE': 96, 'UNKNOWN': 95} of 256
+[2026-12-10 17:33:12] (+7719s) cube 184: UNKNOWN (622s); totals {'INFEASIBLE': 96, 'UNKNOWN': 96} of 256
+[2026-12-10 17:33:30] (+7737s) cube 196: INFEASIBLE (19s); totals {'INFEASIBLE': 97, 'UNKNOWN': 96} of 256
+[2026-12-10 17:33:31] (+7738s) cube 198: INFEASIBLE (20s); totals {'INFEASIBLE': 98, 'UNKNOWN': 96} of 256
+[2026-12-10 17:33:31] (+7738s) cube 197: INFEASIBLE (20s); totals {'INFEASIBLE': 99, 'UNKNOWN': 96} of 256
+[2026-12-10 17:33:32] (+7738s) cube 199: INFEASIBLE (20s); totals {'INFEASIBLE': 100, 'UNKNOWN': 96} of 256
+[2026-12-10 17:35:05] (+7831s) interrupted: touching STOP so running cubes end; settled cubes are in the ledger
+[2026-12-10 17:35:07] (+0s) 224 complete classes; splitting on 8 of sizes [3, 3, 3, 3, 3, 12, 12, 12] -> 256 cubes; ledger ../outputs/split_grp_15_26.txt_k10_cube739_hard_k8.ledger
+[2026-12-10 17:35:07] (+0s) 0 cubes already settled; 256 to run with 8 parallel jobs, 600s each
+[2026-12-10 17:35:09] (+3s) interrupted: touching STOP so running cubes end; settled cubes are in the ledger
