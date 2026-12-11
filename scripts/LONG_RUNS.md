@@ -27,31 +27,44 @@ OPTIMAL or FOUND means a counterexample, written to OUT or printed; INFEASIBLE o
 
 **Degree 15, recommended: split into cubes** (`nonevasive_split.py`). Each cube fixes f on the 10 most extreme complete-set classes and runs as its own single-worker CP-SAT job, in parallel. Settled cubes go to a ledger in outputs/, which is the resume point, so commit it.
 - To finish 3⁴:5, where 1,020 of 1,024 cubes are INFEASIBLE and only cubes 707, 711, 739 and 743 remain (each over 250 s):
-  `python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_26.txt --k 10 --parity --jobs 4 --cube-seconds 14400 2> split15_26.log`
+  `python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_26.txt --k 10 --parity --jobs 4 --cube-seconds 14400 2>> ../outputs/split15_26.log`
   Keep `--k 10` so the cube list matches. Only the four open cubes run. A FOUND there is a counterexample; four INFEASIBLEs settle 3⁴:5.
-  **Update:** the 4-hour run ended with all four still UNKNOWN (14,413 s each). Next, **sub-split each hard cube.** `--extra-fix` takes a cube's FIX string from the ledger; classes fixed there are never split on again:
+  **Update:** the 4-hour run ended with all four still UNKNOWN (14,413 s each). They are being **sub-split**: `--extra-fix` takes a cube's FIX string from the ledger, and classes fixed there are never split on again.
+
+  **Pass A, the quick half.** Split each hard cube on 6 more classes with a short limit. The sub-cubes with the size-12 class 265720 = 1 die in about 25 s; the others come back UNKNOWN, and Pass B covers them. Done: 127 of the 128 quick sub-cubes are INFEASIBLE. The exception, cube 707's #43, was cut short by an abort; rerunning cube 707 retries it.
   ```
   for c in 707 711 739 743; do
     F=$(awk -v c=$c '$1==c{print $2; exit}' ../outputs/split_grp_15_26.txt_k10.ledger)
-    python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_26.txt --k 6 --parity --cube-seconds 3600 \
-      --extra-fix "$F" --ledger ../outputs/split_grp_15_26.txt_k10_cube${c}_k6.ledger 2>> split15_sub.log
+    python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_26.txt --k 6 --parity --cube-seconds 120 \
+      --extra-fix "$F" --ledger ../outputs/split_grp_15_26.txt_k10_cube${c}_k6.ledger 2>> ../outputs/split15_sub.log
   done
   ```
-  Cube 707's sub-ledger already exists, from a 9-minute cloud run: of its 64 sub-cubes, 7 are INFEASIBLE and 7 UNKNOWN at 120 s. Rerunning resumes it.
+
+  **Pass B, the hard branch.** Fix 265720 = 0 and split on 8 more classes. So far, a sub-cube is quick (INFEASIBLE in about 25 s) exactly when the size-12 class 620014 is 1; with 620014 = 0 it outlasts 600 s. Cube 707's run at 15:12 on 2026-12-10 was spoiled by a stale STOP file (fixed in `nonevasive_split.py`), so rerun cube 707 first. It retries its UNKNOWNs.
+  ```
+  for c in 707 711 739 743; do
+    F=$(awk -v c=$c '$1==c{print $2; exit}' ../outputs/split_grp_15_26.txt_k10.ledger)
+    python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_26.txt --k 8 --parity --cube-seconds 600 \
+      --extra-fix "$F,265720:0" --ledger ../outputs/split_grp_15_26.txt_k10_cube${c}_hard_k8.ledger 2>> ../outputs/split15_hard.log
+  done
+  ```
+  **Cube c is settled** when its Pass A odd sub-cubes are all INFEASIBLE and its Pass B run reports "NO COUNTEREXAMPLE". The Pass B branch (265720 = 0) contains all of Pass A's even sub-cubes.
+  Logs go to `../outputs/` directly, so they can be committed with the ledgers. To keep the laptop responsive, use `nice -n 19` and fewer `--jobs`, not `cpulimit`: the cube limits are wall-clock, so throttling the solver jobs would turn real results into UNKNOWN.
+
 - For A₅: the same with `grp_15_5.txt`; consider `--k 12`.
 - Verdict line on stdout: "NO COUNTEREXAMPLE under this group" (all cubes INFEASIBLE), "COUNTEREXAMPLE FOUND" (copied next to the ledger), or "UNDECIDED" (rerun, raising --cube-seconds).
 
 **Degree 15, monolithic (not recommended).** A 2 h 22 min 8-worker run on 3⁴:5 stalled; see `outputs/ce15_26.log`. These two minimal survivors settle it.
-- **CP-SAT:** `SOLVER_SECONDS=1e9 OUT=ce15_26.txt python3 nonevasive_search.py 15 --group ../outputs/groups/grp_15_26.txt --parity 2> ce15_26.log`
+- **CP-SAT:** `SOLVER_SECONDS=1e9 OUT=ce15_26.txt python3 nonevasive_search.py 15 --group ../outputs/groups/grp_15_26.txt --parity 2> ../outputs/ce15_26.log`
 - **Depth-first, resumable.** It needs the cached labels, so run the CP-SAT command once first (Ctrl-C after "model built" is fine):
   - `gcc -O2 -o nonevasive_dfs nonevasive_dfs.c`
   - `python3 nonevasive_dfs_export.py 15 /tmp/nonevasive_lab_grp_15_26.txt.npy g15_26.bin --points`
-  - `./nonevasive_dfs g15_26.bin --ckpt g15_26.ck > g15_26.out 2> g15_26.log`
+  - `./nonevasive_dfs g15_26.bin --ckpt g15_26.ck > ../outputs/g15_26.out 2> ../outputs/g15_26.log`
 - The same for `grp_15_5` (A₅, about 240,000 orbits; the harder one).
 - On a multi-core machine, run CP-SAT and the depth-first search side by side.
 
 **Degree 14.** First T(14,21) = 2⁶:7, the C₂-family candidate after A₄ at 6 and 2⁴:5 at 10. Cubes 0–135 of its K = 8 split are INFEASIBLE; 136–255 are the hard part. To continue:
-`python3 nonevasive_split.py 14 --group ../outputs/groups/grp_14_21.txt --k 8 --parity --jobs 4 --cube-seconds 7200 2> split14_21.log`
+`python3 nonevasive_split.py 14 --group ../outputs/groups/grp_14_21.txt --k 8 --parity --jobs 4 --cube-seconds 7200 2>> ../outputs/split14_21.log`
 Then the minimal survivors T(14,6), T(14,10), T(14,30), the same way.
 
 ## Graph and chiral properties, mismatched endpoints
