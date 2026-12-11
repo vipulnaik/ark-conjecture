@@ -1231,3 +1231,12 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - That is what happened to cube 707's restart at 15:12. Its 132 UNKNOWN entries from then on took 22–38 s each and mean "stopped", not "hard". Among them are 12 sub-cubes with 620014 = 1 that would presumably have been INFEASIBLE.
   - The driver now removes a stale STOP at startup. Rerunning cube 707's Pass B retries all its UNKNOWNs.
 - **So far, in every cube examined,** the sub-cubes left hard have f = 0 on both 265720 and 620014: two of the size-12 classes.
+
+### §144 Degree 15, Pass B quick branch done: the four hard cubes behave identically
+
+- **User's laptop run of Pass B** with 60 s limits (pushed in 471a188). All four cubes now look the same:
+  - **Pass A** (K = 6): the 265720 = 1 branch is all 32 INFEASIBLE, except cube 707's #43, which was cut short and is still to retry. The 265720 = 0 branch has 2 INFEASIBLE and 30 UNKNOWN.
+  - **Pass B** (K = 8 inside 265720 = 0): the 620014 = 1 branch is all **128 INFEASIBLE in every cube**. The 620014 = 0 branch has 8 INFEASIBLE and 120 UNKNOWN in every cube; in cube 707 the 8 are the sub-cubes with the size-3 classes 247, 253, 271 and 325 all equal to 1.
+  - No OPTIMAL anywhere.
+- **What remains of 3⁴:5** is the branch where both 265720 and 620014 are 0: 120 sub-cubes per cube, 480 in all, plus cube 707's Pass A #43.
+- **Are the four cubes equivalent by symmetry? No.** N_{S₁₅}(T(15,26)) has order 9,720, index 24 (GAP; coset representatives in `outputs/groups/norm_15_26_mod_G.txt`). Every coset fixes each cube's assignment on the 10 split classes, so the normaliser does not relate them. Complement-and-negate (S ↦ X∖S, f ↦ 1 − f) does not either. Their identical behaviour is therefore not explained by symmetry. The cubes differ only on classes 244 and 2371801, which seem not to matter to hardness. Script: `split_cube_symmetry.py`.
