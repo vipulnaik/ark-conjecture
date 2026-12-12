@@ -1252,3 +1252,10 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - Ledgers `outputs/split_grp_15_26.txt_k8_ends_selfdual*.ledger`; `LONG_RUNS.md` has the continuation.
 - **Caveat.** Anti-self-dual f is a special case. Excluding it does not settle 3⁴:5; it only removes the most natural shape.
 - **Written up** in `rv-mismatched-endpoints.md` §4.
+
+### §146 Testing a "fusion" criterion: it does not separate; minimal survivors carry examples at 6 and 10
+
+- **The question (user).** Could a hidden theory, as Smith and Oliver theory does for the monotone problem, decide RV counterexamples without search?
+- **Candidate criterion.** Some element of prime order has its fixed-set classes paired, the pair unfused by G.
+- **Test** (`rv_element_congruences.py`). Each prime-order element's congruence alone, with f(∅) = 1 and f(X) = 0, for all 9 counting survivors at degrees 6 and 10. **Every one is satisfiable in every group**, including the 6 degree-10 groups shown by exact search to have no counterexample. So the criterion, taken element by element, has no separating power. What kills those groups is the interaction of several congruences with balance, beyond what the level-1 to level-4 counting captures.
+- **Pattern recorded in `rv-mismatched-endpoints.md` §3.** At 6 and 10 the counterexample groups are exactly the minimal survivors. If that persists, degree 15 would have one, against the nilpotent-number analogy. The open 15 runs decide between the two guesses.

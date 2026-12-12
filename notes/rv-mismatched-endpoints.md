@@ -81,6 +81,14 @@ Every known counterexample works the same way.
 
 **A second chirality** shows up for 2^{q−1}:q. Requiring f to depend only on the block counts (#0, #1, #2), or to be invariant under reversing the cyclic order of the blocks, is INFEASIBLE at both q = 3 and q = 5 (`rv_wreath_ties.py`). This matches 2⁴:D₁₀ admitting no counterexample.
 
+**Is this mechanism a criterion? No, at least not element by element.** The natural guess is that G carries a counterexample iff some element of prime order has fixed-set classes paired so that G does not fuse them, which would replace search by a fusion computation. Tested on every group that survives counting at degrees 6 and 10 (`rv_element_congruences.py`): in all 9, including the 6 degree-10 groups with no counterexample, **every prime-order element's congruence, taken alone, admits mismatched endpoints**.
+- The groups that fail do so through interactions between several congruences and the balance conditions. Counting through four levels of the tree (§4) does not capture those either.
+- So any theory that predicts the answer without search must see more than single-element fusion.
+
+**An empirical pattern instead.** At degrees 6 and 10, **the groups carrying counterexamples are exactly the minimal survivors** (A₄; A₅ and 2⁴:5). Every surviving proper overgroup carries none. One direction is automatic: an example under G is one under each transitive subgroup. The content is the other direction: every minimal survivor carries one.
+- With only two degrees of evidence this is a guess, not a rule.
+- If it held at 15, **degree 15 would carry a counterexample** (under A₅ or 3⁴:5). That is the opposite of what the nilpotent-number analogy suggests, so the 15 runs test one guess against the other.
+
 **Two cheap necessary facts:**
 - **Balance.** Every subcube a non-evasive tree reaches has signed count 0.
 - **Sensitivity.** D ≥ s(f), so no point is sensitive to every coordinate. Under a transitive group, this forces f(singleton) = f(∅) and f(co-singleton) = f(X).
