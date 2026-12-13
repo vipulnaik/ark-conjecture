@@ -472,36 +472,21 @@ The systems of §§3.1–3.3 are routinely called "Bateman–Horn systems" in th
 
 #### 3.5.1 Two traditions, and which one these systems belong to
 
-**Two traditions.** *Fixed-system* problems take polynomials f₁, …, f_k with integer coefficients and ask how often f₁(x), …, f_k(x) are simultaneously prime as x runs to infinity. Twin primes, {x, x+2}, is the model; the Bateman–Horn conjecture is the general asymptotic,
+*The longer discussion that stood here — the fixed/parametric table, the comparison with ternary and binary Goldbach, and the uniformity trap — has moved to `parametric-hardy-littlewood.md` §4, which also states the one hypothesis, **(PHL)**, of which every (BCG) variant in the project is an instance. What follows is the summary this document needs.*
 
-> π_f(X) ~ (1/D)·𝔖(f)·∫₂^X dt/(log t)^k,
+**Our systems are parametric, not fixed.** Writing r = dq + 1, the conditions become {q, dq + 1, (n − dq − 1)/F}. The third form has n in it, so each n presents its own system, and q ranges over a window of length ≍ n with no limit to take at fixed n. That is the Goldbach shape: the relevant conjecture is a Hardy–Littlewood representation conjecture for each n, not a Bateman–Horn asymptotic for one fixed system.
 
-with 𝔖(f) the singular series. *Parametric* problems fix a target n, ask for a representation of n, and ask how the count behaves as n grows. Binary Goldbach, n = p₁ + p₂, is the model; the relevant conjecture is Hardy–Littlewood's
-
-> r(n) ~ 2C₂ · ∏_{p | n, p > 2} (p−1)/(p−2) · n/log²n.
-
-**Our systems are parametric, not fixed.** Writing r = dq + 1, the conditions of §3.2 become {q, dq+1, (n−dq−1)/2} — but the third polynomial has n in its coefficients, so as n varies the *system itself* varies. And the variable q is confined to roughly [1, n/d]: at fixed n there is no limit to take, so there is nothing for a Bateman–Horn asymptotic to be an asymptotic *in*. What we need is that the representation count is positive at each large n, which is a statement about a family of systems indexed by n. That is the Goldbach shape, and the circle method rather than Bateman–Horn is the relevant machinery.
-
-**Where Bateman–Horn nonetheless applies, and where it does not.**
-
-| | applies | why |
-|---|---|---|
-| classification of local obstructions (§3.3) | **yes** | the singular series is computed from the polynomials' roots mod ℓ, and n enters only as a residue; the computation is identical whether the system is fixed or parametric |
-| positivity of 𝔖(n) | **yes** | same reason |
-| the asymptotic count of representations | **no** | there is no growing variable at fixed n |
-| existence for all large n | **no** | this is a uniformity statement across the family, which no fixed-system conjecture addresses |
-
-So the local analysis of §3.3 — that only ℓ = 2 and ℓ = 3 obstruct, and which classes mod 12 they kill — is on firm ground and can properly be attributed to the Bateman–Horn/Hardy–Littlewood local formalism. The existence claim cannot.
+**What Bateman–Horn does supply** is the local formalism: the singular series, its positivity, and hence the classification of §3.3 (only ℓ = 2, 3 obstruct, acting through n mod 12). That part is on firm ground whichever tradition the systems belong to.
 
 #### 3.5.2 How hard the parametric statement is
 
-**How hard is the parametric statement?** Comparison with the Goldbach problems places it fairly precisely. Ternary Goldbach, n = p₁ + p₂ + p₃, is a *theorem* (Vinogradov asymptotically, Helfgott unconditionally for all odd n > 5) because it has **two** free variables and the circle method's minor arcs can be controlled. Binary Goldbach has **one** free variable and remains open. Our system has **one** free variable carrying **three** primality conditions, so per shape it demands strictly more than binary Goldbach.
+**One free variable carrying three primality conditions.** Ternary Goldbach (two free variables) is a theorem; binary Goldbach (one) is open; ours is one variable with three conditions, a Goldbach-type split together with a Sophie Germain pair. With side conditions dropped it implies binary Goldbach at even n and Lemoine at odd n. The disjunction over admissible d makes it weaker than a single system only at classes with more than one d.
 
-Two things cut the other way. The demand at a given n is a **disjunction** over the values of d admissible in its class — two block patterns × four values of d in all, of which a class admits between one and four, and exactly one at n ≡ 1, 5, 7, 11 (mod 12) — and only one need succeed, which where there is a choice is a weaker requirement than a single assertion of that type. It is not weaker than binary Goldbach itself: with the side conditions dropped it implies binary Goldbach at every large even n and Lemoine's n = 2c + r at every large odd n. And we do not need an asymptotic, only positivity, so a result of "almost all n" type with a small exceptional set would do, and such results *are* available for binary Goldbach: Montgomery–Vaughan and subsequently Pintz give exceptional sets of size O(x^θ) with θ well below 1, some of them effective.
-
-**The uniformity trap.** Even granting the asymptotic for each n, deducing positivity for *all* large n needs the error term controlled uniformly in n, and that is not a free assumption: Friedlander and Granville showed that sufficiently uniform versions of Hardy–Littlewood-type conjectures are **false**. So the honest form of a hypothesis here is either "for all large n" taken as an axiom — which is what (BCG-AL) below does, and which is of Goldbach difficulty — or "for all but O(x^θ) of n ≤ x", which is weaker, closer to known technology, and sufficient for a density statement about μ\*.  **These two honest forms are now named: (BCG-AL) and (BCG-AA) of §3.5.3.** This paragraph is the reason the split exists — Friedlander–Granville is what makes the first unreachable from a fixed system and the second reachable.
+**Only positivity is needed, and the almost-all form is within reach of the circle method.** Almost-all results exist for binary Goldbach (Estermann; Montgomery–Vaughan; Pintz), and `bcp-to-floor.md` carries the method over to our systems under (BH-SW). The all-large-n form is of Goldbach difficulty. Friedlander–Granville is the standard warning against assuming uniformity that is not there; `parametric-hardy-littlewood.md` §4.3 explains why it does not *refute* (BCG-AL), whose coefficients are fixed, but also why no fixed-system hypothesis yields it. **These two forms are (BCG-AL) and (BCG-AA) of §3.5.3.**
 
 #### 3.5.3 The hypothesis (BCG), in two quantifier strengths
+
+*Both variants are instances of the general **parametric Hardy–Littlewood hypothesis (PHL)** for one finite table of affine-linear systems, as are (BCG_{1/5}) and the μ\*_cyc cells; see `parametric-hardy-littlewood.md` §3.*
 
 **The hypothesis, stated.** Everything conditional in this document rests on one statement, which is worth writing out rather than gesturing at, since its exact shape is what §§3.3–3.4 have been determining. It is stated in **two variants that differ only in their quantifier over n**, because they have sharply different status: one is believed but unreachable from any fixed prime-tuple system, the other is reachable and is what the analytic route actually delivers.
 
@@ -537,7 +522,7 @@ The Lean side follows the same split (`lean/BCG.lean`): a specification is a pre
 
 **The two variants have different status, and the difference is the point of stating both.**
 
-**(BCG-AL) is believed, and is implied by no fixed Bateman–Horn system.** The empirical case is overwhelming — §3.5.1's counts run to eight figures with no exception and agree with the singular-series prediction to the percent — but belief is not the issue. Each n presents its *own* prime-tuple system, and passing from "each system has infinitely many solutions" to "every large n has one" requires an asymptotic uniform in the system's coefficients, which is exactly what §3.5.2 records **Friedlander–Granville** as refuting: no such uniformity holds in the range needed, for any fixed system. So (BCG-AL) is not a corollary of Bateman–Horn, however strong the numerics; it is a statement of the same genus as Goldbach, believed on the same kind of evidence and open for the same reason.
+**(BCG-AL) is believed, and is implied by no fixed Bateman–Horn system.** The empirical case is overwhelming — §§3.7–3.8's computations find representations at every n tested and counts that agree with the singular-series prediction to the percent — but belief is not the issue. Each n presents its *own* prime-tuple system, and passing from "each system has infinitely many solutions" to "every large n has one" requires control uniform across the family, which no fixed-system conjecture provides; and **Friedlander–Granville** shows that uniformity in Hardy–Littlewood-type statements cannot be assumed freely (`parametric-hardy-littlewood.md` §4.3 says exactly which uniformity fails, and why it is not the one (BCG-AL) needs). So (BCG-AL) is not a corollary of Bateman–Horn, however strong the numerics; it is a statement of the same genus as Goldbach, believed on the same kind of evidence and open for the same reason.
 
 **(BCG-AA) is implied by a fixed system.** Dropping to almost all n removes the uniformity demand — an exceptional set of density zero absorbs precisely the n where the individual system misbehaves — and what remains is a Bateman–Horn statement for the finitely many pair systems {Q, dQ + 1} with d ∈ {2, 4, 6, 12}, plus Siegel–Walfisz uniformity to polylogarithmic moduli. Call that package **(BH-SW)**. Then
 

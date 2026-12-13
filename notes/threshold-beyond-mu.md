@@ -533,6 +533,8 @@ So the upper half needs neither the classification nor any hypothesis. Prime pow
 >
 > Each of these cells lies in the grid that §7 of `bcp-to-floor.md` already checks. ∎
 
+*This is the first instance of the transfer principle of `bcp-to-floor.md` §10 (stated in full in `parametric-hardy-littlewood.md` §5).*
+
 > **Corollary (conditional on (BH-SW)).** μ\*_cyc(n)/C(n,2) → δ_cyc(n) on a set of n of density 1: the limit is **1/4 along even n and 3 − 2√2 along odd n**, outside a set of size O(N/log N). Under the all-large-n form of the supply hypothesis at the cells above, a (BCG-AL) for the cyc cells, the lower bound holds at every large n. The exceptions are then exactly E, where the value can be higher but not lower.
 
 *Checked* (`cyc_density_one.py`).

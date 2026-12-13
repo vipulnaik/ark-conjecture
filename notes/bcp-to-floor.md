@@ -268,3 +268,29 @@ At m = ∏_{ℓ ≤ L} ℓ with φ(m) ≍ log x, the factor m/φ(m) ≍ log L �
 
 **Not rechecked:** nothing in the note's analytic chain is now left on citation beyond the four textbook inputs named in §8. The note is still **one author plus one independent reader**; nobody has read the circle-method assembly as a referee would.
 
+
+---
+
+## 10. What the proof proves in general
+
+*Added 2026-12. Argued from the structure of §§4 and 9, not re-proved; the full statement and its context are in `parametric-hardy-littlewood.md` §5.*
+
+**The hypotheses here are instances of one.** (BCG-AL), (BCG-AA), (BCG_{1/5}) and the μ\*_cyc cells are all the **parametric Hardy–Littlewood hypothesis (PHL)** for a finite table of affine-linear systems {q, dq + 1, (n − dq − 1)/F} with fixed coefficients and fixed windows (`parametric-hardy-littlewood.md` §§1, 3). (BH-SW) is the Siegel–Walfisz-quality Bateman–Horn hypothesis for the n-free part {q, dq + 1}.
+
+**The argument of §§4 and 9 does not use which n-free system it is.** Read with that in mind, it proves a transfer principle:
+
+> *If the n-free part Φ of a system satisfies Bateman–Horn with Siegel–Walfisz uniformity to moduli (log t)^B, for every A and B, and the one n-dependent form is (n − a x − c)/F with fixed a, c, F, over a fixed window of positive length, and the singular series is bounded below on the admissible classes, then (PHL-AA) holds for the system.*
+
+Step by step:
+- **Minor arcs, §4.1.** These use the size of the set S = {a x + c : Φ prime at x} in the window and Vinogradov's estimate for the free prime (§9c). Neither depends on Φ.
+- **Major arcs, §4.2 and §9a.** These use the main term of S at rationals with small denominators. That needs exactly the Siegel–Walfisz-quality hypothesis on Φ, and the Ramanujan-sum decay of the Fourier coefficients of a Bateman–Horn local measure. The decay holds for the local measure of any fixed linear system.
+- **Singular-series lower bound, §9b.** This is a finite local computation, to be redone per table. It is already done for the μ\* table here, and for the cyc table in `threshold-beyond-mu.md` Proposition L, which is the first instance of the principle.
+- **The deterministic reduction, §2.** This is where the group construction enters. It is per-invariant and separate from the analysis.
+
+**The general statement needs a check in two places.** The dilation lemma (§9c) and the completion at non-squarefree q (§9b) are written for F ∈ {1, 2, 4} and d ∈ {2, 4, 6, 12}. They read as coefficient-agnostic, but neither has been rewritten for general (a, c, F).
+
+**What does not extend.**
+- **The AL form.** The circle method's exceptional set is intrinsic, as for binary Goldbach.
+- **§6's counterexample** generalises unchanged: a cardinality bound on S never suffices. The density version of the binary problem (arXiv:2405.18576) finds the same phenomenon for subsets of the primes.
+
+**Closest published analogue.** P. Xi (arXiv:1206.2148) proves that a set of primes well distributed in the Siegel–Walfisz sense to polylogarithmic moduli has A + A containing almost all even numbers. That is the principle with Φ replaced by an abstract well-distributed set, F = 1 and a = 1.

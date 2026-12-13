@@ -1259,3 +1259,19 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - **Candidate criterion.** Some element of prime order has its fixed-set classes paired, the pair unfused by G.
 - **Test** (`rv_element_congruences.py`). Each prime-order element's congruence alone, with f(∅) = 1 and f(X) = 0, for all 9 counting survivors at degrees 6 and 10. **Every one is satisfiable in every group**, including the 6 degree-10 groups shown by exact search to have no counterexample. So the criterion, taken element by element, has no separating power. What kills those groups is the interaction of several congruences with balance, beyond what the level-1 to level-4 counting captures.
 - **Pattern recorded in `rv-mismatched-endpoints.md` §3.** At 6 and 10 the counterexample groups are exactly the minimal survivors. If that persists, degree 15 would have one, against the nilpotent-number analogy. The open 15 runs decide between the two guesses.
+
+### §147 Parametric Hardy–Littlewood (PHL)
+
+- **The question (user).** What is the natural "parametric Bateman–Horn" that subsumes every (BCG) variant without being overly generic?
+- **Answer.** (PHL) is a Hardy–Littlewood representation hypothesis for affine-linear forms in one free variable and a target n. It has fixed coefficients and a fixed linear-length window, and comes in AL, AA and positivity-only forms. The new note is `parametric-hardy-littlewood.md`.
+- **Literature, web-checked.**
+  - Green–Tao, *Linear equations in primes*: (PHL) is their setting minus one free variable.
+  - Friedlander–Granville I and III: uniformity failures need growing moduli or short intervals. (PHL) has neither, so these results do not refute it, though they do not support it either.
+  - Goldbach exceptional-set results: Estermann, Montgomery–Vaughan, Pintz.
+  - Xi, arXiv:1206.2148, and arXiv:2405.18576: almost-all Goldbach for well-distributed subsets of the primes, the closest published analogue of `bcp-to-floor.md`.
+- **Moves.**
+  - `arithmetic-of-density.md` §§3.5.1–3.5.2 are condensed, and their long form moved to the new note's §4.0.
+  - §3.5.3 has a pointer to the new note.
+  - The Friedlander–Granville sentence before (BH-SW) ⟹ (BCG-AA) is corrected: Friedlander–Granville does not refute the uniformity that (BCG-AL) needs.
+  - A pre-existing dangling "§3.5.1's counts" is repointed to §§3.7–3.8.
+- **`bcp-to-floor.md` §10.** The transfer principle, argued from §§4 and 9, with its two unrewritten steps named (§9b completion, §9c dilation).
