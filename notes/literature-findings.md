@@ -590,3 +590,41 @@ The construction, unfindable in earlier searches, is reproduced in arXiv:1409.78
 2. **The A₅-on-15 search gets two new filters**, both cheap: *minimality* (no dominated vertex — necessary at 15 by item 25's divisor argument) and *ℤ-acyclicity of the whole complex* (via the Alexander dual, Smith normal form). Together with strong-collapsibility being excluded automatically by minimality, a survivor would be a minimal, vertex-homogeneous, ℤ-acyclic complex on 15 vertices — which by Lutz 2001 must have dimension ≥ 4, and our duals are 5-dimensional, so no contradiction.
 3. **The regular A₅ action at 60 vertices is where the literature's examples are.** **Done: Lutz's 60-vertex contractible complex is evasive** (`monotone-transitive-note.md` §6 item 3a). Its facets show it is a join A ∗ A′ of Lutz's 30-vertex ℤ-acyclic complex A with a copy of itself, so by Welker it is non-evasive iff A is. Every vertex link of A has χ = 0, so no link is ℤ-acyclic and A is evasive. Benedetti–Lutz could not settle collapsibility by random Morse; evasiveness needed no search.
 4. **Torsion.** Lutz 2001's dimension bound and the Sylow argument in the session (every non-solvable group contains C₂×C₂, so 𝔽₂-acyclicity of the whole complex is the filter that catches the A₅ near-misses) are consistent: the known examples are high-dimensional precisely because low-dimensional ℤ-acyclicity is impossible, and 2-torsion is the cheapest failure mode for A₅.
+
+---
+
+## 29. Topological Tverberg: the same prime-power dichotomy, and why ARK has more room
+
+*Web-checked 2026-12-12 (abstracts and introductions only).*
+
+**The facts.**
+- **The conjecture.** Bárány, Shlosman and Szűcs (1981) conjectured that every continuous map of the (r − 1)(d + 1)-simplex to ℝ^d sends points of r pairwise disjoint faces to a common point. The affine case is Tverberg's 1966 theorem.
+- **The prime-power cases.** Bárány–Shlosman–Szűcs proved it for r prime, and Özaydin (1987) for r a prime power.
+- **The counterexamples.** It fails for every r that is not a prime power, beginning at r = 6:
+  - Frick (arXiv:1502.00947) for d ≥ 3r + 1;
+  - Blagojević–Frick–Ziegler (arXiv:1510.07984);
+  - Avvakumov–Karasev–Skopenkov (arXiv:1908.08731) lowered the range to d ≥ 2r + 1.
+
+  All rest on Mabillard–Wagner's r-fold Whitney trick, which needs codimension ≥ 3. That is why the counterexamples live in high dimension; low dimensions remain open.
+
+**The mechanism matches ours.** The surveys (Blagojević–Ziegler, arXiv:1605.07321, §5) put it in one line: when r is not a prime power, no Sylow subgroup of S_r is transitive on [r], so the test sphere has fixed points under each, and the obstruction vanishes. Özaydin's prime-power proof uses an action of (ℤ_p)^k that is fixed-point-free but not free. His converse shows that for non-prime-power r the equivariant map exists. More generally, among compact Lie groups only elementary abelian p-groups and tori have the Borsuk–Ulam property (arXiv:2410.07570, introduction).
+
+**Three settings side by side.**
+
+| setting | obstruction available | outside it | counterexamples |
+|---|---|---|---|
+| RV, weakly symmetric with mismatched endpoints (`rv-mismatched-endpoints.md`) | prime-power degree | obstruction vanishes | **small**: degrees 6 and 10, found by search |
+| topological Tverberg | r a prime power | obstruction vanishes (Özaydin) | **large**: r ≥ 6, but only for d ≥ 2r + 1, built with the Whitney trick |
+| ARK, which is RV-mismatched plus **monotone** | Oliver groups (KSS; Oliver) | method silent | **none known**; believed protected, as affine Tverberg is |
+
+**Mismatched endpoints alone is not enough.** A nontrivial monotone property has f(∅) ≠ f(X), so ARK is the RV mismatched-endpoint setting plus monotonicity. The RV counterexamples therefore show that symmetry and mismatched endpoints alone do not protect the statement. Any proof of ARK beyond the method's reach must use monotonicity essentially, as a proof of affine Tverberg must use affineness.
+
+**Why counterexample size differs.** When the obstruction vanishes, a counterexample *may* exist, but one still has to be built. RV objects are finite Boolean functions, so a counting filter and SAT find the smallest one directly. Tverberg counterexamples must be realised geometrically, and the only tool, the Whitney trick, works only in high codimension.
+
+**Why ARK reaches beyond p-groups, and why that is where number theory enters.** The two obstructions are of different kinds.
+- *Tverberg-type problems* are map-nonexistence (Borsuk–Ulam) problems. The theorems that power them hold essentially only for p-groups and p-tori. The group side therefore collapses to a single arithmetic question about r: is it a prime power?
+- *ARK* is a forced-fixed-point problem on an acyclic complex. Oliver's theorem forces a fixed point for the whole class of groups with P ⊲ H ⊲ G, P a p-group, H/P cyclic and G/H a q-group. That class includes the affine groups KSS used, and the products and extensions of the constructions in `arithmetic-of-density.md`.
+
+On top of that, ARK lets us **choose** the group among all transitive groups preserving the property, and its constructions combine disjoint orbits, so n splits *additively*. Together these turn "which n are covered" into an optimisation over Oliver groups, μ\*, whose arithmetic is additive prime distribution: (BCG), and in general (PHL) of `parametric-hardy-littlewood.md`. Tverberg-type problems have only a multiplicative or prime-gap shadow of this. Their non-prime-power bounds step down to a nearby prime power, as the pre-BBKN evasiveness bounds did (§23 and the "largest prime ≤ n" peel). An optimised version of that step, in the style of μ\*, does not appear to have been attempted; that would be their analogue of BBKN.
+
+*Not checked:* whether such an optimised non-prime-power Tverberg bound exists in the literature (Frick–Soberón, arXiv:2005.05251, is the place to look), and the current lowest dimension of a counterexample at r = 6.

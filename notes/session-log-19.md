@@ -1300,3 +1300,10 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
 - an irreducibility-at-n clause for global obstructions, which the singular series cannot detect (the square exception for n = p + m²).
 
 The third change is the second reason linear is the natural stopping point.
+
+### §151 Topological Tverberg comparison
+
+`literature-findings.md` §29 is new. It covers:
+- **The Tverberg facts, web-checked:** Frick, Blagojević–Frick–Ziegler, Avvakumov–Karasev–Skopenkov, and the Özaydin mechanism.
+- **A three-way comparison:** RV mismatched endpoints (small counterexamples), topological Tverberg (large ones), and ARK (none known; RV-mismatched plus monotone).
+- **Why ARK has more room:** Borsuk–Ulam-type theorems are essentially p-group-only, while Oliver's forced-fixed-point theorem covers a wider class. Choice of group plus additive orbit decomposition is where (BCG)/(PHL) number theory enters.
