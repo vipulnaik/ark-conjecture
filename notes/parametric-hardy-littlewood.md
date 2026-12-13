@@ -84,6 +84,21 @@ The forms may carry a fixed common denominator, as in ψ = (n − dq − 1)/F; i
 
 **Deliberately excluded: higher degree.** Schinzel's Hypothesis H and Bateman–Horn concern polynomials of arbitrary degree. Nothing in the project needs a non-linear form once c is taken prime, and allowing degree ≥ 2 would make (PHL) contain Landau's n² + 1 problem. That would multiply its difficulty for no gain. *This is the main way (PHL) avoids being overly generic.* The project's one apparently polynomial family, the e ≥ 2 rows of `arithmetic-of-density.md` §3.5.6, is not used in any ceiling-setting cell.
 
+**The reason for the exclusion is scope and provability, not doubt about truth.**
+- *Friedlander–Granville is not a degree phenomenon.* Their counterexamples break uniformity: moduli growing nearly to x, or intervals of polylogarithmic length. A fixed polynomial system of any degree over a linear-length window is untouched, exactly as in the linear case (§4.3).
+- *Belief is similar in every degree.* Fixed-system Bateman–Horn is believed in all degrees, and numerics for n² + 1 match its prediction. No known mechanism makes the parametric polynomial versions fail; n = p + m² is believed for all large non-square n.
+- *What changes is the distance to theorems.* The linear case sits next to proved results: Green–Tao with enough free variables, and almost-all Goldbach for well-distributed subsets of the primes (§4.2). In one variable at degree ≥ 2, even "infinitely many primes n² + 1" is open. (Almost-all results do exist in some polynomial cases; we believe almost all n are of the form p + m², by circle-method work, but have not checked the reference.)
+- *Presentation.* "We assume a linear Hardy–Littlewood statement" and "we assume a hypothesis containing Landau's problem" read very differently to a referee, though the evidence for both is comparable. Since nothing needs degree ≥ 2, the narrower statement is strictly better.
+
+**Two axes, not one.** The name follows the modern (Green–Tao) usage, in which "Hardy–Littlewood" means affine-linear forms with arbitrary integer coefficients. Coefficients other than 1, including negative ones, are therefore never in question: binary Goldbach's n − x already has −1. The distinction that matters is between two axes:
+
+| | linear | degree ≥ 2 |
+|---|---|---|
+| **fixed system** (no target) | k-tuples conjecture | Bateman–Horn; Schinzel's Hypothesis H qualitatively |
+| **parametric** (represent n) | **(PHL)** | no standard name; contains n = p + m² |
+
+So adding degree while keeping the target n would not land in Bateman–Horn as such, which has no target, but in the unnamed lower-right cell. (Hardy and Littlewood's own Partitio Numerorum III reportedly includes conjectures in that cell and in the upper-right one; "Hardy–Littlewood" did not originally mean linear. Not checked against the paper.)
+
 **Deliberately excluded: growing coefficients.** Letting a_i, b_i or c_i grow with n is where uniformity conjectures fail (§4.3). (PHL) fixes them. The project's cofactors d range over a fixed finite set, so this costs nothing.
 
 ---

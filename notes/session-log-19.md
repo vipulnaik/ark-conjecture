@@ -1283,3 +1283,11 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - It is declared anyway, for clarity and to match Green–Tao.
   - It is distinguished from the joint mod-2/mod-3 obstructions, which primitivity does not exclude.
 - **LaTeX note.** `mu-theta-n2-note-latex.md` gets the same (PHL) pointer as `mu-theta-n2-note.md`.
+
+### §149 PHL: why higher degree is excluded
+
+- `parametric-hardy-littlewood.md` §2 now explains the exclusion of higher degree.
+  - The reason is scope and distance from proved results, not doubt about truth.
+  - Friedlander–Granville concerns uniformity, not degree.
+- §2 also adds the two-axis table: fixed vs parametric, linear vs higher degree.
+- Two attributions are flagged as unchecked: Partitio III's polynomial conjectures, and the almost-all result for n = p + m².
