@@ -1275,3 +1275,11 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - The Friedlander–Granville sentence before (BH-SW) ⟹ (BCG-AA) is corrected: Friedlander–Granville does not refute the uniformity that (BCG-AL) needs.
   - A pre-existing dangling "§3.5.1's counts" is repointed to §§3.7–3.8.
 - **`bcp-to-floor.md` §10.** The transfer principle, argued from §§4 and 9, with its two unrewritten steps named (§9b completion, §9c dilation).
+
+### §148 PHL primitivity; LaTeX note synced
+
+- **Primitivity.** `parametric-hardy-littlewood.md` §1 now declares gcd(a_i, b_i, c_i) = 1 explicitly.
+  - It is implied in effect by the singular series: a non-primitive form makes 𝔖 vanish identically, and admits at most one prime value per n.
+  - It is declared anyway, for clarity and to match Green–Tao.
+  - It is distinguished from the joint mod-2/mod-3 obstructions, which primitivity does not exclude.
+- **LaTeX note.** `mu-theta-n2-note-latex.md` gets the same (PHL) pointer as `mu-theta-n2-note.md`.

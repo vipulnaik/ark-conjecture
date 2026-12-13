@@ -35,6 +35,14 @@ It also comes in a weaker, positivity-only form, which is all the project ever u
 - a *window* [α, β] ⊂ (0, ∞), fixed.
 
 The forms may carry a fixed common denominator, as in ψ = (n − dq − 1)/F; integrality is then one more local condition.
+- *Primitivity:* each ψ_i, written over its denominator as an integer-valued form, has gcd(a_i, b_i, c_i) = 1.
+
+**Why primitivity is declared although the formula already handles it.** If g = gcd(a_i, b_i, c_i) > 1, then every prime ℓ | g divides ψ_i identically. So ν_ℓ(n) = ℓ, and 𝔖_Ψ(n) = 0 at every n. The prediction is then 0, which is correct up to a bounded error: ψ_i = g·ψ_i′ is prime only when ψ_i′ = 1 and g is prime, at most one x per n. So nothing breaks without the condition. It is declared because:
+- it costs nothing, since every system in §3 is primitive;
+- it keeps a trivially degenerate system out of the AL statement, where "R ~ P" with P = 0 is awkward to read;
+- it matches the normalisation in Green–Tao.
+
+**The weaker condition does not follow.** Primitivity of each form is not the same as 𝔖_Ψ(n) > 0. The (BCG) systems are all primitive, yet 𝔖 still vanishes on some classes mod 12, through ℓ = 2, 3 acting on two forms jointly. That joint obstruction is what the class restriction in §3 handles.
 
 **The count.** For each n, let
 

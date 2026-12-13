@@ -36,7 +36,7 @@ The upper bound is trivial: $\delta(n) \le 1$, since a single u-orbital cannot e
 
 \emph{On the name.} \textbf{BCG} is for \emph{bounded-cofactor Goldbach}: condition 3 asks that $r-1$ have a large prime factor at bounded cofactor, and condition 1 is the Goldbach-type split. The subscript records the window of condition 2, a fixed $1/5$ here and deliberately generous; in full the hypothesis is \textbf{(BCG$_{1/5}$-AL)}, the \emph{AL} for the ``all sufficiently large $n$'' quantifier, since the almost-all variant is a materially weaker statement. The name avoids the letter H, which in this area means Schinzel's hypothesis.
 
-**(BCG$_{1/5}$) is a parametric Hardy–Littlewood hypothesis, combining a Goldbach-type split with a Sophie Germain condition on the same variable.** Two things need separating, since they have different status: the classification of modular obstructions, which is routine, and the existence claim itself, which is not.
+**(BCG$_{1/5}$) is a parametric Hardy–Littlewood hypothesis, combining a Goldbach-type split with a Sophie Germain condition on the same variable.** *(It is an instance of the general hypothesis (PHL) of `parametric-hardy-littlewood.md`, §3 there.)* Two things need separating, since they have different status: the classification of modular obstructions, which is routine, and the existence claim itself, which is not.
 
 \emph{What is routine.} Substituting condition 3, the system becomes three **linear** polynomials in the single variable $q$:
 
