@@ -1291,3 +1291,12 @@ The inputs are named: Lemma L (solvable case) and Huppert (solvable 2-homogeneou
   - Friedlander–Granville concerns uniformity, not degree.
 - §2 also adds the two-axis table: fixed vs parametric, linear vs higher degree.
 - Two attributions are flagged as unchecked: Partitio III's polynomial conjectures, and the almost-all result for n = p + m².
+
+### §150 PHL: what a parametric Bateman–Horn would need
+
+`parametric-hardy-littlewood.md` §2 now sketches the degree ≥ 2 extension, "parametric Bateman–Horn". It keeps the same skeleton, with three changes:
+- no fixed prime divisor, in place of primitivity;
+- the window scales as a power of n;
+- an irreducibility-at-n clause for global obstructions, which the singular series cannot detect (the square exception for n = p + m²).
+
+The third change is the second reason linear is the natural stopping point.

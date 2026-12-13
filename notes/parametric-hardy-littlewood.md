@@ -99,6 +99,20 @@ The forms may carry a fixed common denominator, as in ψ = (n − dq − 1)/F; i
 
 So adding degree while keeping the target n would not land in Bateman–Horn as such, which has no target, but in the unnamed lower-right cell. (Hardy and Littlewood's own Partitio Numerorum III reportedly includes conjectures in that cell and in the upper-right one; "Hardy–Littlewood" did not originally mean linear. Not checked against the paper.)
 
+**If we ever extended to higher degree: "parametric Bateman–Horn".** The skeleton of §1 carries over unchanged:
+- the count R(n);
+- the singular series built from ν_ℓ(n);
+- the main term ∫ dt / ∏ log f_i(t, n), which absorbs Bateman–Horn's 1/∏ deg f_i automatically, since log f_i ≈ deg f_i · log t;
+- the AL, AA and positivity strengths.
+
+Three things change, and the third is a change in kind.
+
+1. **Primitivity becomes "no fixed prime divisor".** At degree ≥ 2 a form can have content 1 and still be always even, as x² + x + 2 is. The Bateman–Horn normalisation is: irreducible, positive leading coefficient, no fixed prime divisor. Positivity of 𝔖 covers the third condition, as it covered primitivity here.
+2. **The window is no longer linear in n.** For n = p + m² the natural range is m ≤ √n. In general x must scale as a power of n that keeps the forms comparable, which means weighted homogeneity in (x, n). A mixed system, with one form linear in x and another quadratic, may have no single natural scaling, and choosing one becomes part of the hypothesis.
+3. **Global obstructions appear: positivity of 𝔖 no longer suffices.** A polynomial irreducible in Z[x, n] can factor at particular n. If n = k², then n − m² = (k − m)(k + m), which is prime for at most one m; this is why n = p + m² excludes squares. The singular series is local and cannot see this. A parametric Bateman–Horn therefore needs an extra clause, restricting to n at which every f_i(·, n) is irreducible over Q. By Hilbert irreducibility the excluded n are sparse and lie in finitely many algebraic families, but they must be excluded explicitly.
+
+**This is a second reason to stop at degree 1.** Linear forms never factor, so in (PHL) every obstruction is local and the singular series is the whole story. That makes the linear case not just the convenient one but the natural one: it is where the parametric hypothesis needs no global clause. *(Points 1–3 are standard; the square-n example is the only one checked by hand.)*
+
 **Deliberately excluded: growing coefficients.** Letting a_i, b_i or c_i grow with n is where uniformity conjectures fail (§4.3). (PHL) fixes them. The project's cofactors d range over a fixed finite set, so this costs nothing.
 
 ---
