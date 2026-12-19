@@ -540,6 +540,8 @@ A catalogue of 372 result families in 722 manuscripts, produced by an internal O
   - *Positive lower density of large prime gaps* (25 September; **family 026**; only the Erdős–Prachar corollary is formalized). For every fixed C, a positive proportion of prime gaps exceed C log p. **Mildly relevant to `approach-rate-note.md`**: it is a rigorous instance, for single primes, of the unbounded exponential-type gap tail the note takes from the Cramér model. It does not touch the note's actual window, which involves prime triples at scale log³ n.
   - *A Sharp Threshold Bound for Monotone Graph Properties* (25 September; **family 186, formalized**). Already logged above as not applicable. Rechecked: it proves the Friedgut–Kalai width bound C·log(1/2ε)/(log n)². This is G(n, p) threshold sharpness and says nothing about decision-tree complexity.
 
+- **Barrier sketch (2026-12-19).** `tensor-method-barrier-sketch.md` argues, under an unverified locality hypothesis (L), that spectral/tensor arguments feeding on *linear* prime statistics hit the sieve parity barrier. They then cannot prove lower bounds for prime correlations such as (BH-SW), (BCG) or (PHL), while RH/GRH-type statements stay in reach. It is a stand-in until experts weigh in. Bilinear (Type II) input would lift the barrier.
+
 *Where Lean would help*: for formalized families the repository pairs statement files with comparator configurations (`lean/ComparatorChallenges/`), so a statement-versus-paper audit is feasible if a formalized result ever bears on this project.
 
 # Sixth pass (2026-09): the Evasiveness Conjecture for simplicial complexes — strong collapsibility, minimal cores, and the known vertex-homogeneous acyclic examples

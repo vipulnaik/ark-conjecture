@@ -1315,3 +1315,13 @@ Added to `literature-findings.md` §24:
 - **Ostmann's inverse Goldbach** (013, formalized). No bearing.
 - **Positive density of gaps > C log p** (026). A one-line pointer added in `approach-rate-note.md`.
 - **Friedgut–Kalai sharp thresholds** (186). Rechecked, not applicable.
+
+### §153 Barrier sketch for tensor methods
+
+`tensor-method-barrier-sketch.md` is new, disclaimed as non-expert.
+- **Rigorous part:** a trivial indistinguishability lemma under the locality hypothesis (L).
+- **The parity pair:** with GRH proved, λ-cancellation makes the pair indistinguishable at square-root precision for long intervals and small moduli.
+- **What it blocks:** correlation lower bounds — twin primes, Goldbach, (BH-SW)/(BCG)/(PHL).
+- **What it doesn't block:** RH/GRH, upper bounds, and Diophantine/height results.
+- **Failure modes:** (L) unverified; Type II input would defeat it; tolerances; non-spectral steps.
+- **Pointer** added in literature-findings §24.
