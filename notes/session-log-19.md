@@ -1307,3 +1307,11 @@ The third change is the second reason linear is the natural stopping point.
 - **The Tverberg facts, web-checked:** Frick, Blagojević–Frick–Ziegler, Avvakumov–Karasev–Skopenkov, and the Özaydin mechanism.
 - **A three-way comparison:** RV mismatched endpoints (small counterexamples), topological Tverberg (large ones), and ARK (none known; RV-mismatched plus monotone).
 - **Why ARK has more room:** Borsuk–Ulam-type theorems are essentially p-group-only, while Oliver's forced-fixed-point theorem covers a wider class. Choice of group plus additive orbit decomposition is where (BCG)/(PHL) number theory enters.
+
+### §152 Four OpenAI papers checked
+
+Added to `literature-findings.md` §24:
+- **μ(p − 1) = 1 infinitely often** (Möbius μ, not μ\*) (family 011, unformalized). A parity result for shifted primes; not usable for (BCP), which needs Sophie Germain strength.
+- **Ostmann's inverse Goldbach** (013, formalized). No bearing.
+- **Positive density of gaps > C log p** (026). A one-line pointer added in `approach-rate-note.md`.
+- **Friedgut–Kalai sharp thresholds** (186). Rechecked, not applicable.

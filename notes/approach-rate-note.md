@@ -114,7 +114,7 @@ against ≈0.28 measured at n ≤ 25,620. And the mechanism is visible directly:
 
 **Does:** the mean, exactly, including the arithmetic dependence on n through S(n). Every leading-order number above is Bateman–Horn and nothing else — and §4a confirms the S(n) dependence directly against exact B(n), which is the strongest support anything here has.
 
-**Does not:** the distribution. "The gaps near x\*n are Poisson" is a Cramér-model statement about a window of width ~log³n, and Bateman–Horn — which counts solutions up to x — says nothing about it. Anything of the form "δ(n) ≥ δ\* − C·log⁴n/n for **all** n in the class" comes from the extreme-value tail of that model, not from the series. The data in §3(a) supports the Poisson step about as directly as data can, and it remains a rabbit.
+**Does not:** the distribution. "The gaps near x\*n are Poisson" is a Cramér-model statement about a window of width ~log³n, and Bateman–Horn — which counts solutions up to x — says nothing about it. Anything of the form "δ(n) ≥ δ\* − C·log⁴n/n for **all** n in the class" comes from the extreme-value tail of that model, not from the series. The data in §3(a) supports the Poisson step about as directly as data can, and it remains a rabbit. *(One rigorous fragment now exists for single primes: an OpenAI preprint, family 026, proves that for every fixed C a positive proportion of prime gaps exceed C log p, which is the qualitative shape of the exponential tail. It says nothing about the prime-triple window used here; see `literature-findings.md` §24.)*
 
 **So: leading term from the singular series; distribution and worst case from Cramér.** That is the honest split, and it is the reason this note sits outside `aod`.
 
