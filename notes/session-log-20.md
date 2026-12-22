@@ -426,3 +426,30 @@ Hexagon's metadata marks it "Human understanding: some parts", with mixed human 
 - The OpenAI Artin paper's proofs.
 - Bhargava's Lean development (not in the archive).
 - The full texts of Lichtman and Hughes; only fetched summaries were read.
+
+## Part XI — `tensor-method-barrier-sketch.md` audited against the December tensor papers (fifth patch, on top of HEAD `c5a5dde`)
+
+### 36. Read
+- OpenAI's ERH paper (introduction and outline).
+- *Arithmetic tensor geometry*: its two-error theorem and its "correlation with shared labels" theorem.
+- Keyword scans of the ERH, ATG and abc papers.
+- The list of manuscript titles in the clone at `25d68c0`.
+- Web sources on the status of the ATG results, Alpöge's November and December proofs, and Sutherland's Lean verifications.
+- O. Saha's public post comparing the ACU December proofs with ATG (text supplied by the user), together with the user's pointer to session log 19's analysis.
+
+### 37. Findings and edits
+- **(L) was the wrong model.** In the ERH paper primes are places in the product formula, not an input weight, and the method's prime content is an upper bound on Σ(log p)/p over interval unions, used to contradict an excess. A new §4a states this as **Hypothesis (X), excess detection**, under which the §3 lemma blocks every correlation lower bound we need: a deficit produces no excess.
+- **The announced ACU Artin-holomorphy mechanism has the same shape** (an explicit-formula excess against a geometric upper bound), but on heights rather than primes.
+- **Alpöge's November theta-lift proof is now separated** from the spectral lemma. The ACU December proofs are recorded as tensor-comparison methods close to ATG, per the post and session log 19.
+- **Status lines updated**: ERH via ATG is Lean-formalized; Tate–Shafarevich's Lean verified by Sutherland; ACU's Lean verified by Sutherland, with statement fidelity pending.
+- **The μ(p − 1) = 1 paper** is now dated to September (family 011), not to the December release.
+- **Inventory**: no ATG manuscript claims a prime-correlation lower bound; no Type II or bilinear prime sums were found.
+- **The bottom line** is restated in terms of (X).
+- **The note's pointer** to `literature-findings` §24 for the December results was dangling, since entry 24 had no such record. A bullet listing the ATG batch, the ACU December proofs and the November GRH was added there.
+
+### 38. Not checked
+- The ATG proofs beyond the outline.
+- How the abc, BSD and Tate papers take in primes.
+- ACU's method, beyond the public commentary.
+- Manuscripts newer than the clone.
+
