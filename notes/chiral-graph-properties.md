@@ -161,9 +161,21 @@ reducing to cap_F(η) at ε = 1 (checked). **And ε = 1 at every row the odd cei
 >
 > **Where ε = 1/2 can still be paid, it costs less than a half.** ε enters both the numerator and the balance point, so a less efficient matching block is compensated by a larger share of n, and the cost is a factor **0.65–0.75** rather than 0.5. That applies only to the **F = 1** rows — the even classes' two-part shape — and only at c = p^a with p ≡ 1 (mod 4): 1/4 → 0.171573 (×0.686) at n ≡ 0, 4, 6, 10 (mod 12), and 0.133975 → 0.101021 (×0.754) at n ≡ 2, 8. Both are avoidable by taking c ≡ 3 (mod 4).
 >
+> **The F = 3 co-winner at n ≡ 2, 8 pays the same penalty, under the same condition** (added 2026-12-22; `pending-checks.md` A52). At these classes the ceiling (2 − √3)/2 is attained both by S3 at η = 1/3 (F = 1) and by S7 at F = 3, η = 1, n = 3c + r\*. Rule (F2) at F = 3, full twist and odd c gives an **odd** generator, so the "even F" exemption above does not cover it. Its even replacement z² rotates the blocks but carries only the square twist, so the fused class is whole at c ≡ 3 (mod 4) and halved at c ≡ 1 (mod 4).
+>
+> *No other element restores it at c = p^a, p ≡ 1 (mod 4)*, for any Oliver chain of the configuration:
+> - A whole intra-block orbital needs the block-1 stabiliser to induce linear parts L with ±L = 𝔽_c^×. Since −1 is a square, that requires an element acting on block 1 by ζ^k with k odd.
+> - The top quotient is a 3-group, because it carries the block rotation. So that 2-part must come from the cyclic layer H/P.
+> - The foreign translations lie in H (r ≠ 3), and H/P is abelian. So the element's foreign part is a translation, hence even. S7 has no fixed points, and an odd permutation on fixed points would create an orbital of size 1.
+> - Conjugation by the 3-cycle maps the element h to h^m, with m a unit mod c − 1 and so odd. Its exponents therefore satisfy (k₃, k₁, k₂) ≡ m(k₁, k₂, k₃). Mod 2 this forces k₁ ≡ k₂ ≡ k₃, all odd, so the sign (−1)^{k₁+k₂+k₃} is odd. *Checked exhaustively over all units m at c = 5, 13, 17, 29, 37, 41.*
+>
+> The argument uses sgn(ζ^k) = (−1)^k, which holds at prime c and, by Zolotarev, at every p^a with p ≡ 1 (mod 4). These are exactly the ε = ½ blocks. *Not covered:* c = p^a with p ≡ 3 (mod 4) and a even (9, 49, 81, …, where Frobenius is odd), and the edge case p = 3. These match the caveat in the definition of ε above.
+>
+> **The table is unchanged.** Penalised, the F = 3 row gives cap₃(1; ½) = 0.084041, below the penalised F = 1 row's 0.101021. So the class-2,8 ceiling under the penalty is still 0.101021, and both rows reach (2 − √3)/2 at c ≡ 3 (mod 4).
+>
 > **A coincidence worth noticing, and worth not over-reading.** cap₁(1; ½) = 3 − 2√2 and cap₂(1; ½) = 1/9 are **exactly S_n ceilings one rung down** — the ε = ½ penalty behaving like a shift along the existing ladder rather than a new constant, as one would expect if halving the twist acts like halving the efficiency. It is a numerical coincidence of the cap formula, not a structural correspondence: the two ladders are indexed differently and nothing transfers between them.
 
-> **The governing modulus does not grow.** The S_n analysis keys on n mod 12 (`aod` §3.3.4). The chiral analysis would add a condition on **c mod 4** — and that condition applies only to unfused matching blocks, so it never touches the odd classes, all of which fuse. At the even classes it is a condition on the block, not on n, and c is free to be chosen ≡ 3 (mod 4). **So the chiral ceiling table is the S_n table, keyed mod 12, with a supply condition attached to the two F = 1 rows.**
+> **The governing modulus does not grow.** The S_n analysis keys on n mod 12 (`aod` §3.3.4). The chiral analysis would add a condition on **c mod 4** — and that condition applies only to unfused matching blocks and to the odd-F fused class at n ≡ 2, 8, so it never touches the odd classes, all of which fuse at even F. At the even classes it is a condition on the block, not on n, and c is free to be chosen ≡ 3 (mod 4). **So the chiral ceiling table is the S_n table, keyed mod 12, with a supply condition attached to the two F = 1 rows** and to the F = 3 co-winner at n ≡ 2, 8 (the odd-F box above).
 
 ---
 

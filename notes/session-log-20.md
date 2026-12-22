@@ -453,3 +453,18 @@ Hexagon's metadata marks it "Human understanding: some parts", with mixed human 
 - ACU's method, beyond the public commentary.
 - Manuscripts newer than the clone.
 
+## Part XII — A53.1 and A52 (sixth patch, on top of HEAD `3fc6ec4`)
+
+### 39. A53.1: Bhargava's count fits Shparlinski's Thm 2
+Thm 2 uses its input only through cardinality. Its shift is r − 1, and a fixed class is a subset. A cofactor r ≤ x^ε gives P(p − 1) ≥ x^{1−ε}/4, so any α < 1 − ε. The dyadic count at x/8 gives the window (x/8, x/4] with c₀ = 1/8, and Q is prime, the safe direction. So almost all n reach n^{2−ε} on PD Thm 3.1 alone, still unrefereed. Recorded in `aod` §3.6, replacing the "to check" sentence, and in A53.1.
+
+### 40. A52: the chiral F = 3 co-winner
+- **The penalty is confirmed.** At F = 3, full twist and odd c, rule (F2) makes z odd. The replacement z² has only the square twist, so the class is whole iff c ≡ 3 (mod 4).
+- **The sub-question is answered for p ≡ 1 (mod 4).** Wholeness needs a block-1 linear part ζ^k with k odd. The top quotient is a 3-group, so that element lies in the cyclic layer, and its foreign part is a translation, since H/P is abelian and contains T_r. Conjugation by the 3-cycle acts on its exponents by a unit m, which forces all three exponents to have the same parity, hence odd, so the element is odd. This was checked exhaustively over the units at c = 5, 13, 17, 29, 37, 41.
+- **Not covered:** p ≡ 3 (mod 4) with a even (Frobenius is odd there), and p = 3.
+- **The table is unchanged.** The penalised F = 3 row is 0.084041, below the penalised F = 1 row's 0.101021.
+- **Edits:** a new box in `chiral-graph-properties.md` §5; the summary sentence and the governing-modulus paragraph now mention the odd-F case; A52 is marked resolved, and the owed-table row is narrowed to A53.2–3.
+
+### 41. `pending-checks.md` housekeeping (at the user's request)
+Resolved checks are removed from the item sections and recorded as rows in the closed-items ledger: T4 (Jones–Zvonkin, ceiling cells), T6 (strict optimum at class 11), A49 item 1 (the parts done), A52, and A53 item 1. Partly resolved items keep only what is still owed, with a pointer to the ledger. A53's remaining items are renumbered.
+
