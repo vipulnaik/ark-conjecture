@@ -364,3 +364,26 @@ In the cold build, `Phase3Check` was killed by the out-of-memory killer (exit 13
 
 ### 29. Docs touched
 `lean/README.md`: the pins, the sandbox recipe, a memory note, the job count and the deprecation list. `lean/file-notes.md`: the coverage recheck. `lean/formalisation-rationale.md`: the lemma-name lesson, now earned four times.
+
+## Part IX — `scripts/LONG_RUNS.md` reviewed against the ledgers (third patch, on top of Parts I–VIII)
+
+### 30. Fixed
+- **Pass B would reproduce UNKNOWN.** All 480 open sub-cubes (120 per hard cube) are in the 620014 = 0 branch, and 184 earlier rows timed out at exactly 600 s. So the documented `--cube-seconds 600` rerun would most likely waste about 80 CPU-hours. I added a decision box offering two options, Pass C (fix `620014:0` and split further) or a long limit; the choice is left to the user.
+- **The ledger state is now stated.** The open sub-cubes' latest rows stopped at 73–104 s (a run cut short on 2026-12-11), not at the limit. The "rerun cube 707 first" instruction is retired: the STOP fix is in, and 707 matches the other three.
+- **Degree 14's status was overstated.** The ledger reaches cube 163, with 28 open and the remainder of 136–255 not yet tried. The `fix1093-1` ledger is now documented, from session log 19 §138.
+- **The digraph n = 4 split ledger** (`split_grp_arcs4_S4.txt_k8.ledger`, 6 open) is now documented, with a **reconstructed** resume command and a warning that it is reconstructed.
+- **Added:** a scope line, laptop notes (`caffeinate -i`; /tmp caches; how to read an append-only ledger; cut-short versus timed-out), a suggested order, and an "Other long runs" section pointing to the n = 10 CSP, the 10⁶ table runs, A51's GAP reruns and R1.
+
+### 31. Checked clean
+- Every script and group file named exists.
+- The 15/26 K = 10 ledger: 1,020/1,024, with exactly cubes 707, 711, 739 and 743 open.
+- The self-dual ledger: 254/256, with exactly 199 and 227 open.
+- Pass A: 127/128, with the exception being cube 707's #43.
+- The ledger and log names match `outputs/`.
+- The stale-STOP fix is present.
+- The flags used exist in the argument parsers: `--extra-fix`, `--ends`, `--order`, `--k`, `--jobs`, `--cube-seconds`, `--ledger`, `--parity`, `--arcs`, `--chiral`, `SELFDUAL`, and `circ` mode in `global_chi_forced.py`.
+
+### 32. Not checked
+- No command was run.
+- The G\*(22) section's claims (E ≤ 11 infeasible; UNKNOWN at 420 s).
+- Whether the 14/21 runs used `--parity`; the ledger names do not record it.

@@ -2,6 +2,16 @@
 
 The session container stops processes after ten minutes in the foreground or thirty in the background. Each run below needs a few GB of RAM and an unknown number of hours. Run from `scripts/`. Prerequisites: python3 with numpy and ortools; pynauty for the forcing scripts; GAP only for writing group element files (step 0).
 
+**Scope.** This file covers the mismatched-endpoints searches and the G\* upper bound. Other heavy runs are documented where their results are used; see *Other long runs* at the end.
+
+**On a laptop.**
+- **Keep it awake.** On macOS, prefix runs with `caffeinate -i` (e.g. `caffeinate -i python3 nonevasive_split.py …`). Otherwise sleep suspends the solver. The cube limits are wall-clock, so the time asleep is counted, and cubes come back UNKNOWN.
+- **The orbit-label caches live in /tmp.** They disappear on reboot, and macOS also clears /tmp periodically. Losing them costs a few minutes of setup, not results.
+- **Throttling.** Use `nice -n 19` and fewer `--jobs`, as below. Don't use `cpulimit`.
+- **Reading a ledger.** Ledgers are append-only, and a rerun adds new rows. A cube's status is its **last** row: an UNKNOWN followed later by INFEASIBLE is settled. The fourth column is seconds used. An UNKNOWN well below `--cube-seconds` means the run was cut short (stopped or killed), not that the cube is hard.
+
+**Suggested order.** (1) The degree-15 3⁴:5 cubes: four cubes from settling a whole group, but see the note on Pass B first. (2) The anti-self-dual 3⁴:5 cubes, 199 and 227: two cubes. (3) Degree 14, 2⁶:7. (4) Everything else. This is a suggestion, not a dependency order.
+
 **0. Group element files.** The ones needed below are committed in `outputs/groups/grp_N_I.txt` (every element of TransitiveGroup(N, I), 0-based, one per line). For any other group, run `gap -q -c 'NN:=15;; II:=26;;' group_elements.g`, which writes `../outputs/groups/grp_15_26.txt`. The searches build their orbit labels on first use and cache them in /tmp, about 115 MB at 15 coordinates and not committed. `nonevasive_buildlab.py` does the same step on its own.
 
 ## Monitoring, stopping, resuming
@@ -40,7 +50,15 @@ OPTIMAL or FOUND means a counterexample, written to OUT or printed; INFEASIBLE o
   done
   ```
 
-  **Pass B, the hard branch.** Fix 265720 = 0 and split on 8 more classes. So far, a sub-cube is quick (INFEASIBLE in about 25 s) exactly when the size-12 class 620014 is 1; with 620014 = 0 it outlasts 600 s. Cube 707's run at 15:12 on 2026-12-10 was spoiled by a stale STOP file (fixed in `nonevasive_split.py`), so rerun cube 707 first. It retries its UNKNOWNs.
+  **Pass B, the hard branch.** Fix 265720 = 0 and split on 8 more classes. A sub-cube is quick (INFEASIBLE in about 25 s) exactly when the size-12 class 620014 is 1. With 620014 = 0 it outlasts 600 s: 184 ledger rows hit exactly that limit.
+
+  **State of the ledgers (checked 2026-12-22).** Each of the four cubes has 136 of 256 sub-cubes INFEASIBLE and 120 open. Every open one is in the 620014 = 0 branch. Their latest rows stopped at 73–104 s, a run cut short on 2026-12-11 (`split15_hard.log` ends "UNDECIDED: 136 of 256"). The earlier stale-STOP problem on cube 707 is fixed in `nonevasive_split.py`, and cube 707 now stands where the other three do.
+
+  > **Decision needed before rerunning Pass B as written.** The command below, with `--cube-seconds 600`, will most likely just reproduce UNKNOWN on all 480 open sub-cubes, about 80 hours of CPU for nothing, since 600 s is exactly where they timed out before. Two options:
+  > - **Pass C.** Add `,620014:0` to `--extra-fix` and split on more classes, as Passes A and B did. That pattern has worked so far, since each pass has found a class whose value 1 kills the sub-cube quickly.
+  > - **A long limit.** Rerun Pass B with a much longer `--cube-seconds` (hours) and fewer `--jobs`.
+  >
+  > Not yet tried; which one to use is the user's call. A Pass C command would follow the pattern below, with a new `--ledger` name.
   ```
   for c in 707 711 739 743; do
     F=$(awk -v c=$c '$1==c{print $2; exit}' ../outputs/split_grp_15_26.txt_k10.ledger)
@@ -71,15 +89,18 @@ OPTIMAL or FOUND means a counterexample, written to OUT or printed; INFEASIBLE o
 - The same for `grp_15_5` (A₅, about 240,000 orbits; the harder one).
 - On a multi-core machine, run CP-SAT and the depth-first search side by side.
 
-**Degree 14.** First T(14,21) = 2⁶:7, the C₂-family candidate after A₄ at 6 and 2⁴:5 at 10. Cubes 0–135 of its K = 8 split are INFEASIBLE; 136–255 are the hard part. To continue:
+**Degree 14.** First T(14,21) = 2⁶:7, the C₂-family candidate after A₄ at 6 and 2⁴:5 at 10. In its K = 8 split, cubes 0–135 are INFEASIBLE and 136–255 are the hard part. The ledger has reached cube 163: 28 of 136–163 are open, at short limits, and the rest have not been tried. To continue:
 `python3 nonevasive_split.py 14 --group ../outputs/groups/grp_14_21.txt --k 8 --parity --jobs 4 --cube-seconds 7200 2>> ../outputs/split14_21.log`
+
+*A second ledger, `split_grp_14_21.txt_k8_fix1093-1.ledger`,* is the same split with the WLOG transversal choice `--extra-fix 1093:1` (session log 19 §138). It has 136 INFEASIBLE, and cubes 136–145 timed out at 60 s, in the same hard region. The ledger name is generated from the flags, so adding `--extra-fix 1093:1` to the command above resumes it. Both ledgers predate `--ends`, so resume them without it. The fixed run is the smaller search and is the one to prefer if only one is continued. Whether the original used `--parity` is not recorded in the ledger name; the command assumes it did, as the unfixed run does.
 Then the minimal survivors T(14,6), T(14,10), T(14,30), the same way.
 
 ## Graph and chiral properties, mismatched endpoints
 
 - **Graphs, n = 6:** `SOLVER_SECONDS=1e9 python3 nonevasive_search.py 6 --parity`. Optionally prefix SELFDUAL=plain (anti-self-dual only).
 - **Chiral, n = 6:** the same with `--chiral`.
-- **Digraphs and directed chiral, n = 4:** `python3 nonevasive_search.py 4 --arcs --parity`, and the same with `--chiral`.
+- **Digraphs and directed chiral, n = 4:** `python3 nonevasive_search.py 4 --arcs --parity`, and the same with `--chiral`. The monolithic search was UNKNOWN at about 255 s for both S₄ and A₄.
+  - **There is also a split run,** with S₄ as a group on the 12 arcs (`outputs/groups/grp_arcs4_S4.txt`; `grp_arcs4_A4.txt` for A₄). Ledger `split_grp_arcs4_S4.txt_k8.ledger`: 134 of 140 INFEASIBLE, with cubes 134–139 UNKNOWN at 60 s (session log 19 §138). Resume with `python3 nonevasive_split.py 12 --group ../outputs/groups/grp_arcs4_S4.txt --k 8 --parity --cube-seconds 3600`. This command is reconstructed from the ledger name and the session log, not copied from the original, so check that its first output line reports the same cube list.
 
 Record the outcomes in `small-numbers.md` and the relevant note (`monotone-transitive-note.md` §5b for the degree runs, `orbital-evasiveness-notes.md` §7.14 for the graph runs).
 
@@ -90,3 +111,11 @@ Look for a χ = 1 property containing C₁₁(1,2) and C₁₁(1,3), plus a fami
 `CIRC="11:1,2:1;11:1,3:1" SOLVER_SECONDS=1e9 python3 global_chi_forced.py circ 22 12`
 
 Enumerating the classes takes about 4 minutes. The solve was UNKNOWN at 420 s in the cloud; E ≤ 11 is infeasible. A FOUND line gives G\*(22) = 22; recheck it with `verify_global_chi.py`.
+
+## Other long runs
+
+These are documented with their notes; listed here so a laptop session can find them.
+- **The n = 10 forcing CSP** (`small-degree-computation.md`). About 5–30 h depending on cores and the condition set; that note's cost table is the reference.
+- **`solvable_table.py` and `mu_exact.py` at 10⁶** (`pending-checks.md` R1 and the cost paragraph). About 3 h each. `solvable_table.py --chunks i/8` gives roughly 25 min pieces.
+- **A51** (`pending-checks.md`): the reruns that need GAP. These are the n = 6 marks and generator files, the n = 12/14 Oliver group lists for `forcing10.py`, and `two_p_groups.g` / `three_p_groups.g`. Not long, but blocked in the cloud, which has no GAP, so a laptop with GAP is the natural place for them.
+- **R1's routine run** after any new table (`pending-checks.md`), ending with `check_doc_figures.py` and `independent_checks.py`.
