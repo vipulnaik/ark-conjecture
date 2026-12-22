@@ -1312,6 +1312,7 @@ EXTERNAL_ATTR = re.compile(
     r"Jones|Zvonkin|Skorobogatov|Sofos|Montgomery|Vaughan|Pintz|Scheidweiler|"
     r"Triesch|Santha|Yao|Huppert|Smith|Maynard|Lichtman|Friedlander|Iwaniec|"
     r"Mikawa|Fouvry|Li|Bateman|Horn|Schinzel|Brun|Titchmarsh|"
+    r"OpenAI|Bhargava|Hughes|Cureton|Thorner|"
     # A possessive pronoun right before the label ("his Theorem 1") points back
     # to the author named earlier in the sentence; ours are never cited that way.
     r"his|her|their)"

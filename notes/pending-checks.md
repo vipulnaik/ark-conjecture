@@ -38,6 +38,7 @@ Both contiguous, no worklist tail, **0 uncertified rows**, minimum **175813/3804
 | the floor of μ\*_cyc on (10⁵, 10⁶] | run, optional | R14 |
 | integrating `threshold-beyond-mu.md` | writing | A50 |
 | the GAP-only reruns of `burnside-ring-view.md` | run, needs GAP | A51 |
+| Bhargava's count as a Shparlinski input | reading | A53 |
 
 ## The gap inventory
 
@@ -703,6 +704,13 @@ Arguments: the largest orbital count t to check, and a wall-clock budget in seco
 - **The even replacement.** The best even replacement is z². It still rotates the three blocks transitively, but its F-th power is only the square twist. So the fused class is whole at c ≡ 3 (mod 4) and splits in two at c ≡ 1 (mod 4). The foreign twist at η = 1 has odd order and cannot supply the missing odd element.
 - **Effect.** The F = 3 row pays ε = ½ under exactly the F = 1 row's condition, and the same supply condition c ≡ 3 (mod 4) avoids it. So the chiral ceiling table and §5's conclusion stand.
 - **What is owed.** The sentence should name the F = 3 co-winner. Also check whether any other element of the configuration (a further block, or a top element acting by an odd permutation that fixes every orbital) can make the z-generated class whole at c ≡ 1 (mod 4).
+
+### A53. Bhargava's candidate count as an input to the θ-ladder (added 2026-12-22)
+
+`arithmetic-of-density.md` §3.6 now has a conditional row from Bhargava, Hexagon 2610.00228v1, eq. (33)–(34). The count is ≫ (ε/log Y)·x/log x primes p ≡ u (mod M) with p − 1 = crQ, r ≤ x^ε and Q > x^{0.9} prime. It rests on PD Thm 3.1 and not on PD Thm 6.1 or the companion's transference theorems. *Owed before the row is used as more than a pointer:*
+1. **Match the form to Shparlinski's Thm 2.** Check the shift (p − 1 against the q + a of Li's inequality), whether a fixed residue class mod M is harmless or helpful, and whether a cofactor of size up to x^ε suffices for θ = 1 − ε.
+2. **Read the OpenAI Artin paper's Type II section** (`build/sections/08-type-ii.tex`, Lemma 10.2 and Prop. 10.3 in Bhargava's numbering) to confirm that the dependency chain stops at PD Thm 3.1 and §§3–5. Done for its citation list on 2026-12-22: the weighted-dilation-graphs companion is cited only for elementary sieve and density lemmas, with proofs included; the parity paper only for Siegel–Walfisz-type and long-prime exponential-sum lemmas. Its proofs were not read.
+3. **Recheck the status of PD Thm 3.1** at the next literature pass. Lichtman (arXiv:2611.28392) and Hughes (arXiv:2612.15815) build on its framework; neither is a referee report.
 
 ### A51. Reruns that need GAP, and the n = 10 condition tables
 

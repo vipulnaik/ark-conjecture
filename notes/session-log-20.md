@@ -387,3 +387,42 @@ In the cold build, `Phase3Check` was killed by the out-of-memory killer (exit 13
 - No command was run.
 - The G\*(22) section's claims (E ≤ 11 infeasible; UNKNOWN at 420 s).
 - Whether the 14/21 runs used `--parity`; the ledger names do not record it.
+
+## Part X — the PD(1) paper, its reception and Bhargava (fourth patch, on top of HEAD `7c431fd`)
+
+### 33. Read
+- **The OpenAI PD(1) paper** (clone of openai/math):
+  - §1, the proof map, and the statements of Thms 3.1, 6.1 and 7.1.
+  - §7 in full, checked against the hypotheses of 3.1 and 6.1: consistent everywhere, with the error terms recomputed.
+  - §8's factorial-measure part.
+  - §3's Cauchy reduction.
+  - The structure of the minor and major arcs: the minor arcs need only |α| ≤ 1, the major arcs only Siegel–Walfisz.
+  - §6's imported graph inputs (from S).
+  - **Not read:** §§4–5 (the memory identity and the moment bound), the rest of §6, S, Appendix 9, and §8's size-biased sampling.
+- **Reception:** Lichtman (arXiv:2611.28392) and Hughes (arXiv:2612.15815), via fetched summaries. Both build on the determinant framework, neither referees the paper, and neither touches Thm 6.1 or S.
+- **Bhargava, Hexagon 2610.00228v1** (PDF and TeX supplied by the user; the site is not reachable from the sandbox), read in full. Eq. (33)–(34) give positive relative density for p − 1 = crQ with r ≤ x^ε and Q > x^{0.9}, in a fixed class. Its only non-classical input is Prop. 3, from the OpenAI Artin paper's §10. That paper's citation list was checked: its Type II input is PD Thm 3.1; S is cited only for elementary lemmas, with proofs included.
+- **Lean landscape:** Mathlib v4.37 has no Siegel–Walfisz, Bombieri–Vinogradov, large sieve, Brun–Titchmarsh or Dickman function. OpenAI's tree has large analytic infrastructure of its own.
+
+### 34. Edits
+- `arithmetic-of-density.md` §3.6:
+  - a new conditional row (Bhargava's count; every θ < 1 at positive density, on PD Thm 3.1 only);
+  - the "superseded footnote" rewritten as the Artin-route paragraph, with its dependency chain;
+  - a 2026-12-22 status line on the PD paragraph.
+- `literature-findings.md` entry 24:
+  - the family 029 line is marked as superseded in strength;
+  - a new bullet records our reading, the reception, and the inference about Lean;
+  - the entry-2 and entry-21 cross-references now mention the narrower route.
+- `pending-checks.md`: new item A53, with a row in the owed table.
+- `scripts/check_doc_figures.py`: OpenAI, Bhargava, Hughes, Cureton and Thorner added to `EXTERNAL_ATTR`, so that their numbering (for example OpenAI's Lemma 10.2) is not reported as dangling.
+
+### 34a. The barrier to (BCP), recorded
+In answer to whether the method reaches (BCP) or (BH-SW): it does not, for structural reasons. The marks must divide the cofactor (cofactor ≳ exp(K·L^{0.1})), so the marking weight vanishes on the bounded-cofactor set; moving the marks to Q − 1 breaks the selector's band-invariance; positivity needs the summed cofactor family; and (BH-SW) needs exact densities, not a lower bound. Added to `arithmetic-of-density.md` §3.6 (after the Artin-route paragraph) and as `literature-findings.md` entry 21, item 3, scoped to the method as it stands.
+
+### 34b. Weight of the Bhargava preprint (from the user)
+Hexagon's metadata marks it "Human understanding: some parts", with mixed human and AI text. Both notes now say it is not evidence that the author checked or endorses the method: it is a Lean-checked deduction from Thm 3.1, and a modest update, not an independent confirmation.
+
+### 35. Not checked
+- Whether Shparlinski's Thm 2 consumes Bhargava's form exactly (A53.1).
+- The OpenAI Artin paper's proofs.
+- Bhargava's Lean development (not in the archive).
+- The full texts of Lichtman and Hughes; only fetched summaries were read.
