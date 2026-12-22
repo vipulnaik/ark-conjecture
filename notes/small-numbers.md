@@ -142,7 +142,7 @@ KSS covered digraphs from the start; this is Karp's own formulation, and every p
 | 7 | evasive (KSS) | not examined |
 | 8 | evasive (KSS) | not examined |
 | 9 | evasive (KSS) | not examined |
-| 10 | not settled in these notes. Forcing stops at μ\*_dir = 40 (provisional). The 2p and 3p constructions fail on arcs (`dir` §5b). | not examined |
+| 10 | not settled in these notes. Forcing stops at μ\*_dir = 40 (provisional). The 2p and 3p constructions fail on arcs (`dir` §6a). | not examined |
 | 11 | evasive (KSS) | not examined |
 | 12 | not examined | not examined |
 | 13 | evasive (KSS) | not examined |

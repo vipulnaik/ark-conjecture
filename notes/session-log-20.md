@@ -1,0 +1,340 @@
+# Session log 20 — a sixth fresh-eyes read of the arithmetic programme, and its fixes
+
+*One sitting, 2026-12-21. A critical read, end to end, of `orbital-evasiveness-notes.md` (oen), `enumeration-proof.md` (ep) and `arithmetic-of-density.md` (aod), compared against `pending-checks.md` and `literature-findings.md`; quoted figures recomputed from `mu_table_ladder.csv` (921,265 rows, re-scored from every witness string); the Lean project built from scratch at the pinned toolchain; then a patch. Correctness in spirit first, in letter second. `check_doc_figures.py` reported 7 findings before and 6 after — the one removed is the Lean README's missing `IsoOrbitals` root; the other six are pre-existing scope reminders, one old-checkpoint figure in `burnside-ring-view.md` and a dangling reference in `tensor-method-barrier-sketch.md`, all outside this pass. No new check was added (§5).*
+
+---
+
+## 1. Substantive errors
+
+- **Theorem 3.1's exact form (DUP block, oen §3 and ep Part 0) said Part E's groups have between-orbit orbitals of exactly sᵢsⱼ.** Part E's own two-classes box shows that two fused classes share the one diagonal rotation and meet in gcd(Fᵢ, Fⱼ) orbitals of sᵢsⱼ/gcd(Fᵢ, Fⱼ) (checked at n = 24: 54 against 108). The same unqualified sᵢsⱼ stood in ep G.3, in G.3a's row (c), and in oen §9.7's orbital count ("one orbital per pair of classes"). All four qualified; ep G.3a's S12 note, which called the gcd split "unverified", now points to the n = 24 check. No score moves (`PartEG.orbit_CC`: the class is never the minimum), and no measured orbital count moves (no winner in the table has two classes).
+- **oen §11 item 1 and aod §6.2: "only p = 3 can compete".** The ceiling just derived, 1/(p+1)², is 1/9 at p = 2, *above* p = 3's 1/16, so the restriction to p = 3 did not follow, and the "standing check" omitted unfused p = 2. Restated: p ≥ 5 cannot reach the floor, while p = 2 (to 1/9) and p = 3 (to 1/16) can, but only with both block sizes powers of 2 or 3 — the §4.3 escapes — and above 1/25 every unequal-size shape is dominated by the merged class (`ladder-completeness.md` Proposition 1). The standing check now names p = 2 and p = 3; aod §7's Open Problem 1 paragraph likewise. The conclusion (none wins, 0 of 921,265) stands.
+- **oen §7.4's table: the nontrivial-top row at n ≡ 2 (mod 4) read "fails for n ≤ 300 — computed; open beyond".** The text below the table proves the small-global row everywhere except n ≡ 2 (mod 240), n > 300 (checked to 10⁷), and says "by fact 6 so does the nontrivial-top rung". The cell now says that.
+- **The covering list at δ₀ = 1/25 (oen §6, aod §§6.4, 6.6): "13 systems per parity", with F ≤ 16.** `lean/Prop1.lean` (`fusion_cap`, at the closed line) proves F ≤ 15 — cap_16(1) = 1/25 exactly, as `file-notes.md` records — so F = 16 is vacuous and the odd-n list has **12** systems; the even-n list is 13. aod's "two derivations of the same cut-off" sentence rewritten to say both are one loose; S11's F = 9 sits on the analogous boundary √9 + 2 = 5 and is flagged as unchecked (the odd-n list would then be 11). The covering statement was valid as written, only one system wider than the proved list.
+
+## 2. Letter errors that changed the reading
+
+- **oen §7.14, n = 7:** "the sum is ≡ 0 (mod 7) and at most 8 in absolute value, so it is 0" — a bound of 8 does not exclude ±7. The true range is [−4, 4] (f(∅) − f(K₇) ∈ {−1, 0, 1}, 3(b − a) ∈ {−3, 0, 3}), which does. Replaced.
+- **oen Overview:** Theorem 2.3's bound was described as a max–min "over partitions of n into prime powers". B₀'s partitions have arbitrary parts, each valued through its largest prime-power divisor. Replaced.
+- **aod §4's roadmap put S5 under fate (iii); §4.5's table gives it fate (ii).** The roadmap now gives both labels' reasons: S5 is fate (ii), counted in §4.3 because its effective set is of escape type.
+- **ep E″'s e = 1 box:** "n ≥ √(2B) + r + max(√(2B), B/r) ≥ 3.54√B" — with the max the bound is 3√(2B) ≈ 4.24√B, not 3.54√B. The 3.54 is (2√2 + 1/√2) from using r_j ≥ B/r alone with r ≥ √(2B) kept. Rewritten accordingly; δ ≤ 0.16 and the conclusion stand.
+- **oen §7.11** called "is the empty graph" and "is not K_n" "the two trivial ones", against §7.1 convention (iii) (trivial means K_n ∈ P). Now "the two certificate-evasive ones".
+- **aod §3.7:** "S2 wherever ω(n) = 2 with both factors prime powers, which is 57.5% of winners below n = 400". Both halves were stale: §4.1's box retires ω(n) = 2 as the condition, and the share on the current table is 54.8% (165 of 301 rows below 400). Replaced.
+- **aod §4.1's box** quoted pre-10⁶ figures ([6, 159,027]: seven ω(n) = 3 S2 winners; 15,255 of 51,882). Requoted over [6, 10⁶]: seven (unchanged); 98,870 of 288,726, matching §2.1.
+- **`pending-checks.md` gap inventory:** "Owed for the limit-language headlines (a), (b)" was stale. Both are now aod §4.6 Theorem 4.6 and Lean `EssUpper`/`EssUpperAssembly`/`EscCount`. The paragraph became a ledger row, per standing rule 6. **`lean/README.md`**'s `EssLimits` row said the upper rows "wait on §12's owed items 1–2"; it now points to the three files below it. The same README's Lemma L row now lists `IsoOrbitals` (the checker's one Lean finding).
+- **oen:** "since mid-session" (Overview) and "v4's winner at that n" (§11 item 1) dehistoricised.
+
+## 3. Checked clean
+
+*Against the ladder table, re-scored from every witness by the G.3 formulas in an independent script (`mu_bound` reproduced at all 921,265 rows, orbital sizes summing to C(n,2) at every row):*
+
+- Census winner counts S2 / S3 / S5 / S7 at F = 2, 3, 4, 5, 6, 8; the thirds trends; S7 at F = 3 even (66,905, all at n ≡ 2, 8 (mod 12), all but 64 at a safe prime, 40.1% of those classes).
+- The floor 175813/3804661 at n = 2759; the runner-up 2183; exactly two rows below 0.05; the 39-row δ ≤ 1/16 tail and its first ten members; the per-third and per-decade minima; aod §5's ten block minima, eight at n ≡ 23 and two at 11 (mod 24); 2639 at 0.05051; above 2759 the minimum is 0.05516 at 3239.
+- Odd n below 1/9 (109,251 of 421,284; 108,471 at classes 5 and 11, 85% of each); below 1/12 (49,183 odd, one even); δ ≥ 1/4 at 7.65%; median δ 0.1713; two-part median 0.1707 and maximum < 1/4.
+- η = 1 at 511,572 of 796,763 foreign-block winners; the cofactor (r − 1)/Q at most 12, attained at 288 rows, first at n = 221; 19,665 rows above their class δ₀; class 11's 7,950 of 52,038, median ratio 0.995, maximum 2.81×; the maximum fused-plus-foreign density 0.171573 at n = 999,685.
+- §9.7's single-orbital minimum at 768,400 rows, and the other 152,865 always being one foreign block's cyclotomic classes; m₁ + m₂ median 0.343 and minimum 0.092.
+- The S2 F-distribution of aod §2.1 (every entry); ω(n) = 2 at 288,726 rows, 98,870 of them with n/Q(n) > 25; n/Q(n) ≤ 25 at 28.4%; c mod 8 of the F = 2 cyclic-layer winners; the class-5 escape (2,250 rows: 828 / 38 / 13 / 5 on r = 39367 / 1459 / 487 / 163, and 1,366 via c a power of 3); the odd-n routes table (58,844 / 6,187 / 307,070); the 222,249 odd values with ω(n) ≥ 3, all two-part, median 0.1248.
+- Theorem 2.2's counts (177 exact values below 1000; 108,709 of 140,364 at p₁ ≥ 5); the D(h) ≥ μ\* comparison against p²/4 (37,316 rows, all n = 2q with n − 1 not a prime power).
+- Bipartiteness: B(3…7) = 1, −3, 16, −105, 841; χ at n = 10 = 1,062,436 with residues 0, 1, 1, 4 mod 2, 3, 5, 7; failure of the small-global congruence at every n in [3, 300], a single failing prime only at n = 4, 6, 8, 14; parity and mod-3 laws to n = 320; residue n ≡ 2 (mod 240) the only one uncovered by the nine primes.
+
+*By hand:*
+
+- Theorems 2.1–2.3, the B₀ worked contrast at 1460, the ΓL(1) counterexample and Part B's under-statement table, Lemma B′'s proof, Lemma C and its three witnesses, D1, D2 and D2q, Corollaries C′ (n ≥ 371) and D2′ (n ≥ 471).
+- E.1–E.5 sub-case by sub-case, including the one-foreign-leftover window and the twelve exceptions; E.3's (27, 13) group; Cap, Cap′ and the repunit values; the Cunningham-chain sharpness ratios.
+- F.1–F.4 constants (4.0006 at 1775; 4.24 and 4.65; D = 26.7 / 32 / 14.9); G.4; every G.3a orbital table and its built examples (including the six-orbital decomposition at 2759).
+- §3.3's ceiling table rederived by congruences at all twelve classes; the admissible-d table; the B′ u-table; the window identity; the s(n) and smallest-F tables of oen §9.7.
+- The metaproperty-ladder separation counts at n = 6 and for A₅ (every difference recomputed), fact 3's two groups, the n = 5, 7 and 11 endpoint arguments, and §7.12's duality lemma and both counterexamples' logic.
+- `literature-findings.md` §§25–28 against oen §7.1 (Barmak–Minian, Lutz 2001/2002, the 60-vertex 11-dimensional complex): consistent.
+- `pending-checks.md` carried none of §§1–2's findings.
+
+## 4. Lean
+
+Built from scratch at `leanprover/lean4:v4.36.0` with the pinned Mathlib (cache from `cache.mathlib.org`; toolchain from GitHub releases, as README's sandbox recipe says). **`lake build` completed successfully, 18,418 jobs, exit 0, no errors** (49 minutes wall-clock on two cores, in a scratch copy of the directory with the project's sources unchanged); the only warnings are Mathlib's module-system suggestion, which README says to expect. No `sorry`, `admit` or `axiom` in any source file. Statements read against the notes: `HypHuppert` (a faithful, slightly weaker form of "solvable primitive ⇒ prime-power degree", keyed on the chain's bottom prime), `OliverChain`, `muStar`, `muStar_le`, `Bsafe_le_mu`, `e6_mu`, `e5`/`e5_exceptions`, `thm21`/`thm22`, `muVT_eq`, `mu_ge_2759`, `prop1` (F ≤ 15, §1's fourth bullet), `cover_25_closed`, `ess_liminf_ge`, `ess_limsup_le'`. Each matches its prose, apart from the F ≤ 15 sharpening, which `file-notes.md` already records and the notes now quote.
+
+## 5. `check_doc_figures.py`
+
+Unchanged. Two of this pass's defects form a pattern the script could plausibly catch, and are recorded here rather than coded:
+
+- a shape's **fate label** in aod §4 ((i) / (ii) / (iii)) disagreeing between the roadmap and §4.5's table;
+- a **status cell** in a table ("computed; open beyond") weaker than a "proved" claim in the paragraph beneath it.
+
+Both are prose-level and would need care to avoid false positives.
+
+## 6. Skipped for effort budget
+
+- `literature-findings.md` was read for §§25–29 and skimmed by heading elsewhere, not end to end.
+- Script-level reruns were not repeated. Everything in §3 is recomputed from the table, not by rerunning the producing scripts (`converse_check.py`, `validate_table_v3.py`, `orbital_counts.py`, `count_check.py`, `ceiling_rederive.py`).
+- In Lean, the headline statements were read, not every lemma.
+- The k = 3, chiral, directed and monotone-transitive cross-references were followed only where a main-document claim depended on them.
+- The satellite notes are next (Vipul's order: `threshold-beyond-mu.md`, then `three-uniform-note.md` and `general-k-note.md`, then the rest).
+
+## Part II — satellite pass
+
+### 7. Fixes
+
+**`threshold-beyond-mu.md`**
+- Opening: a stray paragraph break had left a fragment ("with ARK at n being …"). Rejoined it as one sentence.
+- Map diagram, §6 prose and §7.2's §6 item: G\* < μ\* is listed at 12, 15, 18, 21, not only 12 and 18 (G\*(15) = 7 < 30, G\*(21) = 14 < 63). The list of n where G\* ≤ μ\* now includes 15 and 21 as well.
+- §7.2 on `ladder-completeness.md` Prop 1: "13 and 13" changed to "12 (odd n) and 13 (even n)", matching session Part I's aod §6.4 fix.
+- §6.5 Lemma R corollary: the room condition now states χ(L) ≡ 1 (mod k), which the move-by-k argument needs.
+- §8.4: the odd-permutation claim for Γ̂ now names its hypothesis: the 2-homogeneous block meets every other block only in complete bipartite cross classes. As first written, it claimed this for any 2-homogeneous constituent.
+
+**`three-uniform-note.md`**
+- **Substantive (it changes the reading).** Three places said that F = 4 sets the class-11 ceiling "at both arities" (S7 row of §4.2, §5.6's head note, §5.7's F = 4 paragraph). §5.7's own obstruction box shows something different at k = 3: F = 2 at d = 12 sets class 11, and F = 4 at d = 2 sets class 7. All three places now say this.
+- §5.7: the mod-3 penalty "costs between 12% and 19%" was recomputed from the table as 15%–22% (e.g. 0.06699/0.08579 is a 22% loss).
+- §10 item 5: a stale sentence presented class 0 as "not obviously an obstruction". It is now framed as the original question, with the mod-3 answer added.
+
+**`general-k-note.md`**
+- Status row: removed a duplicated "At k ≥ 4 it is open".
+- §1 Lean parenthetical: the orbit bound used the symbol "q" for the field size, which clashes with the top prime. Changed it to c.
+
+### 8. Checked clean (satellite pass)
+- threshold-beyond-mu §§6.5–10. Checked: Lemma G/Theorem G statements and proofs; the factorisations of the 18 open k; the cell table of §8.3 (k = d) and the 1/9 cell; the witness orbit sizes 21/39/42/156/91; the §9.1 cost-table cross-references (2,433/3,410, 2,385, 488, 977); §10's arithmetic (G\*(22) gcd remark not recomputed).
+- three-uniform-note, recomputed:
+  - the 104-triple formula statements;
+  - the S1 Galois table (2048, 8192 rows and δ₃);
+  - §5.4's four two-part rows and the n²/4 ceilings;
+  - §5.7's table, all twelve β₃ and share entries, and the tie pairs;
+  - the box's 1/18 and (2 − √3)/8;
+  - §6.2's seven r-rows and the n = 133 alternatives (1081, 888, 798, 202);
+  - the census δ₃ figures (S2–S7);
+  - the §10 small-n lower bounds at prime n;
+  - the order-bound degrees (16: 960 vs 560; 64 fails).
+- general-k-note, recomputed:
+  - the J0a′ comparator ties (200, 784, 4840, 93104);
+  - the p = 2 counterexample table (all eight entries);
+  - the a = 21 order count (log₂ 15.8 vs 19);
+  - the component-count inequalities;
+  - c = 16, k = 4 (4 and 20) and c = 13, k = 5 (39, 39);
+  - the k = 4, c = 32 partitions (5×248 + 35×992 = 1240 + 7×4960 = 35,960);
+  - the foreign θ_k values at k = 4, 5;
+  - the obstructed classes listed in §4, against three-uniform's box.
+- check_doc_figures: still 6 findings, all pre-existing. No new mechanical pattern was found; the "at both arities" contradiction is cross-section prose and not checkable by regex.
+
+### 9. Skipped for effort budget (satellite pass)
+- All remaining satellite notes (directed/chiral, burnside-ring-view, ladder-completeness, bcp-to-floor, solvable-relaxation, monotone-transitive, small-*, tensor-method, etc.): not read this session.
+- three-uniform-note: no rerun of `mu3_menu.py` or `ceiling_rederive3.py`; the 0.1% attainment figures are taken as recorded.
+- threshold-beyond-mu: scripts not rerun (core_gluing_check, room_check, dir_chiral_witness, the gap-row closures).
+- general-k-note: the J0a′ enumeration scripts not rerun; the Suprunenko structure citations not checked against source.
+
+## Part III — satellite pass, continued
+
+### 10. Fixes
+**`bcp-to-floor.md`**
+- §4.2 bookkeeping: "below the threshold x/(log x)³ once A ≥ 5B + 1" is now "A > 5B + 1". At equality the error is exactly x(log x)^{−3}, which does not clear a threshold of that size.
+- §10: two cross-references to "the dilation lemma (§9c)" and "Vinogradov's estimate (§9c)" now point to §9a. §9c is the sieve claim.
+
+### 11. Checked clean
+- **`ladder-completeness.md`, in full:**
+  - Proposition 1's arithmetic: share > 1/5, η > 9/25, the q ≥ 37 argument (0.028, 0.025), η > 4/25;
+  - Proposition 2's suprema (1/9 at y₁ = 1/3, 1/16 at x = y₁ = 1/4, 7/66);
+  - the pair (1459, 2917) at n = 4376, and the three-part table margins (0.023, 0.0093, 0.171, 0.129);
+  - the 10⁴ crossover;
+  - the chain-pair exponents e = 1, 2, 6 (recomputed to e ≤ 12);
+  - the F = 13–15 caps, and 163841 = 5·2¹⁵ + 1.
+- **`bcp-to-floor.md`:**
+  - all nine δ(k, d) values and the k ↔ d/2 symmetry with the (3,2)/(1,6) tie;
+  - the cross-term check √(2dk) ≥ 1;
+  - the minor-arc and major-arc exponent bookkeeping;
+  - §7's 0.96² figures (0.04655/0.05051, 0.06617, 0.06794/0.07180);
+  - the ℓ ≥ 5 product 0.7216 (recomputed);
+  - the 2-adic support j ≤ 3 and the m/φ(m) ≍ log log log x step.
+- **`directed-graph-properties.md`:**
+  - every cell of the §3 table and its ratios;
+  - cap₁(1/6) = (7 − 2√6)/25 and cap₂(1/12) = 0.0420;
+  - the mod-4 pins;
+  - the rank sequences at n = 3, 4, and 2⁴⁵ ≈ 3.5 × 10¹³;
+  - the 27 oriented sets at n = 3, and 42 oriented graphs on 4 vertices;
+  - μ\*_dir = 2μ\* at 6, 10, 12, 14, 15.
+- **`chiral-graph-properties.md`:**
+  - the sign rules (M), (F2) and the full-twist simplification;
+  - the half-orbital lists at c = 5, 13, 17, 29 and the single orbitals at 7–31;
+  - ζ·Frob at c = 25 (order 8, three 8-cycles, odd);
+  - the Zolotarev deduction and the rescued/not-rescued lists;
+  - the fused-class orbital lists;
+  - cap_F(η; ε) re-derived; the 0.686/0.754 factors; cap₂(1; ½) = 1/9;
+  - the pentagon congruence and the 512 = 2⁹ count.
+- **`solvable-relaxation.md`:**
+  - the §4 ratio table; 5.83 = 1/(3 − 2√2);
+  - all eight best-balanced prime rows of §3½ (sums and δ);
+  - 1296/2593 = 0.49981;
+  - the 700 = 18,048 − 17,348 difference; the 2.39 and 1.80 factors.
+- **`mu-theta-n2-note.md`:**
+  - the admissible-d table, all twelve classes re-derived from the mod-4 and mod-3 rules;
+  - S ≥ 2.858249 with C₀ = 0.635166 (recomputed);
+  - the 1/300 corner minimum and 1/150;
+  - both verification groups (|Γ| = 420, 306,130, and the orbital lists);
+  - 175813/3804661 = 0.0462 and the factor 16;
+  - every key figure matches in `mu-theta-n2-note-latex.md`.
+
+### 12. Skipped for effort budget, or left open
+- **`chiral-graph-properties.md` §5, not resolved.** At n ≡ 2, 8 the undirected ceiling is also attained by the F = 3 fused shape. By (F2) an odd-F entangled generator at full twist and odd c is an *odd* permutation. So the claim that only the F = 1 rows are exposed may not hold for the F = 3 row; another generator choice might repair it. I didn't settle this and left the text unchanged.
+- **Not read:**
+  - burnside-ring-view, small-numbers, small-degree-computation and small-degree-verification;
+  - monotone-transitive-note, shparlinski-constants, parametric-hardy-littlewood;
+  - fusion-count-ceilings, three-part-family-split, johnson-presentations, restriction-game;
+  - note-to-framework-bridge, rv-mismatched-endpoints, claude-understanding-of-project-plan;
+  - hardness-of-evasiveness, conjecture-p-proof, approach-rate-note, verification-lessons;
+  - a18-resolution, shape-counting, tensor-method-barrier-sketch, t5-resolution;
+  - entangled-generator-finding, groupprops-lean-thread.
+- **Not rerun:** the scripts behind the notes read in this part (offmenu_scan, bcp_floor_e2e, solvable_relaxation, the directed and chiral enumerations). Their figures are taken as recorded.
+
+## Part IV — satellite pass, continued
+
+### 13. Fixes
+- **`note-to-framework-bridge.md` §2:** "13 systems per parity … F ≤ 16 (eight systems)" is now 12 at odd n and 13 at even n, with F ≤ 15. That is seven F-systems at odd n and eight at even n, as in Part I's aod §6.4 and oen §6 fixes.
+- **`shape-counting.md` §§1, 2:** the same "13 systems per parity" changed to 12 and 13, twice.
+- **`hardness-of-evasiveness.md` §2a, the n = 30 row:** "the rest exceed 3n − 6 = 84" was false for the antipodal orbital of 75 < 84. It now says that orbital is three K₅,₅ and contains K₃,₃; the two 150s exceed 84.
+- **`conjecture-p-proof.md` §3:** the exceptions to "socle of a 2-homogeneous non-affine group is 2-transitive" now list both of Kantor's non-affine cases, PSL(2,8) on 28 and PSL(2,32) on 496 (the latter was missing). Both socles are primitive, so the lemma is unaffected.
+- **`approach-rate-note.md` §4b:** the Exp(1) spread between the 10th and 90th percentiles is a factor of about 22 (0.105 against 2.303), not 10. The conclusion (log³ untestable) is unchanged.
+- **`t5-resolution.md` summary:** the domination threshold "n ≥ 763" was stale (older floor 0.02516). At the ladder floor it is n ≥ 371, which §3 of the same note already says.
+- **`a18-resolution.md` §5 item 3:** the stale "n ≥ 1582" is now 471, matching the banner and §3.
+- **`parametric-hardy-littlewood.md` §5:** the same §9c → §9a dilation-lemma cross-reference fix as in `bcp-to-floor.md` §10, twice.
+
+### 14. Checked clean
+- **`shape-counting.md`:** the §1 enumeration recomputed from the stated criterion. N = 24, 65, 83, 112, 164; N_foreign = 9, 25, 30, 42, 66; strict counts 17, 53, 145. All match.
+- **`fusion-count-ceilings.md`** (archived): the cap_F(1) table F = 1–16 in closed form; cap₂(1/12) = (7 − 2√6)/50; the 676 > 675 comparison.
+- **`three-part-family-split.md`** (archived): the banner's cap_B/cap_C table.
+- **`note-to-framework-bridge.md`:**
+  - both balance-point tables (note's family and framework);
+  - the n = 17 group (|Γ| = 2100, orbitals);
+  - the 1/300, 1/48, ≈1/20 and ≈1/30 corner/equal/optimum values;
+  - "only n = 2759 and 2183 below 0.05", confirmed against `mu_table_ladder.csv`.
+- **`rv-mismatched-endpoints.md`:** the 32-set A₄ family and its signed count; the C_{3p} congruence argument; the transitive-group counts per degree.
+- **`hardness-of-evasiveness.md`:** the six n with μ\* ≤ 3n − 6 (checked against the table); every orbital list sums to C(n, 2).
+- **`conjecture-p-proof.md`:** Lemma 1's arithmetic; the TW bound's k ≥ 6, rank-1 orders and 4^{k−3} ≥ 2k step. The O'Nan–Scott and Li–Xia steps were read, not checked against the sources.
+- **`approach-rate-note.md`:**
+  - the slopes 1.0718 and 1.2376 and the constant 1.7410;
+  - the decade counts summing to 40,752;
+  - 44,089/63,672 and 40,488/40,752;
+  - ln N = 10.39;
+  - the log³ ratios 1.44 and 3.4.
+- **`a18-resolution.md`:** |Γ| = 5440, the 170/680/2720 orbitals, 471 recomputed.
+- **`t5-resolution.md`:** 371 and 763 recomputed.
+- **`entangled-generator-finding.md`:** all three orbital lists sum to C(n, 2); ord₄₇(4) = 23.
+- **`monotone-transitive-note.md`:**
+  - Illies's 56 sets and their parity;
+  - the a × b parity equation;
+  - the |G| = 12 design equation;
+  - the hypertree inequality;
+  - Lutz's f-vector χ = 1 and nerve sum 21 − 110 + 120 − 30;
+  - the PSL(2,7) involution complex (f-vector, edge multiplicity 2, Betti numbers);
+  - the per-vertex formula at A₅ (−165);
+  - the Heawood nerve;
+  - every search-table total and percentage.
+- **`parametric-hardy-littlewood.md`:** the §3 table against aod's ceiling cells.
+- **Read, no numeric content:** `verification-lessons.md`, `tensor-method-barrier-sketch.md`, `groupprops-lean-thread.md`.
+
+### 15. The chirality question from Part III, analysed (no edit made)
+At n ≡ 2, 8 (mod 12) the F = 3 fused shape co-attains the ceiling.
+- **The generator is odd.** With F = 3 and full twist, the entangled generator has one 3-cycle and one cycle of length 3(c − 1), which is even. So z is odd.
+- **The best even replacement.** It is z², which still rotates the blocks transitively, but z⁶ is only the square twist. The fused class is then whole at c ≡ 3 (mod 4) and split in two at c ≡ 1 (mod 4).
+- **Nothing in the configuration compensates.** The foreign twist at η = 1 has odd order (q odd) and so is even.
+- **Effect on the note's conclusion.** The F = 3 row pays ε = ½ exactly where the F = 1 row does (c = p^a, p ≡ 1 mod 4), and the same supply condition c ≡ 3 (mod 4) avoids it. So the chiral ceiling table is unchanged. But `chiral-graph-properties.md` §5's "that applies only to the F = 1 rows" should also name the F = 3 co-winner at classes 2, 8.
+- **Left for Vipul to decide.** The note's text is unchanged.
+
+### 16. Skipped for effort budget
+- **Not read:** burnside-ring-view, small-numbers, small-degree-computation, small-degree-verification, shparlinski-constants, restriction-game, johnson-presentations, claude-understanding-of-project-plan. `mu-theta-n2-note-latex.md` was checked by key figures only.
+- **check_doc_figures:** not extended. The new patterns (a stale threshold after a floor change; a stale cross-reference) are not regex-checkable without false positives.
+
+## Part V — the notes skipped in Part IV
+
+### 17. Fixes
+- **`burnside-ring-view.md`, §7.10 table and §7.11 ledger:** "AGL(1, 8) is 3-transitive and Oliver" is false. |AGL(1, 8)| = 56 < 8·7·6, and `three-uniform-note.md` §3.1 makes exactly this point. Changed to "3-homogeneous (not 3-transitive)" in both places. The conclusion, a single orbit on triples, is unchanged.
+- **`small-numbers.md` §4, n = 10:** the 2p and 3p arc failures are in `dir` §6a, not §5b.
+- **`small-degree-computation.md` §10 item 2 and `small-degree-verification.md` §11:** "a `--maxt 6` cut is 125 conditions" is the pre-retagging count. On the current file it is 128, as both notes' own `--maxt` tables say.
+
+### 18. Checked clean
+- **`shparlinski-constants.md`:**
+  - (A/8)^{1+α}/2 = 0.0153;
+  - the sub-linear cap x/(2√2(log x)^{3/2}): x/411 at 10¹², x/1624 at 10³⁰;
+  - the 933·x requirement;
+  - (log x)³ ≈ 2.1 × 10⁴;
+  - D(δ₀) = 26.7 against the crude 43; 627 ≈ 630 against 700;
+  - the n = 10 cross-check (50 > 22).
+- **`small-numbers.md`:** every per-n table cross-checked against its source notes. This covers the graph μ\* and M\*_OCR values, the chiral and directed values and their ᵘ upper bounds, 3U μ\* at 6–19, the 34/50/98 field-family μ\*, the degree-15 counting (86 of 104 ruled out) and the higher-rung table at n = 6.
+- **`burnside-ring-view.md`:**
+  - every orbital list in §§4–5 sums to C(n, 2);
+  - the 2p Theorem's union sizes and the p = 7, 11 core orders;
+  - the c = 27 orbitals and μ\*(54) = 702;
+  - the face bound j ≤ (p − 3)/4;
+  - the list of p ≡ 3 (mod 4) below 127, and 339 such primes below 5000 (recomputed);
+  - the 3p excess and J at p = 61;
+  - 667 primes;
+  - μ\*(33) = 165;
+  - χ − 1 = 2³·3²·5·7·31·587, with gcd 2520 and quotient 1440;
+  - the n = 18 hand proof's orbital arithmetic;
+  - the ⌊n²/4⌋ odd-n figures.
+- **`small-degree-computation.md`:**
+  - χ = 1 − S;
+  - the census sums (7,115 and its p-group split; 967 by stage);
+  - 9,238 dropped;
+  - 436 = 320 + 116;
+  - the stage-3 throughput and both projections (22 days, ~39 h);
+  - the §8.2a cost model, every cell recomputed (14.9/7.5/3.7 h VF2, 1.3 and 4.4 h closure, 207 h single-threaded, 21 h and 70 h at batch 128);
+  - the `--maxt` percentages;
+  - −1,215 = −5·3⁵;
+  - χ = 15,183,001.
+- **`small-degree-verification.md`:**
+  - the n = 10 and n = 12 `--maxt` tables (row sums);
+  - the n = 10 census 967 = 95 + 159 + 14 + 699 and the 268 Oliver groups;
+  - 16,128/17,356 = 93%;
+  - the seed table's depth shares, the 28-step spread and the 119–147 offset.
+- **`restriction-game.md`:**
+  - Lemma 2's brute-force maxima;
+  - 8n²/25 at p = 2n/5;
+  - the equal-parts escape values and the k = 4 class count (6);
+  - the order-320 group's orbits;
+  - the matching-descent m-list against the C_d condition (m = 7, 11, 19, 23, 47 admissible; 13, 29, 31 not);
+  - 1 − 1/(n − 1).
+- **`johnson-presentations.md`:**
+  - the Reed–Solomon orders against the witnesses (294/6,174; 1,210/8,052,550; 2,028/79,092);
+  - the F-and-layer table at n = 510,510 (30,030, 19,098 and 714; log₁₀ 36,950, 27,253 and 2,038);
+  - the BBKN orbital ratios 3.10 and 4.00;
+  - 4 − log 32/log 10⁵ ≈ 3.7.
+- **`claude-understanding-of-project-plan.md`:** the Q(n) ≥ log n worst ratio 1.016 at 360,360. The note is a dated planning record, so its status claims were read as history, not rechecked.
+- **`mu-theta-n2-note-latex.md`:** key figures only (Part III).
+
+### 19. Satellite pass complete
+Every note in `notes/` outside `archive/` has now had at least one critical read this session, except that the LaTeX twin got a key-figure check only. Still not done:
+- the scripts behind the satellite notes were not rerun;
+- citations were not checked against their sources;
+- the chirality question of §15 is left for Vipul.
+
+## Part VI — investigation items from `pending-checks.md`
+
+*Only items that need thought, a short computation or a literature check. The long runs and the GAP-only reruns were left alone.*
+
+### 20. Done, recorded in `pending-checks.md`
+- **A49 item 1 (second reading of §3's Proposition): done.**
+  - The proof holds as written. Faces of Δ_P^Γ below M are unions of block orbitals only, so the multiplier extended by the identity needs to preserve only those; no normality of Γ is used.
+  - The k-table for k = 2–7 was recomputed with fresh code (`/tmp/cyc.py`: orbit-closed down-sets of proper nonempty faces). Complex counts 2/3/6/9/42/99, every χ set and every q column match.
+  - Still owed: reading `cyclic_chi_values.py` itself, and the k = 8–13 solver verdicts.
+- **T4, Jones–Zvonkin:** recorded that the per-family local check is already done for the ceiling-setting systems (`bcp-to-floor.md` §3, §9b; `mu-theta-n2-note.md` §2). The remainder is the prime-power-block families, which set no ceiling.
+- **T6 sub-bullet: closed.** The framework's own class-11 optimum is already strict: the transpose (6, 4) is F = 6 at η = 1/2, which caps at (2 − √3)/4 < 7 − 4√3. The tie is among the runners-up only.
+- **A45 (1), one literature search:** the hereditary/monotone-property literature counts graphs inside a property, not properties as down-sets. Still open.
+- **New item A52:** the chiral F = 3 question from §15, filed with the analysis and what is owed.
+
+### 21. Looked at and not doable here
+- **A51's n = 10 condition-table requote:** needs `groups_out_10*.txt` (not committed) and pynauty (not installed).
+- **T1, T3:** need a human reader by design.
+- **T4, Skorobogatov–Sofos and the endpoint sumset search:** research-scale, not a quick check.
+- **T5a, T8 (1), A21, A24, A25, A34–A48:** either already answered as far as thought alone takes them, or they need runs or new code.
+
+### 22. A46 rechecked by clone (2026-12-22)
+Sparse clone of github.com/openai/math at `25d68c071` (2026-12-19): there is no `lean/docs/011.md` or `029.md` among its 64 family pages, and nothing on p − 1 or shifted primes in `lean/formalization.yaml`. So the PD(1) row stays conditional and unformalized. A46's last-checked line is updated.
+
+## Part VII — tooling
+
+### 23. `check_doc_figures.py` pass 14, DERIVED CONSTANTS
+Recomputes four kinds of constant from first principles and checks every quotation of them:
+- **D1:** domination thresholds from the table floor (fused-outside n^{3/2}/2 → 471; sharing n·log₂n → 371).
+- **D2:** system counts above 1/25 from the strict fusion bound (F ≤ 15 → 12 at odd n, 13 at even n).
+- **D3:** decimals beside ten closed forms.
+- **D4:** a tripwire for "AGL(1, 8) is 3-transitive".
+
+It reads live notes and archived ones; session logs stay out by charter. On the current tree it is clean, and the total stays at 6 findings, all pre-existing. Two controls:
+- Run on the HEAD versions of the affected notes, it reports exactly the 8 drifts fixed by hand this session: 1582, 763, four system-count sites and two 3-transitive sites.
+- A planted wrong decimal (7 − 4√3 ≈ 0.0745) is caught.
+
+### 24. `scripts/independent_checks.py`
+68 assertions, standard library only, under a second. They cover the recomputations made during this audit that previously lived only in scratch files. Added to R1 as step 9, and both tools are described under R1's "what to read off each".

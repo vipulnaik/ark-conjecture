@@ -121,7 +121,7 @@ The main term of §4.2 has size `≍ x/(log x)²` (the Λ-weight soaks one logar
 
   > `g(a/q + η) = τ_d(q, a)·W(η) + O_A(x·(log x)^{2B − 2 − A})`, `W(η) = 𝔖_d ∫_window e(tη)·dt/(log t)²`.
 
-  *(Bookkeeping: the partial-summation factor P = (log x)^B and the sum over at most q ≤ P residue classes b each cost a factor P. Integrated against sup|f| ≪ x over 𝔐, of measure ≪ P³/x, the total major-arc error is ≪ x(log x)^{5B−2−A}, below the threshold x/(log x)³ once A ≥ 5B + 1. This is where the every-A form of (BH-SW) is used.)*
+  *(Bookkeeping: the partial-summation factor P = (log x)^B and the sum over at most q ≤ P residue classes b each cost a factor P. Integrated against sup|f| ≪ x over 𝔐, of measure ≪ P³/x, the total major-arc error is ≪ x(log x)^{5B−2−A}, below the threshold x/(log x)³ once A > 5B + 1. This is where the every-A form of (BH-SW) is used.)*
 
   This is the step a cardinality hypothesis cannot perform: without the per-class asymptotic, `g(a/q + η)` is undetermined for every `q ≥ 2`, and the major-arc integral with it.
 
@@ -282,12 +282,12 @@ At m = ∏_{ℓ ≤ L} ℓ with φ(m) ≍ log x, the factor m/φ(m) ≍ log L �
 > *If the n-free part Φ of a system satisfies Bateman–Horn with Siegel–Walfisz uniformity to moduli (log t)^B, for every A and B, and the one n-dependent form is (n − a x − c)/F with fixed a, c, F, over a fixed window of positive length, and the singular series is bounded below on the admissible classes, then (PHL-AA) holds for the system.*
 
 Step by step:
-- **Minor arcs, §4.1.** These use the size of the set S = {a x + c : Φ prime at x} in the window and Vinogradov's estimate for the free prime (§9c). Neither depends on Φ.
+- **Minor arcs, §4.1.** These use the size of the set S = {a x + c : Φ prime at x} in the window and Vinogradov's estimate for the free prime (§9a). Neither depends on Φ.
 - **Major arcs, §4.2 and §9a.** These use the main term of S at rationals with small denominators. That needs exactly the Siegel–Walfisz-quality hypothesis on Φ, and the Ramanujan-sum decay of the Fourier coefficients of a Bateman–Horn local measure. The decay holds for the local measure of any fixed linear system.
 - **Singular-series lower bound, §9b.** This is a finite local computation, to be redone per table. It is already done for the μ\* table here, and for the cyc table in `threshold-beyond-mu.md` Proposition L, which is the first instance of the principle.
 - **The deterministic reduction, §2.** This is where the group construction enters. It is per-invariant and separate from the analysis.
 
-**The general statement needs a check in two places.** The dilation lemma (§9c) and the completion at non-squarefree q (§9b) are written for F ∈ {1, 2, 4} and d ∈ {2, 4, 6, 12}. They read as coefficient-agnostic, but neither has been rewritten for general (a, c, F).
+**The general statement needs a check in two places.** The dilation lemma (§9a) and the completion at non-squarefree q (§9b) are written for F ∈ {1, 2, 4} and d ∈ {2, 4, 6, 12}. They read as coefficient-agnostic, but neither has been rewritten for general (a, c, F).
 
 **What does not extend.**
 - **The AL form.** The circle method's exceptional set is intrinsic, as for binary Goldbach.

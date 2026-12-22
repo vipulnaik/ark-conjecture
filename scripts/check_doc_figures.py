@@ -100,7 +100,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("table")
 ap.add_argument("docs", nargs="+")
 ap.add_argument("--pass", dest="only", default="all",
-                choices=["all", "figures", "scope", "prose", "hygiene", "census", "refs", "tables", "history", "s2", "witness", "pending", "bounds", "lean"])
+                choices=["all", "figures", "scope", "prose", "hygiene", "census", "refs", "tables", "history", "s2", "witness", "pending", "bounds", "lean", "derived"])
 ap.add_argument("--quiet", action="store_true", help="findings only")
 A = ap.parse_args()
 DOCS = [d for d in A.docs if d.endswith(".md")]
@@ -2360,6 +2360,87 @@ if A.only in ("all", "lean"):
             print(f"[ok] lean/README.md: no dates or hashes; {len(roots)} lakefile roots match the "
                   "area table and file-notes.md's index; companion documents exist; tables well-formed.")
 
+
+
+# ------------------------------------------------------------- PASS 14 DERIVED
+#
+# Constants that are not table figures but are DERIVED from one: thresholds that
+# follow from the density floor, system counts that follow from the fusion bound,
+# and decimals quoted beside a closed form.  Each is recomputed here from first
+# principles and every live quotation is compared against it.  Added in session
+# 20, when every one of these had drifted in at least one note after the quantity
+# it depends on moved (floor 0.02516 -> 0.046209; F <= 16 -> F <= 15).
+if A.only in ("all", "derived"):
+    print("\n" + "=" * 72 + "\nPASS 14  DERIVED CONSTANTS\n" + "=" * 72)
+    from fractions import Fraction
+    import math
+    _fl = min(rows, key=lambda r: Fraction(int(r["mu_bound"]), r["n"] * (r["n"] - 1) // 2))
+    FLOOR = Fraction(int(_fl["mu_bound"]), _fl["n"] * (_fl["n"] - 1) // 2)
+    fl = float(FLOOR)
+    # D1  domination thresholds.  A bound X(n) is excluded from attaining B(n)
+    #     once FLOOR*C(n,2) > X(n); the quoted threshold is the least such n.
+    def _thr(X):
+        n = 6
+        while not fl * n * (n - 1) / 2 > X(n):
+            n += 1
+        return n
+    THR = {
+        "fused-outside n^{3/2}/2 (a18)": (_thr(lambda n: n ** 1.5 / 2),
+            re.compile(r"(?:dominat|takes over|theorem)[^.\n]{0,60}?n ≥ (\d{3,4})|n ≥ (\d{3,4})[^.\n]{0,40}?ladder floor", re.I),
+            "a18-resolution.md"),
+        "sharing n·log₂n (t5)": (_thr(lambda n: n * math.log2(n)),
+            re.compile(r"(?:theorem for|from) \**n ≥ (\d{3,4})", re.I),
+            "t5-resolution.md"),
+    }
+    # D2  system counts above 1/25.  F is bounded by cap_F(1) = 1/(1+sqrt F)^2 > 1/25
+    #     strictly (cap_16(1) = 1/25 exactly, so F <= 15); F has the parity opposite
+    #     to n's; plus the five two-foreign systems.
+    FMAX = max(F for F in range(1, 40) if (1 + math.sqrt(F)) ** 2 < 25 - 1e-12)
+    ODD = sum(1 for F in range(2, FMAX + 1, 2)) + 5
+    EVEN = sum(1 for F in range(1, FMAX + 1, 2)) + 5
+    SYS_BAD = re.compile(r"\b(\d+) systems per parity|\b(\d+) and (\d+) above 1/25|"
+                         r"covering set to (\d+) and (\d+)\b")
+    # D3  decimals quoted beside a closed form.
+    CF = {"7 − 4√3": 7 - 4 * 3 ** .5, "3 − 2√2": 3 - 2 * 2 ** .5,
+          "5 − 2√6": 5 - 2 * 6 ** .5, "(2 − √3)/2": (2 - 3 ** .5) / 2,
+          "(2 − √3)/4": (2 - 3 ** .5) / 4, "(5 − 2√6)/2": (5 - 2 * 6 ** .5) / 2,
+          "(3 − 2√2)/2": (3 - 2 * 2 ** .5) / 2, "(7 − 4√3)/2": (7 - 4 * 3 ** .5) / 2,
+          "(2 − √3)/8": (2 - 3 ** .5) / 8, "(1+√3)^{−2}": (1 + 3 ** .5) ** -2}
+    CFRE = re.compile("(" + "|".join(re.escape(k) for k in CF) + r")\)?\s*(?:=|≈)\s*(0\.\d{3,})")
+    # D4  a known false statement worth a tripwire.
+    FALSE = [(re.compile(r"AGL\(1, ?8\) is 3-transitive"), "AGL(1,8) is 3-homogeneous, not 3-transitive")]
+    nd = 0
+    # Archived notes are included: their banners retire the framing, but several
+    # (a18, t5) declare their mathematics current, and a derived constant is
+    # mathematics.  Session logs stay out, by charter.
+    for d in LIVE + ARCHIVED_DOCS:
+        try: lines = open(d).read().split("\n")
+        except OSError: continue
+        b = os.path.basename(d)
+        for i, line in enumerate(lines, 1):
+            for lab, (val, rx, home) in THR.items():
+                if b != home: continue
+                for m in rx.finditer(line):
+                    v = int(next(g for g in m.groups() if g))
+                    if v != val and not re.search(r"older floor|at the time|0\.02516", line):
+                        nd += 1; print(f"{b} L{i}  D1 {lab}: quotes n ≥ {v}, floor {fl:.6f} gives {val}")
+            for m in SYS_BAD.finditer(line):
+                g = [int(x) for x in m.groups() if x]
+                if g and (sorted(g) != sorted([ODD, EVEN])[:len(g)] or len(g) == 1):
+                    nd += 1; print(f"{b} L{i}  D2 system count {g}: F ≤ {FMAX} gives {ODD} at odd n and {EVEN} at even n")
+            for m in CFRE.finditer(line):
+                k, s = m.group(1), m.group(2)
+                dec = len(s) - 2
+                if abs(float(s) - CF[k]) > 0.6 * 10 ** -dec + 1e-12:
+                    nd += 1; print(f"{b} L{i}  D3 {k} quoted as {s}, is {CF[k]:.{dec + 2}f}")
+            for rx, why in FALSE:
+                if rx.search(line):
+                    nd += 1; print(f"{b} L{i}  D4 {why}")
+    findings += nd
+    if not nd:
+        print(f"[ok] derived constants: domination thresholds {', '.join(f'{k} n ≥ {v[0]}' for k, v in THR.items())} "
+              f"at floor {fl:.6f}; F ≤ {FMAX} gives {ODD}/{EVEN} systems (odd/even); "
+              f"{len(CF)} closed forms checked against their quoted decimals.")
 
 print("\n" + "=" * 72)
 print(f"{findings} finding(s) needing a decision.")

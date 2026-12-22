@@ -512,7 +512,7 @@ This predicts the method's value, not M\*_OCR itself: **the forcing lower bound 
 | pairs, 6 | 15 | 6 | **9** (infeasible 8) | 49 of 50 |
 | triples, 6 | 20 | 10 | **12** (infeasible 11) | 49 of 50 |
 | triples, 7 | 35 | 14 | 14 (feasible at μ\*) | 76 of 80 |
-| triples, 8 | 56 | 56 | — (AGL(1, 8) is 3-transitive and Oliver) | — |
+| triples, 8 | 56 | 56 | — (AGL(1, 8) is 3-homogeneous (not 3-transitive) and Oliver) | — |
 | arcs, 6 | 30 | 12 | 12 (feasible at μ\*, CAP 3000) | 44 of 50 |
 | arcs, 10 | 90 | 40 | 40 (feasible at μ\*; CAP 200, MAXNODES hit) | 330 of 1,294 |
 | chiral pairs, 6 | 15 | 6 | 6 (feasible at μ\*) | 19 of 19 |
@@ -573,7 +573,7 @@ This predicts the method's value, not M\*_OCR itself: **the forcing lower bound 
 | chiral, 5 | 10 | 5 | 5 (trivial) | **exact**, all 8 A₅ classes and the global χ (`ocr_small.py`) | **M\*_OCR = 5** (infeasible at 4; 26 OCR properties at e_max 5, 44 in all) | under a second |
 | directed chiral, 5 | 20 | 10 (`mu_small_settings.g`) | 10 (trivial) | **exact**, all 8 A₅ classes and the global χ (`ocr_small.py`) | **M\*_OCR = 10** (infeasible at 6–9) | minutes |
 | 3-uniform, 7 | 35 | 14 | 14 (trivial) | restricted, 76 of 80 classes, exact closure | feasible at 14 | 90 s; the run at 17 ran out of memory |
-| 3-uniform, 8 | 56 | 56 | 56 = C(8, 3) | free: AGL(1, 8) is 3-transitive and Oliver | — | — |
+| 3-uniform, 8 | 56 | 56 | 56 = C(8, 3) | free: AGL(1, 8) is 3-homogeneous (not 3-transitive) and Oliver | — | — |
 
 **Reading the ledger.**
 - **Bold entries** are lower bounds above the max–min level.

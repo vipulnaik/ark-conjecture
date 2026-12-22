@@ -108,7 +108,7 @@ against ≈0.28 measured at n ≤ 25,620. And the mechanism is visible directly:
 >
 > So the three numbers that were loose in §4a all close at once: the offset climbs as predicted, its limit is ln 2 rather than 1 for a reason that has nothing to do with this framework, and the residual is the known second-order correction. **Nothing here is new arithmetic — it is the same singular series measured on 13× more data with the contaminating population removed.**
 
-**The log³ factor is still not tested and still not testable**, and the extension does not change that: over [10⁴, 10⁶] log³n moves by a factor 3.4 while the Exp(1) spread is a factor 10 between its 10th and 90th percentiles. That remains §6's open item.
+**The log³ factor is still not tested and still not testable**, and the extension does not change that: over [10⁴, 10⁶] log³n moves by a factor 3.4 while the Exp(1) spread is a factor of about 22 between its 10th and 90th percentiles (0.105 against 2.303). That remains §6's open item.
 
 ## 5. What the singular series does and does not give
 

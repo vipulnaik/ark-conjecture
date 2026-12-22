@@ -216,7 +216,7 @@ The (BCG) systems combine a Goldbach-type split with a Sophie Germain pair on th
 > Then **(PHL-AA) holds for Φ ∪ {ψ}**: for all but O_A(X/(log X)^A) of the n ≤ X in the admissible classes, the representation count is (1 + o(1)) times the prediction.
 
 **Why the proof carries over.**
-- **Minor arcs** (`bcp-to-floor.md` §4.1) use only the cardinality of S in the window and the Vinogradov estimate for the prime variable in ψ (§9c). Neither depends on which fixed system defines S.
+- **Minor arcs** (`bcp-to-floor.md` §4.1) use only the cardinality of S in the window and the Vinogradov estimate for the prime variable in ψ (§9a). Neither depends on which fixed system defines S.
 - **Major arcs** (§4.2) use exactly hypothesis 1: S's main term at rationals with small denominators, through the Fourier coefficients of its Bateman–Horn local measure, whose Ramanujan-sum decay is what makes the singular series converge. That property comes from the measure being a Bateman–Horn local measure of *some* fixed linear system, not from the specific forms.
 - **The singular-series lower bound** (§9b) is a finite local computation for each system. This is hypothesis 3. It has to be redone for each new table, and only ℓ that divide some coefficient can obstruct.
 - **The deterministic reduction** (§2) is where the specific group construction enters. It is separate from the analytic part. `threshold-beyond-mu.md` Proposition L has already reused §§4 and 9b "verbatim" for the cyc cells, which is one instance of this Principle.
@@ -225,7 +225,7 @@ The (BCG) systems combine a Goldbach-type split with a Sophie Germain pair on th
 - **No AL.** The circle method's exceptional set is intrinsic to the method, as in Montgomery–Vaughan.
 - **Nothing without hypothesis 1.** `bcp-to-floor.md` §6 shows a bare cardinality bound for S cannot feed the major arcs: there are sets of the right size for which almost all n are unrepresentable.
 
-**What to check before relying on the Principle in general.** `bcp-to-floor.md` §§4 and 9a–c are written for F ∈ {1, 2, 4} and d ∈ {2, 4, 6, 12}. The Principle claims the same steps work for any fixed coefficients. The places where coefficients enter are the dilation lemma (§9c) and the completion at non-squarefree q (§9b). Both look coefficient-agnostic on reading, but neither has been rewritten in general.
+**What to check before relying on the Principle in general.** `bcp-to-floor.md` §§4 and 9a–c are written for F ∈ {1, 2, 4} and d ∈ {2, 4, 6, 12}. The Principle claims the same steps work for any fixed coefficients. The places where coefficients enter are the dilation lemma (§9a) and the completion at non-squarefree q (§9b). Both look coefficient-agnostic on reading, but neither has been rewritten in general.
 
 ---
 
