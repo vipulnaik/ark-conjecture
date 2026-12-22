@@ -173,7 +173,7 @@ theorem two_le_card_comp (S : Setting G B₀) {E : Finset (Sym2 V)} (hE : E ∈ 
   obtain ⟨e, hnd, rfl⟩ := mem_image.mp hE
   simp only [mem_filter, mem_univ, true_and] at hnd
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have huv : u ≠ v := fun h => hnd (Sym2.mk_isDiag_iff.mpr h)
     obtain ⟨g, hg, hgx⟩ := S.trans u x
     have h1 : g u ∈ comp (D2.orbit2 G s(u, v)) x := by rw [hgx]; exact mem_comp_self _ _

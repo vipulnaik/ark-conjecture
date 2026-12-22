@@ -303,7 +303,7 @@ theorem view_admissible (C : Config) (hC : GAdm C) (hfo : C.FoFree) {F c d r t :
     | fo F' r' t' => exact absurd (hp.symm.mem_iff.mp (by simp [hz])) (hfo F' r' t')
   · simp only [view, List.filterMap_map]
     convert hnd2.2 using 1
-    apply List.filterMap_congr
+    apply List.filterMap_congr rfl
     intro z _; cases z <;> rfl
 
 /-! ### The twelve exceptional n: a one-class witness beats every fallback -/
@@ -530,7 +530,7 @@ theorem full_adm (C : Config) (hC : GAdm C) : GAdm C.full := by
     | fo F r t => exact this
   · simp only [Config.foreign, Config.full, List.filterMap_map] at hnd ⊢
     convert hnd using 1
-    apply List.filterMap_congr
+    apply List.filterMap_congr rfl
     intro z _; cases z <;> rfl
 
 theorem full_ff (C : Config) : C.full.FallbackFree := by

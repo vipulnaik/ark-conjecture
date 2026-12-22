@@ -294,10 +294,12 @@ Route 1 (import and bridge) is in place. Route 2, a Mathlib-native rewrite of `E
 - **Not covered:** `mu_ladder_exact.py`'s inline scoring (cross-checked against the exact table in `pending-checks.md` R0), D2 parts, and `Note.lean`'s note-specific values.
 - **The maxima, not just the terms (`../scripts/lean_model_max.py`, `pending-checks.md` R0d):** the Lean model's B_safe(n), maximised directly over the family `Prop1Final.prop1` reduces to above the line, equals the ladder table's value at every n ≤ 20,000 and on a window at 10⁵.
 
-> **Mathlib coverage, to recheck on every bump.** In the pinned Mathlib (v4.36.0), Mathlib has primitive and quasiprimitive actions, Jordan's theorems, Schur–Zassenhaus and solvable groups. It has no minimal-normal-subgroup or socle theory, no O'Nan–Scott, and no "a solvable primitive group is affine". Several results here are hand-proved because of that gap: `card_eq_of_abelian_normal`, `LemmaB.lemmaB_block_any`, the Step 0 and Lemma B′ arguments, and `LemmaB.mem_zpowers_of_orderOf_eq`. **When Mathlib is next bumped, check whether ready-made versions now exist.** Candidates:
+> **Mathlib coverage, to recheck on every bump.** In the pinned Mathlib (v4.37.0; rechecked at the bump from v4.36.0), Mathlib has primitive and quasiprimitive actions, Jordan's theorems, Schur–Zassenhaus and solvable groups. It has no minimal-normal-subgroup or socle theory, no O'Nan–Scott, and no "a solvable primitive group is affine". Several results here are hand-proved because of that gap: `card_eq_of_abelian_normal`, `LemmaB.lemmaB_block_any`, the Step 0 and Lemma B′ arguments, and `LemmaB.mem_zpowers_of_orderOf_eq`. **When Mathlib is next bumped, check whether ready-made versions now exist.** Candidates:
 > - socle / minimal normal subgroups;
 > - "solvable primitive ⇒ affine";
 > - normalisers of regular cyclic subgroups in Sym(p);
-> - uniqueness of subgroups of a given order in a cyclic group.
+> - uniqueness of subgroups of a given order in a cyclic group. **Available, and already in v4.36.0:** `IsCyclic.subgroup_eq_iff_card_eq` (`Mathlib/GroupTheory/SpecificGroups/Cyclic.lean`). Not yet swapped in, since a proof change does not belong in a toolchain bump; a candidate for the next Lean session.
+>
+> At v4.37.0 the other three are still absent (no `socle`, no minimal-normal-subgroup API, no solvable-primitive theorem, no normaliser-of-`zpowers` lemma).
 >
 > Swapping one in would mean a toolchain and Mathlib version bump, a re-pin of `lean-toolchain` and the lakefile `rev`, a fresh `lake exe cache get`, and fixing the name drift such bumps bring (see the lemma-name lesson above). So it is not to be done lightly. But it would shorten the proofs and move trust onto Mathlib's reviewed library.

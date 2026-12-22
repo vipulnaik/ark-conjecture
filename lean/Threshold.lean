@@ -144,7 +144,7 @@ theorem thr_F (p q b k : ℕ) [Fact p.Prime] [CharP K p] [NeZero k]
     obtain ⟨e, he, rfl⟩ := mem_image.mp ho
     simp only [mem_filter, mem_univ, true_and] at he
     induction e using Sym2.ind with
-    | h x y =>
+    | mk x y =>
       rw [Sym2.mk_isDiag_iff] at he
       rcases x with ⟨i, x⟩ | z <;> rcases y with ⟨j, y⟩ | z'
       · by_cases hij : i = j
@@ -244,7 +244,7 @@ theorem thr_1 (p q b k : ℕ) [Fact p.Prime] [CharP K p] [NeZero k]
     obtain ⟨e, he, rfl⟩ := mem_image.mp ho
     simp only [mem_filter, mem_univ, true_and] at he
     induction e using Sym2.ind with
-    | h x y =>
+    | mk x y =>
       rw [Sym2.mk_isDiag_iff] at he
       rcases x with x | z <;> rcases y with y | z'
       · have hxy : x ≠ y := fun h => he (by rw [h])

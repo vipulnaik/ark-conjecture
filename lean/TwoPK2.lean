@@ -215,7 +215,7 @@ theorem k2_orbitals {u : ZMod p} (hu : GoodMult u) :
   constructor
   · rintro ⟨e, hnd, rfl⟩
     induction e using Sym2.ind with
-    | h a b =>
+    | mk a b =>
       have hne : a ≠ b := fun h => hnd (Sym2.mk_isDiag_iff.mpr h)
       by_cases h : a.1 = b.1
       · exact Or.inl (orbit_same hu ⟨a, b, rfl, hne, h⟩)

@@ -508,9 +508,9 @@ theorem orbit_KK (i : ZMod F) {x y : K} (hxy : x ≠ y) :
     rw [Finset.card_image_of_injective, Finset.card_product, hT, Finset.card_univ, ZMod.card]
     rintro ⟨i1, e1⟩ ⟨i2, e2⟩ h
     induction e1 using Sym2.ind with
-    | h a1 b1 =>
+    | mk a1 b1 =>
     induction e2 using Sym2.ind with
-    | h a2 b2 =>
+    | mk a2 b2 =>
     simp only [Sym2.map_mk, Sym2.eq_iff, Sum.inl.injEq, Prod.mk.injEq] at h
     rcases h with ⟨⟨h1, h2⟩, -, h3⟩ | ⟨⟨h1, h2⟩, -, h3⟩
     · subst h1 h2 h3; rfl
@@ -696,7 +696,7 @@ theorem orbit_ge [Fintype U] (hneg : (-1 : (ZMod r)ˣ) ∉ U) (e : Sym2 (Pt F K 
       (min (Fintype.card U * r) (F * Fintype.card K * r))) ≤
       (D2.orbit2 (G (F := F) (K := K) ω U) e).card := by
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     rw [Sym2.mk_isDiag_iff] at he
     rcases x with ⟨i, x⟩ | z <;> rcases y with ⟨j, y⟩ | w
     · by_cases hij : i = j

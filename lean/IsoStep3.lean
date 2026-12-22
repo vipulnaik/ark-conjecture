@@ -168,7 +168,7 @@ theorem isoClosed_PinSz {Γ : Subgroup (Perm V)} {a : ℕ} (hleast : ∀ y, a �
     exact map_mem_pairsIn (hoO hf') σ
   obtain ⟨e', -, rfl⟩ := mem_image.mp ho'
   induction e' using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have hsub : orb Γ u ⊆ Oσ := by
       intro z hz
       obtain ⟨g, hg, rfl⟩ := mem_orb.mp hz

@@ -360,7 +360,7 @@ theorem orbit_ge [Fintype U] (hneg : (-1 : (ZMod r)ˣ) ∉ U) (e : Sym2 (K ⊕ Z
     min ((Fintype.card K).choose 2) (min (Fintype.card U * r) (Fintype.card K * r)) ≤
       (D2.orbit2 (G (K := K) U) e).card := by
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     rw [Sym2.mk_isDiag_iff] at he
     rcases x with x | z <;> rcases y with y | w
     · exact le_trans (min_le_left _ _) (orbit_KK U (fun h => he (by rw [h])))

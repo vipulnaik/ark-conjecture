@@ -49,7 +49,7 @@ theorem isoClosed_PinSz_gen {Γ : Subgroup (Perm V)} {a : ℕ}
   have hcover : ∀ w ∈ orb Γ x, ∃ f ∈ D2.orbit2 Γ e, w ∈ f := by
     intro w hw
     induction e using Sym2.ind with
-    | h x1 y1 =>
+    | mk x1 y1 =>
       have hx1 := (mem_pairsIn_iff hex).1
       have : w ∈ orb Γ x1 := by rw [orb_eq_of_mem hx1]; exact hw
       obtain ⟨g, hg, rfl⟩ := mem_orb.mp this
@@ -62,7 +62,7 @@ theorem isoClosed_PinSz_gen {Γ : Subgroup (Perm V)} {a : ℕ}
     exact map_mem_pairsIn (hoO hf') σ
   obtain ⟨e', -, rfl⟩ := mem_image.mp ho'
   induction e' using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have hsubu : orb Γ u ⊆ Oσ := by
       intro z hz
       obtain ⟨g, hg, rfl⟩ := mem_orb.mp hz

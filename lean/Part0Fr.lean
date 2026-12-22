@@ -290,7 +290,7 @@ theorem orbit2_res_le (Γ : Subgroup (Equiv.Perm V)) (S : Finset V)
         refine mem_image.mpr ⟨Sym2.map (resHom Γ S hS e ⟨g, hg⟩) z, ?_, ?_⟩
         · exact mem_image.mpr ⟨_, by simp; exact ⟨g, hg, rfl⟩, rfl⟩
         · induction z using Sym2.ind with
-          | h a b =>
+          | mk a b =>
             simp only [liftP, Sym2.map_mk]
             rw [resHom_apply, resHom_apply]
     _ ≤ _ := card_image_le
@@ -298,7 +298,7 @@ theorem orbit2_res_le (Γ : Subgroup (Equiv.Perm V)) (S : Finset V)
 theorem liftP_nondiag (S : Finset V) (e : S ≃ X) {z : Sym2 X} (hz : ¬ z.IsDiag) :
     ¬ (liftP S e z).IsDiag := by
   induction z using Sym2.ind with
-  | h a b =>
+  | mk a b =>
     simp only [liftP, Sym2.map_mk, Sym2.mk_isDiag_iff] at hz ⊢
     intro h; exact hz (e.symm.injective (Subtype.ext h))
 

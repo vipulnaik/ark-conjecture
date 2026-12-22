@@ -179,7 +179,7 @@ theorem k3_orbital_cases {o : Finset (Sym2 (V p))} (ho : o ∈ orbitals (U3 p)) 
   obtain ⟨e, hnd, rfl⟩ := mem_image.mp ho
   simp only [mem_filter, mem_univ, true_and] at hnd
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     obtain ⟨a, x⟩ := u; obtain ⟨b, y⟩ := v
     by_cases hxy : y = x
     · subst hxy

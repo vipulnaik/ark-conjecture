@@ -91,7 +91,7 @@ The per-file index, with the main theorem names, is the first section of `file-n
 
 ## Building
 
-This directory is a lake project. `lean-toolchain` pins `leanprover/lean4:v4.36.0`, `lakefile.toml` pins Mathlib to the tag `v4.36.0`, and `lake-manifest.json` records the exact dependency commits. The `.lean` files sit at the top level and import each other by bare module name (`import ArkCore`); the lakefile lists them as roots of one library with `srcDir = "."`.
+This directory is a lake project. `lean-toolchain` pins `leanprover/lean4:v4.37.0`, `lakefile.toml` pins Mathlib to the tag `v4.37.0`, and `lake-manifest.json` records the exact dependency commits. The `.lean` files sit at the top level and import each other by bare module name (`import ArkCore`); the lakefile lists them as roots of one library with `srcDir = "."`.
 
 ```bash
 cd lean
@@ -100,14 +100,16 @@ lake build                # ~20 minutes cold (the kernel checks in TwoForeign, T
 bash leancheck.sh         # per-file errors / warnings / sorry counts; or name files to check a few
 ```
 
+**Memory.** On an 8 GB machine, a cold `lake build` can lose a Lean worker to the out-of-memory killer ("Lean exited with code 137") when `Phase3Check` is compiled alongside another heavy file. That is not a proof failure: `lake build Phase3Check` on its own (about 1.5 minutes) followed by `lake build` completes. At v4.37.0 a successful build reports 18,615 jobs.
+
 `leancheck.sh` must run from this directory; it finds `lake` on `PATH` or in `~/.elan/bin`, and marks a file FAIL if the compiler exits nonzero even with no parsed error. The only expected warning is Mathlib's suggestion to adopt the module system, which it does not count.
 
 **Network, for a sandboxed container.** `lake exe cache get` needs `cache.mathlib.org`; cloning Mathlib needs GitHub. elan downloads toolchains from `releases.lean-lang.org`. If that host is blocked, fetch the tarball from GitHub releases and register it by hand:
 
 ```bash
-curl -sSfL https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o lean.tar.zst
+curl -sSfL https://github.com/leanprover/lean4/releases/download/v4.37.0/lean-4.37.0-linux.tar.zst -o lean.tar.zst
 python3 -c "import zstandard,tarfile; tarfile.open(fileobj=zstandard.ZstdDecompressor().stream_reader(open('lean.tar.zst','rb')),mode='r|').extractall('.')"   # no zstd binary in the image
-elan toolchain link leanprover/lean4:v4.36.0 $PWD/lean-4.36.0-linux
+elan toolchain link leanprover/lean4:v4.37.0 $PWD/lean-4.37.0-linux
 ```
 
 ## Conventions
@@ -116,7 +118,7 @@ elan toolchain link leanprover/lean4:v4.36.0 $PWD/lean-4.36.0-linux
 
 - **Named hypotheses are `structure`s, never `axiom`s.**
 - **Lean follows the text, not the reverse.** Names and statement order track the vetted documents; a formalisation that wants to rename something files a note instead.
-- **Keep the pin; don't bump in the middle of a piece of work.** Most Lean failures here have been name drift, not wrong mathematics. Where a goal is routine, prefer a tactic or old, stable lemmas over a named iff-lemma or convenience lemma. Known deprecations at this pin: `if_pos`/`if_neg` (use `simp only [h, ite_true]`, `↓reduceIte` or `split_ifs`), `Set.mem_setOf_eq` (use `Set.mem_ofPred_eq`), `push_neg` (use `push Not`).
+- **Keep the pin; don't bump in the middle of a piece of work.** Most Lean failures here have been name drift, not wrong mathematics. Where a goal is routine, prefer a tactic or old, stable lemmas over a named iff-lemma or convenience lemma. Known deprecations at this pin: `if_pos`/`if_neg` (use `simp only [h, ite_true]`, `↓reduceIte` or `split_ifs`), `Set.mem_setOf_eq` (use `Set.mem_ofPred_eq`), `push_neg` (use `push Not`); at v4.37, also `Equiv.Perm.mem_support` (use `mem_supportFinset_iff`). The build at v4.37.0 still prints deprecation warnings, not errors, for `csSup_empty` (use `sSup_empty`; `Chiral`, `Directed`), `Finset.nonempty_iff_ne_empty` / `Set.nonempty_iff_ne_empty` (use the `ne_empty_iff_nonempty` forms; `Chiral`, `TwoPNLevelOnly`, `Upper`, `Mersenne`) and `Finsupp.add_apply` (use `add_apply`; `SylowTransitive`). They are left alone, because each becomes an error only when Mathlib removes the old name.
 - **On a Mathlib bump, recheck the gaps** listed in `file-notes.md` ("Mathlib coverage"): several results here are hand-proved only because Mathlib lacked them.
 - **Home-made notions** in `E5Core`/`ArkCore` (`IsPrimeN`, `pairs`, …) have their Mathlib bridges tabled in `file-notes.md`; add any new one there in the same edit.
 - **A new file** gets a root in `lakefile.toml` and a row in `file-notes.md`'s index; `check_doc_figures.py --pass lean` checks both against this README's area table.

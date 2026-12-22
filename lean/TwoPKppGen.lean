@@ -69,7 +69,7 @@ noncomputable def bipP (p : ℕ) [Fact p.Prime] : DownProp (ZMod (2 * p)) where
       · intro b hb; exact ⟨σ b, by simpa using hb, by simp⟩
     · obtain ⟨e, he, hxy⟩ := mem_image.mp h
       induction e using Sym2.ind with
-      | h a b =>
+      | mk a b =>
         simp only [Sym2.map_mk] at hxy
         rcases Sym2.eq_iff.mp hxy with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
         · simpa using hf a b he
@@ -397,7 +397,7 @@ theorem bipP_card {G : Finset (Sym2 (ZMod (2 * p)))} (h : (bipP p).mem G) : G.ca
   have hsub : G ⊆ (E0 ×ˢ E1).image (fun ab => s(ab.1, ab.2)) := by
     intro e he
     induction e using Sym2.ind with
-    | h x y =>
+    | mk x y =>
       have hxy := hf x y he
       rcases par_zero_or_one (f x) with h0 | h0
       · refine mem_image.mpr ⟨(x, y), mem_product.mpr ⟨by simp [E0, h0], ?_⟩, rfl⟩

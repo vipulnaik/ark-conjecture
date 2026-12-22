@@ -246,7 +246,7 @@ theorem k1_orbitals {u : ZMod p} (hu : GoodMult u) :
   constructor
   · rintro ⟨e, hnd, rfl⟩
     induction e using Sym2.ind with
-    | h a b =>
+    | mk a b =>
       have hne : a ≠ b := fun h => hnd (Sym2.mk_isDiag_iff.mpr h)
       by_cases h1 : a.1 = b.1
       · exact Or.inl (k1_orbit_same hu ⟨a, b, rfl, hne, h1⟩)
@@ -313,7 +313,7 @@ theorem nondiag_sub : (univ : Finset (Sym2 (V p))).filter (fun e => ¬ e.IsDiag)
   intro e he
   simp only [mem_filter, mem_univ, true_and] at he
   induction e using Sym2.ind with
-  | h a b =>
+  | mk a b =>
     have hne : a ≠ b := fun h => he (Sym2.mk_isDiag_iff.mpr h)
     simp only [mem_union, Aset, Oset, Mset, mem_filter, mem_univ, true_and]
     by_cases h1 : a.1 = b.1

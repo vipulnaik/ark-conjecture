@@ -596,9 +596,9 @@ theorem orbit_KK (i : Fin m) (a : ZMod (F i)) {x y : K i} (hxy : x ≠ y) :
     rw [Finset.card_image_of_injective, Finset.card_product, hT, Finset.card_univ, ZMod.card]
     rintro ⟨i1, e1⟩ ⟨i2, e2⟩ h
     induction e1 using Sym2.ind with
-    | h a1 b1 =>
+    | mk a1 b1 =>
     induction e2 using Sym2.ind with
-    | h a2 b2 =>
+    | mk a2 b2 =>
     simp only [Sym2.map_mk, Sym2.eq_iff, Sum.inl.injEq, Sigma.mk.injEq, heq_eq_eq, true_and,
       Prod.mk.injEq] at h
     rcases h with ⟨⟨h1, h2⟩, -, h3⟩ | ⟨⟨h1, h2⟩, -, h3⟩
@@ -1075,7 +1075,7 @@ theorem partE_M (p q : ℕ) (b : Fin m → ℕ) [Fact p.Prime] [∀ i, CharP (K 
         crossN C.sizes := fun u v hu hv huv =>
     List.mem_append_right _ (by rw [hsz]; exact cross_mem xs ys huv hu hv)
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     rw [Sym2.mk_isDiag_iff] at he
     rcases x with ⟨i, a, x⟩ | ⟨j, z⟩ <;> rcases y with ⟨i2, a2, y⟩ | ⟨l, w⟩
     · by_cases hii : i = i2

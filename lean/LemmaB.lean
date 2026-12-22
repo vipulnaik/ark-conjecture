@@ -150,11 +150,11 @@ theorem affine_of_normal_cycle {r : ℕ} [Fact r.Prime] (H : Subgroup (Equiv.Per
   have hσc : σ.IsCycle := Equiv.Perm.isCycle_of_prime_order'' (by rw [ZMod.card]; exact hr)
     (by rw [ZMod.card]; exact hσo)
   have hmove : ∀ x, σ x ≠ x := by
-    have hs : σ.support = Finset.univ := by
+    have hs : σ.supportFinset = Finset.univ := by
       apply Finset.eq_univ_of_card
       rw [← hσc.orderOf, hσo, ZMod.card]
     intro x
-    rw [← Equiv.Perm.mem_support, hs]
+    rw [← Equiv.Perm.mem_supportFinset_iff, hs]
     exact Finset.mem_univ x
   -- coordinates: k ↦ σ^k 0
   let e : ZMod r → ZMod r := fun k => (σ ^ k.val) 0

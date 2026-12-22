@@ -53,7 +53,7 @@ theorem minOrb_le_minOrbDir (Γ : Subgroup (Perm V)) : minOrb Γ ≤ minOrbDir �
       simp only [Evasive.orbitals, mem_image, mem_filter, mem_univ, true_and] at ho
       obtain ⟨s, hs, -⟩ := ho
       induction s using Sym2.ind with
-      | h a b => exact hne ⟨_, (a, b), by simpa using hs, rfl⟩
+      | mk a b => exact hne ⟨_, (a, b), by simpa using hs, rfl⟩
     simp [minOrb, hemp]
 
 theorem bddDir (n : ℕ) :

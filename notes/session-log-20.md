@@ -338,3 +338,29 @@ It reads live notes and archived ones; session logs stay out by charter. On the 
 
 ### 24. `scripts/independent_checks.py`
 68 assertions, standard library only, under a second. They cover the recomputations made during this audit that previously lived only in scratch files. Added to R1 as step 9, and both tools are described under R1's "what to read off each".
+
+## Part VIII — Lean toolchain bump, v4.36.0 → v4.37.0 (second patch, on top of Parts I–VII)
+
+### 25. The bump
+`lean-toolchain` and the lakefile `rev` were moved to `v4.37.0`. `lake update mathlib` re-pinned the manifest: Mathlib is at `b19a33d` (tag `v4.37.0`), with its dependencies re-resolved, and the prebuilt cache downloaded in full (9,211 files). The core toolchain came from GitHub releases, as in the README's sandbox recipe.
+
+### 26. What broke, and the fixes
+Eleven errors in the first build, then more in files that build had not reached. All of it is name drift, in three kinds:
+- **`Sym2.ind`'s case label changed from `h` to `mk`:** 25 sites in 16 files. Each is the line straight after `induction … using Sym2.ind with`; I changed only those lines, not other `| h` alternatives.
+- **Mathlib's Finset-valued `Equiv.Perm.support` is now `supportFinset`,** and `mem_support` is deprecated in favour of `mem_supportFinset_iff`. Two lines in `LemmaB.lean`.
+- **`List.filterMap_congr` gained a leading `l = l'` argument,** now passed as `apply List.filterMap_congr rfl`. Two sites in `E6.lean`.
+
+The diff to `.lean` files is 29 lines in 18 files. Every changed line is a case label, a lemma name or an added `rfl`. No `theorem`, `def`, `structure` or hypothesis line changed, so no statement checked against the text in Part I has moved.
+
+### 27. Checked clean
+- The full build succeeds: "Build completed successfully (18,615 jobs)". The count was 18,418 at v4.36.0; the difference is Mathlib's own growth.
+- No `declaration uses 'sorry'` anywhere in the build logs, and no `sorry`, `admit` or `axiom` outside comments.
+- `check_doc_figures.py` PASS 13 (Lean): ok, with 84 lakefile roots matching. The full checker run is unchanged at 6 pre-existing findings.
+- The remaining warnings are deprecations, not errors: `csSup_empty`, `Finset/Set.nonempty_iff_ne_empty` and `Finsupp.add_apply`, in 7 files. They are listed in `lean/README.md` and left alone, since each becomes an error only when Mathlib removes the old name. Beyond those, only the module-system suggestion appears.
+- **Mathlib-coverage recheck** (`file-notes.md`, required on a bump). Socle and minimal-normal-subgroup theory, "solvable primitive ⇒ affine" and normalisers of `zpowers` are still absent. Uniqueness of subgroups of a given order in a cyclic group **is** available, as `IsCyclic.subgroup_eq_iff_card_eq`, and was already present at v4.36.0. That is recorded as a candidate swap and deliberately not done here.
+
+### 28. Operational note
+In the cold build, `Phase3Check` was killed by the out-of-memory killer (exit 137) twice while running alongside another heavy file on this 8 GB container. Built alone, it takes about 1.5 minutes; `lake build` then completes. This is now in the README. Also: `leancheck.sh` did not finish within the 10-minute tool limit here, so the per-file pass rests on the `lake build` logs instead.
+
+### 29. Docs touched
+`lean/README.md`: the pins, the sandbox recipe, a memory note, the job count and the deprecation list. `lean/file-notes.md`: the coverage recheck. `lean/formalisation-rationale.md`: the lemma-name lesson, now earned four times.

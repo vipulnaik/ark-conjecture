@@ -143,7 +143,7 @@ theorem minOrb_le_pairs {V : Type} [Fintype V] [DecidableEq V] (Γ : Subgroup (E
         fun h => hne (g.injective h)⟩, by simp [Sym2.map_mk]⟩
     have he' : e ∈ (univ : Finset V).offDiag.image Sym2.mk.uncurry := by
       induction e using Sym2.ind with
-      | h a c =>
+      | mk a c =>
         simp only [Sym2.mk_isDiag_iff] at he
         exact mem_image.mpr ⟨(a, c), mem_offDiag.mpr ⟨mem_univ _, mem_univ _, he⟩, rfl⟩
     have := D2.orbit2_card_le Γ _ hS he'

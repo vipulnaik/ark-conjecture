@@ -77,7 +77,7 @@ theorem k3_copy : ∀ Q ∈ Evasive.orbitals (U3 p), ∃ σ : Perm (V p),
   simp only [Evasive.orbitals, mem_image, mem_filter, mem_univ, true_and] at hQ
   obtain ⟨e, hnd, rfl⟩ := hQ
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     obtain ⟨a, x⟩ := u
     obtain ⟨b, y⟩ := v
     have hne : (a, x) ≠ (b, y) := fun h => hnd (Sym2.mk_isDiag_iff.mpr h)

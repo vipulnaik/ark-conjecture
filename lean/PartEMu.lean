@@ -77,7 +77,7 @@ theorem transport {X : Type} [Fintype X] [DecidableEq X] (G : Subgroup (Equiv.Pe
       rw [hy'] at hy
       intro hd; apply hy
       induction y using Sym2.ind with
-      | h a b =>
+      | mk a b =>
         simp only [Sym2.map_mk, Sym2.mk_isDiag_iff] at hd ⊢
         rw [hd]
   · obtain ⟨g, hg, hgxy⟩ := htr (e.symm x) (e.symm y)
