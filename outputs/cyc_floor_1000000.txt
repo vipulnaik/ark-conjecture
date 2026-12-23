@@ -1,0 +1,17 @@
+N = 1000000, THR = 0.15: 373983 of 921265 rows examined (mu* below THR*C(n,2)); 373924 lifted; 2173 s
+lowest rows (n, mu*/C, lower bound for mu*_cyc/C, shape F c r):
+       923  0.07592  0.09378  (5, 128, 283)
+      5219  0.09721  0.09721  not lifted
+      3959  0.09956  0.09956  not lifted
+      3523  0.09971  0.09971  not lifted
+      1175  0.06065  0.10059  (2, 401, 373)
+      1703  0.07638  0.10098  (4, 271, 619)
+      1127  0.10128  0.10128  not lifted
+     15515  0.07097  0.10159  (4, 2473, 5623)
+by decade:  range | min mu*/C at n | min of the lower bound for mu*_cyc/C at n
+   [6, 99]  0.10431 at 99  |  0.13927 at 63
+   [100, 999]  0.05703 at 527  |  0.09378 at 923
+   [1000, 9999]  0.04621 at 2759  |  0.09721 at 5219
+   [10000, 99999]  0.05829 at 22139  |  0.10159 at 15515
+   [100000, 999999]  0.06391 at 118703  |  0.13955 at 130067
+against mu_cyc_bounds_4000.csv (L_new) on the shared rows: equal 1031, lower here 1 (shapes not scored here), higher here 0 (must be 0)

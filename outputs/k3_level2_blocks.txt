@@ -1,0 +1,3 @@
+Z/23 x| C_11, q = 11: 7 orbits on triples, types [1, 2, 2, 2]; smallest orbit 253, its types [1, 2, 2, 2]; same-type control ISO: True; cross-type pairs isomorphic: 0 of 6; whole-class choices with count = 1 mod q: 1, e.g. [1] => level 2 = 253
+Z/29 x| C_7, q = 7: 18 orbits on triples, types [2, 4, 4, 4, 4]; smallest orbit 203, its types [2, 4, 4, 4, 4]; same-type control ISO: True; cross-type pairs isomorphic: 0 of 10; whole-class choices with count = 1 mod q: 6, e.g. [4, 4] => level 2 = 203
+Z/13 x| C_3, q = 3: 10 orbits on triples, types [2, 4, 4]; smallest orbit 13, its types [4]; same-type control ISO: True; cross-type pairs isomorphic: 0 of 0; whole-class choices with count = 1 mod q: 1, e.g. [4] => level 2 = 13

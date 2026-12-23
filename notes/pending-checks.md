@@ -35,7 +35,6 @@ Both contiguous, no worklist tail, **0 uncertified rows**, minimum **175813/3804
 | owed | kind | item |
 |---|---|---|
 | items needing a human reading | judgement | §2a |
-| the floor of μ\*_cyc on (10⁵, 10⁶] | run, optional | R14 |
 | integrating `threshold-beyond-mu.md` | writing | A50 |
 | the GAP-only reruns of `burnside-ring-view.md` | run, needs GAP | A51 |
 | Bhargava's count: read the OpenAI Artin proofs, and recheck PD Thm 3.1's status | reading | A53 |
@@ -310,19 +309,6 @@ python3 biclique_table.py --nmax 100000 --out biclique_table_100000.csv   # roug
 
 **Worth doing only to watch the thin families recede** — at 10⁴ the generic share of winners is still 16% at class 11 and 38% at class 5. Beyond 10⁵ the script needs restructuring: it loops over (c, F, r) per n, so it should instead iterate over η = 1 foreign primes r and prime powers c once, scattering into n. *Not enumerated, deliberately:* S12 (two matching classes of one prime, different sizes), which could in principle be structured — it would show as an n where a hand construction beats the table.
 
-## R14. `cyc_floor_scan.py` above 10⁵ — the floor of μ\*_cyc on the full table
-
-Lower-bounds μ\*_cyc(n) (`threshold-beyond-mu.md` §§3–4) on the rows whose μ\* is below THR·C(n,2), over the shapes n = Fc + r with F ∈ {1, 2, 3, 4, 5, 6, 8}, and prints the least value by decade beside μ\*'s. **Run to 10⁵ at THR = 0.12 in 9 s** — the decade table is in the note's §4; the infimum to 10⁵ is in [0.0887, 0.0938].
-
-```bash
-cd scripts
-python3 cyc_floor_scan.py 1000000 0.15 ../outputs/cyc_floor_1000000.csv   # not run; est. 20–30 min
-```
-
-**What the run settles:** the least value on (10⁵, 10⁶]. A partial run at THR = 0.11 (5 min, output not kept) lifted all 99,295 examined rows, the least to 0.1396 at n = 130067; rows with μ\* between 0.11 and 0.14 were not examined, so the decade's minimum is only known to be at least 0.11. THR must exceed the minimum found for the minimum to be exact: the script prints ">= THR" otherwise. **Expected:** a decade minimum near 0.14 at n ≡ 11 (mod 12), every examined row lifted, medians approaching 3 − 2√2 = 0.1716 at odd n.
-
-**Traps.** (1) The figures are lower bounds for μ\*_cyc: one-foreign shapes only, no entangled shape, c restricted to the window in which a shape can reach 0.078·n²/2. (2) An unlifted row is not a failure — n = 1159 is bound on a fused matching class, which the device does not touch. (3) The script's self-check against `threshold_scan_4000.csv` must print "higher here 0". (4) Upper bounds are `cyc_certify.py`'s business, which reads `threshold_scan.py`'s output and so reaches 4000 only; extending the certification needs `threshold_scan.py`'s output on the longer range or a version of `cyc_certify.py` that takes this script's CSV.
-
 ## Closed, kept as a one-line ledger
 
 *Items retired without residue, so a reader meeting a reference to them elsewhere can tell what happened. Full accounts are in the session logs.*
@@ -375,6 +361,7 @@ python3 cyc_floor_scan.py 1000000 0.15 ../outputs/cyc_floor_1000000.csv   # not 
 | **A49 item 1 (part)** | second reading of the cyclotomic Proposition; k-table to k = 7 | **done 2026-12-21** (session-log-20 Part VI) — the proof holds as written (faces are unions of block orbitals, so no normality is used); complex counts 2/3/6/9/42/99, every χ set and q column match independent code, now in `independent_checks.py`. The script read and k = 8–13 stay under A49 |
 | **A52** | chiral F = 3 co-winner at n ≡ 2, 8 (mod 12) | **resolved 2026-12-22** (`chiral-graph-properties.md` §5, the F = 3 box) — the generator is odd (rule F2); z² is whole iff c ≡ 3 (mod 4); at c = p^a with p ≡ 1 (mod 4) no element of any Oliver chain restores the class (cyclic-layer parity argument, checked over all units at c = 5–41); penalised F = 3 (0.0840) stays below penalised F = 1 (0.1010), so the table stands. Not covered: p ≡ 3 (mod 4) with a even, and p = 3, as the note records |
 | **A53 item 1** | does Bhargava's count fit Shparlinski's Thm 2? | **yes** (2026-12-22, `aod` §3.6) — cardinality only; shift r − 1; a fixed class is a subset; a cofactor ≤ x^ε gives every α < 1 − ε; window (x/8, x/4], c₀ = 1/8; Q prime |
+| **R14** | `cyc_floor_scan.py` on (10⁵, 10⁶] at THR = 0.15 | **done 2026-12-22** — 36 min (not the estimated 20–30); 373,983 of 921,265 rows examined; the decade's least lower bound for μ\*_cyc/C(n,2) is 0.13955 at n = 130067, exact for the bound; self-check "higher here 0" passes. Recorded in `threshold-beyond-mu.md` §4; summary in `outputs/cyc_floor_1000000.txt`, CSV (17 MB) not kept |
 
 ## §2a. Needs human thought
 
@@ -649,7 +636,7 @@ Arguments: the largest orbital count t to check, and a wall-clock budget in seco
 
 **Owed:**
 1. A line-by-line read of `cyclic_chi_values.py`, and the k = 8–13 solver verdicts (k = 10 and 12 have their own independent checks). (The Proposition's second reading and the k ≤ 7 recomputation are done; see the ledger.)
-2. The device inside the exact enumerator, for μ\*_cyc over [6, 10⁶] (R14 is the scan-level run).
+2. The device inside the exact enumerator, for μ\*_cyc over [6, 10⁶] (the scan-level run, R14, is done; see the ledger).
 3. The class-by-class ceilings rescanned at efficiency 1.
 4. Certification gaps from `cyc_certify.py`: the matching-prime reading with a partial twist at the rows still open (110, 154, 171 were done by hand), and seven rows of the foreign reading.
 5. Whether entangled shapes with F > 1 matter for s(n). (`biclique_table.py` now enumerates the F = 1 entangled shape; to 10⁴ it changes only s(15), 5 → 7.)
