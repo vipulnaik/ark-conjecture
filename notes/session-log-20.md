@@ -506,3 +506,15 @@ New `scripts/ocr_core12_layers.py`; output in `outputs/ocr_core12_layers.txt`. I
 - These are lower bounds for the full list only: the core was chosen for the closure layer.
 - Recorded in `burnside-ring-view.md` §7.1b.
 
+## Part XV. While the long runs wait (2026-12-23)
+
+### 48. The closure certificate at n = 12, the family B(m), and A₅ orbit complexes
+- **Closure, linearised** (`ocr_core12_cert.py`, `outputs/ocr_core12_cert.txt`):
+  - the box LP, with or without containment rows, is feasible from 12;
+  - Sherali–Adams level 2 is infeasible through 29 and feasible from 30;
+  - the Farkas ray at 29 has 139 nonzero rows and uses 6 of the 9 groups.
+  - Level 3 is in `LONG_RUNS.md`.
+- **B(m)**, "forcing reaches m² at n = 2m", is tabulated by m in `burnside-ring-view.md` §7.9. The method fails at m = 5. The testable version B′ (m not a prime power) has its smallest new case at m = 10. The test list needs p-subgroups and three-part products (the n = 12 core contains 3-groups and two groups outside every hand-built category); it is in `LONG_RUNS.md`.
+- **A₅ orbit complexes, exhausted on 15 points:** all 8,191 unions of the 13 face-orbit types on A₅/V. 36 reach χ = 1, and none passes the link test. Recorded in `monotone-transitive-note.md` §6 item 3a.
+- **Unfinished, moved to `LONG_RUNS.md`:** the 20-point exhaust (stopped after 43 min) and the 30-point k ≤ 6 run (stopped after 26 min), plus SA level 3, the full-list lower layers at n = 12, and B′(10) at n = 20.
+

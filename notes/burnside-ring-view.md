@@ -208,6 +208,12 @@ So the **linear Helly number at n = 6 is 4**, against 3 for the full constraints
 
 So on this core, positivity and arithmetic add nothing beyond μ\*, and **the whole gain from 18 to 36 is subgraph closure**. At n = 6 every layer gives 9, and the 2p and 3p theorems need no closure at all. So n = 12 is the first place where closure is the mechanism. Its gain also runs past what the theorems reach, which is the step from μ\* to μ\* + O(p). *Caveat:* the core was selected for the closure layer, so 12, 18 and 18 bound the lower layers on the full S₁₂ list from below only. Running them on all 6,211 lines was not attempted.
 
+**Linearising the closure layer** (`ocr_core12_cert.py`; `outputs/ocr_core12_cert.txt`). Same core, solved by HiGHS.
+- The box LP (0 ≤ x ≤ 1) and the box LP with x_c ≤ x_d for each containment are both feasible from 12. So **closure contributes nothing linearly**, and a certificate for the gain has to be at least quadratic.
+- **Sherali–Adams level 2** of 0/1 + closure is infeasible through 29 and feasible from 30. So degree-2 products recover 18 → 30 of the gap to 36.
+- **Its Farkas certificate at 29 is sparse:** 139 of 66,282 rows. They are 42 equations × x_d, 27 equations × (1 − x_d), 56 containments × x_d and 14 product bounds, with no plain containment rows. The equations used belong to 6 of the 9 groups: orders 12, 12, 24, 24, 27 and 48. That is small enough to try reading as a human lemma: "if class d is in P, then these groups' conditions restricted to the classes above d are overloaded".
+- Level 3, for the last 30 → 36, adds about 55,000 product variables and millions of rows. That is in `LONG_RUNS.md`.
+
 So the two infinite families sit in different columns: **3p is number-theoretic and prime-local, 2p genuinely needs positivity.** Both use k = 3 groups, and in both the cone lemma (§7.8) caps the gain for the template. The n = 12 doubling uses the third mechanism, closure. No proof yet works in that column.
 
 *What would count as progress here.* A family of n with growing M^lin(n) − μ\*(n) would be a linear, human-readable lower-bound theorem for M\*_OCR: a pigeonhole on few shared small classes. The 2p family shows the obvious candidates are too small. A better source would be many groups whose small invariant graphs are all of one or two isomorphism types, seen with different multiplicities. Until such a family is found, the many-group problem's real content sits in the 0/1 and closure layers, which have no theory. The precise sense in which a framework is missing is now: **the linear layer has one (spans of the virtual sets λ_C in the ghost ring) but it decides only at n = 6, and the layers that decide at n = 10 have none.**
@@ -582,6 +588,21 @@ n = 10 is the exception: there the method stops below n²/4. It is also the one 
 - At m², every bisection group gets the free vertex K_{m,m}. Past it, the method would need groups with no bisection, whose orbitals all cross every bisection.
 
 This predicts the method's value, not M\*_OCR itself: **the forcing lower bound at even n is at most about n²/4, and equals it when the inside-the-halves system is infeasible.**
+
+**Stated as a family (recorded 2026-12-23).** Write **B(m)** for: *at n = 2m, the forcing system on the S_n Oliver classes is infeasible at m² − 1*, so M\*_OCR(2m) ≥ m². The data, by m:
+
+| m | status | source |
+|---|---|---|
+| 3, 7, 11, 19, 23 (primes ≡ 3 mod 4) | **true**, a theorem | the 2p theorem, §7.5 |
+| 6 | **true**, on the full S₁₂ list | §6; closure only, §7.1b |
+| 9 | **true**, by hand proof | §7.9, `check_proof18.py` |
+| 5 | **not reached by the method**: stops at 22 on the n = 10 list | §5 |
+| 10 | open: 50 on a thin list | §6 |
+| 13, 17, 25, 49 | open: restricted lists stay at μ\* | §7.9 controls |
+
+So B(m) is not true for every m, as far as the method goes: m = 5 is the exception, and m = 13, 17 behave like it on restricted lists. The cases that work are prime m ≡ 3 (mod 4), m = 6 and m = 9. **The sharpest testable version is B′:** *B(m) holds whenever m is not a prime power.* The n = 12 mechanism, 2K₆ forced out because 6 is not a prime power, is the one that should transfer. The smallest new cases are m = 10, 12, 14, at n = 20, 24, 28.
+- **What a test needs.** The n = 12 calibration shows that transitive groups plus all two-part products stop at 30, not 36. The B = 35 core uses transitive groups (orders 12, 24, 48), intransitive 3-groups of order 27, and two groups (orders 18 and 36) that are in the table-of-marks list but in none of the hand-built categories. So an m = 10 test needs p-subgroups and more than two-part products. S₂₀ has no table of marks, so the list would have to be built in GAP, by Sylow subgroups and three-part products. That is in `LONG_RUNS.md`.
+- B′ is a statement about the method. Even if true, it gives M\*_OCR(2m) ≥ m² only for non-prime-power m, and it says nothing about the mechanism's proof, which §7.1b places in the closure column.
 - At 2p with p ≡ 3 (mod 4), infeasibility comes from 2K_p being forced *in* by U₂ and then U₁ being overloaded (§7.5).
 - At n = 12 it comes from 2K₆ being forced *out*, since 6 is not a prime power and no p-by-cyclic group has 2K₆ as a single orbital.
 

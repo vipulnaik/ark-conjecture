@@ -1,0 +1,7 @@
+box: least feasible B = 12
+box+cl: least feasible B = 12
+SA2: least feasible B = 30
+# ray available: True
+# SA2 Farkas ray at B = 29, rows with nonzero weight by family: {'mccormick': 14, 'eq*x': 42, 'eq*(1-x)': 27, 'cl*x': 56}
+# rows in model: 66282 ; nonzero: 139
+# ... by group (index: order): {0: (12, 13), 1: (12, 8), 3: (24, 11), 4: (24, 17), 5: (27, 9), 8: (48, 11)}

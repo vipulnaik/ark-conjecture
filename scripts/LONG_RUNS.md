@@ -112,6 +112,17 @@ Look for a χ = 1 property containing C₁₁(1,2) and C₁₁(1,3), plus a fami
 
 Enumerating the classes takes about 4 minutes. The solve was UNKNOWN at 420 s in the cloud; E ≤ 11 is infeasible. A FOUND line gives G\*(22) = 22; recheck it with `verify_global_chi.py`.
 
+## OCR relaxation layers and the bisection family (`burnside-ring-view.md` §§7.1b, 7.9)
+
+Added 2026-12-23, after exploratory runs in the cloud.
+1. **Sherali–Adams level 3 on the n = 12 core.** Level 2 reaches 30 (`ocr_core12_cert.py --sa`); the question is whether level 3 reaches 36, the closure-layer value. Extend `solve()` with triple products y_{cde}, multiplying each equation and containment by x_d x_e and its three complements. Expect about 55,000 extra variables and a few million rows, so several GB and hours in HiGHS. Infeasible at 35 means degree 3 captures all of the closure gain on this core. If so, extract the Farkas ray as `--ray` does.
+2. **The lower layers on the full S₁₂ list.** `ocr_core12_layers.py` runs on the 9-group core only, so its rational, integer and 0/1 thresholds (12, 18, 18) are lower bounds. Rerun `layers()` with every exact-reading line of `outputs/n12/groups_out_12_tom.txt`, plus the mod-q lines as integer slack rows. The cost is the orbital-union enumeration up to 35 edges for 6,211 groups, and the class count, which may reach the tens of thousands. Run 18–35 in descending order, and stop at the first infeasible B for each layer.
+3. **B′(10): does forcing reach 100 at n = 20?** This needs GAP. Build a list with soluble transitive groups, `RunPairs(20)` (unfinished in the cloud, past 18,000 groups), Sylow p-subgroups of S₂₀ and their Oliver subgroups up to conjugacy, and three-part products. Then run `forcing10.py` at 99 and descending. The n = 12 core contains 3-groups and two table-of-marks-only groups, so a list without p-subgroups will undershoot, as the calibration in §6 shows (30 against 36 at n = 12).
+4. **The A₅ orbit complexes beyond four types** (`monotone-transitive-note.md` §6 item 3a). The 15-point set is exhausted: all 8,191 unions in 18 s, with none passing the link test. Two runs did not finish in the cloud:
+   - **20 points (A₅/C₃), all 2¹⁹ − 1 ≈ 524,000 unions:** `python3 orbitsearch.py 3 19 1e9`. Stopped unfinished after 43 min.
+   - **30 points (A₅/C₂), k ≤ 6, about 475,000 unions:** `python3 orbitsearch.py 2 6 1e9`. Stopped unfinished after 26 min. k ≤ 10, about 30 million unions, would take days.
+   The script prints only at the end, plus one line per complex that is acyclic mod 2, 3 and 5. So run it under `caffeinate -i` and do not read its silence as a hang.
+
 ## Other long runs
 
 These are documented with their notes; listed here so a laptop session can find them.
