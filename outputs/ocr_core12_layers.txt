@@ -1,0 +1,32 @@
+# 9 exact-reading groups, orders [12, 12, 18, 24, 24, 27, 27, 36, 48]; 75 classes; 977 exact containments
+B = 6: linear INF, lattice INF, 0/1 INF, 0/1+closure INF
+B = 7: linear INF, lattice INF, 0/1 INF, 0/1+closure INF
+B = 8: linear INF, lattice INF, 0/1 INF, 0/1+closure INF
+B = 9: linear INF, lattice INF, 0/1 INF, 0/1+closure INF
+B = 10: linear INF, lattice INF, 0/1 INF, 0/1+closure INF
+B = 11: linear INF, lattice INF, 0/1 INF, 0/1+closure INF
+B = 12: linear feas, lattice INF, 0/1 INF, 0/1+closure INF; lattice fails mod [3]
+B = 13: linear feas, lattice INF, 0/1 INF, 0/1+closure INF; lattice fails mod [3]
+B = 14: linear feas, lattice INF, 0/1 INF, 0/1+closure INF; lattice fails mod [3]
+B = 15: linear feas, lattice INF, 0/1 INF, 0/1+closure INF; lattice fails mod [3]
+B = 16: linear feas, lattice INF, 0/1 INF, 0/1+closure INF; lattice fails mod [3]
+B = 17: linear feas, lattice INF, 0/1 INF, 0/1+closure INF; lattice fails mod [3]
+B = 18: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+B = 19: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+B = 20: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+B = 21: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+B = 22: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+B = 23: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+B = 24: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+B = 25: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+B = 26: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+B = 27: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+B = 28: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+B = 29: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+B = 30: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+B = 31: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+B = 32: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+B = 33: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+B = 34: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+B = 35: linear feas, lattice feas, 0/1 feas, 0/1+closure INF
+# least budget each layer allows on this core (one more than the largest infeasible B tested): {'linear': 12, 'lattice': 18, '0/1': 18, '0/1+closure': 36}

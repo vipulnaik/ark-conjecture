@@ -197,7 +197,18 @@ So the **linear Helly number at n = 6 is 4**, against 3 for the full constraints
 - **The 3p theorem is an arithmetic obstruction, local at a single prime**, the "Hasse per prime" type of §7.1a. The prime is 3 when 3 | p − 1, which is U₁'s mod-3 Smith step (p = 7, 13, 19). Otherwise it is a prime ℓ dividing k = (p − 1)/2 whose power in k exceeds J, which is L₃(p)'s case (b), carried by U₃: 5 at p = 11, 2 at p = 17. At p = 5 (J = 0) the obstruction is already rational. So the theorem lives in cell (k = 3, lattice). Its proof is a congruence argument, and the layer test says that is all it uses.
 - **The n = 6 linear certificate is the 2p triple plus the regular S₃.** At p = 3, U₁, U₂, U₃ are the certificate's C₆, G₁₈ and C₂ × A₄. Adding the regular S₃ makes the system linearly infeasible at 8, so the fourth group replaces positivity. This is a p = 3 coincidence: U₁'s orbital O = K₃,₃ − M is the hexagon, which the regular S₃ also sees, with weight −3. For p ≥ 5, K_{p,p} − M is not a cycle, and adding the regular D_{2p} leaves the triple linearly feasible at μ\* (42 at n = 14, 110 at n = 22).
 
-So the two infinite families sit in different columns: **3p is number-theoretic and prime-local, 2p genuinely needs positivity.** Both use k = 3 groups, and in both the cone lemma (§7.8) caps the gain for the template.
+**The n = 12 core sits in the closure column, alone** (`ocr_core12_layers.py`; `outputs/ocr_core12_layers.txt`). These are the 9 exact-reading groups of the B = 35 core (§6, `check_core12.txt`). They are rebuilt from the committed emission `outputs/n12/groups_out_12_tom.txt`, and the conversion reproduces `check_core12.txt` exactly: 75 classes, 977 containments, infeasible at 35. Then each layer is tested at every B ≤ 35:
+
+| layer | least feasible B on this core |
+|---|---|
+| linear | 12 |
+| lattice | 18; at 12–17 it fails mod 3 only |
+| 0/1 | 18 = μ\*(12) |
+| 0/1 + exact subgraph closure | 36 |
+
+So on this core, positivity and arithmetic add nothing beyond μ\*, and **the whole gain from 18 to 36 is subgraph closure**. At n = 6 every layer gives 9, and the 2p and 3p theorems need no closure at all. So n = 12 is the first place where closure is the mechanism. Its gain also runs past what the theorems reach, which is the step from μ\* to μ\* + O(p). *Caveat:* the core was selected for the closure layer, so 12, 18 and 18 bound the lower layers on the full S₁₂ list from below only. Running them on all 6,211 lines was not attempted.
+
+So the two infinite families sit in different columns: **3p is number-theoretic and prime-local, 2p genuinely needs positivity.** Both use k = 3 groups, and in both the cone lemma (§7.8) caps the gain for the template. The n = 12 doubling uses the third mechanism, closure. No proof yet works in that column.
 
 *What would count as progress here.* A family of n with growing M^lin(n) − μ\*(n) would be a linear, human-readable lower-bound theorem for M\*_OCR: a pigeonhole on few shared small classes. The 2p family shows the obvious candidates are too small. A better source would be many groups whose small invariant graphs are all of one or two isomorphism types, seen with different multiplicities. Until such a family is found, the many-group problem's real content sits in the 0/1 and closure layers, which have no theory. The precise sense in which a framework is missing is now: **the linear layer has one (spans of the virtual sets λ_C in the ghost ring) but it decides only at n = 6, and the layers that decide at n = 10 have none.**
 

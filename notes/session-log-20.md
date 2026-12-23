@@ -499,3 +499,10 @@ New `scripts/ocr_theorem_layers.py`; output in `outputs/ocr_theorem_layers.txt`.
 - **3p:** at p = 5 rationally infeasible. At p = 7–19 linearly feasible but lattice-infeasible at one prime: 3 when 3 | p − 1 (U₁'s Smith step), otherwise a prime of k exceeding J (5 at p = 11, 2 at p = 17; L₃'s case (b)).
 - **n = 6:** the linear certificate is the 2p triple plus the regular S₃, a p = 3 coincidence (K₃,₃ − M = C₆). Recorded in `burnside-ring-view.md` §7.1b.
 
+### 47. The n = 12 core across the layers (same patch)
+New `scripts/ocr_core12_layers.py`; output in `outputs/ocr_core12_layers.txt`. It converts the committed `outputs/n12/groups_out_12_tom.txt` to `check_core.py`'s input format; tag P<p> or 0 means an exact reading. The conversion reproduces `check_core12.txt` exactly (10 lines, 75 classes, 977 containments, infeasible at 35). Then it tests the 9 exact-reading core groups in each layer at B = 6–35.
+- **Least feasible budgets:** linear 12; lattice 18 (fails mod 3 at 12–17); 0/1 18; 0/1 + closure 36.
+- So on this core, the doubling 18 → 36 is entirely subgraph closure, the column that neither theorem uses.
+- These are lower bounds for the full list only: the core was chosen for the closure layer.
+- Recorded in `burnside-ring-view.md` §7.1b.
+
