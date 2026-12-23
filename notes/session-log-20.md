@@ -477,3 +477,25 @@ Resolved checks are removed from the item sections and recorded as rows in the c
 - **Level 2 at k = 3 (§8.2), settled for the isolated block.** New `scripts/k3_level2_blocks.py`. Across types, an exhaustive isomorphism search (positive control on same-type pairs) finds no isomorphisms, so the iso-classes are the normaliser types. At the smallest-orbit budget, whole classes with count ≡ 1 (mod q) exist at all three blocks. With χ(∅) = 0 as the lower bound, level 2 equals the smallest orbit. Added: why the question has no block-local answer in a configuration, since embeddings from other blocks enter Γ's complex.
 - **The biclique questions (§10, §5).** "Two good types or a good type on a fused class": **no**. The limits 1/2 (even) and 1/3 (odd) are the largest s\*_N can reach, because K_{a,b} must sit in one block, Oliver groups are soluble so 2-homogeneous constituents are prime-power, and odd n with two parts needs a power of 2, which is density zero near balance. "Is s\*_N all the χ rung requires": this is a global construction, the same barrier as an upper bound on M\*_OCR, and vacuous at prime powers. "Non-bipartite graphs": the proof is bipartite by necessity, since the cross orbitals are bipartite.
 
+## Part XIV — a local–global reading of the OCR gap (eighth patch, on top of HEAD `ad517d5`)
+
+### 43. The test
+The question: whether M\*_OCR has a Bateman–Horn-style local–global principle. One group at a time fails, which is already measured by the k-ladder (Helly 3 at n = 6, 7 at n = 10). Lattice membership is local–global per prime, so the linear relaxations test the other notion of locality. New `scripts/ocr_relaxations.py`; output in `outputs/ocr_relaxations.txt`. At n = 6 the data are rebuilt without GAP: 1,455 subgroups, 56 classes, 39 p-by-cyclic, with M\*_OCR = 9 and the per-group maximum 6 reproduced. OR-Tools and pynauty were reinstalled after the worker restart.
+
+### 44. Findings
+- **n = 6.** 0/1 without closure, the integer lattice, and the rationals all give 9. For B ≤ 8 the obstruction is rank over ℚ. Four-group linear certificates exist (four at B = 8, one shown and checked on all 101 small classes); none with at most 3 groups exists, while the 0/1 cores are triples.
+- **n = 10**, on forcing10's CAP-500 system. The rational and mod-ℓ relaxations are feasible at B = 20 and 21. 0/1 without closure is infeasible at 20 and feasible at 21, so closure carries the B = 21 cores.
+- **Recorded** in `burnside-ring-view.md` §7.1a, with a three-row table of obstruction types. Cross-referenced from the Smith-tightness observation in `threshold-beyond-mu.md` §6.
+
+### 45. The linear layer, explored further (same patch, at the user's request)
+- **A correction made before the patch was applied.** The columns of the linear system are marks of the virtual sets λ_C (chains of the barycentric subdivision ending at a copy of C), not of [S_n/Aut(C)]. The edge-sign system fails the Lefschetz identity (3,825 mismatches on random closed properties at n = 6), so the orbit sign is forced. The Gluck–Yoshida suggestion rested on the wrong columns and is withdrawn.
+- **The mechanism is a pigeonhole:** the four certificate groups see three small classes. Two general statements are recorded, the support bound M_lin ≥ the trivial-top μ\* and the pigeonhole lemma.
+- **The family test.** New `scripts/ocr_linear_2p.py`: the four groups at n = 2p give linear threshold 3p (9, 15, 21, 33), above μ\* only at n = 6. No generic linear improvement was found.
+- **A grid of intermediate quantities** M_k^τ, by constraint type τ and group coupling k, with μ\*_χ and M\*_OCR as opposite corners. At n = 6: the linear ladder is 6, 6, 6, 9, so the linear Helly number is 4 against 3 for the full constraints. §7.1b.
+
+### 46. Where the 2p and 3p theorems sit (same patch)
+New `scripts/ocr_theorem_layers.py`; output in `outputs/ocr_theorem_layers.txt`. The theorems' triples are tested at bound − 1 in each layer, with exact Hermite-normal-form lattice tests and the obstructing primes.
+- **2p (p = 3–23):** linear and lattice feasible, since x_O = −1 meets step 3; 0/1 infeasible; subgraph closure not needed. *This corrects a claim made in chat that step 2 needs closure:* isomorphism-class counting suffices.
+- **3p:** at p = 5 rationally infeasible. At p = 7–19 linearly feasible but lattice-infeasible at one prime: 3 when 3 | p − 1 (U₁'s Smith step), otherwise a prime of k exceeding J (5 at p = 11, 2 at p = 17; L₃'s case (b)).
+- **n = 6:** the linear certificate is the 2p triple plus the regular S₃, a p = 3 coincidence (K₃,₃ − M = C₆). Recorded in `burnside-ring-view.md` §7.1b.
+

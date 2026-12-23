@@ -1,0 +1,14 @@
+2p theorem (bound p^2 = mu* + p):
+  n = 6, at 8: linear feas, lattice feas, 0/1 INF, 0/1+closure INF
+  n = 14, at 48: linear feas, lattice feas, 0/1 INF, 0/1+closure INF
+  n = 22, at 120: linear feas, lattice feas, 0/1 INF, 0/1+closure INF
+  n = 38, at 360: linear feas, lattice feas, 0/1 INF, 0/1+closure INF
+  n = 46, at 528: linear feas, lattice feas, 0/1 INF, 0/1+closure INF
+  n = 6 with the regular S_3 added, at 8: linear INF
+3p theorem (bound 3p(p+1)/2 = mu* + 3p):
+  n = 15 (3^0 || p - 1), at 44: linear INF, lattice INF, 0/1 INF, 0/1+closure INF; lattice fails mod [2, 3, 5, 7, 11, 13]
+  n = 21 (3^1 || p - 1), at 83: linear feas, lattice INF, 0/1 INF, 0/1+closure INF; lattice fails mod [3]
+  n = 33 (3^0 || p - 1), at 197: linear feas, lattice INF, 0/1 INF, 0/1+closure INF; lattice fails mod [5]
+  n = 39 (3^1 || p - 1), at 272: linear feas, lattice INF, 0/1 INF, 0/1+closure INF; lattice fails mod [3]
+  n = 51 (3^0 || p - 1), at 458: linear feas, lattice INF, 0/1 INF, 0/1+closure INF; lattice fails mod [2]
+  n = 57 (3^2 || p - 1), at 569: linear feas, lattice INF, 0/1 INF, 0/1+closure INF; lattice fails mod [3]

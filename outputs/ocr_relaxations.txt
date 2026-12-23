@@ -1,0 +1,19 @@
+n = 6: 1455 subgroups of S_6 in 56 classes (separated by invariants)
+   156 graph classes; 39 p-by-cyclic classes
+   full (0/1, closed): M*_OCR(6) = 9; per-group maximum = 6
+   0/1 without closure: 9
+   integer lattice (x in Z): 9
+   rational, B = 6: rank A = 22, rank [A|1] = 23
+   rational, B = 7: rank A = 23, rank [A|1] = 24
+   rational, B = 8: rank A = 24, rank [A|1] = 25
+   rational, B = 9: rank A = 26, rank [A|1] = 26
+   B = 6: rationally infeasible subsystems of <= 3 groups: 0; minimal ones found by 12 random descents have sizes [4, 6, 7, 10]
+   B = 7: rationally infeasible subsystems of <= 3 groups: 0; minimal ones found by 12 random descents have sizes [4, 6]
+   B = 8: rationally infeasible subsystems of <= 3 groups: 0; minimal ones found by 12 random descents have sizes [4, 6]
+   B = 8: 4 four-group certificates; one, checked on all 101 classes with <= 8 edges:
+      lambda =  -1/2   order 6, point orbits [6], edge orbits [3, 6, 6]
+      lambda =   2/3   order 18, point orbits [6], edge orbits [6, 9]
+      lambda =  -1/6   order 6, point orbits [6], edge orbits [3, 3, 3, 6]
+      lambda =     1   order 24, point orbits [6], edge orbits [3, 12]
+n = 10, B = 20 (CAP 500: 967 groups, 1501 classes, 451 exact): rational feasible (rank 115 vs 115); mod-l infeasible at no prime of [2, 3, 5, 7, 11, 13]; 0/1 without closure INFEASIBLE
+n = 10, B = 21 (CAP 500: 961 groups, 1602 classes, 446 exact): rational feasible (rank 112 vs 112); mod-l infeasible at no prime of [2, 3, 5, 7, 11, 13]; 0/1 without closure OPTIMAL

@@ -117,6 +117,90 @@ At n = 6 (`khier6.py`; `outputs/khier6.txt`), over the 39 p-by-cyclic classes:
   The other four places are filled by interchangeable groups. One place goes to a group with a 25-edge orbital (orders 25 to 800, orbits such as 20 + 25 or 5 + 5 + 10 + 25), the others to groups of orders 24, 36, 192 and so on.
 - **Reading.** The minimum grew from 3 at n = 6 to 7 at n = 10. That is one data point for a growing h(n), but it is a structured core, a fixed skeleton with interchangeable roles, not a long chain.
 
+### 7.1a A local–global reading, and which constraint carries the jump (added 2026-12-22)
+
+*The question.* On the number-theory side, Bateman–Horn turns local data (one density per prime) into a global prediction. Does the χ side have a local–global principle?
+- **At the bottom it seems to.** G\* equals the largest Smith bound over p-subgroups at all seven n where it is known (`threshold-beyond-mu.md` §6, *Smith-tightness*). The Smith bounds are local conditions, one p-subgroup at a time, and they predict what one property needs against the trivial group.
+- **For the simultaneous problem, "one group at a time" fails.** The k-ladder above measures it: M₁ = μ\*_χ is the one-group prediction, and the Helly number is 3 at n = 6 and 7 at n = 10 (within the pool). M₁ < M\*_OCR at n = 6, 10 and 12 (6 against 9; 20 against ≥ 22; 18 against ≥ 36).
+
+*A different notion of local.* The OCR system at budget B is linear in the class variables: Σ_C s_H(C)·x_C = 1 at each p-by-cyclic H, with x_C ∈ {0, 1} and closure under subgraphs. Drop 0/1 and closure, and what is left is lattice membership, which **is** local–global: an integer vector lies in a lattice iff it does mod every prime power. So the natural locality is *one prime at a time, across all groups jointly*, not one group at a time. The relaxations below test whether that locality, or the rational relaxation beneath it, already decides the jump (`ocr_relaxations.py`; `outputs/ocr_relaxations.txt`).
+
+**n = 6: the jump from 6 to 9 is a rank obstruction over ℚ.** The data are rebuilt independently, without GAP: 1,455 subgroups in 56 classes, 39 p-by-cyclic, and M\*_OCR(6) = 9 and the per-group maximum 6 reproduced.
+- **Three relaxations, all giving 9:** 0/1 without closure; integer x (lattice); and rational x. For B ≤ 8, rank [A | 1] = rank A + 1, so **no rational combination of graph classes with at most 8 edges has χ = 1 at every p-by-cyclic group**. Positivity, integrality and closure play no part.
+- **The certificate is a linear identity.** Weights λ_H with Σ_H λ_H·s_H(C) = 0 on every small class and Σ λ_H = 1. One of the four at B = 8, all four groups transitive on 6 points:
+
+  −½·χ(Δ_P^{C₆}) + ⅔·χ(Δ_P^{G₁₈}) − ⅙·χ(Δ_P^{S₃ reg}) + χ(Δ_P^{C₂×A₄}) = 0
+
+  for every property P with e_max ≤ 8, so the four χ's cannot all be 1. Here C₆ has edge orbits 3K₂, C₆ and 2K₃; G₁₈ has 2K₃ and K₃,₃; the regular S₃ has three orbits of 3 edges and one of 6; C₂ × A₄ has 3K₂ and K₂,₂,₂. Two of them, C₆ and C₂ × A₄, are from the forcing chain of §4.
+- **Rational certificates need more groups than 0/1 cores.** No subsystem of at most 3 groups is rationally infeasible at any B ≤ 8, while the 0/1 system has 190 minimal infeasible triples at B = 6. Minimal rational certificates found by random descent have 4 to 10 groups.
+
+**n = 10: the obstruction is not linear** (on `forcing10.py`'s CAP-500 system, which omits the trivial group and the groups with many invariant graphs, so these statements are relative to that system).
+- At B = 20 and 21 the rational relaxation of the exact-reading equations is feasible, and so are the mod-ℓ relaxations at ℓ = 2, 3, 5, 7, 11, 13. (Mod ℓ is a necessary condition for ℓ-adic feasibility; obstructions at higher powers of ℓ are not tested.)
+- **At B = 20, 0/1 alone decides:** the system is infeasible with no closure relations.
+- **At B = 21, closure is essential:** without it the 0/1 system is feasible. That is where the 7-group cores of §7.1 live.
+
+**The emerging picture: a hierarchy of obstruction types.**
+
+| type | uses | decides (see the grid in §7.1b) |
+|---|---|---|
+| linear | mark equations, rational multiplicities | n = 6, every B ≤ 8 |
+| 0/1 | each class in or out | n = 10, B = 20 |
+| closure | subgraph-closure of the property | n = 10, B = 21 |
+
+The growth of the Helly number from 3 to 7 coincides with the move from the first type to the third. Two data points, so this is a description, not a trend.
+
+**Where the columns live.** s_H(C) is the mark at H of a virtual S_n-set λ_C. Λ(sd Δ_P), the equivariant Euler characteristic of the barycentric subdivision, has marks χ(Δ_P^H), and it splits over classes as Σ_{C∈P} λ_C, where λ_C collects the chains of faces whose top face is a copy of C. So the linear relaxation asks whether 1 on the p-by-cyclic coordinates lies in the span of {λ_C : e(C) ≤ B} in the ghost ring. *The columns are not the transitive sets [S_n/Aut(C)].* Counting H-invariant copies with sign (−1)^{e(C)−1} gives a different system, and that one fails the Lefschetz identity on closed properties: 3,825 mismatches over 300 random closed properties at n = 6. The orbit sign (−1)^{#H-orbits − 1} is forced, because a simplicial action needs the subdivision.
+
+### 7.1b The linear layer: what it proves, and a grid of intermediate quantities (added 2026-12-22)
+
+**The mechanism at n = 6 is a pigeonhole.** The four certificate groups see only three classes with at most 8 edges between them: 3K₂, the hexagon C₆, and 2K₃. That makes four equations in three unknowns. The left kernel is nonzero, and the certificate is a kernel vector with Σλ ≠ 0. Their entries:
+
+| class | C₆ | G₁₈ | S₃ reg | C₂ × A₄ |
+|---|---|---|---|---|
+| 3K₂ | 1 | 0 | 3 | 1 |
+| C₆ | 1 | 0 | −3 | 0 |
+| 2K₃ | 1 | 1 | 1 | 0 |
+
+The entries differ because the groups contain different numbers of invariant copies of a class (the regular S₃ has three invariant perfect matchings; C₆ has one), and because a copy can split into one H-orbit or several.
+
+**Two general statements, both elementary.**
+- *Support bound.* A p-by-cyclic group whose orbitals all exceed B has a zero row, so the system contains 0 = 1. Hence **M_lin(n) ≥ max over p-by-cyclic H of the smallest orbital of H**, the trivial-top part of μ\*.
+- *Pigeonhole lemma.* If k p-by-cyclic groups jointly see fewer than k classes with at most B edges, and the all-ones vector is not in the span of their rows' columns, then no property with e_max ≤ B passes all k. Any subset of groups may be used, since dropping groups only relaxes the system.
+
+**The natural family does not beat μ\*.** The four certificate groups generalise to n = 2p (`ocr_linear_2p.py`; `outputs/ocr_linear_2p.txt`): ℤ/2p, C₂ ≀ C_p on p pairs, C_p ≀ C₂ on two blocks, and the regular D_{2p}. Their linear threshold is **3p**: 9, 15, 21 and 33 at n = 6, 10, 14 and 22. That is above μ\*(2p) only at n = 6 (μ\* = 20, 42, 110 at the others). The reason is in the orbits: the regular D_{2p} alone has p matching orbits, so a fixed set of four groups sees more classes as p grows, and the pigeonhole stops biting. At n = 10, `forcing10.py`'s CAP-500 system is linearly feasible at B = 20 and 21 (§7.1a), which is consistent with the linear layer adding nothing above μ\* there. *No generic linear improvement over μ\* has been found; so far the linear layer is a small-n phenomenon.*
+
+**A grid of intermediate quantities.** The relaxations vary along two independent axes.
+- *Constraint strength:* linear (x rational) ≤ lattice (x integer) ≤ 0/1 (each class in or out) ≤ 0/1 with closure under subgraphs.
+- *Group coupling:* one group ≤ any k groups ≤ all p-by-cyclic groups.
+
+Write M_k^τ(n) for the least budget that meets constraint type τ simultaneously at every set of at most k groups; with k = all, write M^τ(n). Both axes are monotone. **μ\*_χ is the corner M₁^{0/1+cl}** (§7.1), and **M\*_OCR is the opposite corner M^{0/1+cl}**. The k-ladder of §7.1 is the right-hand column. The new quantities are the rest of the grid. At n = 6 everything is computed:
+
+| k | linear | lattice | 0/1 | 0/1 + closure |
+|---|---|---|---|---|
+| 1 | 6 | — | — | 6 = μ\*_χ |
+| 2 | 6 | — | — | 6 |
+| 3 | 6 | — | — | 9 |
+| 4 | 9 | — | — | 9 |
+| all | 9 | 9 | 9 | 9 = M\*_OCR |
+
+So the **linear Helly number at n = 6 is 4**, against 3 for the full constraints. Linear certificates need more groups, but no positivity. At n = 10, on the CAP-500 system: linear and mod-ℓ feasible at B = 20 and 21; 0/1 infeasible at 20 and feasible at 21; 0/1 with closure infeasible at 21 (the 7-group cores). The blank cells are not computed.
+
+**Where the 2p and 3p theorems sit** (`ocr_theorem_layers.py`; `outputs/ocr_theorem_layers.txt`). Each theorem's three groups (§7.5, §7.7) are tested at the theorem's bound minus 1, in every layer. The class variables are isomorphism classes, so isomorphism-closure, the "χ level" that §7.5 says step 2 needs, is always present. The closure column adds *subgraph* closure, through labelled containment between the groups' invariant graphs: that is a subset of true embedding, so an infeasible verdict remains a proof.
+
+| triple | linear | lattice | 0/1 | 0/1 + subgraph closure |
+|---|---|---|---|---|
+| 2p, p = 3, 7, 11, 19, 23 | feasible | **feasible** | infeasible | infeasible |
+| 3p, p = 5 | infeasible | infeasible | infeasible | infeasible |
+| 3p, p = 7, 11, 13, 17, 19 | feasible | **infeasible, at one prime** | infeasible | infeasible |
+
+- **The 2p theorem is a positivity obstruction.** Its triple has an integer solution: step 3 is met by x_O = −1. Only x ∈ {0, 1} rules it out. Subgraph closure is *not* needed: isomorphism-class counting gives U₃'s forcing of M, as it does in §7.6. So the theorem lives in cell (k = 3, 0/1). It cannot move left: the triple is linearly feasible at every p tested.
+- **The 3p theorem is an arithmetic obstruction, local at a single prime**, the "Hasse per prime" type of §7.1a. The prime is 3 when 3 | p − 1, which is U₁'s mod-3 Smith step (p = 7, 13, 19). Otherwise it is a prime ℓ dividing k = (p − 1)/2 whose power in k exceeds J, which is L₃(p)'s case (b), carried by U₃: 5 at p = 11, 2 at p = 17. At p = 5 (J = 0) the obstruction is already rational. So the theorem lives in cell (k = 3, lattice). Its proof is a congruence argument, and the layer test says that is all it uses.
+- **The n = 6 linear certificate is the 2p triple plus the regular S₃.** At p = 3, U₁, U₂, U₃ are the certificate's C₆, G₁₈ and C₂ × A₄. Adding the regular S₃ makes the system linearly infeasible at 8, so the fourth group replaces positivity. This is a p = 3 coincidence: U₁'s orbital O = K₃,₃ − M is the hexagon, which the regular S₃ also sees, with weight −3. For p ≥ 5, K_{p,p} − M is not a cycle, and adding the regular D_{2p} leaves the triple linearly feasible at μ\* (42 at n = 14, 110 at n = 22).
+
+So the two infinite families sit in different columns: **3p is number-theoretic and prime-local, 2p genuinely needs positivity.** Both use k = 3 groups, and in both the cone lemma (§7.8) caps the gain for the template.
+
+*What would count as progress here.* A family of n with growing M^lin(n) − μ\*(n) would be a linear, human-readable lower-bound theorem for M\*_OCR: a pigeonhole on few shared small classes. The 2p family shows the obvious candidates are too small. A better source would be many groups whose small invariant graphs are all of one or two isomorphism types, seen with different multiplicities. Until such a family is found, the many-group problem's real content sits in the 0/1 and closure layers, which have no theory. The precise sense in which a framework is missing is now: **the linear layer has one (spans of the virtual sets λ_C in the ghost ring) but it decides only at n = 6, and the layers that decide at n = 10 have none.**
+
 ### 7.2 The same hierarchy at the N level
 
 At level 1 each group has its own complex on the Γ-orbits of edges, invariant under the normaliser N(Γ) (level 1₀, μ\*_N) or under N\*(Γ) (level 1, μ\*_{N\*}). N\*(Γ) is the group of permutations carrying every orbital of Γ onto an orbital (`threshold-beyond-mu.md` §1.4), which is N_{S_n}(Γ̂) for Γ̂ the permutations fixing every orbital. It contains N(Γ) and can be much larger: AGL(1, q) on q points, q a prime power, is 2-transitive, so it has one orbital and N\* = S_q, while its normaliser is AΓL(1, q). **The coupled system here is set at the normaliser level**, which is what `nlevel_star.py` and `nlevel_coupled6*.py` impose. Imposing N\*(H) instead adds constraints and can only raise the values; every infeasibility below is a valid lower bound on M\*_OCR either way. Coupling can be done without any isomorphism-closure. Take a variable per **labelled** graph, so that a graph invariant under several chosen groups is one variable for all of them. Then impose, for each chosen group H:
