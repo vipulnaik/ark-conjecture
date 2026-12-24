@@ -63,9 +63,9 @@ Here G = GL(n, q) acts on the N = [n choose k]_q subspaces of dimension k, and e
 | rung | (4, 2, 2), N = 35 | n = 6, 7, 8, 9 (N = 651, 2667, 10795, 43435) |
 |---|---|---|
 | μ\* | **7**, exact over all subgroups of the right form | ≥ 21, 889, 85, 511 (ΓL(1) family only) |
-| μ\*_N, μ\*_N\*, μ\*_iso | between μ\* and μ\*_χ; not computed | not computed |
-| G\* (χ(Δ_P) = 1 alone) | not computed | not computed |
-| μ\*_χ | not computed | not computed |
+| μ\*_N, μ\*_N\*, μ\*_iso | **7**, squeezed between μ\* and μ\*_χ | not computed |
+| G\* (χ(Δ_P) = 1 alone) | **7** | not computed |
+| μ\*_χ | **7** over the tested subgroups | not computed |
 | M\*_OCR | ≥ 7. The runs ask whether it is 35, with no budget. Round 1's family was refuted and round 2 is undecided (UNKNOWN at 300 s) | not computed |
 | M\*_NE | open: = 35 iff linear ARK holds at (4, 2, 2) | open |
 
@@ -75,7 +75,11 @@ Here G = GL(n, q) acts on the N = [n choose k]_q subspaces of dimension k, and e
 
 These are lower bounds from the ΓL(1) family only (`linear_mu.py` part C), and nothing above μ\* has been computed. Within that family, a semiregular Singer orbit gives exponent n/(k(n − k)), which tends to 1/k. That matches the heuristic above.
 
-**What is cheap next.** At (4, 2, 2), G\* and μ\*_χ are budgeted versions of systems we have already built. G\* uses one equation, the trivial group, over all classes. μ\*_χ is one subgroup at a time. They would fill the empty middle of the (4, 2, 2) column and show where the gap from μ\* = 7 opens.
+**G\* and μ\*_χ at (4, 2, 2)** (`scripts/linear_ark_42_ladder.py`; `outputs/linear_ark_42_ladder.txt`). GL-classes of configurations are enumerated level by level up to 9 lines: 1, 2, 6, 18, 51, 165, 517, 1,522 and 4,158 classes. Closure is exact, from a class to the class of its representative minus each line.
+- **G\* = 7.** No invariant down-closed family with at most 6 lines has χ(Δ_P) = 1; one with 7 lines does.
+- **μ\*_χ = 7 over the tested subgroups.** These are the p-subgroups of `linear_ark_42.py` extended by normalising elements, as 7,299 orbit partitions, kept one per conjugacy invariant: 56. Every one of the 56 is decided exactly, and the thresholds are 1 (20 subgroups), 2 (10), 3 (13), 4 (2), 5 (4) and 7 (7). The maximum, 7, is attained by the μ\*-optimal H (orbits 7 + 28) and by six others. *Caveat:* the tested list is the structured one, not the full list of p-subgroups used for μ\* in `linear_mu.py`, and the deduplication can merge non-conjugate subgroups. So 7 is a lower bound on μ\*_χ in principle. Since μ\*_χ ≥ μ\* = 7, it is exact unless some untested subgroup needs more.
+
+**Reading.** At (4, 2, 2) the ladder is flat at 7 from μ\* through μ\*_χ; the per-group rungs add nothing. Any gap above 7 opens only at M\*_OCR, where the groups' conditions combine. That is the graph pattern at n = 6 and 10, where μ\*_χ = μ\* and M\*_OCR is the first rung to move (`threshold-beyond-mu.md` §1.8). Budgeted M\*_OCR at (4, 2, 2) is the natural next computation: the existing χ-forcing system with e_max ≤ B, at B = 7, 8, …
 
 ## What is not free
 For n = 4 and n ≥ 6 no Oliver-type subgroup is transitive on lines, as far as computed: (4, 2) exactly, n = 6–9 within ΓL(1). In PG(3, q), the Singer group has one short orbit (a spread) and q full orbits. At (4, 2), GL(4, 2) ≅ A₈ has no element of order 35. A remark: for Γ = U ⋊ C (unitriangular Sylow p-subgroup times a cyclic torus subgroup), Γ's fixed complex lives on Schubert cells, which are indexed by the edges of K_n. So the q → 1 picture is graph ARK, but the fixed complex carries no S_n symmetry, so this is not a reduction.

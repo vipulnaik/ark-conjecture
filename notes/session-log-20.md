@@ -551,3 +551,10 @@ New `scripts/linear_mu.py`; output in `outputs/linear_mu.txt`.
 - **Collapse cases:** k = 1 or n − 1; (3, k = 2); (5, 2, 2 or 3).
 - **The (4, 2, 2) column:** μ\* = 7 exact; M\*_OCR undecided; nothing computed in between.
 - `linear_mu.py` part C, k = 3 in the ΓL(1) family: (6, 2, 3) ≥ 9 of 1,395; (7, 2, 3) ≥ 127 of 11,811.
+
+### 54. G\* and μ\*_χ for linear ARK at (4, 2, 2) (new patch on 103ee1d)
+New `scripts/linear_ark_42_ladder.py`; output in `outputs/linear_ark_42_ladder.txt`. GL-classes up to 9 lines, with exact closure.
+- **G\* = 7.**
+- **μ\*_χ = 7** over the 56 tested subgroup types, all decided exactly. Subgroups with more than 16 orbits are counted class by class, since enumerating their unions of orbits hung.
+- So the lower ladder is flat at μ\* = 7, and any gap opens at M\*_OCR, matching graphs at n = 6 and 10.
+- Recorded in `linear-ark.md`.
