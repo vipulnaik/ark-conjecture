@@ -758,3 +758,29 @@ The exercise was partly a fresh-eyes pass, and four things about the k = 2 progr
 6. **Convert §6's escape counts** from representation counts to counts of n, as `aod` §4.3 does. They are currently order-of-magnitude.
 7. **J0a′ at k = 3** (primitive blocks are semilinear-optimal; `general-k-note.md` §1). It is **proved for odd p**, by the progression lemma plus Huppert's theorem with an enumeration of the four exceptional degrees. For **p = 2** it is also proved: by component counts, equilateral triples when the scalar field has even degree, and an order count for the primitive extraspecial case. That count cites the structure theorem for primitive solvable linear groups. **Open:** configurations that cut the semilinear twist below its stand-alone value.
 8. **k ≥ 4.** The orbit law generalises — with the twist factor being the largest j | d dividing k or k − 1, not the naive max{m ≤ k : m | d}, which fails from k = 5 (`general-k-note.md` §2.2) — so the same analysis runs; the threshold degrades to Θ(n²) against C(n,k) throughout, and the shape ranking presumably inverts further.
+
+## 11. The results in limit language
+
+*In the vocabulary of `orbital-evasiveness-notes.md` §§12.1–12.2. There are three candidate statistics here, and they behave differently:*
+- *the density δ₃ = m\*₃/C(n,3), the coefficient constant proper;*
+- *β₃ = m\*₃/n², §5.7's class invariant;*
+- *the exponent log m\*₃/log C(n,3).*
+
+*The classes are n mod 12.*
+
+**Density δ₃: every slot is 0, and the limit exists.** m\*₃ = O(n² log n) (§7, given J0a′, which is proved for stand-alone blocks at k = 3), so δ₃ = O(log n/n) → 0 along all n. Even prime powers carry only n²/κ₃ outside n ∈ {3, 4, 5, 8, 32}. So lim δ₃ = 0, and this family is sub-dense in the sense of `orbital-evasiveness-notes.md` §12.1.
+
+**Exponent.** C(n,3) ~ n³/6.
+- *Upper:* every slot is ≤ 2/3, given J0a′, and lim sup = 2/3, attained along the prime powers, where m\*₃ ~ n²/κ₃.
+- *Lower:* S3 gives r·t/κ₃ ~ n^{1+θ} (§7's table), so a k = 2 rung θ gives exponent ≥ (1 + θ)/3. On the AL/AA split of `arithmetic-of-density.md` §3.6, that is lim inf ≥ 5/12 and ess lim inf ≥ 1.679/3 ≈ 0.560 unconditionally, and **= 2/3** under the θ = 1 endpoint ((BCG)-type supply). *§7 records that the supply analysis transfers "essentially intact"; no rung has been rerun at k = 3, so these lower values carry that caveat.*
+
+**β₃ per class.**
+
+| slot | value | standing |
+|---|---|---|
+| ess lim inf | ≥ the class ceiling of §5.7's realisable table (last column of the box), worst (2 − √3)/8 ≈ 0.0335 at class 11 | conditional on a k = 3 analogue of (BCG-AA), with κ_c and the mod-3 pins of that box; not formulated in the repo |
+| ess lim sup | **unknown** | no k = 3 enumeration or certificate exists (§5.8), and the order bound gives only β₃ = O(log n) |
+| lim sup | **∞ on class 8** | along n = 2^p, p a prime ≥ 5, the Galois gain grows with p (§2.2.3, proved for every such p; β₃ ≈ 4.84 already at n = 32). On other classes, whether prime powers p^q with growing q carry an unbounded gain is not checked |
+| lim inf | ≥ the same class ceilings, worst (2 − √3)/8 ≈ 0.0335 at class 11 | conditional on the all-large-n form of a k = 3 (BCG-AA)-type hypothesis; not formulated in the repo |
+
+So at k = 3 the per-class ess lim of β₃ is not known to exist even conditionally: the upper row is missing. This is the main asymmetry with k = 2. The exponent, by contrast, has ess lim 2/3 conditionally on both sides.

@@ -205,3 +205,38 @@ reducing to cap_F(η) at ε = 1 (checked). **And ε = 1 at every row the odd cei
 4. **The chiral floor conjecture.** δ ≥ 1/25 becomes δ_chi ≥ 1/50 by Theorem 1, but §5 suggests the truth is δ_chi ≥ 1/25 unchanged; the ladder of `ladder_verify.py` would need the same sign check per family to confirm it, and by (F2) the fused rungs should pass unaltered. *One thing transfers for free: the collapse theorem of `enumeration-proof.md` Part E‴ is a statement about SAFE scores, which do not see parity, and μ\*_chi ≤ B_safe holds since subgroups of A_n are Oliver groups. So wherever a chiral construction attains B_safe(n) — and above 1/25, B_safe(n) = μ\*(n) by Corollary E.6 — μ\*_chi(n) = μ\*(n) and the halving of Theorem 1 is not paid at all. Clearing 1/25 is not by itself enough: the chiral value must reach B_safe, not merely the line. The only place the two can differ above the line is where the chiral constructions fall short of B_safe, i.e. an unfused block with p ≡ 1 (mod 4) at even n (§5), which is a supply question rather than a structural one.*
 5. **R10** (`pending-checks.md`) is answered — no chiral half of the Hamiltonian-cycle complex is ℤ-acyclic at any n ≡ 1 (mod 4) — and **n = 9 is closed twice over**: §4's box gives a 2-transitive Oliver group inside A₉, so every nontrivial monotone chiral property there is evasive. **n = 5 is now closed as well, and completely**: chiral properties there are the monotone A₅-invariant families on the 10 pairs, and `monotone-transitive-note.md` §6 enumerates all 3,176 of them with **none non-evasive**, which subsumes R10's Hamiltonian-cycle case and every other candidate at that n. **n = 6 is closed too** (`orbital-evasiveness-notes.md` §7.9): all 7,894 OCR chiral properties enumerated, the 860 𝔽₂-acyclic ones all evasive by exact decision-tree depth, though 336 of them (168 mirror pairs) are contractible; 12 pairs are proved non-collapsible, and none of the others has been collapsed. Where a chiral candidate could still live is the n at which the factor of two is paid and no exhaustive search has been run: the primes **13, 17, 29** and c = **25**, **169**.
 6. **The proper-prime-power case ≡ 1 (mod 4) — settled within AΓL(1, c) by Theorem 2′** (§4): the semilinear rescue exists iff p ≡ 3 (mod 4), by Zolotarev's lemma. What remains is the exceptional solvable 2-transitive groups at c = 25, the only p ≡ 1 (mod 4) degree that has any; §4 sketches why none is Oliver, and a group-by-group check in GAP would close it.
+
+## 7. The results in limit language
+
+*In the vocabulary of `orbital-evasiveness-notes.md` §§12.1–12.2. The statistic is δ_chi = μ\*_chi/C(n,2), and the classes are n mod 12. C_i is the S_n class ceiling.*
+
+**A two-sided comparison, both halves unconditional.**
+- **δ_chi ≥ δ/2** is Theorem 1.
+- **δ_chi ≤ δ** holds because an Oliver subgroup of A_n is an Oliver subgroup of S_n, so μ\*_chi ≤ μ\*.
+
+**Slots per class i.**
+
+| slot | odd classes 1, 3, 5, 7, 9, 11 | even classes 0, 2, 4, 6, 8, 10 |
+|---|---|---|
+| ess lim sup | **≤ C_i**, unconditional (δ_chi ≤ δ and the S_n upper row) | ≤ C_i, unconditional |
+| ess lim inf | **= C_i under (BCG-AA)** | **≥ C_i/2** under (BCG-AA) alone, by Theorem 1; **= C_i** under (BCG-AA) with the matching block taken ≡ 3 (mod 4) at the F = 1 rows (and at the F = 3 co-winner at 2, 8) |
+| ess lim | **C_i** under (BCG-AA) | C_i under (BCG-AA) plus c ≡ 3 (mod 4) at the F = 1 rows and the F = 3 co-winner; not known under (BCG-AA) alone |
+| lim inf | = C_i under (BCG-AL) | ≥ C_i/2 under (BCG-AL), by Theorem 1; = C_i under (BCG-AL) plus c ≡ 3 (mod 4) at the F = 1 rows and the F = 3 co-winner |
+| lim sup | 1 at 1, 3, 7, 9, 11; **1/2 at 5** | 1 at 4, 8; 1/2 at 2, 6, 10; 1/3 at 0 |
+
+**Why the odd classes need nothing extra.** Their ceiling rows all fuse at even F (F = 2, or F = 4 at class 11), where ε = 1 at every odd c by rule (F2). Their foreign twists use odd q, which costs nothing (§5). So (BCG-AA)'s configurations are already chiral at full value.
+
+**Why the even classes do.** (BCG-AA) deliberately has no clause on c (`arithmetic-of-density.md` §3.5), and the F = 1 rows pay ε = 1/2 at c = p^a with p ≡ 1 (mod 4). The strengthening, c ≡ 3 (mod 4) at those rows, is a positive-density supply condition of the same kind (§5). Its derivation from (BH-SW) has not been written out.
+
+**lim sup, and the one class where it differs from S_n.** Upper: δ_chi ≤ δ and `orbital-evasiveness-notes.md` §12.2's 1/F_i. Lower:
+- **Class 5 is the exception.** Its prime powers are exactly the p^a with p ≡ 1 (mod 4): p^a ≡ 5 (mod 12) forces p^a ≡ 1 (mod 4), and an even power of a prime ≡ 3 (mod 4) is ≡ 1 (mod 12). All of them have δ_chi = 1/2 (Theorem 2 at primes; Theorem 2′ and Huppert's list at proper powers, with c = 25 a single n). The non-prime-powers in the class have δ ≤ max((Q − 1)/(n − 1), 1/4) ≤ 1/3, since n is odd and so F ≥ 3. So **lim sup = 1/2 at class 5**, against 1 for S_n.
+- **Classes 3, 7, 11** contain the primes ≡ 3 (mod 4), with δ_chi = 1.
+- **Classes 1 and 9** contain p^{2k} with p ≡ 3 (mod 4), for example 7^{2k} and 3^{2k}. These are rescued by Theorem 2′, so δ_chi = 1.
+- **Classes 4 and 8:** AGL(1, 2^a) ≤ A_n, so δ_chi = 1.
+- **Classes 2, 6, 10 and 0:** the fused families 2p, 2·3^a and 3·2^a are even:
+  - F = 2 by (F2);
+  - F = 3 at c = 2^a, since z has one 3-cycle and one cycle of length 3(c − 1), both odd lengths, and the translations are even.
+
+  So these classes give the S_n values 1/2 and 1/3.
+
+**Exponent slots** equal μ\*'s, since δ/2 ≤ δ_chi ≤ δ.

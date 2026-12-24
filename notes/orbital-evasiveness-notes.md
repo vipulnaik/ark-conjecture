@@ -1279,7 +1279,7 @@ Here "ess" is as in the vocabulary above.
 | AL-coef | ≤ 7 − 4√3, since AL ≤ AA | **= 7 − 4√3** under (BCG-AL) |
 | AA-coef | ≤ 7 − 4√3 (the upper row) | **= 7 − 4√3** under (BCG-AA), implied by (BH-SW) |
 
-The two coefficient upper bounds rest on the upper row, which needs only `HypHuppert` (see **Lean** above). Per class, AA-coef = C_i under (BCG-AA). The only unconditional coefficient lower bound is the finite one, δ ≥ 0.046209 for n ≤ 10⁶. **μ\*_cyc in place of μ\*** changes the supply hypotheses (other blocks and balance points) and raises the coefficient constants, to density-1 ceilings 1/4 and 3 − 2√2 (`threshold-beyond-mu.md` §§3–4).
+The two coefficient upper bounds rest on the upper row. That is unconditional as mathematics: its only extra input, `HypHuppert`, is the classical theorem that a soluble primitive group has prime-power degree (Huppert), carried as a named hypothesis in Lean only because it is not in Mathlib (see **Lean** above). Per class, AA-coef = C_i under (BCG-AA). The only unconditional coefficient lower bound is the finite one, δ ≥ 0.046209 for n ≤ 10⁶. **μ\*_cyc in place of μ\*** changes the supply hypotheses (other blocks and balance points) and raises the coefficient constants, to density-1 ceilings 1/4 and 3 − 2√2 (`threshold-beyond-mu.md` §§3–4).
 
 **Other families.** The exponent constant is the invariant that survives a change of N. That resolves the remark above that at k = 3 "the normalisation must change first": it changes to log/log.
 
@@ -1300,6 +1300,60 @@ So exponent constants sort the families into three regimes:
 - **sub-dense**, exponent below 1 (hypergraphs, 2/k; linear k-subspaces, about 1/k).
 
 No family seen so far is graph-like without being, in effect, pairs of points (`linear-ark.md`).
+
+### 12.2 One record per class and hypothesis: the four slots
+
+The statements above vary along several axes: per class or overall, conditional or not, ess or not, lim inf or lim. Most of these are not independent. The canonical record is, **per class i, per hypothesis level H, and for each statistic (the coefficient δ and the exponent log μ\*/log C(n,2)), four slots:**
+
+> [ lim inf, ess lim inf, ess lim sup, lim sup ],
+
+each holding the best interval proved under H. Everything else is derived:
+- **Limits.** ess lim exists exactly when the middle two slots agree, and lim exists exactly when the outer two do.
+- **Overall vs per class.** For a finite partition into classes, the overall lim inf-type slots are the minimum over classes and the lim sup-type slots the maximum. So the overall record is determined by the per-class records.
+- **Exponent vs coefficient.** A positive lower end in a coefficient slot pins the matching exponent slot at 1.
+- **Hypotheses.** Intervals only tighten as H strengthens, so the levels below are cumulative. *Lean-only hypotheses* such as `HypHuppert`, classical theorems not yet in Mathlib, are not levels: they mark what the formalisation assumes, not what the mathematics does.
+
+The AL and AA constants of §12.1 are the first two slots.
+
+**Coefficient, per class i (graphs).**
+
+| H (cumulative) | lim inf | ess lim inf | ess lim sup | lim sup |
+|---|---|---|---|---|
+| unconditional | ≤ C_i | ≤ C_i | **≤ C_i** (the upper row; in Lean, under `HypHuppert`) | **= 1/F_i**: 1 at i ∈ {1, 3, 4, 5, 7, 8, 9, 11}, 1/2 at i ∈ {2, 6, 10}, 1/3 at i = 0 (below) |
+| (BCG-AA), from (BH-SW) | ≤ C_i | **= C_i** | = C_i | = 1/F_i (same as the unconditional row) |
+| (BCG-AL) | **= C_i** | = C_i | = C_i | = 1/F_i (same as the unconditional row) |
+
+So per class, ess lim δ = C_i under (BCG-AA) alone (in Lean, also `HypHuppert`). lim δ exists on no class, since lim sup = 1/F_i > C_i everywhere.
+
+**lim sup per class, unconditionally.** For every non-prime-power n,
+
+> **δ(n) ≤ max( (Q(n) − 1)/(n − 1), (1/4)·n/(n − 1) ),**
+
+where Q(n) is the largest prime-power divisor of n, and the first term is attained.
+- *Upper bound.* Proposition 1 of `ladder-completeness.md` puts every optimum above 1/25 in the census list. Step 1 of `arithmetic-of-density.md` §4.6 bounds every shape with one matching class beside a foreign prime (S3, S4, S5, S7) by cap_F(η) ≤ cap_1(1) = 1/4. That holds pointwise, so it covers the escape routes too: they beat C_i, never 1/4. Proposition 2 caps S6 at 1/9 and S11 at 1/16. The single fused class S2 at n = F·c has value (c − 1)/(n − 1), largest at c = Q(n).
+- *Attainment.* The entangled construction realises S2 at every F (`arithmetic-of-density.md` §4.1), and prime powers have δ = 1.
+
+So **lim sup_{S} δ = max(1/F_S, L_S)**. Here F_S is the least cofactor n/Q(n) taken by infinitely many n ∈ S (F_S = 1 when S has infinitely many prime powers), and L_S ≤ 1/4 is the two-part shapes' contribution. Whenever F_S ≤ 4 this is exactly **1/F_S, unconditionally**: Dirichlet supplies the primes for each cofactor shape. Mod 12:
+- F = 1 at the coprime classes 1, 5, 7 and 11 (primes), at 3 and 9 (3^a), and at 4 and 8 (2^a);
+- F = 2 at 2 (2p, p ≡ 1 mod 6; the only power of 2 in the class is 2 itself), at 6 (2·3^a) and at 10 (2p, p ≡ 5 mod 6);
+- F = 3 at 0 (3·2^a). F = 2 would need 2Q ≡ 0 (mod 12), and F = 1 a prime power divisible by 12.
+
+For other moduli F_S can exceed 4: class 0 mod 60, for instance, has F_S = 15, from n = 15·2^a. There lim sup lies in [1/F_S, 1/4], and where in that range depends on how close the two-part shapes come to cap_1(1) infinitely often, which is a prime-constellation question. Overall, the six C_i differ, so ess lim inf = min C_i = 7 − 4√3 and ess lim sup = max C_i: no overall ess lim. On classes 0, 6 and 10, lim sup is set by the bounded-cofactor and escape families and has not been computed here.
+
+**Exponent (graphs; the same in every class).**
+
+| H | lim inf | ess lim inf | ess lim sup | lim sup |
+|---|---|---|---|---|
+| unconditional | ≥ 5/8 | ≥ 0.8395 | ∈ [0.8395, 1] | 1 (prime powers) |
+| Chowla | ≥ 3/4 | ≥ 0.8395 | ∈ [0.8395, 1] | 1 |
+| claimed PD(1) or Bhargava (**unrefereed**) | ≥ 5/8 | **= 1** | = 1 | 1 |
+| Elliott–Halberstam | ≥ 3/4 | = 1 | = 1 | 1 |
+| (BCG-AA) | ≥ 5/8 | = 1 | = 1 | 1 |
+| (BCG-AL) | **= 1** | = 1 | = 1 | 1 |
+
+These rows are not cumulative: each lists what that hypothesis alone gives, added to the unconditional row. Under any of the AA-type hypotheses the exponent has ess lim 1; only (BCG-AL) gives lim inf 1.
+
+**Other families**, in the same format. For linear k-subspaces at q = 2, the exponent's lim inf is ≥ 1/k unconditionally, and at k = 2 its ess lim and lim inf are 1/2 given the cross-characteristic lemma. The finitely many collapsing n (3, 5) affect only lim sup. The coefficient slots are 0 except for lim sup. Whether a family has a per-class ess lim depends on whether it has a proved upper row, as graphs do through the enumeration theorem. Graphs do; the linear family needs the open lemma for that.
 
 **Owed before this section can be quoted as a theorem.** The status of (BH-SW) ⟹ (BCG-AA), as above. It decides whether the ess lim row is conditional on a fixed prime-tuple conjecture or only on (BCG-AA) itself. The upper row needs nothing further. Its proof (`arithmetic-of-density.md` §4.6) has had one reading, its author's.
 

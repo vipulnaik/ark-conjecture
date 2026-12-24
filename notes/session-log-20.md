@@ -580,3 +580,44 @@ New `scripts/linear_device.py`; output in `outputs/linear_device.txt`. Recorded 
 - **`linear-ark.md`:** AL-exp ≥ 1/k unconditionally at q = 2, via Singer stabilisers being subfield groups; = 1/2 at k = 2 given the open lemma.
 - **AA-exp = 1 on the claimed PD(1) law, or on Bhargava's route**, added to both the §12.1 table and the §3.6 framing (both claims unrefereed); the coefficient constants stay at 0. The date was dropped from the framing paragraph.
 - **AL-coef ≤ 7 − 4√3 unconditionally**, via AL ≤ AA, added to the §12.1 table. Both coefficient upper bounds are noted as resting on `HypHuppert`.
+
+### 57. §12.2: the four-slot record (new patch on c2d17c7)
+- `orbital-evasiveness-notes.md` §12.2, appended; §§12 and 12.1 are unchanged.
+- **The canonical record:** per class × hypothesis × statistic → [lim inf, ess lim inf, ess lim sup, lim sup].
+- **Derived from it:** the limits, overall vs per class (min/max), exponent vs coefficient, and the hypothesis ordering.
+- **Tables:** graph coefficient slots per class, graph exponent slots by hypothesis, and a linear-family line.
+
+### 58. threshold-beyond-mu §11: the rungs in limit language (same patch)
+- **New §11**, collecting the scattered density-1 statements into four-slot form for μ\*_cyc up to M\*_OCR, keyed by parity:
+  - ess lim δ_cyc for μ\*_cyc and the fixed-point-free N\* rungs, conditionally;
+  - only lower slots above the N\* level.
+- **New observation:** B′ would give ess lim inf ≥ 1/2 for M\*_OCR on even n, double δ_cyc.
+- Kept in TBM, not OEN, since the TBM framework sits outside OEN.
+- **Correction:** `HypHuppert` is Huppert's classical theorem (soluble primitive groups have prime-power degree), a hypothesis only in Lean because it is not in Mathlib. §12.1, §12.2 and TBM §11 now treat the upper row as mathematically unconditional and the hypothesis as Lean-only, not as a hypothesis level.
+- **lim sup δ per class, unconditional (§12.2).** δ(n) ≤ max((Q(n) − 1)/(n − 1), (1/4)·n/(n − 1)), with the first term attained:
+  - the upper bound comes from Proposition 1, Theorem 4.6's Step 1 (which caps two-part shapes, escapes included, at 1/4) and Proposition 2;
+  - so lim sup_S δ = 1/F_S whenever F_S ≤ 4, F_S being the least cofactor n/Q(n) occurring infinitely often in S;
+  - mod 12: 1 on eight classes, 1/2 on {2, 6, 10}, 1/3 on {0}.
+  - This corrects the earlier table entry, which had class 2 at 1.
+
+### 59. Limit-language sections in the satellite notes (same patch)
+Each section is appended at the end of its note, so nothing is renumbered.
+- **`directed-graph-properties.md` §7:**
+  - new unconditional δ_dir ≤ δ, alongside D1's ≥ δ/2;
+  - ess lim sup ≤ C_i, ess lim inf ≥ C_i/2 under (BCG-AA), ≥ D_i under a directed supply hypothesis;
+  - per-class ess lim not known to exist;
+  - lim sup = 1/F_i, as undirected.
+- **`chiral-graph-properties.md` §7:**
+  - δ/2 ≤ δ_chi ≤ δ;
+  - ess lim C_i on the odd classes under (BCG-AA) alone; the even classes need c ≡ 3 (mod 4) added;
+  - lim sup as S_n except **class 5 = 1/2**.
+- **`three-uniform-note.md` §11:**
+  - lim δ₃ = 0;
+  - exponent ess lim 2/3, conditionally (lower values 5/12 and 0.560, transferred);
+  - β₃: ess lim inf by the realisable table, conditionally; ess lim sup unknown; lim sup ∞ on class 8 (2^p).
+- **`general-k-note.md` §7:** the same at general k, with exponent 2/k; lim sup δ_k = 0 for k ≥ 5.
+- **`solvable-relaxation.md` §6:**
+  - unconditional lim inf ≥ 1/16 even, ≥ 1/9 odd;
+  - ess lim 1/4 on even n unconditionally (given the argued upper row);
+  - odd 3 − 2√2 conditionally;
+  - exponent 1 unconditionally.

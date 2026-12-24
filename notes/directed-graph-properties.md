@@ -255,3 +255,34 @@ The expectation is right — the oriented model should be the easier place to *f
 2. **The directed μ\* table.** `mu_ladder_exact.py` computes the undirected B(n) from a shape's parts; the directed score of a configuration is the same arithmetic with η_dir in place of η (§2), so a `--directed` flag is a small change and would give the directed analogue of the 1/25 floor. The prediction from §3 is that the directed and undirected values stand in ratio about 0.66–0.75 by class rather than a uniform half, with the extremal class still n ≡ 11 (mod 12) at (5 − 2√6)/2.
 3. **Does the digraph case have its own n = 10?** *(The forcing system on arcs, `burnside-ring-view.md` §7.10: at n = 6 and n = 10 it stops at μ\*_dir, 12 and 40, provisionally. Undirected forcing gains 3 and 2 there. **At n = 6 this is now exact: M\*_OCR on arcs is 12 = μ\*_dir**, realised by an OCR digraph property that is not 𝔽₂-acyclic, hence evasive (`burnside-ring-view.md` §7.10).)* KSS settles prime powers for digraphs. Whether the composite non-prime-power digraph case is *strictly harder or easier* than the undirected one is not addressed by Theorem D1, which only bounds one by the other. The small-degree pipeline of `small-degree-computation.md` would answer it at n = 10 with the orbital map replaced by the ordered one — t is larger, so §2.4's fixed-complex criterion is weaker, which argues the digraph case is the harder of the two.
 4. **Tournaments.** A tournament is a *maximal* oriented graph, so the maximal faces of the oriented complex are exactly the tournaments on n vertices. Whether that gives a usable handle — the complex is pure of dimension C(n,2) − 1 — is unexplored.
+
+## 7. The results in limit language
+
+*In the vocabulary of `orbital-evasiveness-notes.md` §§12.1–12.2. The statistic is δ_dir = μ\*_dir/(n(n − 1)), and the classes are n mod 12. C_i is the undirected class ceiling; D_i is this note's directed ceiling (§3).*
+
+**A two-sided comparison, both halves unconditional.**
+- **δ_dir ≥ δ/2** is Theorem D1.
+- **δ_dir ≤ δ** is new here. For any Oliver Γ, the ordered orbits above Γ's smallest unordered orbit O have size |O| or 2|O|, so the least ordered orbit is at most 2|O|. Hence μ\*_dir ≤ 2μ\*, which is δ_dir ≤ δ since n(n − 1) = 2C(n,2).
+
+So every slot of δ_dir lies between half of μ\*'s slot and μ\*'s slot.
+
+**Slots per class i.**
+
+| slot | value | standing |
+|---|---|---|
+| ess lim sup | **≤ C_i** | unconditional, from δ_dir ≤ δ and `orbital-evasiveness-notes.md` §12's upper row. The sharper **≤ D_i** would need a directed Theorem 4.6 (a directed enumeration plus the escape count), not done |
+| ess lim inf | **≥ C_i/2** under (BCG-AA) | by D1 |
+| ess lim inf, sharper | ≥ D_i | under a *directed* (BCG-AA): the same prime systems, but with the balance windows of §3's table. At classes 2 and 8 it also needs the F = 3 safe-prime system, since the undirected F = 1 shape gives only cap₁(1/6) = 0.0840 in the directed world. The derivation (BH-SW) ⟹ (BCG-AA) (`arithmetic-of-density.md` §6.9) has not been rerun for these windows |
+| lim inf | ≥ C_i/2 under (BCG-AL); ≥ D_i under the all-large-n form of the directed (BCG-AA) | C_i/2 by D1; the directed form is not formulated, as for ess lim inf |
+| lim sup | **= 1/F_i**, the undirected values: 1 at i ∈ {1, 3, 4, 5, 7, 8, 9, 11}, 1/2 at {2, 6, 10}, 1/3 at {0} | unconditional (below) |
+
+**Why lim sup is undirected's.** The upper bound is δ_dir ≤ δ with `orbital-evasiveness-notes.md` §12.2's lim sup. The lower bound: prime powers have AGL(1, n), which is 2-transitive, so δ_dir = 1. The fused-class families 2p, 2·3^a and 3·2^a pay no directed penalty:
+- the matching twist at odd c has even order, so −1 ∈ T;
+- at c = 2^a the translations swap every pair;
+- the entangled generator's block rotation keeps the cross classes at least as large as the intra class (checked at F = 2, 3).
+
+So δ_dir = δ = (c − 1)/(Fc − 1) on those families.
+
+**What is and is not known.** Per class, the ess lim is **not** known to exist: the lower end is D_i at best, conditionally, and the upper end is C_i, unconditionally. The ratios D_i/C_i run from 0.663 to 0.754 (§3), so closing the gap needs the directed upper row. Overall, ess lim inf ≥ (5 − 2√6)/2 under the directed supply hypothesis, and ≥ (7 − 4√3)/2 under (BCG-AA) alone.
+
+**Exponent slots** equal μ\*'s, as in `orbital-evasiveness-notes.md` §12.2: δ/2 ≤ δ_dir ≤ δ and log n(n − 1) ~ log C(n,2), so the factor 2 is invisible.

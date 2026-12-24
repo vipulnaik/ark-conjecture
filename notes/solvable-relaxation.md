@@ -160,3 +160,22 @@ Ratio distribution: median **1.008** (1.003 even, **1.374** odd), maximum **4.12
 Each of (2) and (3) is a small edit to `solvable_relaxation.py`'s `score`; (1) is not, since it changes which orbits exist rather than what they are worth.
 
 **Lean.** The arithmetic of Propositions 1–2 is in `lean/SolvableRelaxation.lean` (`orbit_value`, `cross_not_binding`, `multi_part_lt_half`, `fused_lt_half`); the group-level step (Kantor + Huppert) is not formalised.
+
+## 6. The results in limit language
+
+*In the vocabulary of `orbital-evasiveness-notes.md` §§12.1–12.2. The statistic is δ_solv = μ\*_solv/C(n,2), and the classes are even and odd n, since the two generic constants split by parity (§3). μ\*_solv = B₀ exactly (§2), so every slot is a statement about an explicit max–min.*
+
+| slot | even n | odd n | standing |
+|---|---|---|---|
+| lim inf | **≥ 1/16** | **≥ 1/9** | **unconditional** (Proposition 3), for all large n |
+| lim inf, conditional | = 1/4 | = 3 − 2√2 | under the all-large-n binary inputs of §3 (two prime powers near n/2; c prime with n − 2c prime) |
+| ess lim inf | **= 1/4** | ≥ 1/9 unconditionally; = 3 − 2√2 under the almost-all binary input | even: unconditional, almost all even n admitting a near-equal Goldbach split (§3) |
+| ess lim sup | **≤ 1/4** | **≤ 3 − 2√2** | argued in §§2–3 from the two-part formula, outside a density-zero set: the single-orbit winners n = mc, m ≤ 5, and at odd n the parts that are powers of 2, an O(n/log n) family as in `arithmetic-of-density.md` §4.3. Not written there as a theorem |
+| ess lim | **1/4** | 3 − 2√2 under the almost-all binary input | even n: unconditional, given the ess lim sup argument |
+| lim sup | 1 | 1 | prime powers (Proposition 1); over non-prime-powers, 1/2, approached along n = 2q (§1) |
+
+**Two features no other variant has.**
+- **The coefficient constant is positive unconditionally**: AL-coef ≥ 1/16 overall, ≥ 1/9 on odd n. So the exponent slots are all 1, unconditionally.
+- **On even n the essential limit exists unconditionally**, given the ess lim sup argument. The chain-free problem is where the per-class ess lim stops depending on any prime-tuple hypothesis.
+
+Against Oliver's μ\*, the overall ess lim inf is 3 − 2√2 (conditionally) against 7 − 4√3: §0's factor 2.390.
