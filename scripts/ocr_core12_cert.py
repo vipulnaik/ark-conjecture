@@ -40,7 +40,7 @@ def solve(B, closure, sa, keep=False):
         for d in range(n):
             for g, e in enumerate(E):       # e(x) * x_d = x_d   and   e(x) * (1 - x_d) = 1 - x_d
                 FAM[0] = ('eq*x', g)
-                m = {}; 
+                m = {}
                 for i, v in e.items(): m[y(i, d)] = m.get(y(i, d), 0) + v
                 m[d] = m.get(d, 0) - 1; row(0, 0, m)
                 FAM[0] = ('eq*(1-x)', g); m2 = dict(e)

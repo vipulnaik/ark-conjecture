@@ -518,3 +518,9 @@ New `scripts/ocr_core12_layers.py`; output in `outputs/ocr_core12_layers.txt`. I
 - **A₅ orbit complexes, exhausted on 15 points:** all 8,191 unions of the 13 face-orbit types on A₅/V. 36 reach χ = 1, and none passes the link test. Recorded in `monotone-transitive-note.md` §6 item 3a.
 - **Unfinished, moved to `LONG_RUNS.md`:** the 20-point exhaust (stopped after 43 min) and the 30-point k ≤ 6 run (stopped after 26 min), plus SA level 3, the full-list lower layers at n = 12, and B′(10) at n = 20.
 
+### 49. The SA2 certificate read class by class (same patch)
+New `scripts/ocr_core12_ray.py`; output in `outputs/ocr_core12_ray.txt`. It labels each nonzero row of the B = 29 Farkas ray by its multiplier class.
+- **Hypothesis tested: SA rows are link recursions. Not confirmed.** A level-2 product x_c x_d is joint membership, not c ∪ d.
+- **What it is instead:** a case split on nine regular or near-regular seeds (6K₂, K₃, 3K₃, 4K₃, 3C₄, a cubic graph, three 4-regular graphs, 2 × octahedron). Three seeds are used on both branches, so it is a shallow decision tree over membership queries. Recorded in `burnside-ring-view.md` §7.1b.
+- Also removed a trailing space from `ocr_core12_cert.py`. From here on, patches are checked with `git diff --check`.
+
