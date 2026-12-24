@@ -123,9 +123,12 @@ Added 2026-12-23, after exploratory runs in the cloud.
    - **30 points (A₅/C₂), k ≤ 6, about 475,000 unions:** `python3 orbitsearch.py 2 6 1e9`. Stopped unfinished after 26 min. k ≤ 10, about 30 million unions, would take days.
    The script prints only at the end, plus one line per complex that is acyclic mod 2, 3 and 5. So run it under `caffeinate -i` and do not read its silence as a hang.
 
-## Linear ARK at (n, q) = (4, 2) (`notes/linear-ark.md`)
+## Linear ARK at (n, q, k) = (4, 2, 2) (`notes/linear-ark.md`)
 
-`python3 linear_ark_42.py 13 --verify`. It checks the surviving family against every tested H, with no orbit limit, including χ(P) = 1 for H trivial. That case counts every face of P, millions of configurations, through a Python DFS with numpy membership tests, and timed out at 10 min in the cloud. Port the DFS to C, or count faces by class, before running at scale. A violation refutes this family, so then add that H's condition and re-solve. If there is no violation, the next step is the full 2-subgroup list.
+A counterexample-guided loop. Run from `scripts/`; the canonical-form cache in /tmp makes later rounds cheaper.
+1. `python3 linear_ark_42.py 13`. It reads `outputs/linear_ark_42_extra.txt` and adds those conditions. In the cloud, round 2 (49 conditions, 15,563 classes) went through 7 exact-closure rounds, then the CP-SAT solve stopped UNKNOWN at its 300 s limit. Raise `max_time_in_seconds`. The closure-violation scan is O(|P| × classes) numpy calls, which is the other slow step.
+2. If the solve is INFEASIBLE, stop: every tested condition together forces evasiveness. If it is FEASIBLE, the family is written to `outputs/linear_ark_42_P.txt`; then run `python3 linear_ark_42_verify.py` (about 3 min), which appends violators with at most 17 orbits to the extra file. Go to 1.
+3. If a family passes the verifier with no violations, it satisfies every tested χ-condition. Then extend `P_list` to all 2-subgroups up to conjugacy before reading anything into it.
 
 ## Other long runs
 

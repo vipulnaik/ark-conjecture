@@ -1,0 +1,17 @@
+# maximal classes of the surviving family, as 35-bit masks over the sorted line list (canonical reps)
+693
+1142
+2918
+3716
+6872
+10192
+12367
+25294
+28884
+61580
+82715
+132163
+132743
+193666
+678435
+26211201

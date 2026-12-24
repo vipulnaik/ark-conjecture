@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""linear_ark_42.py -- the q-analogue of graph ARK at n = 4, q = 2.
-Ground set: the 35 lines of PG(3,2) (2-dim subspaces of F_2^4); symmetry group GL(4,2) = A8.
+"""linear_ark_42.py -- the q-analogue of graph ARK at n = 4, q = 2, k = 2.
+Ground set: the 35 two-dimensional subspaces of F_2^4 (projective lines of PG(3,2)); group GL(4,2) = A8.
+The surviving family, if any, is written to outputs/linear_ark_42_P.txt; check it with linear_ark_42_verify.py.
 A nontrivial monotone GL-invariant property P that is nonevasive is contractible, so by Oliver every subgroup H
 with a normal p-subgroup and cyclic quotient has chi(P^H) = 1, where P^H is the complex on H's orbits on lines.
 Variables: x_C over GL-classes C of configurations invariant under some tested H. Equations: chi = 1 per H.
@@ -9,7 +10,7 @@ infeasible verdict is still a proof. Nontrivial: the full configuration is not i
 p-subgroups tested: unipotent radicals of the 8 standard parabolics, a Sylow 3 and its order-3 subgroups,
 one cyclic subgroup each of order 5, 7, and one cyclic 2-subgroup per type of element of order 2 or 4. H's with more than MAXORB orbits on lines are skipped; any subset of the conditions is a valid relaxation.
 usage: python3 linear_ark_42.py [MAXORB]"""
-import sys, itertools, numpy as np
+import sys, os, itertools, numpy as np
 from ortools.sat.python import cp_model
 MAXORB = int(sys.argv[1]) if len(sys.argv) > 1 else 14
 # --- GL(4,2) acting on points (nonzero vectors 1..15) and lines
@@ -109,7 +110,9 @@ for c in range(5):
     for v in range(128):
         bits = [7 * c + i for i in range(7) if v >> i & 1 and 7 * c + i < 35]
         T[:, c, v] = sum((np.int64(1) << lperm[:, b]) for b in bits) if bits else 0
-canon_cache = {}
+import pickle
+CC = '/tmp/linear_ark_42_canon.pkl'         # canonical forms cached between rounds (not committed)
+canon_cache = pickle.load(open(CC, 'rb')) if os.path.exists(CC) else {}
 def canon(m):
     if m not in canon_cache:
         img = np.zeros(20160, dtype=np.int64)
@@ -122,6 +125,11 @@ def cid(m):
     if k not in cls: cls[k] = len(cls)
     return cls[k]
 FULL = (1 << 35) - 1
+EXF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'linear_ark_42_extra.txt')
+if os.path.exists(EXF):                # conditions from earlier verifier rounds (counterexample-guided)
+    import ast
+    ex = [ast.literal_eval(l) for l in open(EXF) if l.strip()]
+    print(f"# added {len(ex)} partitions from earlier verifier rounds", flush=True)
 # conjugate H give identical conditions; keep one partition per conjugacy invariant (dropping conditions is sound)
 seen = {}
 for o in parts:
@@ -129,6 +137,13 @@ for o in parts:
     key = (tuple(sorted(canon(m) for m in ms)), tuple(sorted(canon(a | b) for a, b in itertools.combinations(ms, 2))))
     seen.setdefault(key, o)
 parts = list(seen.values())
+if os.path.exists(EXF):              # verifier-found conditions: kept, but one per conjugacy invariant
+    seenx = {}
+    for o in ex:
+        ms = [sum(1 << a for a in orb) for orb in o]
+        seenx.setdefault((tuple(sorted(canon(m) for m in ms)), tuple(sorted(canon(a | b) for a, b in itertools.combinations(ms, 2)))), o)
+    parts += [o for o in seenx.values() if o not in parts]
+    print(f"# verifier conditions kept after their own dedupe: {len(seenx)}", flush=True)
 print(f"# after conjugacy-invariant dedupe: {len(parts)} partitions, orbit counts {sorted(len(o) for o in parts)}", flush=True)
 for o in sorted(parts, key=len):
     masks = [sum(1 << a for a in orb) for orb in o]; r = len(o); terms = {}
@@ -141,6 +156,7 @@ for o in sorted(parts, key=len):
             if S >> i & 1 and k > 1: rel.add((c, cid(m & ~masks[i])))
     conds.append({c: v for c, v in terms.items() if v})
 conds = [dict(t) for t in {tuple(sorted(c.items())) for c in conds}]
+pickle.dump(canon_cache, open(CC, 'wb'))
 print(f"# classes {len(cls)}, distinct conditions {len(conds)}, containments {len(rel)}", flush=True)
 m = cp_model.CpModel(); x = {c: m.NewBoolVar('') for c in range(len(cls))}
 m.Add(x[cid(FULL)] == 0)
@@ -171,37 +187,8 @@ if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
     inP = [c for c in range(len(cls)) if s.Value(x[c])]
     print(f"# surviving solution: {len(inP)} classes in P, largest has {max(sz[c] for c in inP)} lines;"
           f" smallest class not in P has {min(sz[c] for c in range(len(cls)) if not s.Value(x[c]))} lines")
-if st in (cp_model.OPTIMAL, cp_model.FEASIBLE) and '--verify' in sys.argv:
-    # check the surviving P against every tested H, with no orbit limit: chi(P^H) by DFS inside P
-    inP = {c for c in range(len(cls)) if s.Value(x[c])}
-    maxl = [rev[c] for c in inP if not any(c != d and sz[d] > sz[c] and embeds(c, d) for d in inP)]
-    print(f"# P has {len(maxl)} maximal classes", flush=True)
-    memo = {}
-    def inPset(mm):
-        if mm not in memo:
-            im = images(mm); memo[mm] = any(bool(((im & ~np.int64(M)) == 0).any()) for M in maxl)
-        return memo[mm]
-    allparts = set()
-    for P in P_list:
-        pg = gens_of(P) if len(P) > 1 else []
-        for g in G:
-            gi = inv(g)
-            if all(comp(comp(g, xx), gi) in P for xx in pg): allparts.add(orbits(pg + [g]))
-    seen2 = {}
-    for o in allparts:
-        ms0 = [sum(1 << a for a in orb) for orb in o]
-        seen2.setdefault((tuple(sorted(canon(mm) for mm in ms0)), len(o)), o)
-    print(f"# verify: {len(allparts)} partitions, {len(seen2)} after the orbit-type invariant (may merge non-conjugate H,"
-          " so a clean result here is not a complete check)", flush=True)
-    bad = []
-    for o in seen2.values():
-        ms = [sum(1 << a for a in orb) for orb in o]; chi = 0
-        def dfs(i, cur, k):
-            global chi
-            for j in range(i, len(ms)):
-                nm = cur | ms[j]
-                if inPset(nm): chi += (-1) ** k; dfs(j + 1, nm, k + 1)
-        chi = 0; dfs(0, 0, 0)
-        if chi != 1: bad.append((len(o), chi))
-    print(f"# verify: {len(allparts)} orbit partitions of tested H; chi(P^H) != 1 for {len(bad)} of them;"
-          f" orbit counts of violators: {sorted(set(b[0] for b in bad))[:15]}")
+    maxl0 = [rev[c] for c in inP if not any(c != d and sz[d] > sz[c] and embeds(c, d) for d in inP)]
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'linear_ark_42_P.txt'), 'w').write(
+        "# maximal classes of the surviving family, as 35-bit masks over the sorted line list (canonical reps)\n"
+        + "".join(f"{mm}\n" for mm in sorted(maxl0)))
+    print(f"# wrote {len(maxl0)} maximal classes to outputs/linear_ark_42_P.txt")
