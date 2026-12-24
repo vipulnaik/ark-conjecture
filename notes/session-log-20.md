@@ -558,3 +558,14 @@ New `scripts/linear_ark_42_ladder.py`; output in `outputs/linear_ark_42_ladder.t
 - **μ\*_χ = 7** over the 56 tested subgroup types, all decided exactly. Subgroups with more than 16 orbits are counted class by class, since enumerating their unions of orbits hung.
 - So the lower ladder is flat at μ\* = 7, and any gap opens at M\*_OCR, matching graphs at n = 6 and 10.
 - Recorded in `linear-ark.md`.
+
+### 55. Linear ARK: a conditional separation argument for the cyclic rung (new patch on 1e00588)
+New `scripts/linear_device.py`; output in `outputs/linear_device.txt`. Recorded in `linear-ark.md`.
+- **Device:** Frobenius cycles the Singer orbits on lines. At prime n ≥ 5 there are no fixed orbits and every cycle has length n, so the Singer group is credited at n(2ⁿ − 1).
+- **Computed for n = 5–11:** clean at the primes 5, 7, 11; fixed orbits at 6, 8, 9, 10.
+- **n = 11 within ΓL(1):** μ\* bound exactly 2047, device 22,517.
+- **Ingredients:**
+  - infinitely many good n follows from Dickson's conjecture for (4t + 3, 8t + 7), via Sophie Germain factors;
+  - the 2-subgroup lemma is proved (P fixes a line, so an orbit is at most the largest element order, 2ⁿ − 1);
+  - the cross-characteristic lemma is open.
+- **Conditional statement:** separation at infinitely many prime n, first at 11.

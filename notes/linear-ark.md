@@ -81,6 +81,38 @@ These are lower bounds from the ΓL(1) family only (`linear_mu.py` part C), and 
 
 **Reading.** At (4, 2, 2) the ladder is flat at 7 from μ\* through μ\*_χ; the per-group rungs add nothing. Any gap above 7 opens only at M\*_OCR, where the groups' conditions combine. That is the graph pattern at n = 6 and 10, where μ\*_χ = μ\* and M\*_OCR is the first rung to move (`threshold-beyond-mu.md` §1.8). Budgeted M\*_OCR at (4, 2, 2) is the natural next computation: the existing χ-forcing system with e_max ≤ B, at B = 7, 8, …
 
+## Separation of the cyclic rung from μ\*: a conditional argument (`scripts/linear_device.py`; `outputs/linear_device.txt`)
+The graph case knew μ\*_cyc separates from μ\* before finding n = 56 (`threshold-beyond-mu.md` §§3–4). This section gives the linear analogue at q = 2, k = 2. Its number theory is the same kind of hypothesis, and it has one group-theoretic gap.
+
+**The device, linear version.** Write m = 2ⁿ − 1. The Singer group C_m has orbits of size m on lines (for even n, also one short spread orbit). Frobenius x ↦ x² normalises it and preserves every GL-invariant property. So Frobenius permutes the fixed complex of C_m, playing the role of `threshold-beyond-mu.md` §3's multiplier on a foreign block. For prime n ≥ 5, 2 has order n modulo every prime divisor of m. So every ⟨2⟩-orbit on the nonzero residues has size n. A Singer orbit of lines is labelled by a six-element set of differences, so Frobenius fixes one only if n | 6: **for prime n ≥ 5, Frobenius has no fixed Singer orbit, and all its cycles have length n.** Below a budget of nm, a Frobenius-fixed face must be a union of whole cycles, so it has at least nm lines. Every other face lies in an orbit of size n, so χ ≡ 0 (mod n) ≠ 1. **So the Singer group is credited at nm**, the value its Frobenius extension would have if that extension qualified. Like §3's Proposition, this uses the true fixed complex. Frobenius normalises the Singer group, so the credit sits at the normaliser level, and plausibly at the cyclic rung.
+
+**When it matters.** The extension C_m ⋊ C_n qualifies, with a normal p-subgroup and cyclic quotient, only if m is a prime power, i.e. a Mersenne prime. Then μ\* already sees nm and the device adds nothing, as at n = 5 and 7. **So separation is expected exactly at prime n with 2ⁿ − 1 composite: n = 11, 23, 29, 37, 41, 43, 47, …**
+
+**Computed** (n = 5–11):
+
+| n | Singer orbits | Frobenius cycles | device |
+|---|---|---|---|
+| 5 | 5 × 31 | one 5-cycle | 155 (but 31 is prime: the extension already counts) |
+| 6 | 21 + 10 × 63 | lengths 1, 1, 3, 6 | fails (fixed orbits) |
+| 7 | 21 × 127 | three 7-cycles | 889 (127 prime: already counts) |
+| 8 | 85 + 42 × 255 | lengths 1, 2, 4, 4, 8 × 4 | fails |
+| 9 | 85 × 511 | lengths 1, 3, 9 × 9 | fails (a fixed orbit) |
+| 10 | 341 + 170 × 1023 | lengths 1, 5 × 4, 10 × 15 | fails |
+| **11** | 341 × 2047 | **31 cycles, all of length 11** | **22,517 = 11 · 2047** |
+
+Composite n each have a fixed Singer orbit, so the device needs prime n, as predicted.
+
+**n = 11 within ΓL(1, 2¹¹).** 2047 = 23 · 89, and 2 has order 11 modulo both 23 and 89. A subgroup of ΓL(1) with a normal p-subgroup and cyclic quotient has P = C₂₃ or C₈₉, or trivial. Frobenius acts non-trivially on the complementary Singer factor, so the cyclic quotient has order at most 89 or 23, and |H| ≤ 2047. So **within ΓL(1), the μ\* bound at n = 11 is exactly 2047 = m, and the device gives 22,517**, an elevenfold gap. Separation at n = 11 then needs only that no subgroup outside ΓL(1) reaches 22,517.
+
+**The three ingredients, as in the graph argument:**
+1. **Lower bound on the cyclic rung:** the device, nm at prime n with m composite. Proved above.
+2. **Infinitely many such n: conditional on the linear case of Bateman–Horn (Dickson's conjecture).** If p ≡ 3 (mod 4), p > 3 and 2p + 1 is prime, then 2p + 1 properly divides 2ᵖ − 1. Writing p = 4t + 3, that asks for 4t + 3 and 8t + 7 to be prime together. The pair is admissible (both forms odd; modulo 3 the product is nonzero at t = 2), so Bateman–Horn predicts about C x/log² x such t up to x. Up to 200, the exponents of this kind are 11, 23, 83, 131, 179, 191. The other composite Mersenne exponents (29, 37, 41, …) count too but need no hypothesis individually. Unconditionally, infinitely many prime p with 2ᵖ − 1 composite is, as far as recalled here, not known. Unlike graphs, the set is a subset of the primes, so the statement is "infinitely many n", not positive density.
+3. **Upper bound on μ\*_lin: half proved.**
+   - **Lemma (normal 2-subgroup).** If H has a nontrivial normal 2-subgroup P with cyclic quotient, or H is cyclic, then H has an orbit on lines of size at most 2ⁿ − 1. *Proof.* N is odd, so P fixes a line, and the set of P-fixed lines is H-invariant. On it, H acts through the cyclic quotient ⟨gP⟩, so the orbit of a P-fixed line has size at most the order of g. That is at most 2ⁿ − 1, the largest element order in GL(n, 2) (recalled; attained by a Singer cycle). The cyclic case is the same with P trivial. ∎ *So no such group can stop the device.*
+   - **Missing lemma (cross characteristic).** Every H with a normal p-subgroup P of odd order p^a > 1 and cyclic quotient has an orbit on lines of size below n(2ⁿ − 1). Counting does not give it: a Sylow 3-subgroup of GL(n, 2) has order about 3^{3n/4} ≈ 2^{1.19n}. A natural attack is Aschbacher-style. P has odd order, so V is completely reducible under it. If P has a 2-dimensional invariant subspace, the lemma above applies verbatim. Otherwise lines inside or across homogeneous components should give short orbits, the analogue of "an orbital inside a block" for graphs. Open.
+
+**Statement, conditional:** assuming Dickson's conjecture for (4t + 3, 8t + 7) and the cross-characteristic lemma, the linear cyclic rung exceeds μ\*_lin(n, 2, 2) at infinitely many prime n, first at n = 11.
+
 ## What is not free
 For n = 4 and n ≥ 6 no Oliver-type subgroup is transitive on lines, as far as computed: (4, 2) exactly, n = 6–9 within ΓL(1). In PG(3, q), the Singer group has one short orbit (a spread) and q full orbits. At (4, 2), GL(4, 2) ≅ A₈ has no element of order 35. A remark: for Γ = U ⋊ C (unitriangular Sylow p-subgroup times a cyclic torus subgroup), Γ's fixed complex lives on Schubert cells, which are indexed by the edges of K_n. So the q → 1 picture is graph ARK, but the fixed complex carries no S_n symmetry, so this is not a reduction.
 
