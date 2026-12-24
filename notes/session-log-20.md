@@ -621,3 +621,25 @@ Each section is appended at the end of its note, so nothing is renumbered.
   - ess lim 1/4 on even n unconditionally (given the argued upper row);
   - odd 3 − 2√2 conditionally;
   - exponent 1 unconditionally.
+
+### 60. Lean coverage of the limit statements, cheap tier (new patch on 7617b16)
+- **`lean/LimitForms.lean`:**
+  - the other sides (`EssLiminfLe`, `LiminfLe`, `EssLimsupGe`);
+  - `cls_meets`: every residue class meets every density-one set;
+  - per-class equalities `ess_liminf_eq` and `liminf_eq` (given `HypHuppert`, under (BCG-AA) and (BCG-AL));
+  - across classes: `ess_liminf_all_eq`, `liminf_all_eq` and `no_overall_ess_lim`;
+  - exponent lower slots `ess_expo_ge` and `expo_ge`.
+- **`lean/LimitFormsVariants.lean`:**
+  - `Chiral.muChi_le_muStar` and `Directed.muDir_le_two_muStar`;
+  - the sandwiches δ/2 ≤ δ_var ≤ δ;
+  - `dir_slots` and `chi_slots`.
+- Both files compile with zero `sorry` and use only propext, Classical.choice and Quot.sound beyond the named hypotheses. They are added to `lakefile.toml` and `lean/README.md`.
+- The Lean toolchain had to be reinstalled from the GitHub release, since releases.lean-lang.org is blocked here.
+- **Not yet:** the lim sup column, which is the second Lean patch.
+
+### 61. Lean: the lim sup column (same patch)
+**`lean/LimsupForms.lean`.**
+- **Lower bound, no hypotheses:** `delta_ge_family` (n = F·Q, Q a prime power ⇒ δ ≥ 1/F − 2/(n − 1)). With per-class families (Dirichlet from Mathlib; powers of 2 and 3; 2p; 2·3^a; 3·2^a), `limsup_ge` gives lim sup ≥ 1/F_i on all twelve classes.
+- **Upper bound, given `HypHuppert`:** `muStar_le_of_safe` and `delta_le_half` (via `safe_le_block` at p₁ = 2). So `limsup_eq`: = 1/F_i on the eleven classes other than 0; on class 0 only [1/3, 1/2] (`limsup_cls0`).
+- **Class 0's upper bound 1/3:** `lean/ClassZero.lean`, `cfg_bound0` and `mu_upper0`. Every shape Proposition 1 leaves is ≤ n²/3 at 12 ∣ n, escapes included, by elementary bounds (F ≥ 3 for a lone fused class; min((Fc)², r²) ≤ n²/4 for class plus foreign). So `limsup_eq_all`: lim sup δ = 1/F_i on all twelve classes, given `HypHuppert`. That's about 230 lines.
+- Zero `sorry`; axioms propext, Classical.choice and Quot.sound only.

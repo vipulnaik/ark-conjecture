@@ -1325,6 +1325,19 @@ The AL and AA constants of §12.1 are the first two slots.
 
 So per class, ess lim δ = C_i under (BCG-AA) alone (in Lean, also `HypHuppert`). lim δ exists on no class, since lim sup = 1/F_i > C_i everywhere.
 
+**Lean.** Every coefficient and exponent equality in the two tables above, and the overall statements below them, is in `lean/LimitForms.lean`:
+- `ess_liminf_eq` and `liminf_eq` per class;
+- `ess_liminf_all_eq` and `liminf_all_eq` (= 7 − 4√3) across classes;
+- `no_overall_ess_lim`;
+- `ess_expo_ge` and `expo_ge` for the exponent's lower slots under (BCG).
+
+These use the axioms propext, Classical.choice and Quot.sound only, besides the named hypotheses. The exponent rows' unconditional and Chowla/E–H/PD values rest on analytic inputs outside Mathlib and are not formalised.
+
+**The lim sup column** is `lean/LimsupForms.lean`:
+- `limsup_ge`: lim sup ≥ 1/F_i on all twelve classes, with no hypotheses (Mathlib's Dirichlet theorem and `VT.muStar_ge_qmax`);
+- `limsup_eq`: equality on the eleven classes other than 0, given `HypHuppert`;
+- and `lean/ClassZero.lean` adds class 0's upper bound (`mu_upper0`: 6·μ\*(n) ≤ n² at every n ≡ 0 (mod 12), n ≥ 30, escapes included). So **`limsup_eq_all`: lim sup δ = 1/F_i on all twelve classes**, given `HypHuppert`.
+
 **lim sup per class, unconditionally.** For every non-prime-power n,
 
 > **δ(n) ≤ max( (Q(n) − 1)/(n − 1), (1/4)·n/(n − 1) ),**

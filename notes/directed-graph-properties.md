@@ -285,4 +285,6 @@ So δ_dir = δ = (c − 1)/(Fc − 1) on those families.
 
 **What is and is not known.** Per class, the ess lim is **not** known to exist: the lower end is D_i at best, conditionally, and the upper end is C_i, unconditionally. The ratios D_i/C_i run from 0.663 to 0.754 (§3), so closing the gap needs the directed upper row. Overall, ess lim inf ≥ (5 − 2√6)/2 under the directed supply hypothesis, and ≥ (7 − 4√3)/2 under (BCG-AA) alone.
 
+**Lean.** `lean/LimitFormsVariants.lean` has `Directed.muDir_le_two_muStar` (the new upper half), `LimitForms.deltaDir_sandwich` (δ/2 ≤ δ_dir ≤ δ), and `LimitForms.dir_slots`: ess lim sup ≤ C_i, ess lim inf ≥ C_i/2 under (BCG-AA) and lim inf ≥ C_i/2 under (BCG-AL). The D_i rows and the lim sup row are not formalised.
+
 **Exponent slots** equal μ\*'s, as in `orbital-evasiveness-notes.md` §12.2: δ/2 ≤ δ_dir ≤ δ and log n(n − 1) ~ log C(n,2), so the factor 2 is invisible.

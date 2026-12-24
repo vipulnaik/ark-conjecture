@@ -239,4 +239,6 @@ reducing to cap_F(η) at ε = 1 (checked). **And ε = 1 at every row the odd cei
 
   So these classes give the S_n values 1/2 and 1/3.
 
+**Lean.** `lean/LimitFormsVariants.lean` has `Chiral.muChi_le_muStar`, `LimitForms.deltaChi_sandwich` (δ/2 ≤ δ_chi ≤ δ), and `LimitForms.chi_slots`: ess lim sup ≤ C_i, ess lim inf ≥ C_i/2 under (BCG-AA) and lim inf ≥ C_i/2 under (BCG-AL). The odd-class equality C_i and the lim sup row are not formalised.
+
 **Exponent slots** equal μ\*'s, since δ/2 ≤ δ_chi ≤ δ.
