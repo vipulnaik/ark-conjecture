@@ -2,6 +2,7 @@
 # `Threshold.lean` — beyond μ\*: a foreign block of good index counts at C(r,2)
 -/
 import RGlue
+import CycDef
 
 set_option linter.unusedSectionVars false
 
@@ -31,10 +32,81 @@ theorem zpowers_eq_pow {r : ℕ} [Fact r.Prime] {g : (ZMod r)ˣ} {q : ℕ} (hq :
     rw [← this] at hxS
     simpa [Z] using hxS
 
+/-! ## A group of the ℤ/r shape has a good foreign type -/
+
+section cycshape
+variable {A : Type} [Fintype A] [DecidableEq A] {r : ℕ} [Fact r.Prime]
+
+theorem inr_mem_R (z : ZMod r) :
+    (Sum.inr z : A ⊕ ZMod r) ∈ (univ : Finset (ZMod r)).map Function.Embedding.inr :=
+  mem_map_of_mem _ (mem_univ z)
+
+theorem mem_R {x : A ⊕ ZMod r} (hx : x ∈ (univ : Finset (ZMod r)).map Function.Embedding.inr) :
+    ∃ z, x = Sum.inr z := by
+  obtain ⟨z, -, rfl⟩ := mem_map.mp hx
+  exact ⟨z, rfl⟩
+
+/-- **The foreign block ℤ/r of a group of the `RGlue.Shape` is a good foreign type**, worth any
+M ≤ C(r, 2) that bounds every orbital of a pair not inside ℤ/r. -/
+theorem cycAt_shape {G : Subgroup (Perm (A ⊕ ZMod r))} {U : Subgroup (ZMod r)ˣ} {w : (ZMod r)ˣ}
+    (hS : RGlue.Shape G U w) {q k : ℕ} [NeZero k] (hUq : ∀ x, x ∈ U ↔ x ^ q = 1) (hqo : q % 2 = 1)
+    (hw : ∀ x : (ZMod r)ˣ, x ∈ Subgroup.zpowers w) (hk : r - 1 = 2 * q * k)
+    {p : ℕ} (hp : p.Prime) (hq : q.Prime) (hch : Nonempty (Chain.OliverChain G p q))
+    (hgood : CycGood.Good k q) {M : ℕ} (hMr : M ≤ ArkCore.pairs r)
+    (hout : ∀ x y : A ⊕ ZMod r, x ≠ y → (∀ z z', ¬ (x = Sum.inr z ∧ y = Sum.inr z')) →
+      M ≤ (D2.orbit2 G s(x, y)).card) :
+    CycDef.CycAt G M := by
+  set R := (univ : Finset (ZMod r)).map (Function.Embedding.inr (α := A))
+  have hRc : R.card = r := by simp [R]
+  have hinv : ∀ g ∈ G, ∀ x ∈ R, g x ∈ R := by
+    intro g hg x hx
+    obtain ⟨z, rfl⟩ := mem_R hx
+    obtain ⟨u, -, v, hv⟩ := hS.act g hg
+    rw [hv z]; exact inr_mem_R _
+  have hsubR : ∀ {e : Sym2 (A ⊕ ZMod r)}, e ∈ CycDef.pairsIn R →
+      ∃ z z', z ≠ z' ∧ e = s(Sum.inr z, Sum.inr z') := by
+    intro e he
+    simp only [CycDef.pairsIn, mem_image, mem_offDiag, Prod.exists] at he
+    obtain ⟨a, b, ⟨ha, hb, hab⟩, rfl⟩ := he
+    obtain ⟨z, rfl⟩ := mem_R ha
+    obtain ⟨z', rfl⟩ := mem_R hb
+    exact ⟨z, z', fun h => hab (by rw [h]), rfl⟩
+  have hinR : ∀ {z z' : ZMod r}, z ≠ z' →
+      s((Sum.inr z : A ⊕ ZMod r), Sum.inr z') ∈ CycDef.pairsIn R := by
+    intro z z' hzz
+    simp only [CycDef.pairsIn, mem_image, mem_offDiag, Prod.exists]
+    exact ⟨_, _, ⟨inr_mem_R z, inr_mem_R z', fun h => hzz (Sum.inr_injective h)⟩, rfl⟩
+  refine ⟨p, q, k, inferInstance, R, RGlue.O G w k, RGlue.mulR w, hp, hq, hch,
+    (by rw [hRc]; exact Fact.out), hinv, ?_, RGlue.O_injective hS hUq hqo hw hk, fun j => RGlue.O_mem j, ?_, ?_,
+    hS.norm, hS.norm', RGlue.O_shift hS hUq hqo hw hk, hgood, (by rw [hRc]; exact hMr), ?_⟩
+  · intro x hx y hy
+    obtain ⟨z, rfl⟩ := mem_R hx
+    obtain ⟨z', rfl⟩ := mem_R hy
+    obtain ⟨g, hg, hgz⟩ := hS.real 1 U.one_mem (z' - z)
+    exact ⟨g, hg, by rw [hgz]; simp⟩
+  · intro j
+    apply CycDef.orbit2_sub hinv
+    exact hinR (Ne.symm (Units.ne_zero _))
+  · intro o ho hsub
+    obtain ⟨e, he, rfl⟩ := mem_image.mp ho
+    obtain ⟨z, z', hzz, rfl⟩ := hsubR (hsub (CycDef.mem_orbit2_self G e))
+    exact RGlue.R_orbit_eq hS hUq hqo hw hk hzz
+  · intro o ho hsub
+    obtain ⟨e, he, rfl⟩ := mem_image.mp ho
+    simp only [mem_filter, mem_univ, true_and] at he
+    induction e using Sym2.ind with
+    | mk x y =>
+      rw [Sym2.mk_isDiag_iff] at he
+      apply hout x y he
+      rintro z z' ⟨rfl, rfl⟩
+      exact hsub (CycDef.orbit2_sub hinv (hinR (fun h => he (by rw [h]))))
+
+end cycshape
+
 /-! ## The fused-class group has the ℤ/r shape -/
 
 section fused
-variable {F : ℕ} [Fact (1 < F)] {K : Type*} [Field K] [Fintype K] [DecidableEq K] {r : ℕ} [Fact r.Prime]
+variable {F : ℕ} [Fact (1 < F)] {K : Type} [Field K] [Fintype K] [DecidableEq K] {r : ℕ} [Fact r.Prime]
 
 theorem mulR_eq_μ (w : (ZMod r)ˣ) : RGlue.mulR (A := ZMod F × K) w = PartEF.μ w := rfl
 
@@ -100,19 +172,18 @@ end fused
 /-! ## The threshold Proposition for a fused class beside a foreign block of good index -/
 
 section thrF
-variable {F : ℕ} [Fact (1 < F)] {K : Type*} [Field K] [Fintype K] [DecidableEq K] {r : ℕ} [Fact r.Prime]
+variable {F : ℕ} [Fact (1 < F)] {K : Type} [Field K] [Fintype K] [DecidableEq K] {r : ℕ} [Fact r.Prime]
 
 open ArkCore in
 /-- **Beyond μ\* for a fused class (F ≥ 2).**  With r − 1 = 2qk, q an odd prime and k good for q,
 the Part E group on F blocks of 𝔽_c ⊔ ℤ/r is an Oliver group under which, given the KSS–Oliver
 input, **every property with e_max < min(F·C(c,2), F·c·r, C(r,2)) is evasive** — the foreign
 block counts at C(r,2) instead of r·q. -/
-theorem thr_F (p q b k : ℕ) [Fact p.Prime] [CharP K p] [NeZero k]
+theorem cyc_F (p q b k : ℕ) [Fact p.Prime] [CharP K p] [NeZero k]
     (hK : Fintype.card K = p ^ b) (hq : q.Prime) (hqo : q % 2 = 1) (hk : r - 1 = 2 * q * k)
     (hco : ¬ r ∣ p ^ b - 1) (hrF : ¬ r ∣ F) (hgood : CycGood.Good k q)
-    (Ev : Evasive.DownProp (PartEF.Pt F K r) → Prop) (H : Evasive.HypKSSOliver Ev)
-    (P : Evasive.DownProp (PartEF.Pt F K r))
-    (hP : Evasive.EmaxLt P (min (F * pairs (p ^ b)) (min (F * p ^ b * r) (pairs r)))) : Ev P := by
+    : ∃ G : Subgroup (Perm (PartEF.Pt F K r)), Part0Mu.OliverG G ∧
+      CycDef.CycAt G (min (F * pairs (p ^ b)) (min (F * p ^ b * r) (pairs r))) := by
   have : Fact q.Prime := ⟨hq⟩
   have hqr : q ∣ r - 1 := ⟨2 * k, by rw [hk]; ring⟩
   have hcard : q ∣ Fintype.card (ZMod r)ˣ := by rw [ZMod.card_units]; exact hqr
@@ -135,51 +206,50 @@ theorem thr_F (p q b k : ℕ) [Fact p.Prime] [CharP K p] [NeZero k]
   have hS := shapeF (F := F) (K := K) ω U hN hcoF w
   set G := PartEF.G (F := F) (K := K) (r := r) ω U
   have hch : Nonempty (Chain.OliverChain G p q) := ⟨PartEF.chain ω U p q hN hcoF hU⟩
-  set M := min (F * pairs (p ^ b)) (min (F * p ^ b * r) (pairs r))
-  refine Evasive.evasive_of_good_type Ev H G (Fact.out : p.Prime) hq hch (RGlue.O G w k)
-    (RGlue.O_injective hS hUq hqo hw hk) (fun j => RGlue.O_mem j) (RGlue.mulR w)
-    (RGlue.O_shift hS hUq hqo hw hk) ?_ ?_ hgood P hP
-  · -- every other orbital is large
-    intro o ho hne
-    obtain ⟨e, he, rfl⟩ := mem_image.mp ho
-    simp only [mem_filter, mem_univ, true_and] at he
-    induction e using Sym2.ind with
-    | mk x y =>
-      rw [Sym2.mk_isDiag_iff] at he
-      rcases x with ⟨i, x⟩ | z <;> rcases y with ⟨j, y⟩ | z'
-      · by_cases hij : i = j
-        · subst hij
-          have hxy : x ≠ y := fun h => he (by rw [h])
-          have := PartEF.orbit_KK ω U hN hcoF hω i hxy
-          rw [hK, ← Ark.pairs_eq_choose] at this
-          exact le_trans (min_le_left _ _) this
-        · have h1 := PartEF.orbit_cross ω U hN hcoF hij x y
-          have h2 := SigmaHalf.within_ge F (p ^ b)
-          rw [hK] at h1
-          have h3 : PartEF.K0 F * p ^ b * p ^ b = (if F % 2 = 1 then F else F / 2) * p ^ b * p ^ b := rfl
-          exact le_trans (min_le_left _ _) (le_trans h2 (by rw [← h3]; exact h1))
-      · have := PartEF.orbit_KR ω U hN hcoF hω i x z'
-        rw [hK] at this
-        exact le_trans (le_trans (min_le_right _ _) (min_le_left _ _)) this
-      · rw [Sym2.eq_swap]
-        have := PartEF.orbit_KR ω U hN hcoF hω j y z
-        rw [hK] at this
-        exact le_trans (le_trans (min_le_right _ _) (min_le_left _ _)) this
-      · exfalso
-        have hzz : z ≠ z' := fun h => he (by rw [h])
-        obtain ⟨j, hj⟩ := RGlue.R_orbit_eq hS hUq hqo hw hk hzz
-        exact hne j hj
-  · -- the O_j hold C(r,2) ≥ M pairs
-    have := RGlue.O_union_card hS hUq hqo hw hk
-    rw [← Ark.pairs_eq_choose] at this
-    exact le_trans (le_trans (min_le_right _ _) (min_le_right _ _)) this
+  refine ⟨G, ⟨p, q, Fact.out, hq, hch⟩, ?_⟩
+  refine cycAt_shape hS hUq hqo hw hk (Fact.out : p.Prime) hq hch hgood
+    (le_trans (min_le_right _ _) (min_le_right _ _)) ?_
+  intro x y he hnot
+  rcases x with ⟨i, x⟩ | z <;> rcases y with ⟨j, y⟩ | z'
+  · by_cases hij : i = j
+    · subst hij
+      have hxy : x ≠ y := fun h => he (by rw [h])
+      have := PartEF.orbit_KK ω U hN hcoF hω i hxy
+      rw [hK, ← Ark.pairs_eq_choose] at this
+      exact le_trans (min_le_left _ _) this
+    · have h1 := PartEF.orbit_cross ω U hN hcoF hij x y
+      have h2 := SigmaHalf.within_ge F (p ^ b)
+      rw [hK] at h1
+      have h3 : PartEF.K0 F * p ^ b * p ^ b = (if F % 2 = 1 then F else F / 2) * p ^ b * p ^ b := rfl
+      exact le_trans (min_le_left _ _) (le_trans h2 (by rw [← h3]; exact h1))
+  · have := PartEF.orbit_KR ω U hN hcoF hω i x z'
+    rw [hK] at this
+    exact le_trans (le_trans (min_le_right _ _) (min_le_left _ _)) this
+  · rw [Sym2.eq_swap]
+    have := PartEF.orbit_KR ω U hN hcoF hω j y z
+    rw [hK] at this
+    exact le_trans (le_trans (min_le_right _ _) (min_le_left _ _)) this
+  · exact absurd ⟨rfl, rfl⟩ (hnot z z')
+
+
+open ArkCore in
+/-- **Beyond μ\* for a fused class (F ≥ 2)**, as an evasiveness statement: `cyc_F` with the
+single-good-type Proposition (`CycDef.evasive_of_cycVal`). -/
+theorem thr_F (p q b k : ℕ) [Fact p.Prime] [CharP K p] [NeZero k]
+    (hK : Fintype.card K = p ^ b) (hq : q.Prime) (hqo : q % 2 = 1) (hk : r - 1 = 2 * q * k)
+    (hco : ¬ r ∣ p ^ b - 1) (hrF : ¬ r ∣ F) (hgood : CycGood.Good k q)
+    (Ev : Evasive.DownProp (PartEF.Pt F K r) → Prop) (H : Evasive.HypKSSOliver Ev)
+    (P : Evasive.DownProp (PartEF.Pt F K r))
+    (hP : Evasive.EmaxLt P (min (F * pairs (p ^ b)) (min (F * p ^ b * r) (pairs r)))) : Ev P := by
+  obtain ⟨G, hG, hc⟩ := cyc_F (F := F) p q b k hK hq hqo hk hco hrF hgood
+  exact CycDef.evasive_of_cycVal Ev H G hG (Or.inr hc) P hP
 
 end thrF
 
 /-! ## The unfused case, F = 1 -/
 
 section thr1
-variable {K : Type*} [Field K] [Fintype K] [DecidableEq K] {r : ℕ} [Fact r.Prime]
+variable {K : Type} [Field K] [Fintype K] [DecidableEq K] {r : ℕ} [Fact r.Prime]
 
 theorem mulR_conj_Φ (w : (ZMod r)ˣ) (h : PartE1.Aff1 K × PartE1.Aff1 (ZMod r)) :
     RGlue.mulR (A := K) w * PartE1.Φ K (ZMod r) h * (RGlue.mulR w)⁻¹ =
@@ -215,12 +285,11 @@ theorem shape1 (U : Subgroup (ZMod r)ˣ) (w : (ZMod r)ˣ) :
 
 open ArkCore in
 /-- **Beyond μ\* for an unfused class (F = 1).** -/
-theorem thr_1 (p q b k : ℕ) [Fact p.Prime] [CharP K p] [NeZero k]
+theorem cyc_1 (p q b k : ℕ) [Fact p.Prime] [CharP K p] [NeZero k]
     (hK : Fintype.card K = p ^ b) (hq : q.Prime) (hqo : q % 2 = 1) (hk : r - 1 = 2 * q * k)
     (hco : ¬ r ∣ p ^ b - 1) (hgood : CycGood.Good k q)
-    (Ev : Evasive.DownProp (K ⊕ ZMod r) → Prop) (H : Evasive.HypKSSOliver Ev)
-    (P : Evasive.DownProp (K ⊕ ZMod r))
-    (hP : Evasive.EmaxLt P (min (1 * pairs (p ^ b)) (min (1 * p ^ b * r) (pairs r)))) : Ev P := by
+    : ∃ G : Subgroup (Perm (K ⊕ ZMod r)), Part0Mu.OliverG G ∧
+      CycDef.CycAt G (min (1 * pairs (p ^ b)) (min (1 * p ^ b * r) (pairs r))) := by
   have : Fact q.Prime := ⟨hq⟩
   have hqr : q ∣ r - 1 := ⟨2 * k, by rw [hk]; ring⟩
   have hcard : q ∣ Fintype.card (ZMod r)ˣ := by rw [ZMod.card_units]; exact hqr
@@ -237,34 +306,35 @@ theorem thr_1 (p q b k : ℕ) [Fact p.Prime] [CharP K p] [NeZero k]
   have hS := shape1 (K := K) U w
   set G := PartE1.G (K := K) U
   have hch : Nonempty (Chain.OliverChain G p q) := ⟨PartE1.chainG p q r U hU ω hω hcop⟩
-  refine Evasive.evasive_of_good_type Ev H G (Fact.out : p.Prime) hq hch (RGlue.O G w k)
-    (RGlue.O_injective hS hUq hqo hw hk) (fun j => RGlue.O_mem j) (RGlue.mulR w)
-    (RGlue.O_shift hS hUq hqo hw hk) ?_ ?_ hgood P hP
-  · intro o ho hne
-    obtain ⟨e, he, rfl⟩ := mem_image.mp ho
-    simp only [mem_filter, mem_univ, true_and] at he
-    induction e using Sym2.ind with
-    | mk x y =>
-      rw [Sym2.mk_isDiag_iff] at he
-      rcases x with x | z <;> rcases y with y | z'
-      · have hxy : x ≠ y := fun h => he (by rw [h])
-        have := PartE1.orbit_KK (r := r) U hxy
-        rw [hK, ← Ark.pairs_eq_choose] at this
-        exact le_trans (min_le_left _ _) (by simpa using this)
-      · have := PartE1.orbit_KR (r := r) U x z'
-        rw [hK] at this
-        exact le_trans (le_trans (min_le_right _ _) (min_le_left _ _)) (by simpa using this)
-      · rw [Sym2.eq_swap]
-        have := PartE1.orbit_KR (r := r) U y z
-        rw [hK] at this
-        exact le_trans (le_trans (min_le_right _ _) (min_le_left _ _)) (by simpa using this)
-      · exfalso
-        have hzz : z ≠ z' := fun h => he (by rw [h])
-        obtain ⟨j, hj⟩ := RGlue.R_orbit_eq hS hUq hqo hw hk hzz
-        exact hne j hj
-  · have := RGlue.O_union_card hS hUq hqo hw hk
-    rw [← Ark.pairs_eq_choose] at this
-    exact le_trans (le_trans (min_le_right _ _) (min_le_right _ _)) this
+  refine ⟨G, ⟨p, q, Fact.out, hq, hch⟩, ?_⟩
+  refine cycAt_shape hS hUq hqo hw hk (Fact.out : p.Prime) hq hch hgood
+    (le_trans (min_le_right _ _) (min_le_right _ _)) ?_
+  intro x y he hnot
+  rcases x with x | z <;> rcases y with y | z'
+  · have hxy : x ≠ y := fun h => he (by rw [h])
+    have := PartE1.orbit_KK (r := r) U hxy
+    rw [hK, ← Ark.pairs_eq_choose] at this
+    exact le_trans (min_le_left _ _) (by simpa using this)
+  · have := PartE1.orbit_KR (r := r) U x z'
+    rw [hK] at this
+    exact le_trans (le_trans (min_le_right _ _) (min_le_left _ _)) (by simpa using this)
+  · rw [Sym2.eq_swap]
+    have := PartE1.orbit_KR (r := r) U y z
+    rw [hK] at this
+    exact le_trans (le_trans (min_le_right _ _) (min_le_left _ _)) (by simpa using this)
+  · exact absurd ⟨rfl, rfl⟩ (hnot z z')
+
+
+open ArkCore in
+/-- **Beyond μ\* for an unfused class (F = 1)**, as an evasiveness statement. -/
+theorem thr_1 (p q b k : ℕ) [Fact p.Prime] [CharP K p] [NeZero k]
+    (hK : Fintype.card K = p ^ b) (hq : q.Prime) (hqo : q % 2 = 1) (hk : r - 1 = 2 * q * k)
+    (hco : ¬ r ∣ p ^ b - 1) (hgood : CycGood.Good k q)
+    (Ev : Evasive.DownProp (K ⊕ ZMod r) → Prop) (H : Evasive.HypKSSOliver Ev)
+    (P : Evasive.DownProp (K ⊕ ZMod r))
+    (hP : Evasive.EmaxLt P (min (1 * pairs (p ^ b)) (min (1 * p ^ b * r) (pairs r)))) : Ev P := by
+  obtain ⟨G, hG, hc⟩ := cyc_1 (K := K) p q b k hK hq hqo hk hco hgood
+  exact CycDef.evasive_of_cycVal Ev H G hG (Or.inr hc) P hP
 
 end thr1
 
@@ -479,6 +549,55 @@ theorem thr_realised {ε : ℝ} (hε1 : ε < 1) {L : Filter ℕ} (hL : L ≤ atT
       have h' := hn; rw [hF] at h'; omega
     · intro Ev HEv P hP
       exact thr_F p q b k hK hq hqo hk hco hrF hgood Ev HEv P hP
+
+/-- **Proposition L, lower half, for μ\*_cyc as a quantity.**  Under the threshold witness
+L-eventually, 2·μ\*_cyc(n) ≥ ((1 − ε)·δ_cyc(n) − κ/n)·n(n − 1), δ_cyc = 1/4 at even n and
+3 − 2√2 at odd n.  No evasiveness input: this is a statement about μ\*_cyc alone. -/
+theorem muCyc_ge {ε : ℝ} (hε1 : ε < 1) {L : Filter ℕ} (hL : L ≤ atTop)
+    (H : BCG.Hyp (WT ε) L) :
+    ∀ᶠ n in L, ((1 - ε) * capT (cls n) - (specT ε (cls n)).kap / n) * (n * (n - 1)) ≤
+      2 * (CycDef.muCyc n : ℝ) := by
+  filter_upwards [H, hL (specT_eventually hε1)] with n hW hl
+  obtain ⟨hx, hy⟩ := hl (cls n)
+  obtain ⟨p, b, q, r, hp, hb, hq, hqo, hq7, hr, hrp, hrd, hn, hlo, hhi, hco⟩ := hW
+  have hg := specEps_good (FT (cls n)) 2 (ε := ε) (by rcases FT_cases (cls n) with h | h <;> omega)
+    (le_refl 2) hε1.le
+  have hbound := thr_bound (specT ε (cls n)) hg rfl hn hlo hhi hx hy
+  rw [specT_tgt ε hε1.le] at hbound
+  have : Fact p.Prime := ⟨hp⟩
+  have : Fact r.Prime := ⟨hr⟩
+  set k := kT (cls n) with hkdef
+  have hk0 : 0 < k := by rcases kT_cases (cls n) with h | h | h | h <;> omega
+  have : NeZero k := ⟨by omega⟩
+  have hk : r - 1 = 2 * q * k := by rw [hrd]; simp; ring
+  have hgood : CycGood.Good k q := goodT k q hq hq7 (by rw [hkdef]; exact kT_cases _)
+  let K := GaloisField p b
+  let _ : Fintype K := Fintype.ofFinite K
+  have hK : Fintype.card K = p ^ b := by
+    rw [← Nat.card_eq_fintype_card]; exact GaloisField.card p b (by omega)
+  rcases FT_cases (cls n) with hF | hF
+  · have hF' : (specT ε (cls n)).F = 1 := hF
+    rw [hF'] at hbound
+    have hcard : Fintype.card (K ⊕ ZMod r) = n := by
+      rw [Fintype.card_sum, hK, ZMod.card]; have h' := hn; rw [hF] at h'; omega
+    obtain ⟨G, hG, hc⟩ := cyc_1 (K := K) p q b k hK hq hqo hk hco hgood
+    have := CycDef.le_muCyc G hG (Or.inr hc)
+    rw [hcard] at this
+    exact hbound.trans (by exact_mod_cast Nat.mul_le_mul_left 2 this)
+  · have hF' : (specT ε (cls n)).F = 2 := hF
+    rw [hF'] at hbound
+    have : Fact (1 < 2) := ⟨by norm_num⟩
+    have hrF : ¬ r ∣ 2 := by
+      intro h; have := Nat.le_of_dvd (by norm_num) h
+      have : 2 < r := by rw [hrd]; nlinarith
+      omega
+    have hcard : Fintype.card (PartEF.Pt 2 K r) = n := by
+      rw [Fintype.card_sum, Fintype.card_prod, ZMod.card, ZMod.card, hK]
+      have h' := hn; rw [hF] at h'; omega
+    obtain ⟨G, hG, hc⟩ := cyc_F (F := 2) (K := K) p q b k hK hq hqo hk hco hrF hgood
+    have := CycDef.le_muCyc G hG (Or.inr hc)
+    rw [hcard] at this
+    exact hbound.trans (by exact_mod_cast Nat.mul_le_mul_left 2 this)
 
 end lifted
 

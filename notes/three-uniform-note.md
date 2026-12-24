@@ -784,3 +784,5 @@ The exercise was partly a fresh-eyes pass, and four things about the k = 2 progr
 | lim inf | ≥ the same class ceilings, worst (2 − √3)/8 ≈ 0.0335 at class 11 | conditional on the all-large-n form of a k = 3 (BCG-AA)-type hypothesis; not formulated in the repo |
 
 So at k = 3 the per-class ess lim of β₃ is not known to exist even conditionally: the upper row is missing. This is the main asymmetry with k = 2. The exponent, by contrast, has ess lim 2/3 conditionally on both sides.
+
+**Lean.** The exponent's lim sup ≥ 2/3 is the k = 3 case of `lean/KUniformLimits.lean`'s `expo_limsup_ge` (unconditional; = 2/3 needs J0a′). β₃'s lim sup = ∞ on class 8 is not formalised: `Mersenne` has AΓL(1, 2^p)'s free action on 3-sets, but the group is not yet built as an Oliver group with its order counted.

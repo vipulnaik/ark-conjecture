@@ -229,3 +229,5 @@ holds at every k with the **same** order, while C(n,k) grows like n^k. As a frac
   - *ess lim sup* is **unknown**: there is no k-uniform enumeration, and only β_k = O(log n).
   - *lim sup is unbounded along n = 2^p* wherever the Galois factor acts (p < k, so characteristic 2 at every k ≥ 3), with gain lpf(a) = p (§5, and §6 item 1's c = 32 case at k = 4).
 - **Full density** (k-homogeneous blocks) contributes only at finitely many n for k = 3, 4 and at none for k ≥ 5 (§3). So the lim sup of δ_k is 0 for k ≥ 5, not merely along density one.
+
+**Lean.** `lean/KUniformLimits.lean` defines m\*_k(n) (`mK`) and proves the exponent's lim sup ≥ 2/k for every k ≥ 2, unconditionally, along n = 2^a (`expo_limsup_ge`): AGL(1, q) is Oliver (`chainH`) and k²·m\*_k(q) ≥ q(q − 1) (`mK_ge_field`). The upper half and lim δ_k = 0 need J0a′ and are not formalised.

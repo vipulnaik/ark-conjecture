@@ -179,3 +179,5 @@ Each of (2) and (3) is a small edit to `solvable_relaxation.py`'s `score`; (1) i
 - **On even n the essential limit exists unconditionally**, given the ess lim sup argument. The chain-free problem is where the per-class ess lim stops depending on any prime-tuple hypothesis.
 
 Against Oliver's μ\*, the overall ess lim inf is 3 − 2√2 (conditionally) against 7 − 4√3: §0's factor 2.390.
+
+**Lean.** `lean/SolvableLimits.lean` defines μ\*_solv(n) (`muSolv`) and proves every Oliver group solvable (`chain_solvable`), so δ ≤ δ_solv ≤ 1. It has the lim sup row: lim sup δ_solv = 1 on even and on odd n, unconditionally (`limsup_eq_one`). The other rows are not formalised: they need μ\*_solv = B₀ (Kantor and Huppert) and the short-interval ternary and four-prime theorems.

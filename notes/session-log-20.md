@@ -647,3 +647,13 @@ Each section is appended at the end of its note, so nothing is renumbered.
 ### 62. Lean: directed lim sup, and an audit of the arity variants (new patch on dae0ee5)
 - **Audit.** The arity variants have little that's cheap to formalise. The k-uniform limit slots rest on J0a′ or on k-uniform enumerations that don't exist; the solvable relaxation's rest on μ\*_solv = B₀ (Huppert, Kantor) and short-interval ternary Goldbach. They join the named-hypothesis tier.
 - **Directed lim sup:** `lean/DirLimsup.lean`, about 370 lines. An explicit group (ℤ/F → 𝔽_c) ⋊ (ℤ/F × 𝔽_c^×) on F blocks, Oliver for F ∈ {1, 2, 3}, with every ordered orbit ≥ F·c(c − 1). So δ_dir ≥ (c − 1)/(Fc − 1) at n = F·c, and `limsup_eq_dir`: lim sup δ_dir = 1/F_i on all twelve classes (lower half unconditional; upper half from δ_dir ≤ δ, given `HypHuppert`). Axioms: propext, Classical.choice, Quot.sound.
+
+### 63. Lean: μ\*_cyc as a quantity, and the cheap arity tier (new patch on 5e5dc39)
+- **Correction to §62:** the rungs were not undefined. The per-group thresholds (`Upper.mNstar`, `mN`, `mtyp`, `IsoLevel.mIso`) and the evasiveness-form results (`Threshold`, `TwoPChains`) existed; what was missing was a per-n quantity to attach limit statements to. The arity audit likewise missed `Mersenne`, `FusionLemma` and `CrossOrbit`.
+- **`lean/CycDef.lean`:** μ\*_cyc(n) defined per §1.5 (`CycAt`, `CycVal`, `muCyc`); μ\* ≤ μ\*_cyc; the §3 Proposition at the group level and per n (`evasive_below_muCyc`); transport. Finding: the Proposition doesn't use the normaliser clause; kept, following the text.
+- **`Threshold` refactored** through it: `cycAt_shape`, `cyc_1`, `cyc_F`. `thr_1`, `thr_F` and `thr_realised` keep their statements; new `muCyc_ge`.
+- **`lean/MuCyc.lean`:** ess lim inf and lim inf ≥ δ_cyc per parity (threshold witness); lim sup = 1, unconditionally.
+- **`lean/SolvableLimits.lean`:** Oliver ⇒ solvable; lim sup δ_solv = 1 per parity.
+- **`lean/KUniformLimits.lean`:** m\*_k(n) defined; AGL(1, q) Oliver; exponent lim sup ≥ 2/k for every k ≥ 2.
+- **Deferred from the cheap tier:** β₃ lim sup = ∞ on class 8. It needs AΓL(1, 2^p) as an Oliver group with |AΓL| counted (Frobenius powers distinct): a few hundred lines rather than a wrapper.
+- All new files: zero `sorry`; axioms propext, Classical.choice, Quot.sound.
