@@ -1,6 +1,6 @@
 # A linear (q-analogue) ARK conjecture
 
-Exploratory, opened 2026-12-23. Status: **formulated; smallest open case (n, q) = (4, 2) partly tested, not settled.**
+Exploratory, opened 2026-12-23. Status: **formulated. At q = 2, k = 2: n = 3 and n = 5 are proved; n = 4, (4, 2, 2), is the smallest open case, partly tested.**
 
 ## Formulation
 **Convention.** Projective language throughout: a *point* of PG(n − 1, q) is a 1-dimensional subspace of F_q^n (k = 1), and a *line* is a 2-dimensional subspace (k = 2). At n = 4, q = 2 there are 16 vectors, 15 points (k = 1) and 35 lines (k = 2).
@@ -20,15 +20,65 @@ Linear ARK is a **special case of the monotone transitive (weakly symmetric) con
 - **The weakly symmetric conjecture implies linear ARK at every (n, q, k).** For points (k = 1), the step is already free via the Singer cycle. For the other transitive point groups G, it implies the case left open below: A₇ on PG(3, 2).
 - **Conversely, a counterexample to linear ARK is a counterexample to the weakly symmetric conjecture.**
 - **The open cases here are explicit test cases for that conjecture:**
-  - **(n, q, k) = (4, 2, 2), lines:** degree 35, group A₈. 35 = 5 · 7 is not a prime power, so Rivest–Vuillemin does not apply.
+  - **(n, q, k) = (4, 2, 2), lines:** the smallest open case. Degree 35, group A₈. 35 = 5 · 7 is not a prime power, so Rivest–Vuillemin does not apply.
   - **A₇ on the 15 points of PG(3, 2), k = 1:** degree 15, in the open range of the repo's degree-15 work (`monotone-transitive-note.md` §6).
 
 ## What is free
 - **Points level.** A Singer cycle is cyclic and regular on points. So for the full group, a nontrivial monotone invariant property has empty fixed-point set, χ = 0 ≠ 1, and is evasive. For other transitive G, the generic cases plausibly contain a transitive cyclic subgroup. This rests on the Cameron–Kantor classification, recalled from memory and not checked here. The exception worth testing is **A₇ on the 15 points of PG(3, 2)**, which has no Oliver-type subgroup transitive on the 15 points. It is not mentioned elsewhere in the repo.
 - **Lines level (k = 2), n = 3.** By duality, the lines of PG(2, q) correspond to points, and the Singer cycle is transitive on them.
+- **Lines level, (n, q) = (5, 2): proved** (`linear_mu.py`). The Singer normaliser 31:5 ≤ GL(5, 2) has a normal 31-subgroup with cyclic quotient, and it is **transitive on the 155 lines** of PG(4, 2). For a nontrivial monotone invariant property, its fixed subcomplex is therefore empty, χ = 0 ≠ 1, so the property is evasive. The counting behind it: |ΓL(1, 2ⁿ)| = n(2ⁿ − 1) projectively, against N = (2ⁿ − 1)(2ⁿ⁻¹ − 1)/3, and these are equal only at n = 5.
+
+## A μ\* analogue (`scripts/linear_mu.py`; `outputs/linear_mu.txt`)
+Define **μ\*_lin(n, q, k)** as the largest smallest orbit on k-dimensional subspaces of any H ≤ GL(n, q) with a normal p-subgroup and cyclic quotient. Any nontrivial monotone invariant property all of whose members are smaller is evasive, exactly as with μ\*.
+- **k = 1:** μ\*_lin = N for every n and q (Singer). This is the analogue of n a prime power for graphs, but here it holds for every n.
+- **(4, 2, 2), exact over every such H:** μ\*_lin = 7 of 35, an exponent log μ\*/log N of 0.547. The best H has a normal 2-subgroup of order 8 and orbits 7 + 28. The Singer cycle alone gives only 5, from the spread orbit.
+- **Inside ΓL(1, 2ⁿ), n = 3–9** (a lower bound; best of the Sylow-r-of-Singer extensions and the cyclic subgroups):
+
+| n | N | best smallest orbit | log/log | |
+|---|---|---|---|---|
+| 3 | 7 | 7 | 1 | transitive |
+| 4 | 35 | 5 | 0.45 | |
+| 5 | 155 | 155 | 1 | transitive, 31:5 |
+| 6 | 651 | 21 | 0.47 | |
+| 7 | 2,667 | 889 | 0.86 | 127:7, three regular orbits |
+| 8 | 10,795 | 85 | 0.48 | |
+| 9 | 43,435 | 511 | 0.58 | |
+
+- **The reading.** Within this family, a semiregular Singer extension gives density 3n/(2ⁿ⁻¹ − 1), so the density goes to 0 exponentially. The exponent tends to 1/2 when the Singer extension carries the bound, and is at most about 1/2 when only a Singer orbit or spread does. n = 3, 5, 7 are small-n exceptions. This supports, but does not prove, the heuristic below: no H of the right form has all orbits beyond N^{1/2 + o(1)}.
+- **The heuristic.** A defining-characteristic P fixes a line, since N ≡ 1 (mod q), so the smallest orbit is at most the cyclic part's orbit, at most q^n. A cross-characteristic P lies in a torus normaliser of order about q^{n + o(n)}. Either way, every orbit looks capped at about N^{1/2 + o(1)}. Unverified loophole: a cross-characteristic P of order about q^n normalised by a cyclic group of order about q^n.
+- **Comparison.** For k-uniform set ARK, μ\* ≈ n² against N ≈ n^k, an exponent of about 2/k, with constant density at k = 2. Here the heuristic exponent is about 1/k (at k = 2, about 1/2). The graph case has a second ingredient, block decompositions with 2-transitive AGL pieces, and the linear side seems to have only the Singer-type one. So the Smith-theory method alone probably gives a polynomial-exponent bound for linear ARK, not constant density, and the χ-forcing layers matter relatively more.
+
+## The `threshold-beyond-mu.md` ladder for linear ARK
+Here G = GL(n, q) acts on the N = [n choose k]_q subspaces of dimension k, and e_max(P) is the largest number of subspaces in a member of P. The ladder of `threshold-beyond-mu.md` §1.8, from μ\* through μ\*_N, μ\*_N\*, μ\*_iso, μ\*_χ and M\*_OCR to M\*_NE, with G\* below μ\*_N\*, is defined for any (N, G), so it transfers unchanged. The rungs built on a vertex set do not have an obvious analogue: M\*_vtOR, μ\*_cyc, U(n), ν\*, the fixed-point-free parts and the biclique quantities. Points of PG(n − 1, q) could play that role, but none of them has been defined here.
+
+**Duality.** k and n − k give equivalent actions, so (n, k) and (n, n − k) have identical ladders. k = 1 and k = n − 1 are the point case, and k = n − 2 is the line case.
+
+**Collapse.** If μ\* = N, every rung equals N, as at prime powers for graphs. That happens for:
+- every n and q at k = 1 and k = n − 1 (Singer);
+- (n, k) = (3, 2), every q (duality);
+- (n, q, k) = (5, 2, 2) and (5, 2, 3) (31:5).
+
+**Known values at q = 2, k = 2:**
+
+| rung | (4, 2, 2), N = 35 | n = 6, 7, 8, 9 (N = 651, 2667, 10795, 43435) |
+|---|---|---|
+| μ\* | **7**, exact over all subgroups of the right form | ≥ 21, 889, 85, 511 (ΓL(1) family only) |
+| μ\*_N, μ\*_N\*, μ\*_iso | between μ\* and μ\*_χ; not computed | not computed |
+| G\* (χ(Δ_P) = 1 alone) | not computed | not computed |
+| μ\*_χ | not computed | not computed |
+| M\*_OCR | ≥ 7. The runs ask whether it is 35, with no budget. Round 1's family was refuted and round 2 is undecided (UNKNOWN at 300 s) | not computed |
+| M\*_NE | open: = 35 iff linear ARK holds at (4, 2, 2) | open |
+
+**k = 3, new from n = 6:**
+- (6, 2, 3): μ\* ≥ 9 of 1,395, with exponent 0.30. Singer's short orbits come from the GF(8)-structure.
+- (7, 2, 3) ≅ (7, 2, 4): μ\* ≥ 127 of 11,811, with exponent 0.52.
+
+These are lower bounds from the ΓL(1) family only (`linear_mu.py` part C), and nothing above μ\* has been computed. Within that family, a semiregular Singer orbit gives exponent n/(k(n − k)), which tends to 1/k. That matches the heuristic above.
+
+**What is cheap next.** At (4, 2, 2), G\* and μ\*_χ are budgeted versions of systems we have already built. G\* uses one equation, the trivial group, over all classes. μ\*_χ is one subgroup at a time. They would fill the empty middle of the (4, 2, 2) column and show where the gap from μ\* = 7 opens.
 
 ## What is not free
-For n ≥ 4 no obvious Oliver-type subgroup is transitive on lines. In PG(3, q), the Singer group has one short orbit (a spread) and q full orbits. At (4, 2), GL(4, 2) ≅ A₈ has no element of order 35. A remark: for Γ = U ⋊ C (unitriangular Sylow p-subgroup times a cyclic torus subgroup), Γ's fixed complex lives on Schubert cells, which are indexed by the edges of K_n. So the q → 1 picture is graph ARK, but the fixed complex carries no S_n symmetry, so this is not a reduction.
+For n = 4 and n ≥ 6 no Oliver-type subgroup is transitive on lines, as far as computed: (4, 2) exactly, n = 6–9 within ΓL(1). In PG(3, q), the Singer group has one short orbit (a spread) and q full orbits. At (4, 2), GL(4, 2) ≅ A₈ has no element of order 35. A remark: for Γ = U ⋊ C (unitriangular Sylow p-subgroup times a cyclic torus subgroup), Γ's fixed complex lives on Schubert cells, which are indexed by the edges of K_n. So the q → 1 picture is graph ARK, but the fixed complex carries no S_n symmetry, so this is not a reduction.
 
 ## The (4, 2, 2) test (`scripts/linear_ark_42.py`; `outputs/linear_ark_42.txt`)
 This is the χ-forcing system of the OCR work, for the 35 lines with GL(4, 2) built directly, with no GAP.

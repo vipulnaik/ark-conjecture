@@ -537,3 +537,17 @@ New `notes/linear-ark.md`, `scripts/linear_ark_42.py`, `outputs/linear_ark_42.tx
   - Round 1's family: 138 of 7,299 tested partitions violate χ = 1, all with at least 14 orbits; χ(P) = −52,919. So it is not a candidate.
 - **Round 2:** 5 violator classes were added as conditions. After 7 exact-closure rounds, the solve was UNKNOWN at 300 s.
 - **Loop instructions** in `LONG_RUNS.md`. `linear_ark_42.py` now writes its family to a file, reads verifier-found conditions, and caches canonical forms in /tmp.
+
+### 52. A μ\* analogue for linear ARK; (5, 2, 2) proved (new patch on 74a5f58)
+New `scripts/linear_mu.py`; output in `outputs/linear_mu.txt`.
+- **(4, 2, 2), exact** over every subgroup with a normal p-subgroup and cyclic quotient (all subgroups of a Sylow 2 and a Sylow 3, plus cyclic 5 and 7): μ\*_lin = 7 of 35, exponent 0.547.
+- **(5, 2, 2) proved:** 31:5 is transitive on the 155 lines. Since |ΓL(1, 2ⁿ)| = N only at n = 5, this is a coincidence of size.
+- **ΓL(1, 2ⁿ), n = 3–9:** transitive at n = 3, 5; density 1/3 at n = 7; exponent 0.45–0.58 otherwise. Density goes to 0 exponentially in this family. This supports the heuristic exponent of about 1/2, against the graph case's constant density.
+- Recorded in `linear-ark.md`.
+
+### 53. The ladder for linear ARK (same patch)
+- `linear-ark.md` gains a section laying out the `threshold-beyond-mu.md` ladder for GL(n, q) on k-subspaces. The general-(N, G) rungs transfer, and the vertex-set rungs do not.
+- **Duality** k ↔ n − k.
+- **Collapse cases:** k = 1 or n − 1; (3, k = 2); (5, 2, 2 or 3).
+- **The (4, 2, 2) column:** μ\* = 7 exact; M\*_OCR undecided; nothing computed in between.
+- `linear_mu.py` part C, k = 3 in the ΓL(1) family: (6, 2, 3) ≥ 9 of 1,395; (7, 2, 3) ≥ 127 of 11,811.

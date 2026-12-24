@@ -1,0 +1,16 @@
+# part A: GL(4,2), 232 p-subgroups (all of a Sylow 2 and Sylow 3, cyclic 5 and 7)
+mu*_lin(4,2,2) = 7 of N = 35 (orbit sizes [7, 28], |P| = 8); log mu*/log N = 0.547
+
+# part B: H inside GammaL(1, 2^n): Sylow-r of the Singer cycle (or trivial) extended by any g
+n  N(lines)  m=2^n-1  best min orbit  log/log  transitive  best H
+3  k=2         7        7               7    1.000  True        <w^1.Frob^0>
+4  k=2        35       15               5    0.453  False       <w^1.Frob^0>
+5  k=2       155       31             155    1.000  True        Sylow-31^1 with w^0.Frob^1
+6  k=2       651       63              21    0.470  False       <w^1.Frob^0>
+7  k=2      2667      127             889    0.861  False       Sylow-127^1 with w^0.Frob^1
+8  k=2     10795      255              85    0.478  False       <w^1.Frob^0>
+9  k=2     43435      511             511    0.584  False       <w^1.Frob^0>
+
+# part C: k = 3
+6  k=3      1395       63               9    0.303  False       <w^1.Frob^0>
+7  k=3     11811      127             127    0.517  False       <w^1.Frob^0>
