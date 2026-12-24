@@ -524,3 +524,9 @@ New `scripts/ocr_core12_ray.py`; output in `outputs/ocr_core12_ray.txt`. It labe
 - **What it is instead:** a case split on nine regular or near-regular seeds (6K₂, K₃, 3K₃, 4K₃, 3C₄, a cubic graph, three 4-regular graphs, 2 × octahedron). Three seeds are used on both branches, so it is a shallow decision tree over membership queries. Recorded in `burnside-ring-view.md` §7.1b.
 - Also removed a trailing space from `ocr_core12_cert.py`. From here on, patches are checked with `git diff --check`.
 
+### 50. A linear ARK conjecture, (4, 2) partly tested (same patch)
+New `notes/linear-ark.md`, `scripts/linear_ark_42.py`, `outputs/linear_ark_42.txt`.
+- **Formulation:** lines of PG(n − 1, q) under GL(n, q). The point level is free via Singer cycles; A₇ on PG(3, 2) is the exception to test.
+- **At (4, 2),** with 44 χ-conditions from structured p-by-cyclic subgroups of GL(4, 2) ≅ A₈ with at most 13 line orbits, plus lazily added exact closure, a down-closed family survives: 121 classes. It is not a candidate until checked against every H; that check timed out and is in `LONG_RUNS.md`.
+- **Relation:** linear ARK is a special case of the monotone transitive conjecture (subspaces as coordinates, GL transitive), a sibling of graph ARK. So (4, 2) lines is a degree-35 test case and A₇ on PG(3, 2) a degree-15 one. Laid out in `linear-ark.md`.
+- Also removed the blank line at the end of this file. Patches are now checked with `git apply --check --whitespace=error`.

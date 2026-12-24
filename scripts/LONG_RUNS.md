@@ -123,6 +123,10 @@ Added 2026-12-23, after exploratory runs in the cloud.
    - **30 points (A₅/C₂), k ≤ 6, about 475,000 unions:** `python3 orbitsearch.py 2 6 1e9`. Stopped unfinished after 26 min. k ≤ 10, about 30 million unions, would take days.
    The script prints only at the end, plus one line per complex that is acyclic mod 2, 3 and 5. So run it under `caffeinate -i` and do not read its silence as a hang.
 
+## Linear ARK at (n, q) = (4, 2) (`notes/linear-ark.md`)
+
+`python3 linear_ark_42.py 13 --verify`. It checks the surviving family against every tested H, with no orbit limit, including χ(P) = 1 for H trivial. That case counts every face of P, millions of configurations, through a Python DFS with numpy membership tests, and timed out at 10 min in the cloud. Port the DFS to C, or count faces by class, before running at scale. A violation refutes this family, so then add that H's condition and re-solve. If there is no violation, the next step is the full 2-subgroup list.
+
 ## Other long runs
 
 These are documented with their notes; listed here so a laptop session can find them.

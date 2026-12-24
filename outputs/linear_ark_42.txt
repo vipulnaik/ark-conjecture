@@ -1,0 +1,17 @@
+# p-subgroup reps: 19
+# orbit partitions (H with <= 13 orbits): 6892
+# after conjugacy-invariant dedupe: 44 partitions, orbit counts [2, 2, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11, 11, 12, 12, 13, 13]
+# classes 4031, distinct conditions 44, containments 28751
+# round 1: 147 classes in P, 266 exact-closure violations
+# round 2: 145 classes in P, 27 exact-closure violations
+# round 3: 139 classes in P, 42 exact-closure violations
+# round 4: 138 classes in P, 33 exact-closure violations
+# round 5: 135 classes in P, 7 exact-closure violations
+# round 6: 134 classes in P, 3 exact-closure violations
+# round 7: 126 classes in P, 1 exact-closure violations
+# round 8: 122 classes in P, 2 exact-closure violations
+# round 9: 121 classes in P, 0 exact-closure violations
+# exact containments added: 381
+# verdict: OPTIMAL (INFEASIBLE = every nontrivial monotone GL(4,2)-invariant property of line sets is evasive)
+# surviving solution: 121 classes in P, largest has 14 lines; smallest class not in P has 4 lines
+# P has 16 maximal classes
