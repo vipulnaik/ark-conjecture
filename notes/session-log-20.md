@@ -643,3 +643,7 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **Upper bound, given `HypHuppert`:** `muStar_le_of_safe` and `delta_le_half` (via `safe_le_block` at p₁ = 2). So `limsup_eq`: = 1/F_i on the eleven classes other than 0; on class 0 only [1/3, 1/2] (`limsup_cls0`).
 - **Class 0's upper bound 1/3:** `lean/ClassZero.lean`, `cfg_bound0` and `mu_upper0`. Every shape Proposition 1 leaves is ≤ n²/3 at 12 ∣ n, escapes included, by elementary bounds (F ≥ 3 for a lone fused class; min((Fc)², r²) ≤ n²/4 for class plus foreign). So `limsup_eq_all`: lim sup δ = 1/F_i on all twelve classes, given `HypHuppert`. That's about 230 lines.
 - Zero `sorry`; axioms propext, Classical.choice and Quot.sound only.
+
+### 62. Lean: directed lim sup, and an audit of the arity variants (new patch on dae0ee5)
+- **Audit.** The arity variants have little that's cheap to formalise. The k-uniform limit slots rest on J0a′ or on k-uniform enumerations that don't exist; the solvable relaxation's rest on μ\*_solv = B₀ (Huppert, Kantor) and short-interval ternary Goldbach. They join the named-hypothesis tier.
+- **Directed lim sup:** `lean/DirLimsup.lean`, about 370 lines. An explicit group (ℤ/F → 𝔽_c) ⋊ (ℤ/F × 𝔽_c^×) on F blocks, Oliver for F ∈ {1, 2, 3}, with every ordered orbit ≥ F·c(c − 1). So δ_dir ≥ (c − 1)/(Fc − 1) at n = F·c, and `limsup_eq_dir`: lim sup δ_dir = 1/F_i on all twelve classes (lower half unconditional; upper half from δ_dir ≤ δ, given `HypHuppert`). Axioms: propext, Classical.choice, Quot.sound.
