@@ -649,7 +649,7 @@ The survivors are saved in `template_survivors6.json`.
   - *What the 336 have in common* (`ocr_contractible_structure.py`, `outputs/ocr_chiral_pairs6_contractible_structure.txt`). **Every one contains all graphs with an isolated vertex**, the complex Iso = Sub(K₅ + K₁). Iso is not contractible: it is the union of six K₅-simplices, one per deleted vertex, whose nerve is the 3-skeleton of the 5-simplex, so **Iso ≃ a wedge of five 3-spheres** (simpcomp: H₃ = ℤ⁵, nothing else). The rest of each property consists of spanning graphs only:
     - 23 spanning classes common to all 336, from the perfect matching 3K₂ up to some 7-edge graphs;
     - a choice among 60 further spanning classes, which come in 30 complementary pairs (5 ↔ 10 edges, 6 ↔ 9, 7 ↔ 8).
-    
+
     So each contractible example is **the five 3-spheres of Iso, killed by a carefully chosen family of spanning graphs**. Chirality is what allows a fitting choice: 14 of the variable graph types come in two hands, and the choice often takes one hand only.
     The family is closed under the mirror (0 1) and under Alexander duality (P ↦ {G : Ḡ ∉ P}), and these two act freely: **336 = 4 · 84**. That is the only factorisation found. Pairwise dependence links all 60 variable classes into one block. The 76 patterns on the achiral variable classes have fibres of 2, 4, 6 or 8 properties, not a product. So the factors of 336 beyond the 4 look coincidental.
     *The spanning part, described* (`ocr_contractible_forbidden.py`). Common to all 336 are every spanning graph with at most 4 edges and every 5-edge spanning graph except two: the star K₁,₅, which is **forbidden in all 336** (it is the complement of K₅ + K₁), and the spider with degrees (4, 2, 1, 1, 1, 1), present in 330. Common to all are also some 6- and 7-edge graphs; the hexagon C₆ is in exactly half (168). Each property has 5 to 11 minimal forbidden graphs; apart from the star none is universal, the next most frequent being a 7-edge tree-like graph (in 272). No short rule ("Iso plus all spanning graphs with at most k edges") works: for k = 3, …, 7 these fail 8 to 17 of the 19 A₆ classes, and 15 to 43 of the 50 S₆ classes.
@@ -1251,6 +1251,55 @@ The sharper combined statement keeps every class rather than the worst one: **un
 **Other ratios.** The same template applies wherever a variant has class-keyed ceilings: an unconditional ess lim sup, a supply hypothesis's ess lim or lim inf, and lim sup left to thin families. At k = 3 the normalisation must change first, since μ\*₃/C(n,3) → 0; whether the k = 3 constants of `three-uniform-note.md` are class-keyed in the same way has not been checked.
 
 **Lean.** The lower rows are `lean/EssLimits.lean`: `ess_liminf_ge` (ess lim inf δ ≥ C_i on S_i under (BCG-AA) at every ε), `liminf_ge` (lim inf under (BCG-AL)), and their across-class forms ≥ 7 − 4√3. Lean's (AA) filter has exceptional sets O(x/(log x)^A), which `densityOne_le_almostAll` shows are density zero; density is taken in ℕ, which is equivalent to density relative to S_i. The ess lim sup row's proof is `arithmetic-of-density.md` §4.6. In Lean, `lean/EssUpperAssembly.lean` proves `ess_limsup_le` under `HypHuppert` and `HypEscThin`, and `ess_lim` pairs it with the lower row. `HypEscThin`, the density-zero count of the escape set (§4.6 Step 5), is proved unconditionally in `lean/EscCount.lean`. So **ess lim sup δ ≤ C_i needs only `HypHuppert`** (`EscCount.ess_limsup_le'`), and ess lim δ = C_i needs `HypHuppert` and (BCG-AA) (`EscCount.ess_lim'`).
+
+### 12.1 Exponent constants, and the four constants in general
+
+*Added 2026-12-24.* The ladder above is about **coefficient constants**: limits of δ(n). A second, coarser invariant is needed for variants where the density tends to 0, and for comparing variants with different coordinate counts.
+
+**Definitions, for any family.** Let a family of weakly symmetric problems be indexed by a parameter n ranging over an infinite set S, a residue class or a union of classes. The problem at n has N(n) coordinates and binding statistic μ(n). For graphs, μ = μ\* and N = C(n,2); for other families, see the table below. Then:
+
+| | all large n | almost all n (density relative to S) |
+|---|---|---|
+| **exponent constant** | **AL-exp** = lim inf_{n ∈ S} log μ(n) / log N(n) | **AA-exp** = ess lim inf_{n ∈ S} log μ(n) / log N(n) |
+| **coefficient constant** | **AL-coef** = lim inf_{n ∈ S} μ(n)/N(n) | **AA-coef** = ess lim inf_{n ∈ S} μ(n)/N(n) |
+
+Here "ess" is as in the vocabulary above.
+
+- Always AL ≤ AA, and every constant lies in [0, 1].
+- **A positive coefficient constant forces the matching exponent constant to be 1**, so the exponent constant carries information only where the coefficient constant is 0.
+- Restricting S to a residue class gives the per-class versions. For graphs, AA-coef on S_i is the C_i of the ladder above.
+- The coefficient ladder above already contains the **upper** half: ess lim sup δ ≤ C_i, from the enumeration theorem and the density-zero escape count. So **any lower bound ess lim inf δ ≥ C_i upgrades to equality, ess lim δ = C_i.** That is why the ladder can state equalities under (BCG-AA) and (BCG-AL), and the same template applies to any variant with a proved upper row.
+
+**Graph values (μ = μ\*, N = C(n,2)).** A rung n^{1+θ} of `arithmetic-of-density.md` §3.6 gives exponent constant ≥ (1 + θ)/2, AL or AA according to that table's quantifier column.
+
+| constant | unconditional | conditional |
+|---|---|---|
+| AL-exp | **≥ 5/8** (Bombieri–Vinogradov, θ = 1/4; Shparlinski Thm 1) | ≥ 3/4 under Chowla; **= 1** under (BCG-AL) |
+| AA-exp | **≥ 0.8395** (Baker–Harman with Li's 0.679; the exceptional set is density zero) | **= 1** given the claimed PD(1) law or Bhargava's narrower route (both **unrefereed**; `arithmetic-of-density.md` §3.6); = 1 under Elliott–Halberstam (2 − ε for every ε); = 1 under (BCG-AA) |
+| AL-coef | ≤ 7 − 4√3, since AL ≤ AA | **= 7 − 4√3** under (BCG-AL) |
+| AA-coef | ≤ 7 − 4√3 (the upper row) | **= 7 − 4√3** under (BCG-AA), implied by (BH-SW) |
+
+The two coefficient upper bounds rest on the upper row, which needs only `HypHuppert` (see **Lean** above). Per class, AA-coef = C_i under (BCG-AA). The only unconditional coefficient lower bound is the finite one, δ ≥ 0.046209 for n ≤ 10⁶. **μ\*_cyc in place of μ\*** changes the supply hypotheses (other blocks and balance points) and raises the coefficient constants, to density-1 ceilings 1/4 and 3 − 2√2 (`threshold-beyond-mu.md` §§3–4).
+
+**Other families.** The exponent constant is the invariant that survives a change of N. That resolves the remark above that at k = 3 "the normalisation must change first": it changes to log/log.
+
+| family (S; N) | exponent constants (AL-exp and AA-exp) | coefficient constants | source |
+|---|---|---|---|
+| graphs (C(n,2)) | 1 (conditional) | C_i per class (conditional) | above |
+| digraphs (n(n − 1)) | 1 (conditional) | worst (5 − 2√6)/2 (conditional) | `directed-graph-properties.md` |
+| 3-uniform (C(n,3)) | 2/3, given β₃ > 0 | 0 | `three-uniform-note.md` |
+| k-uniform (C(n,k)) | 2/k, on the same reading | 0 | `general-k-note.md` |
+| linear points, GL(n,q) on PG(n − 1, q) | 1 | 1 (Singer) | `linear-ark.md` |
+| linear k-subspaces, q = 2 | **≥ 1/k, unconditional**; **= 1/2 at k = 2 if the cross-characteristic lemma holds** | 0 | `linear-ark.md` |
+
+The linear lower bound is unconditional: a k-subspace's stabiliser in the Singer cycle is the multiplicative group of a subfield GF(2^d), d | gcd(n, k). So every Singer orbit has at least (2ⁿ − 1)/(2^d − 1) members, and log/log of that tends to n/(k(n − k)) → 1/k. The k = 2 upper bound needs every subgroup with a normal p-subgroup and cyclic quotient to have an orbit of size N^{1/2+o(1)}. The normal-2-subgroup and cyclic cases are proved; the odd-p case is the open lemma.
+
+So exponent constants sort the families into three regimes:
+- **collapse**, exponent and coefficient 1 (prime powers; linear points);
+- **graph-like**, exponent 1 with a positive coefficient constant (graphs and their directed and chiral variants);
+- **sub-dense**, exponent below 1 (hypergraphs, 2/k; linear k-subspaces, about 1/k).
+
+No family seen so far is graph-like without being, in effect, pairs of points (`linear-ark.md`).
 
 **Owed before this section can be quoted as a theorem.** The status of (BH-SW) ⟹ (BCG-AA), as above. It decides whether the ess lim row is conditional on a fixed prime-tuple conjecture or only on (BCG-AA) itself. The upper row needs nothing further. Its proof (`arithmetic-of-density.md` §4.6) has had one reading, its author's.
 

@@ -569,3 +569,14 @@ New `scripts/linear_device.py`; output in `outputs/linear_device.txt`. Recorded 
   - the 2-subgroup lemma is proved (P fixes a line, so an orbit is at most the largest element order, 2ⁿ − 1);
   - the cross-characteristic lemma is open.
 - **Conditional statement:** separation at infinitely many prime n, first at 11.
+
+### 56. Exponent and coefficient constants (new patch on d3e3653)
+- **`orbital-evasiveness-notes.md` §12.1, new.**
+  - Definitions of the four constants: AL/AA × exponent/coefficient, for any weakly symmetric family, with N the coordinate count.
+  - The upgrade principle: the proved upper row plus a lower bound gives equality.
+  - Graph values: AL-exp ≥ 5/8 and AA-exp ≥ 0.8395 unconditionally; = 1 under (BCG); the coefficient constants as in §12.
+  - A table of families, and the three regimes: collapse, graph-like, sub-dense.
+- **`arithmetic-of-density.md` §3.6** gains a framing paragraph: its rungs are exponent-constant bounds, (1 + θ)/2, and (BCG) is where the coefficient constants become positive.
+- **`linear-ark.md`:** AL-exp ≥ 1/k unconditionally at q = 2, via Singer stabilisers being subfield groups; = 1/2 at k = 2 given the open lemma.
+- **AA-exp = 1 on the claimed PD(1) law, or on Bhargava's route**, added to both the §12.1 table and the §3.6 framing (both claims unrefereed); the coefficient constants stay at 0. The date was dropped from the framing paragraph.
+- **AL-coef ≤ 7 − 4√3 unconditionally**, via AL ≤ AA, added to the §12.1 table. Both coefficient upper bounds are noted as resting on `HypHuppert`.

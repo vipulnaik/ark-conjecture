@@ -48,6 +48,12 @@ Define **μ\*_lin(n, q, k)** as the largest smallest orbit on k-dimensional subs
 - **The heuristic.** A defining-characteristic P fixes a line, since N ≡ 1 (mod q), so the smallest orbit is at most the cyclic part's orbit, at most q^n. A cross-characteristic P lies in a torus normaliser of order about q^{n + o(n)}. Either way, every orbit looks capped at about N^{1/2 + o(1)}. Unverified loophole: a cross-characteristic P of order about q^n normalised by a cyclic group of order about q^n.
 - **Comparison.** For k-uniform set ARK, μ\* ≈ n² against N ≈ n^k, an exponent of about 2/k, with constant density at k = 2. Here the heuristic exponent is about 1/k (at k = 2, about 1/2). The graph case has a second ingredient, block decompositions with 2-transitive AGL pieces, and the linear side seems to have only the Singer-type one. So the Smith-theory method alone probably gives a polynomial-exponent bound for linear ARK, not constant density, and the χ-forcing layers matter relatively more.
 
+## Exponent constants (`orbital-evasiveness-notes.md` §12.1)
+In that section's vocabulary, with N the number of k-subspaces:
+- **AL-exp ≥ 1/k, unconditionally, at q = 2.** A k-subspace's stabiliser in the Singer cycle is the multiplicative group of a subfield GF(2^d), with d | gcd(n, k). So every Singer orbit has at least (2ⁿ − 1)/(2^d − 1) members, and log/log of that tends to n/(k(n − k)) → 1/k.
+- **At k = 2, AL-exp = AA-exp = 1/2 if the cross-characteristic lemma holds.** The normal-2-subgroup lemma and the cyclic case already cap those groups at 2ⁿ − 1.
+- The coefficient constants are 0. Points, k = 1, have every constant equal to 1.
+
 ## The `threshold-beyond-mu.md` ladder for linear ARK
 Here G = GL(n, q) acts on the N = [n choose k]_q subspaces of dimension k, and e_max(P) is the largest number of subspaces in a member of P. The ladder of `threshold-beyond-mu.md` §1.8, from μ\* through μ\*_N, μ\*_N\*, μ\*_iso, μ\*_χ and M\*_OCR to M\*_NE, with G\* below μ\*_N\*, is defined for any (N, G), so it transfers unchanged. The rungs built on a vertex set do not have an obvious analogue: M\*_vtOR, μ\*_cyc, U(n), ν\*, the fixed-point-free parts and the biclique quantities. Points of PG(n − 1, q) could play that role, but none of them has been defined here.
 
