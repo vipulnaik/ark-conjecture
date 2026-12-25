@@ -1331,7 +1331,7 @@ So per class, ess lim δ = C_i under (BCG-AA) alone (in Lean, also `HypHuppert`)
 - `no_overall_ess_lim`;
 - `ess_expo_ge` and `expo_ge` for the exponent's lower slots under (BCG).
 
-These use the axioms propext, Classical.choice and Quot.sound only, besides the named hypotheses. The exponent rows' unconditional and Chowla/E–H/PD values rest on analytic inputs outside Mathlib and are not formalised.
+These use the axioms propext, Classical.choice and Quot.sound only, besides the named hypotheses. The exponent rows' unconditional and Chowla/E–H/PD values are in `lean/ExpoRungs.lean`, with the number theory as the named hypothesis `HypRung θ L`: a decomposition n = F·p + r with p, q ≥ n^θ up to constants, along L. A rung gives exponent lower limit ≥ (1 + θ)/2, so AL-exp ≥ 5/8 at θ = 1/4, ≥ 3/4 at θ = 1/2, AA-exp ≥ 0.8395 at θ = 0.679, and ess lim 1 given every θ < 1. Deriving a rung from Bombieri–Vinogradov, Baker–Harman or PD Thm 3.1 is outside Mathlib.
 
 **The lim sup column** is `lean/LimsupForms.lean`:
 - `limsup_ge`: lim sup ≥ 1/F_i on all twelve classes, with no hypotheses (Mathlib's Dirichlet theorem and `VT.muStar_ge_qmax`);
