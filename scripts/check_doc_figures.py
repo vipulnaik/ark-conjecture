@@ -1301,7 +1301,7 @@ LOG_SEC = re.compile(r"session-log[-\w.]*\s*$", re.I)
 # resolves against our anchors.  literature-findings.md states this convention
 # in its header; shparlinski-constants.md works inside a single paper, where
 # every bare label is that paper's and prefixing all of them would be noise.
-PREFIXED_ONLY = re.compile(r"literature-findings|shparlinski-constants", re.I)
+PREFIXED_ONLY = re.compile(r"literature-findings|shparlinski-constants|pd1-and-marked-type-ii", re.I)
 
 # Authors and groups cited in these documents.  A named result immediately
 # preceded by one of these is that paper's result under that paper's numbering,
