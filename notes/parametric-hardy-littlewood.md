@@ -97,7 +97,7 @@ The forms may carry a fixed common denominator, as in ψ = (n − dq − 1)/F; i
 | **fixed system** (no target) | k-tuples conjecture | Bateman–Horn; Schinzel's Hypothesis H qualitatively |
 | **parametric** (represent n) | **(PHL)** | no standard name; contains n = p + m² |
 
-So adding degree while keeping the target n would not land in Bateman–Horn as such, which has no target, but in the unnamed lower-right cell. (Hardy and Littlewood's own Partitio Numerorum III reportedly includes conjectures in that cell and in the upper-right one; "Hardy–Littlewood" did not originally mean linear. Not checked against the paper.)
+So adding degree while keeping the target n would not land in Bateman–Horn as such, which has no target, but in the unnamed lower-right cell. (Hardy and Littlewood's own Partitio Numerorum III reportedly includes conjectures in that cell and in the upper-right one; in their own usage "Hardy–Littlewood" was not restricted to linear forms. Not checked against the paper.)
 
 **If we ever extended to higher degree: "parametric Bateman–Horn".** The skeleton of §1 carries over unchanged:
 - the count R(n);
@@ -225,7 +225,7 @@ The (BCG) systems combine a Goldbach-type split with a Sophie Germain pair on th
 - **No AL.** The circle method's exceptional set is intrinsic to the method, as in Montgomery–Vaughan.
 - **Nothing without hypothesis 1.** `bcp-to-floor.md` §6 shows a bare cardinality bound for S cannot feed the major arcs: there are sets of the right size for which almost all n are unrepresentable.
 
-**What to check before relying on the Principle in general.** `bcp-to-floor.md` §§4 and 9a–c are written for F ∈ {1, 2, 4} and d ∈ {2, 4, 6, 12}. The Principle claims the same steps work for any fixed coefficients. The places where coefficients enter are the dilation lemma (§9a) and the completion at non-squarefree q (§9b). Both look coefficient-agnostic on reading, but neither has been rewritten in general.
+**What to check before relying on the Principle in general.** `bcp-to-floor.md` §§4 and 9a–c are written for F ∈ {1, 2, 4} and d ∈ {2, 4, 6, 12}. The Principle claims the same steps work for any fixed coefficients. The places where coefficients enter are the dilation lemma (§9a) and the completion at non-squarefree q (§9b). Both look coefficient-agnostic on reading, but neither has been worked through in general.
 
 ---
 

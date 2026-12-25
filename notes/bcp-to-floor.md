@@ -287,7 +287,7 @@ Step by step:
 - **Singular-series lower bound, §9b.** This is a finite local computation, to be redone per table. It is already done for the μ\* table here, and for the cyc table in `threshold-beyond-mu.md` Proposition L, which is the first instance of the principle.
 - **The deterministic reduction, §2.** This is where the group construction enters. It is per-invariant and separate from the analysis.
 
-**The general statement needs a check in two places.** The dilation lemma (§9a) and the completion at non-squarefree q (§9b) are written for F ∈ {1, 2, 4} and d ∈ {2, 4, 6, 12}. They read as coefficient-agnostic, but neither has been rewritten for general (a, c, F).
+**The general statement needs a check in two places.** The dilation lemma (§9a) and the completion at non-squarefree q (§9b) are written for F ∈ {1, 2, 4} and d ∈ {2, 4, 6, 12}. They read as coefficient-agnostic, but neither has been worked through for general (a, c, F).
 
 **What does not extend.**
 - **The AL form.** The circle method's exceptional set is intrinsic, as for binary Goldbach.
