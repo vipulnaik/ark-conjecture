@@ -148,7 +148,7 @@ Checked in A53.1; the details are in `aod` §3.6.
 - *Lemma 5 and the sieve* need ε < κ, b, which only gets easier.
 - ***The marks bind.*** s must contain a prime from each band, so the cofactor is at least exp(Θ(K·L^{a_K})). Equivalently, the tail (11), exp(−(ε/2)·L^{1−a_K}), is o(1) only if εL ≫ L^{a_K}. **So ε ≳ L^{a_K−1}**, between L^{−0.9} and L^{−0.8}.
 
-**Result (plausible, not proved).** At ε ≈ L^{a_K−1}:
+**Result (plausible, not proved).** At ε ≈ L^{a_K−1}·log L (the uniformity read below needs the extra log L):
 - input side: n²·exp(−O((log n)^{a_K}));
 - relative input density ε raises k to about 3 + (1 − a_K), so the companion side is n²/(log n)^{1.9–2}, which doesn't bind;
 - net: **n²·exp(−O((log n)^{0.1+η})) for almost all n, any η > 0**, since the bands can sit just above 0.1.
@@ -166,7 +166,17 @@ This beats every n^{2−ε} but is not n²/polylog. The sieve's polylog loss is 
 | Shparlinski's companion ceiling | about L[0], (log n)^{3/2–2} |
 | (BCG), circle method | none: Ω(n²) |
 
-**Unverified.** Each o(1) in Bhargava's §§5–9 would need checking for uniformity as ε → L^{a_K−1}. The likely trouble spots are Lemma 5's uniform prime number theorem over r ≤ x^ε, and the tail (15)–(16). Nothing seen so far breaks. His Lean development (source zip, not opened) may fix ε as a constant. The lower limit a_i > 0.1 comes from PD Thm 3.1 and has not been traced to its source.
+**Uniformity, read step by step.** Each place in Bhargava's §§4–9 where ε enters, with what it needs as ε shrinks with x:
+- *Lemma 4:* the Markov step removes at most (ε/8)/(ε/2) = 1/4 + o(1) of the mass, at every ε; Mertens gives H ≍ log Z/log Y uniformly once εL/8 ≫ log Y.
+- *The marked tail, (9) and (11):* Σ_{s > x^{ε/2}} 𝒲(s)/s ≪ exp(−(ε/2)·L^{1−a_K}). This must beat what it is compared with.
+- *The tail (15), against X₀/L ≍ xJ/L²:* it needs exp(−(ε/2)L^{1−a_K}) ≪ L^{−2}, and the step after (24) needs it against X₀·V(W) with V(W) ≍ L^{−0.24}. Both hold once **ε·L^{1−a_K} ≥ C·log L**. This is the binding condition, and it is the mark obstruction of §5 in quantitative form.
+- *(16), J_{≤x^ε} ≥ J/2:* the same tail, so the same condition.
+- *Lemma 5:* Bombieri–Vinogradov at level x^{1/2−κ/2} only needs ε < κ. The fixed-modulus prime number theorem is applied at prime scale ≥ x^{0.99}, uniformly in r ≤ x^ε, as the paper says.
+- *§6:* the marked primes' reciprocal sum is o(1) independently of ε; the τ-restriction is independent of ε.
+- *§§7–8:* b, τ, κ and K are fixed before ε. The marked-replacement errors O(x·L^{−5}) are small against ε·x/(L·log Y) once ε ≫ L^{−3}.
+- *(33):* the paper states A_a independent of ε, Y, N. Y can stay a fixed constant for us.
+
+So the argument appears to run with ε = ε(x) as small as C·L^{a_K−1}·log L, giving loss exp(−(log n)^{a_K+o(1)}), the same form as above. This is a careful read, not a re-proof: no o(1) was redone with explicit constants. **The source archive contains only the TeX** (`artin_positive_proportion.tex`), not the Lean development, so how the formal theorem quantifies ε could not be checked. The lower limit a_i > 0.1 comes from PD Thm 3.1 and has not been traced to its source.
 
 ---
 
@@ -220,7 +230,7 @@ No strengthening and no refutation was found.
 ## 10. Open items
 
 - Read the Artin paper's Type II section (Lemma 10.2, Prop. 10.3) to confirm the chain stops at PD Thm 3.1 and §§3–5. So far only its citation list is checked (A53.1).
-- Check Bhargava's §§5–9 for uniformity in ε → L^{a_K−1} (§7), and open his Lean source to see how ε is quantified.
+- Bhargava's §§4–9 have been read for uniformity (§7): they appear to allow ε ≥ C·L^{a_K−1}·log L, with no o(1) re-proved explicitly. His Lean development is not in the source archive; check it if it is released.
 - Trace PD Thm 3.1's lower limit a_i > 0.1, and whether fewer or lower bands are possible at a cost (§7).
 - PD §§4–5 (memory identity, moment bound) and §6, the unread core.
 - The shift question with a₀ growing with x (§8).
