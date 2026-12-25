@@ -726,7 +726,7 @@ size at least SAFE of `SigmaHalf.cfg p q F c r`. -/
 theorem partE_F (p q b : ℕ) [Fact p.Prime] [CharP K p]
     (hK : Fintype.card K = p ^ b) (hq : q.Prime) (hqo : q % 2 = 1) (hqr : q ∣ r - 1)
     (hco : ¬ r ∣ p ^ b - 1) (hrF : ¬ r ∣ F) :
-    ∃ (ω : Kˣ) (U : Subgroup (ZMod r)ˣ),
+    ∃ (ω : Kˣ) (U : Subgroup (ZMod r)ˣ), (∀ a : Kˣ, a ∈ Subgroup.zpowers ω) ∧ (∀ u ∈ U, u ^ q = 1) ∧
       Nonempty (Chain.OliverChain (G (F := F) (K := K) (r := r) ω U) p q) ∧
       ∀ e : Sym2 (Pt F K r), ¬ e.IsDiag →
         (SigmaHalf.cfg p q F (p ^ b) r).safe ≤ (D2.orbit2 (G (F := F) (K := K) ω U) e).card := by
@@ -769,7 +769,7 @@ theorem partE_F (p q b : ℕ) [Fact p.Prime] [CharP K p]
     rcases (Nat.Prime.dvd_mul Fact.out).mp h with h | h
     · exact hrF h
     · exact hco h
-  refine ⟨ω, U, ⟨chain ω U p q hN hcoF hU⟩, fun e he => ?_⟩
+  refine ⟨ω, U, hω, hU, ⟨chain ω U p q hN hcoF hU⟩, fun e he => ?_⟩
   have hUc : Fintype.card U = q := by rw [Fintype.card_zpowers, hg]
   have hmin := orbit_ge ω U hN hcoF hω hneg e he
   rw [hUc, hK] at hmin
@@ -818,7 +818,7 @@ theorem partE_F_exists (p q b : ℕ) [Fact p.Prime] (hb : b ≠ 0) (hq : q.Prime
   let _ : Fintype K := Fintype.ofFinite K
   have hK : Fintype.card K = p ^ b := by
     rw [← Nat.card_eq_fintype_card]; exact GaloisField.card p b hb
-  obtain ⟨ω, U, hch, horb⟩ := partE_F (F := F) (K := K) (r := r) p q b hK hq hqo hqr hco hrF
+  obtain ⟨ω, U, -, -, hch, horb⟩ := partE_F (F := F) (K := K) (r := r) p q b hK hq hqo hqr hco hrF
   refine ⟨Pt F K r, inferInstance, inferInstance, G (F := F) (K := K) ω U, ?_, hch, ?_⟩
   · rw [Fintype.card_sum, Fintype.card_prod, ZMod.card, ZMod.card, hK]
   · intro e he
