@@ -657,3 +657,16 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **`lean/KUniformLimits.lean`:** m\*_k(n) defined; AGL(1, q) Oliver; exponent lim sup ≥ 2/k for every k ≥ 2.
 - **Deferred from the cheap tier:** β₃ lim sup = ∞ on class 8. It needs AΓL(1, 2^p) as an Oliver group with |AΓL| counted (Frobenius powers distinct): a few hundred lines rather than a wrapper.
 - All new files: zero `sorry`; axioms propext, Classical.choice, Quot.sound.
+
+### 64. Lean: the fixed-point-free N- and N\*-rungs, and ess lim = δ_cyc (new patch on 87cab7b)
+- **`lean/NstarRung.lean`.** `mN_ge_cycVal`: a good foreign type raises m\*_N(Γ); this is where §1.5's normaliser clause does real work. Then `muNfpf`, `muNstarfpf`, and `muCyc_le_muNfpf`: μ\*_cyc ≤ μ\*_N^fpf ≤ μ\*_{N\*}^fpf for n ≥ 3. A non-fixed-point-free maximiser of μ\*_cyc is worth ≤ n − 1, below the vertex-transitive group's n(q(n) − 1)/2.
+- **Limits:** ess lim = δ_cyc per parity for μ\*_cyc, μ\*_N^fpf and μ\*_{N\*}^fpf (`ess_lim`), under the almost-all threshold witness and `HypStep2`, `HypStep2Block`, `HypStep5`, the upper half through `UpperDensity.ceiling_density`. Also lim inf ≥ δ_cyc (all-large-n witness) and lim sup = 1 (unconditional).
+- **Text/Lean check:** no discrepancy on U_typ's quantity. `Upper.mN_le_mNstar`'s side condition (some fitting complex exists) is discharged by `nstar_nonempty` whenever there is an orbital.
+- Zero `sorry`; axioms propext, Classical.choice, Quot.sound.
+
+### 65. Lean: β₃'s lim sup on class 8 (same patch)
+- **`lean/ThreeUniformLimsup.lean`:** AΓL(1, 2^p) as an Oliver group (translations ◁ AGL ◁ AΓL, top C_p), at least p·n(n − 1) elements, free on 3-sets. So m\*₃(2^p) ≥ p·n(n − 1), and `beta3_limsup_infinite`: lim sup β₃ = ∞ on n ≡ 8 (mod 12), unconditionally. That completes the cheap arity tier. About 340 lines; axioms propext, Classical.choice, Quot.sound.
+
+### 66. Lean: chiral lim sup on five classes, and a build fix (same patch)
+- **`lean/ChiralLimsup.lean`:** lim sup δ_chi = 1 on classes 3, 4, 7, 8, 11, unconditionally. The groups: the square-multiplier subgroup of AGL(1, q) at q ≡ 3 (mod 4), and AGL(1, 2^a), a ≥ 2. Both are even, 2-homogeneous and Oliver. Parity is proved generator by generator, with no group orders. Still owed: classes 1, 9 (Theorem 2′), the fused classes 0, 2, 6, 10, and class 5's 1/2.
+- **Build fix:** `lakefile.toml` now sets `allowNonModules = true`. Lake was logging Mathlib's module-system warning once per import path and replaying dependency logs into each `.trace`, so traces grew exponentially with import depth (763 MB for `ThreeUniformLimsup`), and `lake build` was killed for memory. With the setting and the traces deleted, every trace is about 3 KB. **On your checkout, delete `lean/.lake/build/lib/lean/*.trace` once after applying**, or the old traces are replayed as before.
