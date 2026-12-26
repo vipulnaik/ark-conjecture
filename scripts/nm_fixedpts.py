@@ -4,7 +4,7 @@ r points F, and by the class-size lemma and Lucas the iso-level congruence reduc
 with g iso-invariant on r-vertex graphs (the complete graph on F is allowed: it is not K_n). So m(p) depends
 only on (r, p) and is at most M_bal(r), the least e_max of an iso-invariant g on r vertices with g(empty) = 1 and
 signed count exactly 0. This computes M_bal(r) by CP-SAT over the iso classes with <= E edges.
-Usage: nm_fixedpts.py R_MIN R_MAX"""
+Usage: nm_fixedpts.py R_MIN R_MAX [E_START]"""
 import sys, itertools, math
 import pynauty
 from ortools.sat.python import cp_model
@@ -22,15 +22,15 @@ def classes_upto(r, E):
                 if e in es: continue
                 es2 = es + [e]; c = pynauty.certificate(g_of(es2))
                 if c not in nl: nl[c] = es2
-        out += [(k, math.factorial(r) // round(pynauty.autgrp(g_of(es))[1])) for es in nl.values()]
+        out += [(k, math.factorial(r) // round(pynauty.autgrp(g_of(es))[1] * 10 ** pynauty.autgrp(g_of(es))[2])) for es in nl.values()]
         layer = nl
     return out
 for r in range(int(sys.argv[1]), int(sys.argv[2]) + 1):
     N = r * (r - 1) // 2; val = None
-    for E in range(1, N + 1):
+    for E in range(int(sys.argv[3]) if len(sys.argv) > 3 else 1, N + 1):
         cl = classes_upto(r, E)
         M = cp_model.CpModel(); x = [M.NewBoolVar("") for _ in cl]
         M.Add(1 + sum((-1) ** k * c * xi for (k, c), xi in zip(cl, x)) == 0)
-        S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 60
+        S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 120; S.parameters.num_workers = 2
         if S.Solve(M) in (cp_model.OPTIMAL, cp_model.FEASIBLE): val = E; break
     print(f"r={r}: M_bal(r) = {val}", flush=True)

@@ -6,3 +6,4 @@ r=6: M_bal(r) = 6
 r=7: M_bal(r) = 21
 r=8: M_bal(r) = 7
 r=9: M_bal(r) = 9
+r=10: M_bal(r) = 10

@@ -19,7 +19,7 @@ for k in range(1, EMAX + 1):
             if e in es: continue
             es2 = es + [e]; c = pynauty.certificate(g_of(es2))
             if c not in nl: nl[c] = es2
-    size = [math.factorial(n) // round(pynauty.autgrp(g_of(es))[1]) for es in nl.values()]
+    size = [math.factorial(n) // round(pynauty.autgrp(g_of(es))[1] * 10 ** pynauty.autgrp(g_of(es))[2]) for es in nl.values()]
     levels.append(size); layer = nl
 primes = [p for p in range(2, n * (n - 1) // 2 + 1) if all(p % d for d in range(2, p))]
 out = {}

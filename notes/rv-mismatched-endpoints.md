@@ -114,7 +114,7 @@ Every known counterexample works the same way.
 | collapsibility | hereditary balance |
 | M\*_NE | M\*_{nm,NE} |
 
-The empirical picture repeats too. The fusion rungs coincide on every maximiser computed (cyc = N = N\* = iso), and the one separation found inside them is at a group with fixed points: here C₅ with 5 fixed points, where cyc < N. That parallels μ\*_cyc matching the *fixed-point-free* N\* level on the monotone side (`threshold-beyond-mu.md` §6). Proofs, as there, cover particular families only: C_p at prime p, and Turner's theorem.
+The empirical picture repeats too. The fusion rungs coincide on every maximiser computed (cyc = N = N\* = iso), and the one separation found inside them is at a group with fixed points: here C₅ with 5 fixed points, where cyc < N. That parallels μ\*_cyc matching the *fixed-point-free* N\* level on the monotone side (`threshold-beyond-mu.md` §6). Unlike the monotone side, the iso rung has an all-n theorem: it depends only on p (the class-size lemma below), and μ\*_nm ≤ μ\*_{nm,iso} ≤ max(3μ\*_nm, polylog). For the cyc, N and N\* rungs themselves, proofs cover particular families only, as there: C_p at prime p, and Turner's theorem.
 
 **The rungs.** For a p-subgroup H ≤ G (p ranging over all primes) and a fusion level X:
 - **μ\*_nm(n)** = max over H of H's least orbit on the coordinates. A non-evasive f has a true nonempty H-fixed set, so a true set of size ≥ μ\*_nm. Like μ\*, this rung is monotone in f, so its max–min and min–max agree.
@@ -219,15 +219,44 @@ For p < 29 the window misses 29 pairs (p, k) (`nm_level3p_bound.py`, `outputs/nm
 
   1 + Σ over nonempty graphs H on F of (−1)^{e(H)} g([H]) ≡ 0 (mod p),
 
-for an iso-invariant g on r-vertex graphs, and the complete graph on F is allowed (it is not K_n). Hence **m(p) depends only on (r, p)**, and m(p) ≤ M_bal(r), the least e_max of such a g with signed count exactly 0. `nm_fixedpts.py` gives M_bal(r) = 1, 3, 3, 10, 6, 21, 7, 9 for r = 2, …, 9 (`outputs/nm_fixedpts.txt`), the same numbers as the CR + bal row of the graph table. That is expected: it is the same balance question on r vertices, with r = 5 and 7 again needing the complete graph. The exact bound is weak; mod p is far more flexible. In the data to n = 40 every prime p ∤ n(n − 1) has m(p) ≤ 3. That does not persist. `nm_fixedpts_scan.py` scans all primes 5 ≤ p < 600 and all r, using the 45 classes with at most 5 edges (`outputs/nm_fixedpts_scan.txt`). The least E is 3 or 4 for most (p, r), and 5 for 53 of them. The 53 pairs that fail within 5 edges all have r = 5, where only graphs on 5 points count, and there m(p) ≤ M_bal(5) = 10. So **m(p) ≤ 10 for every prime p < 600 not dividing n(n − 1)**. The mechanism is the counting race once more: the number of classes with at most E edges on r points grows quickly with E, so E of order log p / log log p should suffice when r is not small, and M_bal(r) caps the small r. This is not proved for all p.
+for an iso-invariant g on r-vertex graphs, and the complete graph on F is allowed (it is not K_n). Hence **m(p) depends only on (r, p)**, and m(p) ≤ M_bal(r), the least e_max of such a g with signed count exactly 0. `nm_fixedpts.py` gives M_bal(r) = 1, 3, 3, 10, 6, 21, 7, 9 for r = 2, …, 9 (`outputs/nm_fixedpts.txt`), the same numbers as the CR + bal row of the graph table. That is expected: it is the same balance question on r vertices, with r = 5 and 7 again needing the complete graph. The exact bound is weak; mod p is far more flexible. In the data to n = 40 every prime p ∤ n(n − 1) has m(p) ≤ 3. That does not persist. `nm_fixedpts_scan.py` scans all primes 5 ≤ p < 600 and all r, using the 45 classes with at most 5 edges (`outputs/nm_fixedpts_scan.txt`). The least E is 3 or 4 for most (p, r), and 5 for 53 of them. The 53 pairs that fail within 5 edges all have r = 5, where only graphs on 5 points count, and there m(p) ≤ M_bal(5) = 10. So **m(p) ≤ 10 for every prime p < 600 not dividing n(n − 1)**.
+
+*There is no uniform O(1) bound.* Write m_F(r, p) for the reduced quantity. For fixed r and growing p, m_F(r, p) rises to M_bal(r) (`nm_fixedpts_r.py`, `outputs/nm_fixedpts_r.txt`):
+
+| r | p = 11 | 101 | 1009 | 10007 | 100003 | M_bal(r) |
+|---|---|---|---|---|---|---|
+| 5 | 3 | 4 | 10 | 10 | 10 | 10 |
+| 6 | 3 | 3 | 5 | 6 | 6 | 6 |
+| 7 | 3 | 3 | 5 | 6 | 8 | 21 |
+| 9 | 2 | 3 | 4 | 4 | 6 | 9 |
+
+The reason is structural. With at most E edges the subset sums 1 + Σ are finitely many integers. None of them is 0 identically in r: each class term is a multiple of C(r, s) with s ≥ 2, which vanishes at r = 0 and 1, so the polynomial sum is 1 there. For p larger than all of them, only an exact zero counts, and that is M_bal(r). So the contribution of the primes not dividing n(n − 1) is min(M_bal(n mod p), a counting term). The counting term grows with p, heuristically like log p / log log p, until it is capped. Since Q(n) ≳ (log n)/2, which follows from n(n − 1) ∣ lcm(1, …, Q(n))², this contribution is heuristically o(Q(n)). *Proposition (the counting term).* Let p ∤ n(n − 1) and r = n mod p. Let A(s, e) be the number of unlabelled asymmetric graphs on s vertices with e edges and no isolated vertex. If s ≤ r and A(s, e) ≥ p − 1, then m(p) ≤ e.
+
+*Proof.* With isolated vertices added, each such class has |X| = C(n, s)·s!, and Lucas gives C(n, s) ≡ C(r, s) (mod p). So every one of them contributes the same residue a = (−1)^e s!·C(r, s), and a ≢ 0 because s ≤ r < p. Choosing j of them gives 1 + ja, and j ≡ −a^{−1} (mod p) is available with 0 ≤ j ≤ p − 1. ∎
+
+No subset-sum theorem is needed: the asymmetric graphs supply one residue with large multiplicity, as the circulants did in the window argument. By Wright (Acta Math. 126 (1971)), once e/s − (log s)/2 → ∞ almost all labelled (s, e) graphs are asymmetric and have no isolated vertex. So A(s, e) ~ C(C(s, 2), e)/s!. Taking e ≈ s log s, log A(s, e) grows like s(log s)², so A(s, e) ≥ p as soon as s is of order log p/(log log p)², with e of order log p / log log p. Hence:
+- if n mod p ≥ c·log p/(log log p)², then **m(p) = O(log p / log log p)**;
+- otherwise m(p) ≤ M_bal(r) ≤ C(r, 2) = O((log p)²/(log log p)⁴).
+
+Since p ≤ n and Q(n) ≥ (2 − o(1)) log n (because n(n − 1) divides lcm(1, …, Q(n))), the primes not dividing n(n − 1) contribute at most O((log n)²/(log log n)⁴) unconditionally. They contribute o(Q(n)) if M_bal(r) = O(r), which holds for r ≤ 9 and is what the conjecture itself predicts at r. This replaces the heuristic above with a proof, apart from the small-r cap. The constants are not computed. The smallest asymmetric graphs have 6 vertices, so the bound starts to bite only for p in the thousands, below which the direct scan applies.
+
+*p = 2: an exact value.* Let 2^a ∥ n − r with r ∈ {0, 1} (so 2^a ∥ n(n − 1)), and write n − r = m·2^a with m odd. Take H = C_{2^a}^m on m blocks. Its edge orbits are the antipodal pairs of a block (size 2^{a−1}), the other within-block differences (size 2^a), the edges from the fixed vertex to a block (size 2^a) and the cross-block pairs (size 2^{2a}). So m(2) ≥ 2^{a−1}. At 2^{a−1} edges the only H-fixed graphs are the m antipodal matchings, all in the class 2^{a−1}K₂ plus isolated vertices. That class therefore has m ≡ 1 (mod 2) H-fixed members, and 1 + 1 ≡ 0. Hence **m(2) = 2^{a−1}**. This is exactly the 2-part of μ\*_nm, and it matches every m(2) in the data.
+
+*The resulting theorem.* Combining this with the odd-prime Proposition (p^a ≤ m(p) ≤ 3p^a) and the counting term, and noting that μ\*_nm(n) = max(largest odd prime power dividing n(n − 1), half the largest power of 2 dividing it):
+
+  **μ\*_nm(n) ≤ μ\*_{nm,iso}(n) ≤ max(3·μ\*_nm(n), O((log n)²/(log log n)⁴))**, for all n ∉ {3, 5, 7}.
+
+The extra term is n^{o(1)}, so **μ\*_{nm,iso} has the same AL and AA exponents as μ\*_nm**, unconditionally. Given M_bal(r) = O(r) for small r, the bound sharpens to μ\*_{nm,iso} ≤ (3 + o(1))·μ\*_nm. *This condition is the exact-balance problem again.* Whenever M_bal(r) < C(r, 2), it equals M\*_{nm,CR+bal}(r), the CR + bal value for graphs on r vertices: allowing the complete graph only matters at e = C(r, 2). So "M_bal(r) = O(r)" and "M\*_{nm,CR+bal} is at the iso scale" are the same open question, one level down. Values: M_bal(r) = 1, 3, 3, 10, 6, 21, 7, 9, 10 for r = 2, …, 10 (`outputs/nm_fixedpts.txt`), and CR + bal = 11, 7, 8 at r = 12, 15, 16. These are at most r except at the forcing cases r = 5, 7, where the complete graph is needed. At primes r ≥ 11, M_bal(r) ≥ 2r, by the iso rung mod r. So Θ(r) is the right order, and a proof of O(r) is exactly a balanced-family construction at that scale, which is still open. Since only small r (r ≲ log n/(log log n)²) needs it, a much weaker bound would already do. For example, M_bal(r) = O(r(log r)^c) for some c < 2 would make the extra term o(Q(n)). The per-prime constant 3 is attained (m(11) = 33 at n = 33). The ratio μ\*_{nm,iso}/μ\*_nm itself reaches 2 at primes n ≥ 11 and 33/16 ≈ 2.06 at n = 33 in the data to n = 40.
 
 *The per-prime picture, and a conjecture.* In all the data, m(p) ≤ 3·p^{ν_p(n(n−1))} for p ∣ n(n − 1) (and ≤ 3 otherwise to n = 40), outside the forcing cases. Equality holds at, for example, (28, 7) and (33, 11). This suggests
 
-  μ\*_nm(n) ≤ μ\*_{nm,iso}(n) ≤ 3·Q(n) + O(1) (conjectured),
+  μ\*_nm(n) ≤ μ\*_{nm,iso}(n) ≤ (3 + o(1))·Q(n) (conjectured),
 
-with Q(n) the largest prime power dividing n(n − 1). Since μ\*_nm(n) ≥ Q(n)/2, this is a constant-factor sandwich, at most 6. It is proved for the primes with p ∥ n(n − 1) and p² > n (the Proposition above). It is open for p ≤ √n, which needs the wreath-product Sylow and nested block types, and for the O(1) term.
+with Q(n) the largest prime power dividing n(n − 1). Since μ\*_nm(n) ≥ Q(n)/2, this is a constant-factor sandwich, at most 6. The upper bound is now proved for every odd prime dividing n(n − 1) (the last Proposition). What remains is p = 2, where the data gives m(2) = 2^{a−1} at a power 2^a ∥ n(n − 1), like μ\*_nm's halving, and the small-r cap M_bal(r) in the term from primes not dividing n(n − 1). That term is proved to be O((log n)²/(log log n)⁴), and o(Q(n)) given M_bal(r) = O(r) (above).
 
-Prime powers with k ≥ p are not worked out.
+*Every odd prime dividing n(n − 1), any cofactor.* Since m(p) does not depend on which p-group is used, the Sylow subgroup is not needed. Let p^a ∥ n − r with r ∈ {0, 1}, write n − r = m·p^a with p ∤ m, and take H = C_{p^a}^m on m blocks of size p^a (fixing the last vertex when r = 1). Each H-orbit on pairs has size p^a (within a block, or from the fixed vertex to a block) or p^{2a} (across blocks), so **m(p) ≥ p^a**. The graphs p^{a−1}·Cay(ℤ_p, S) on a block are unions of the H-orbits whose differences have valuation a − 1, optionally coned from the fixed vertex. They reproduce the prime-case block types, with k replaced by m and every edge count multiplied by p^{a−1}. Their iso classes contain no other H-fixed graphs, since an orbit of lower valuation creates components on at least p² vertices. So the block rule bounds m(p) ≤ p^{a−1}·(prime-case value at k = m), and it is exact when a = 1. The prime-case value depends on m only through m mod p, and the window argument needs only that m/2 is a unit. So:
+
+*Proposition.* For every odd prime p with p^a ∥ n or p^a ∥ n − 1, and n ∉ {3, 5, 7}, **p^a ≤ m(p) ≤ 3p^a**. When a = 1 the block rule gives the exact value. For p ≥ 29 this is the window argument. For p ≤ 23 it is the finite scan over m mod p and r (`nm_blockrule_general.py`), whose largest level is 3, or 2 at p = 3 and 5. (The complete block p^{a−1}K_p is allowed unless a = 1 and n = p.) Against the data, all 78 cases (n, p) with n ≤ 40 and p odd dividing n(n − 1) agree (`outputs/nm_blockrule_general.txt`). In particular the bound is attained for a ≥ 2 at every case computed: 9 at n = 9, 50 at 25, 27 at 27, 18 at 18.
 
 **Values through n = 40** (`outputs/nm_mp_4_40.txt`). μ\*_{nm,iso}(n), with the maximising p:
 
@@ -243,7 +272,26 @@ Prime powers with k ≥ p are not worked out.
 | iso | 46 | 23 | 50 | 26 | 27 | 27 | 58 | 29 | 62 | 31 | 33 | 34 | 17 | 9 | 74 | 38 | 26 | 26 |
 | p | 23 | 23 | 5 | 13 | 3 | 3 | 29 | 29 | 31 | 31 | 11 | 17 | 17 | 3 | 37 | 19 | 13 | 13 |
 
-*Reading.* The iso rung tracks the arithmetic of n(n − 1), like μ\*_nm, and stays a vanishing fraction of C(n, 2). At every n computed it is at most 2n, with 2n attained at primes n ≥ 11 and at n = 25. Primes and odd prime powers are again at the top, though not uniquely: 2n at n = 25, against n at 9 and 27. A factor-2 sandwich μ\*_nm ≤ iso ≤ 2μ\*_nm, which the data through n = 32 suggested, fails at **n = 33**: μ\*_nm = 16 (from 32), while iso = 33 (from 11, at level 3p). So iso is not a constant multiple of μ\*_nm. It is governed by which multiple of each p ∣ n(n − 1) first lets the classes cancel ∅, as above. Compared with the monotone ladder, both its small and its large values are smaller by a factor of about n: the monotone rungs are near n·q(n), and C(n, 2) at prime powers. A rigorous version would state the AL and AA exponents, then the log-power factors; none is proved yet beyond the lemma, the first-level criterion and the bound m(p) ≥ p for p ∣ n.
+*Reading.* The iso rung tracks the arithmetic of n(n − 1), like μ\*_nm, and stays a vanishing fraction of C(n, 2). At every n computed it is at most 2n, with 2n attained at primes n ≥ 11 and at n = 25. Primes and odd prime powers are again at the top, though not uniquely: 2n at n = 25, against n at 9 and 27. A factor-2 sandwich μ\*_nm ≤ iso ≤ 2μ\*_nm, which the data through n = 32 suggested, fails at **n = 33**: μ\*_nm = 16 (from 32), while iso = 33 (from 11, at level 3p). So iso is not a constant multiple of μ\*_nm. It is governed by which multiple of each p ∣ n(n − 1) first lets the classes cancel ∅, as above. Compared with the monotone side: it is about a factor of n below the vertex-transitive bound μ\*_VT = n(q(n) − 1)/2 (the unconditional n log n bound), and far below μ\* itself. μ\* is Θ(n²) for all large n under (BCG-AL), and outside a density-zero set under (BCG-AA). Without either hypothesis it is still well above μ\*_VT: at least n^{5/4+o(1)} for all large n (Shparlinski) and n^{1.679} for almost all n (Baker–Harman, with Li's exponent). It is n^{2−ε} for almost all n given the claimed OpenAI and Bhargava results, i.e. AA-exponent 1. The full table of rungs is `arithmetic-of-density.md` §3.6. The exponents are made rigorous by the theorem below: μ\*_{nm,iso} has the same AL and AA exponents as μ\*_nm.
+
+**The min–max rungs: simultaneity and exactness add nothing so far** (`nm_crbal.py`, `outputs/nm_crbal.txt`). In the class-size form, CR asks that S = 1 + Σ_X (−1)^e |X| f(X) be 0 modulo every prime ≤ n, and CR + bal that S = 0, over iso classes with at most E edges. Both are a single CP-SAT model each, with no subgroups.
+
+| n | 8 | 10 | 12 | 15 | 16 |
+|---|---|---|---|---|---|
+| μ\*_{nm,iso} | 7 | 10 | 11 | 7 | 8 |
+| M\*_{nm,CR} = M\*_{nm,CR+bal} | 7 | 10 | 11 | 7 | 8 |
+
+Each entry is feasible at the stated E and infeasible at E − 1. So, through these n, the whole ladder from μ\*_nm up through CR + bal is μ\*_{nm,iso}(n) = max_p m(p). The monotone 2p and 3p theorems have no counterpart here: their gain came from subgraph closure (`burnside-ring-view.md` §7.5), which the nm ladder lacks. The remaining question is constructive: an explicit balanced family at the iso scale for every n.
+
+*What the balanced solutions look like* (`SHOW=1 nm_crbal.py`, fewest true classes; `outputs/nm_crbal_solutions.txt`). At n = 8 the exact balance is
+
+  1 + 105 (4K₂) − 168 (K_{1,5}) + 70 (K₄) − 8 (K_{1,7}) = 0.
+
+At n = 10 it is
+
+  1 − 1260 (K₄ minus an edge) + 90 (K_{1,8}) − 2800 (3K₃) − 14175 (K₂ + 2C₄) + 18144 (2C₅) = 0.
+
+These are arithmetic coincidences among highly symmetric classes: stars, cliques, matchings, and disjoint copies of cycles (2C₅ is the C₅+5 class that sets m(5) = 10). They show no visible family. A general construction would most likely be existential rather than explicit. The number of classes with at most E edges grows much faster than the range of their sizes once E is of order Q(n). So subset sums should hit −1 exactly, once the congruences mod each p ≤ n are met by the classes the m(p) rule identifies. That is a heuristic, not a proof. Turning it into one needs an additive-combinatorics input (subset sums of the class sizes covering an interval) of a kind not yet attempted here. n = 11, 13 and 14 (budgets 22, 26 and 14) were not run; the class counts there run to hundreds of thousands.
 
 **Where the separation happens: between no fusion and the first fusion.** `nm_fusion_levels.py` computes one cyclic group's value at each fusion level with the same growing budget. N is built from the cycles, and N\* is found by brute force over S_n at n ≤ 10. Output: `outputs/nm_fusion_levels.txt`.
 
@@ -361,4 +409,4 @@ Its outputs are in `outputs/rv_counting_degree{6,10,12,14,15,21}.txt`. A counter
 | `depth_verify.py FILE N points GROUPFILE` | independent check: the exact decision-tree depth by DP over all 3^N subcubes |
 | `rv_counting_degree.py`, `rv_counting_level2.py` | the counting filters |
 | `rv_wreath_ties.py` | structured ansatzes for 2^{q−1}:q |
-| `nm_ladder.py`, `nm_exhaustive.py`, `nm_values.py`, `nm_skipped8.py`, `nm_mu_formula.py`, `nm_settings.py`, `rv_rung_census.py`, `nm_z12.py`, `nm_minmax8.py`, `nm_iso_small.py`, `nm_fusion_levels.py`, `nm_iso_by_p.py`, `nm_mp.py`, `nm_level2p.py`, `nm_level3p_bound.py`, `nm_fixedpts.py`, `nm_fixedpts_scan.py`, `nm_blockrule.py` | the nm ladder of §3a: per-group verdicts and values at each fusion level, the exhaustive subgroup check, and the min–max values |
+| `nm_ladder.py`, `nm_exhaustive.py`, `nm_values.py`, `nm_skipped8.py`, `nm_mu_formula.py`, `nm_settings.py`, `rv_rung_census.py`, `nm_z12.py`, `nm_minmax8.py`, `nm_iso_small.py`, `nm_fusion_levels.py`, `nm_iso_by_p.py`, `nm_mp.py`, `nm_level2p.py`, `nm_level3p_bound.py`, `nm_fixedpts.py`, `nm_fixedpts_scan.py`, `nm_fixedpts_r.py`, `nm_blockrule.py`, `nm_blockrule_general.py`, `nm_crbal.py` | the nm ladder of §3a: per-group verdicts and values at each fusion level, the exhaustive subgroup check, and the min–max values |

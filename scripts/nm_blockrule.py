@@ -17,7 +17,7 @@ def rot_orbits(q, size):
         orb = {tuple(sorted((x + s) % q for x in S)) for s in range(q)}
         seen |= orb; out.append(len(orb))
     return out   # list of orbit sizes
-def m_rule(p, k, r, L):
+def m_rule(p, k, r, L, allow_full=False):
     q = (p - 1) // 2
     # block types with c difference classes (c p edges) and star bit b (b p edges): (c, b, orbit index) -> orbit size
     types = []
@@ -25,7 +25,7 @@ def m_rule(p, k, r, L):
         for oi, osz in enumerate(rot_orbits(q, c) if c else [1]):
             for b in ([0, 1] if r == 1 else [0]):
                 if c + b == 0 or c + b > L: continue
-                if c == q and b == 0 and k == 1 and r == 0: continue   # K_p = K_n
+                if c == q and b == 0 and k == 1 and r == 0 and not allow_full: continue   # K_p = K_n
                 types.append(((c, b, oi), c + b, osz))
     reach = {1 % p}
     for level in range(1, L + 1):

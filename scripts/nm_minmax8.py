@@ -18,7 +18,7 @@ classes = {}
 def cls_of(es):
     c, g = cert(es)
     if c not in classes:
-        aut = pynauty.autgrp(g)[1]
+        _ag = pynauty.autgrp(g); aut = _ag[1] * 10 ** _ag[2]
         classes[c] = (len(es), round(math.factorial(n) / aut))
     return c
 cons = []

@@ -1,0 +1,21 @@
+n=8 E=7 CR: OPTIMAL (214 classes)
+    true: 3 edges, |X| = 56, components (vertices, edges) [(3, 3)], edges [(0, 1), (0, 2), (1, 2)]
+    true: 4 edges, |X| = 105, components (vertices, edges) [(2, 1), (2, 1), (2, 1), (2, 1)], edges [(0, 1), (2, 3), (4, 5), (6, 7)]
+    true: 6 edges, |X| = 168, components (vertices, edges) [(2, 1), (6, 5)], edges [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (6, 7)]
+    true: 7 edges, |X| = 8, components (vertices, edges) [(8, 7)], edges [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (0, 7)]
+n=8 E=7 CR+bal: OPTIMAL (214 classes)
+    true: 4 edges, |X| = 105, components (vertices, edges) [(2, 1), (2, 1), (2, 1), (2, 1)], edges [(0, 1), (2, 3), (4, 5), (6, 7)]
+    true: 5 edges, |X| = 168, components (vertices, edges) [(6, 5)], edges [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5)]
+    true: 6 edges, |X| = 70, components (vertices, edges) [(4, 6)], edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+    true: 7 edges, |X| = 8, components (vertices, edges) [(8, 7)], edges [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (0, 7)]
+n=10 E=10 CR: FEASIBLE (4576 classes)
+    true: 8 edges, |X| = 90, components (vertices, edges) [(9, 8)], edges [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (0, 7), (0, 8)]
+    true: 8 edges, |X| = 14175, components (vertices, edges) [(4, 4), (4, 4)], edges [(0, 1), (0, 2), (1, 3), (2, 3), (4, 5), (4, 6), (5, 7), (6, 7)]
+    true: 9 edges, |X| = 2800, components (vertices, edges) [(3, 3), (3, 3), (3, 3)], edges [(0, 1), (0, 2), (1, 2), (3, 4), (3, 5), (4, 5), (6, 7), (6, 8), (7, 8)]
+    true: 10 edges, |X| = 18144, components (vertices, edges) [(5, 5), (5, 5)], edges [(0, 1), (0, 2), (1, 3), (2, 4), (3, 4), (5, 6), (5, 7), (6, 8), (7, 9), (8, 9)]
+n=10 E=10 CR+bal: OPTIMAL (4576 classes)
+    true: 5 edges, |X| = 1260, components (vertices, edges) [(4, 5)], edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3)]
+    true: 8 edges, |X| = 90, components (vertices, edges) [(9, 8)], edges [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (0, 7), (0, 8)]
+    true: 9 edges, |X| = 2800, components (vertices, edges) [(3, 3), (3, 3), (3, 3)], edges [(0, 1), (0, 2), (1, 2), (3, 4), (3, 5), (4, 5), (6, 7), (6, 8), (7, 8)]
+    true: 9 edges, |X| = 14175, components (vertices, edges) [(2, 1), (4, 4), (4, 4)], edges [(0, 1), (0, 2), (1, 3), (2, 3), (4, 5), (4, 6), (5, 7), (6, 7), (8, 9)]
+    true: 10 edges, |X| = 18144, components (vertices, edges) [(5, 5), (5, 5)], edges [(0, 1), (0, 2), (1, 3), (2, 4), (3, 4), (5, 6), (5, 7), (6, 8), (7, 9), (8, 9)]

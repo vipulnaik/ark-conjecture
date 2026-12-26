@@ -806,3 +806,41 @@ Each section is appended at the end of its note, so nothing is renumbered.
 ### 93. A constant-factor conjecture for the iso rung
 - **Primes not dividing n(n − 1):** m(p) ≤ 3 does not persist (it fails at (p, r) = (41, 5) first). But m(p) ≤ 10 for all p < 600: the least E is ≤ 5 except at r = 5, which is capped by M_bal(5) = 10 (`nm_fixedpts_scan.py`).
 - **Per prime:** m(p) ≤ 3·p^{ν_p(n(n−1))} throughout the data. This gives the conjecture μ\*_nm ≤ μ\*_{nm,iso} ≤ 3·Q(n) + O(1), a factor-6 sandwich. It is proved for primes with p ∥ n(n − 1) and p² > n. It is open for p ≤ √n.
+
+### 94. The min–max rungs equal the iso rung so far
+- **`nm_crbal.py`:** M\*_{nm,CR} and M\*_{nm,CR+bal} in the class-size form. Values 7, 10, 11, 7, 8 at n = 8, 10, 12, 15, 16, equal to μ\*_{nm,iso}. This settles the n = 10 long run (10). n = 11, 13 and 14 go on the long-run list.
+- **Bug caught:** a first run gave "CR infeasible up to E = 12" at n = 15. A per-prime check showed p = 13 failing even for the single-edge class, which traced to pynauty returning group orders as mantissa × 10^exponent once they pass about 10^10. Fixed in the nm scripts. The older scripts were audited and their recorded uses are unaffected (pending-checks A55).
+- **Balanced solutions with fewest classes** (n = 8, 10) are arithmetic coincidences among symmetric classes (stars, cliques, matchings, 2C₅), with no visible family. A general construction looks existential: a subset-sum density argument, not attempted. `nm_crbal.py` gains SHOW=1.
+
+### 95. The bound for every odd prime dividing n(n − 1)
+- **Since m(p) is independent of the p-group,** use H = C_{p^a}^m (p^a ∥ n − r, p ∤ m) in place of the Sylow subgroup. The valuation-(a − 1) circulants reproduce the prime-case block types with k → m and edges × p^{a−1}.
+- **Result:** p^a ≤ m(p) ≤ 3p^a for every odd p dividing n(n − 1), n ∉ {3, 5, 7}. It is exact for a = 1. For p ≤ 23 it rests on a finite scan over m mod p (`nm_blockrule_general.py`).
+- **Checks:** all 78 data cases to n = 40 agree, and the bound is attained at every a ≥ 2 case.
+- **Left for the conjecture μ\*_{nm,iso} ≤ 3Q(n) + O(1):** p = 2, and the primes not dividing n(n − 1).
+
+### 96. The primes not dividing n(n − 1): no O(1) bound
+- **For fixed r, m_F(r, p) rises to M_bal(r) as p grows** (r = 5: 3, 4, 10 at p = 11, 101, 1009). No subset of small classes balances identically in r, since the polynomial sum is 1 at r = 0 and 1. So for large p only exact balance on the r fixed points works (`nm_fixedpts_r.py`).
+- **The conjecture becomes μ\*_{nm,iso} ≤ (3 + o(1))Q(n).** The extra term is heuristically O(log p / log log p) = o(Q(n)), since Q(n) ≳ (log n)/2.
+- **Not proved:** a proof would need an Erdős–Heilbronn / Olson-type covering theorem for the class residues.
+
+### 97. The counting term, proved via asymmetric graphs
+- **Classes of asymmetric graphs on s ≤ r points all have the same residue** (−1)^e s!·C(r, s) mod p. So p − 1 of them with the same e reach −1: m(p) ≤ e. This is the multiplicity trick of the window argument, with no Olson or Erdős–Heilbronn input.
+- **With Wright (1971):** e = O(log p / log log p) once n mod p ≳ log p/(log log p)²; otherwise the cap M_bal(r) ≤ C(r, 2) applies.
+- **Consequence:** these primes contribute O((log n)²/(log log n)⁴) unconditionally, and o(Q(n)) given M_bal(r) = O(r).
+- **Remaining for the (3 + o(1))Q(n) conjecture:** p = 2, and M_bal(r) = O(r).
+
+### 98. p = 2, and the theorem for the iso rung
+- **m(2) = 2^{a−1} exactly** (2^a ∥ n(n − 1)). The bound comes from H = C_{2^a}^m: the antipodal matchings form one class with an odd number of fixed members.
+- **Theorem:** μ\*_nm ≤ μ\*_{nm,iso} ≤ max(3μ\*_nm, O((log n)²/(log log n)⁴)) for n ∉ {3, 5, 7}. So the iso rung has the same AL and AA exponents as μ\*_nm, unconditionally. Given M_bal(r) = O(r), the bound is (3 + o(1))μ\*_nm.
+
+### 99. M_bal(r) = O(r) is the exact-balance problem
+- **M_bal(r) = M\*_{nm,CR+bal}(r)** whenever it is below C(r, 2), so the remaining condition is the CR + bal construction, one level down.
+- **M_bal(10) = 10** (`nm_fixedpts.py`, now with a start budget). All values to r = 10 are at most r except the forcing r = 5, 7; at primes r ≥ 11 they are at least 2r. So Θ(r) is the order, and the construction is open.
+- **Only small r** (≲ log n/(log log n)²) matters, so M_bal(r) = O(r(log r)^c) for any c < 2 would already suffice.
+- **End of this patch's nm work.** Proved: the class-size reduction; μ\*_{nm,none} = μ\*_nm; the m(p) bounds for every prime; μ\*_nm ≤ μ\*_{nm,iso} ≤ max(3μ\*_nm, polylog), hence the same AL and AA exponents. Computed: min–max = iso at n ≤ 16 where run. Open: the CR + bal construction (equivalently M_bal(r) = O(r)), and everything above hereditary balance.
+
+### 100. Correction: the monotone comparison
+- §3a compared the nm iso rung with "the monotone rungs, near n·q(n), and C(n, 2) at prime powers". That conflated μ\* with its vertex-transitive restriction μ\*_VT = n(q(n) − 1)/2. μ\* itself is Θ(n²) for all large n under (BCG-AL), and outside a density-zero set under (BCG-AA). The nm iso rung is a factor of about n below μ\*_VT and a factor of about n²/Q(n) below μ\*. Reworded, and the stale "none is proved yet" clause was replaced by a pointer to the theorem.
+- The parallel paragraph's "proofs cover particular families only" now excepts the iso rung, which has an all-n theorem.
+- No nm result is affected: the comparison was the only place the monotone quantities entered.
+- Added the unconditional and claimed rungs (`arithmetic-of-density.md` §3.6) to the same sentence, so the comparison does not read as resting on (BCG).

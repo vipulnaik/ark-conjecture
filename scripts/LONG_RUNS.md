@@ -102,7 +102,7 @@ Then the minimal survivors T(14,6), T(14,10), T(14,30), the same way.
 - **Digraphs and directed chiral, n = 4:** `python3 nonevasive_search.py 4 --arcs --parity`, and the same with `--chiral`. The monolithic search was UNKNOWN at about 255 s for both S₄ and A₄.
   - **There is also a split run,** with S₄ as a group on the 12 arcs (`outputs/groups/grp_arcs4_S4.txt`; `grp_arcs4_A4.txt` for A₄). Ledger `split_grp_arcs4_S4.txt_k8.ledger`: 134 of 140 INFEASIBLE, with cubes 134–139 UNKNOWN at 60 s (session log 19 §138). Resume with `python3 nonevasive_split.py 12 --group ../outputs/groups/grp_arcs4_S4.txt --k 8 --parity --cube-seconds 3600`. This command is reconstructed from the ledger name and the session log, not copied from the original, so check that its first output line reports the same cube list.
 
-- **The nm ladder at n = 10:** `python3 nm_minmax8.py 10 10`. The value is at least 10, since C₅+5's iso value is 10 (`rv-mismatched-endpoints.md` §3a), so E = 10 is the first budget to try. Most of the time goes into enumerating the subgroups of the Sylow 2-subgroup of S₁₀; it did not finish in 25 minutes on two cores.
+- **The nm min–max rungs at n = 11, 13, 14:** `python3 nm_crbal.py 11 21 22`, `python3 nm_crbal.py 13 25 26`, `python3 nm_crbal.py 14 13 14`. The expected values are 22, 26 and 14, which equal μ\*_{nm,iso}. The cost is the class enumeration: hundreds of thousands of classes. (n = 10 is done: 10.)
 
 Record the outcomes in `small-numbers.md` and the relevant note (`monotone-transitive-note.md` §5b for the degree runs, `orbital-evasiveness-notes.md` §7.14 for the graph runs).
 
