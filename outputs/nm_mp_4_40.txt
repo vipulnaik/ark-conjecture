@@ -1,0 +1,37 @@
+n=4 mu_iso=3 argmax p=[3] m(3)=3
+n=5 mu_iso=10 argmax p=[5] m(5)=10
+n=6 mu_iso=6 argmax p=[3] m(3)=6 m(5)=5
+n=7 mu_iso=21 argmax p=[7] m(3)=3 m(7)=21
+n=8 mu_iso=7 argmax p=[7] m(2)=4 m(5)=3 m(7)=7
+n=9 mu_iso=9 argmax p=[3] m(2)=4 m(3)=9
+n=10 mu_iso=10 argmax p=[5] m(3)=9 m(5)=10 m(7)=3
+n=11 mu_iso=22 argmax p=[11] m(5)=5 m(11)=22
+n=12 mu_iso=11 argmax p=[11] m(3)=3 m(11)=11
+n=13 mu_iso=26 argmax p=[13] m(3)=3 m(5)=3 m(13)=26
+n=14 mu_iso=14 argmax p=[7] m(7)=14 m(11)=3 m(13)=13
+n=15 mu_iso=7 argmax p=[7] m(3)=6 m(5)=5 m(7)=7 m(11)=3
+n=16 mu_iso=8 argmax p=[2] m(2)=8 m(3)=3 m(5)=5 m(11)=3 m(13)=3
+n=17 mu_iso=34 argmax p=[17] m(2)=8 m(7)=3 m(11)=3 m(17)=34
+n=18 mu_iso=18 argmax p=[3] m(3)=18 m(5)=3 m(11)=3 m(13)=3 m(17)=17
+n=19 mu_iso=38 argmax p=[19] m(3)=9 m(11)=3 m(19)=38
+n=20 mu_iso=19 argmax p=[19] m(5)=10 m(13)=3 m(17)=3 m(19)=19
+n=21 mu_iso=14 argmax p=[7] m(3)=3 m(5)=10 m(7)=14 m(17)=3
+n=22 mu_iso=22 argmax p=[11] m(3)=3 m(7)=14 m(11)=22 m(13)=3 m(17)=3 m(19)=3
+n=23 mu_iso=46 argmax p=[23] m(5)=3 m(11)=11 m(13)=3 m(17)=3 m(19)=3 m(23)=46
+n=24 mu_iso=23 argmax p=[23] m(2)=4 m(3)=6 m(7)=3 m(19)=3 m(23)=23
+n=25 mu_iso=50 argmax p=[5] m(2)=4 m(3)=3 m(5)=50 m(11)=3 m(17)=3 m(19)=3
+n=26 mu_iso=26 argmax p=[13] m(5)=25 m(11)=3 m(13)=26 m(23)=3
+n=27 mu_iso=27 argmax p=[3] m(3)=27 m(11)=3 m(13)=13 m(17)=3 m(19)=3 m(23)=3
+n=28 mu_iso=27 argmax p=[3] m(3)=27 m(5)=3 m(7)=21 m(11)=3 m(17)=3 m(19)=3
+n=29 mu_iso=58 argmax p=[29] m(7)=14 m(11)=3 m(13)=3 m(29)=58
+n=30 mu_iso=29 argmax p=[29] m(3)=3 m(5)=10 m(11)=3 m(17)=3 m(19)=3 m(23)=3 m(29)=29
+n=31 mu_iso=62 argmax p=[31] m(3)=3 m(5)=5 m(7)=3 m(13)=3 m(17)=3 m(19)=3 m(23)=3 m(31)=62
+n=32 mu_iso=31 argmax p=[31] m(2)=16 m(17)=3 m(29)=3 m(31)=31
+n=33 mu_iso=33 argmax p=[11] m(2)=16 m(3)=6 m(5)=3 m(11)=33 m(13)=3 m(19)=3 m(23)=3 m(29)=3
+n=34 mu_iso=34 argmax p=[17] m(3)=3 m(11)=22 m(17)=34 m(19)=3 m(23)=3 m(29)=3 m(31)=3
+n=35 mu_iso=17 argmax p=[17] m(5)=10 m(7)=7 m(13)=3 m(17)=17 m(19)=3 m(23)=3 m(29)=3 m(31)=3
+n=36 mu_iso=9 argmax p=[3] m(3)=9 m(5)=5 m(7)=7 m(11)=3 m(13)=3 m(19)=3 m(23)=3 m(29)=3
+n=37 mu_iso=74 argmax p=[37] m(3)=9 m(11)=3 m(17)=3 m(23)=3 m(29)=3 m(37)=74
+n=38 mu_iso=38 argmax p=[19] m(5)=3 m(7)=3 m(11)=3 m(17)=3 m(19)=38 m(23)=3 m(29)=3 m(31)=3 m(37)=37
+n=39 mu_iso=26 argmax p=[13] m(3)=3 m(11)=3 m(13)=26 m(17)=3 m(19)=19 m(23)=3 m(29)=3 m(31)=3
+n=40 mu_iso=26 argmax p=[13] m(2)=4 m(3)=3 m(5)=5 m(11)=3 m(13)=26 m(17)=3 m(23)=3 m(29)=3 m(37)=3

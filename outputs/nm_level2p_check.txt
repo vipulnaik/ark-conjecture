@@ -1,0 +1,50 @@
+n=5 p=5 k=1: predicted forced (the level-2p circulant is K_5), computed 10
+n=7 p=7 k=1: predicted >2p, computed 21
+n=10 p=5 k=2: predicted 10, computed 10
+n=11 p=11 k=1: predicted 22, computed 22
+n=13 p=13 k=1: predicted 26, computed 26
+n=14 p=7 k=2: predicted 14, computed 14
+n=15 p=5 k=3: predicted 5, computed 5
+n=17 p=17 k=1: predicted 34, computed 34
+n=19 p=19 k=1: predicted 38, computed 38
+n=20 p=5 k=4: predicted 10, computed 10
+n=21 p=7 k=3: predicted 14, computed 14
+n=22 p=11 k=2: predicted 22, computed 22
+n=23 p=23 k=1: predicted 46, computed 46
+n=26 p=13 k=2: predicted 26, computed 26
+n=28 p=7 k=4: predicted >2p, computed 21
+n=29 p=29 k=1: predicted 58, computed 58
+n=31 p=31 k=1: predicted 62, computed 62
+n=33 p=11 k=3: predicted >2p, computed 33
+n=34 p=17 k=2: predicted 34, computed 34
+n=35 p=7 k=5: predicted 7, computed 7
+n=37 p=37 k=1: predicted 74, computed 74
+n=38 p=19 k=2: predicted 38, computed 38
+n=39 p=13 k=3: predicted 26, computed 26
+23 agree, 0 disagree
+n=4 p=3 k=1 (n = kp + 1): predicted p, computed 3
+n=6 p=5 k=1 (n = kp + 1): predicted p, computed 5
+n=7 p=3 k=2 (n = kp + 1): predicted p, computed 3
+n=8 p=7 k=1 (n = kp + 1): predicted p, computed 7
+n=11 p=5 k=2 (n = kp + 1): predicted p, computed 5
+n=12 p=11 k=1 (n = kp + 1): predicted p, computed 11
+n=14 p=13 k=1 (n = kp + 1): predicted p, computed 13
+n=15 p=7 k=2 (n = kp + 1): predicted p, computed 7
+n=16 p=5 k=3 (n = kp + 1): predicted p, computed 5
+n=18 p=17 k=1 (n = kp + 1): predicted p, computed 17
+n=20 p=19 k=1 (n = kp + 1): predicted p, computed 19
+n=21 p=5 k=4 (n = kp + 1): predicted > p, computed 10
+n=22 p=7 k=3 (n = kp + 1): predicted > p, computed 14
+n=23 p=11 k=2 (n = kp + 1): predicted p, computed 11
+n=24 p=23 k=1 (n = kp + 1): predicted p, computed 23
+n=27 p=13 k=2 (n = kp + 1): predicted p, computed 13
+n=29 p=7 k=4 (n = kp + 1): predicted > p, computed 14
+n=30 p=29 k=1 (n = kp + 1): predicted p, computed 29
+n=32 p=31 k=1 (n = kp + 1): predicted p, computed 31
+n=34 p=11 k=3 (n = kp + 1): predicted > p, computed 22
+n=35 p=17 k=2 (n = kp + 1): predicted p, computed 17
+n=36 p=7 k=5 (n = kp + 1): predicted p, computed 7
+n=38 p=37 k=1 (n = kp + 1): predicted p, computed 37
+n=39 p=19 k=2 (n = kp + 1): predicted p, computed 19
+n=40 p=13 k=3 (n = kp + 1): predicted > p, computed 26
+25 agree, 0 disagree

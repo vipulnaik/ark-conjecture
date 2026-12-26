@@ -1,0 +1,4 @@
+45 classes with <= 5 edges (no isolated vertices)
+least E over all (p, r): {1: 214, 2: 595, 3: 14671, 4: 13491, 5: 53, None: 53}
+worst case: (99, (599, 5))
+r values with no solution within 5 edges (p < 600): only r = 5 (53 primes); there m(p) <= M_bal(5) = 10 by the exact balance on 5 points

@@ -773,3 +773,36 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **`rv-mismatched-endpoints.md` §3a** now opens with a correspondence table against `threshold-beyond-mu.md` (μ\* ↔ μ\*_nm, μ\*_cyc ↔ μ\*_{nm,cyc}, N/N\*/χ ↔ N/N\*/iso, OCR ↔ CR, collapsibility ↔ hereditary balance). It states the shared empirical picture there: the fusion rungs coincide on maximisers, the fixed-point exception, and proofs only for families.
 - μ\*_{nm,cyc} is defined with the other rungs, and the chain reads μ\*_nm = μ\*_{nm,none} ≤ μ\*_{nm,cyc} ≤ μ\*_{nm,N} ≤ ….
 - The later paragraphs were reworded to refer back to this rather than introduce it. No results changed.
+
+### 88. The iso rung depends only on p
+- **Lemma:** the number of H-fixed graphs in an iso class X is ≡ |X| (mod p), so every p-group's congruence at the iso level is Σ_X (−1)^e |X| f(X) ≡ 0 (mod p). Hence m_iso(H) = m(p). CR is the same sum modulo the primes ≤ n, and CR + bal is the sum exactly 0. This explains every same-value coincidence in the earlier per-group runs.
+- **First level** (n = kp, k < p): m(p) = p iff k ≡ −2 (mod p), by Lucas and Wilson. It matches all cases in the data.
+- **`nm_mp.py`:** m(p) from the Sylow subgroup, for n = 4–40 (`outputs/nm_mp_4_40.txt`). It agrees with all earlier values at n ≤ 16. The iso rung is at most 2n throughout (2n at primes ≥ 11 and at 25).
+- **The factor-2 sandwich against μ\*_nm, suggested in chat, fails at n = 33:** iso 33 against μ\*_nm 16.
+- `nm_iso_by_p.py` checks the reduction directly from class sizes at n ≤ 8.
+
+### 89. The second level of m(p)
+- **n = kp, k < p:** the 2p-edge P-fixed classes are 2C_p and the 4-regular circulants on one block. By Turner and Lucas, their residues are k(k − 1)/8, −k/2 (⌊q/2⌋ orbits) and −k/4 (half orbit, q even).
+- m(p) = 2p iff 0 is in an explicit sumset, which is a window condition on 2/k (mod p). It agrees with all 23 cases to n = 40 (`nm_level2p.py`). It fails for a positive proportion of (k, p), so third levels occur: n = 28 and 33.
+- The degenerate case p = 5, k = 1 (circulant = K₅) is noted.
+- **n = kp + 1, first level:** the p-cycle class (k/2) and the star K_{1,p} (−k), so m(p) = p iff k ≡ 1, 2 or −2 (mod p). It matches all 25 cases to n = 40 (p = 3 included), and explains why n − 1 prime gives exactly p.
+
+### 90. m(p) ≤ 3p for large p
+- **Window argument:** level-p, 4-regular and 6-regular circulant classes give the sums 1 + t·k/2 for t in [−A, B + 1]. A + B + 2 ≥ p once q ≥ 12, so m(p) ≤ 3p for primes p ≥ 29 with n = kp or kp + 1, k < p.
+- **Below 29:** 29 pairs (p, k) miss the window (`nm_level3p_bound.py`). No value above 3p occurs in the data to n = 40.
+- **Not covered:** p ≤ √n with p² ∣ n(n − 1), p < 29, and p ∤ n(n − 1).
+
+### 91. Primes not dividing n(n − 1)
+- **Reduction:** with r = n mod p, only graphs on the r fixed points of a Sylow subgroup count (Lucas), so m(p) depends only on (r, p) and is at most M_bal(r).
+- **M_bal(r)** = 1, 3, 3, 10, 6, 21, 7, 9 for r = 2–9 (`nm_fixedpts.py`), matching the CR + bal row of the graph table.
+- **Data:** m(p) ≤ 3 for every such p to n = 40.
+- **Not proved:** a uniform O(1) bound. A first attempt looked for exact integer identities among graphs with at most 4 edges, and there are none for r ≥ 5, so the bound has to use the modulus.
+
+### 92. The block rule
+- **`nm_blockrule.py`:** exact m(p) for n = kp + r (r ∈ {0, 1}, k < p) from per-block circulant and star types, with residues counted as P-fixed members. It agrees with nm_mp on all 40 cases to n = 40.
+- **Scan:** every p ≤ 23, k < p, r ∈ {0, 1} gives m(p) ≤ 3p, except the forcing n = 5, 7. Together with the window argument for p ≥ 29, m(p) ∈ {p, 2p, 3p} in this whole regime.
+- **What remains for μ\*_{nm,iso}:** primes with p² ∣ n(n − 1), and a uniform bound for primes not dividing n(n − 1).
+
+### 93. A constant-factor conjecture for the iso rung
+- **Primes not dividing n(n − 1):** m(p) ≤ 3 does not persist (it fails at (p, r) = (41, 5) first). But m(p) ≤ 10 for all p < 600: the least E is ≤ 5 except at r = 5, which is capped by M_bal(5) = 10 (`nm_fixedpts_scan.py`).
+- **Per prime:** m(p) ≤ 3·p^{ν_p(n(n−1))} throughout the data. This gives the conjecture μ\*_nm ≤ μ\*_{nm,iso} ≤ 3·Q(n) + O(1), a factor-6 sandwich. It is proved for primes with p ∥ n(n − 1) and p² > n. It is open for p ≤ √n.

@@ -1,0 +1,9 @@
+p=29: A=6 B=26, window covers Z/p: m(p) <= 3p for every k < p
+p=31: A=7 B=30, window covers Z/p: m(p) <= 3p for every k < p
+p=37: A=8 B=45, window covers Z/p: m(p) <= 3p for every k < p
+p=41: A=9 B=57, window covers Z/p: m(p) <= 3p for every k < p
+p=43: A=10 B=63, window covers Z/p: m(p) <= 3p for every k < p
+p=47: A=11 B=77, window covers Z/p: m(p) <= 3p for every k < p
+p=53: A=12 B=100, window covers Z/p: m(p) <= 3p for every k < p
+p=59: A=14 B=126, window covers Z/p: m(p) <= 3p for every k < p
+misses (p, k, A, B): [(3, 2, 0, 0), (5, 1, 0, 0), (5, 2, 0, 0), (5, 4, 0, 0), (7, 1, 1, 0), (7, 3, 1, 0), (7, 4, 1, 0), (7, 6, 1, 0), (11, 4, 2, 2), (11, 5, 2, 2), (11, 6, 2, 2), (11, 7, 2, 2), (11, 8, 2, 2), (13, 3, 2, 3), (13, 4, 2, 3), (13, 5, 2, 3), (13, 7, 2, 3), (13, 9, 2, 3), (13, 10, 2, 3), (17, 6, 3, 7), (17, 9, 3, 7), (17, 10, 3, 7), (17, 13, 3, 7), (17, 14, 3, 7), (19, 3, 4, 9), (19, 5, 4, 9), (19, 8, 4, 9), (19, 13, 4, 9), (23, 8, 5, 15)]

@@ -1,0 +1,2 @@
+agreement with nm_mp: 40 agree, 0 disagree
+largest level m(p)/p over k < p, r in {0,1}: {5: '>4', 7: '>4', 11: 3, 13: 3, 17: 3, 19: 3, 23: 3}
