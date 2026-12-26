@@ -768,3 +768,8 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **`nm_fusion_levels.py` now also gives cyc:** the value with fusion by one element of N, maximised over the element.
 - **Every maximiser has cyc = N:** C₃+3, C₅+5, C₇+7, C₁₁, C₁₃. A primitive-root multiplier merges the first-level classes cyclically.
 - **One shortfall:** C₅ with 5 fixed points on 10 gives cyc 5 against N 10. It needs the multiplier and the fixed-point permutations together. This parallels μ\*_cyc = μ\*_{N\*}^fpf on the monotone side, where fixed points are also where the gap sits.
+
+### 87. Exposition: the cyc rung and the monotone parallel come first
+- **`rv-mismatched-endpoints.md` §3a** now opens with a correspondence table against `threshold-beyond-mu.md` (μ\* ↔ μ\*_nm, μ\*_cyc ↔ μ\*_{nm,cyc}, N/N\*/χ ↔ N/N\*/iso, OCR ↔ CR, collapsibility ↔ hereditary balance). It states the shared empirical picture there: the fusion rungs coincide on maximisers, the fixed-point exception, and proofs only for families.
+- μ\*_{nm,cyc} is defined with the other rungs, and the chain reads μ\*_nm = μ\*_{nm,none} ≤ μ\*_{nm,cyc} ≤ μ\*_{nm,N} ≤ ….
+- The later paragraphs were reworded to refer back to this rather than introduce it. No results changed.

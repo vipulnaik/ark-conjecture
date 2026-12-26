@@ -103,13 +103,27 @@ Every known counterexample works the same way.
 
 **No endpoint hypothesis.** Every rung below is a statement about every non-evasive f, whatever f(K_n) is. With mismatched endpoints a rung strong enough gives a contradiction. With matched endpoints it gives structure: which H-fixed graphs can be true together.
 
+**The parallel with `threshold-beyond-mu.md`.** The ladder below is built rung for rung on the monotone one, with p-groups and congruences in place of Oliver groups and χ:
+
+| monotone (`threshold-beyond-mu.md`) | nm (this section) |
+|---|---|
+| μ\* (least orbital of an Oliver group) | μ\*_nm (least orbit of a p-group) |
+| μ\*_cyc (one normaliser element cycling the orbitals) | μ\*_{nm,cyc} (one normaliser element fusing the classes) |
+| μ\*_N^fpf, μ\*_{N\*}, μ\*_χ | μ\*_{nm,N}, μ\*_{nm,N\*}, μ\*_{nm,iso} |
+| M\*_OCR (every Oliver group's χ condition at once) | M\*_{nm,CR} (every p-group's congruence at once) |
+| collapsibility | hereditary balance |
+| M\*_NE | M\*_{nm,NE} |
+
+The empirical picture repeats too. The fusion rungs coincide on every maximiser computed (cyc = N = N\* = iso), and the one separation found inside them is at a group with fixed points: here C₅ with 5 fixed points, where cyc < N. That parallels μ\*_cyc matching the *fixed-point-free* N\* level on the monotone side (`threshold-beyond-mu.md` §6). Proofs, as there, cover particular families only: C_p at prime p, and Turner's theorem.
+
 **The rungs.** For a p-subgroup H ≤ G (p ranging over all primes) and a fusion level X:
 - **μ\*_nm(n)** = max over H of H's least orbit on the coordinates. A non-evasive f has a true nonempty H-fixed set, so a true set of size ≥ μ\*_nm. Like μ\*, this rung is monotone in f, so its max–min and min–max agree.
 - **μ\*_{nm,X}(n)** = max over H of m_X(H), the least e_max of an f that satisfies H's congruence and is constant on the X-classes of H-fixed sets. The levels are: no fusion; **N**, the orbits of N_G(H); **N\***, the stabiliser of H's orbit partition; **iso**, the G-orbits (for graphs, isomorphism classes). Each is legitimate because f is G-invariant. iso is everything one H can see.
+- **μ\*_{nm,cyc}(n)** = max over H and one element σ ∈ N_G(H) of the value with fusion by ⟨σ⟩ alone. This is the analogue of μ\*_cyc, whose proviso asks for one element of the normaliser that permutes orbitals cyclically.
 - **M\*_{nm,CR}(n)**: one f passes every H's congruence at once (min–max). CR is for *congruence-resistant*: this is the nm analogue of the monotone M\*_OCR (Oliver-χ-resistant), but the groups are p-groups rather than Oliver groups, and the condition is a congruence rather than an Euler characteristic. **M\*_{nm,CR+bal}**: with exact global balance as well.
 - **M\*_{nm,NE}(n)** = min e_max over non-evasive f. **Rivest–Vuillemin at (n, G) is M\*_{nm,NE} = N**, the analogue of "ARK at n is M\*_NE = C(n,2)".
 
-The chain is μ\*_nm ≤ μ\*_{nm,none} ≤ μ\*_{nm,N} ≤ μ\*_{nm,N\*} ≤ μ\*_{nm,iso} ≤ M\*_{nm,CR} ≤ M\*_{nm,CR+bal} ≤ M\*_{nm,hered} ≤ M\*_{nm,NE}. Here M\*_{nm,hered} is hereditary balance (balance on the subcubes of a query-tree prefix), the analogue of collapsibility.
+The chain is μ\*_nm = μ\*_{nm,none} ≤ μ\*_{nm,cyc} ≤ μ\*_{nm,N} ≤ μ\*_{nm,N\*} ≤ μ\*_{nm,iso} ≤ M\*_{nm,CR} ≤ M\*_{nm,CR+bal} ≤ M\*_{nm,hered} ≤ M\*_{nm,NE}. The first equality is proved below. Here M\*_{nm,hered} is hereditary balance (balance on the subcubes of a query-tree prefix), the analogue of collapsibility.
 
 **How it differs from the monotone ladder.**
 - *Exact balance sits on top of every p-group rung.* Sets not fixed by H fall into orbits of size a positive power of p, so Σ over Fix(H) ≡ σ(f) (mod p), and σ(f) = 0 implies every congruence. In the monotone ladder the trivial group's rung G\* is incomparable with the Oliver rungs, because trivial-top Oliver groups give *exact* χ = 1 through the cyclic layer. Here there is no cyclic layer, so the nm rungs form a chain.
@@ -155,7 +169,7 @@ For the matching lower bound, let C_{p^j} act as (n − f)/p^j regular cycles, w
 
 Values for n = 4, …, 22: 3, 5, 5, 7, 7, 9, 9, 11, 11, 13, 13, 7, 8, 17, 17, 19, 19, 7, 11. `nm_mu_formula.py` checks these by brute force over every cyclic p-group cycle type, which bears on the lower-bound side (`outputs/nm_mu_formula.txt`). The simpler rule "the largest prime power q with n − q ≤ 1" holds only when n or n − 1 is an odd prime power. It fails at n = 15, which has value 7 from C₇ on 14 points, and at n = 16, which has value 8 from C₁₆ and is the first case where p = 2 wins. In general μ\*_nm(n) ≤ n, with equality iff n is an odd prime power, and the value is at most about n/2 unless n or n − 1 is an odd prime power. The formula is not yet in Lean; that is deferred until the ladder's results are settled.
 
-**Is there a formula for the fusion rungs?** The values through n = 9 suggested that μ\*_{nm,X} = μ\*_nm away from forcing. That is false. `nm_iso_small.py` computes each group's iso value m_iso(H) with a growing edge budget: only H-fixed graphs with at most E edges enter, which makes it cheap. Results: `outputs/nm_iso_small_6_8.txt` (all subgroups of Sylow subgroups), `outputs/nm_iso_small_9_14.txt` (candidates). The groups that set the value:
+**The fusion rungs: orbit arithmetic, not orbit size.** Through n = 9 the fusion rungs equal μ\*_nm except at the forcing cases and at n = 6; beyond that they separate again. `nm_iso_small.py` computes each group's iso value m_iso(H) with a growing edge budget: only H-fixed graphs with at most E edges enter, which makes it cheap. Results: `outputs/nm_iso_small_6_8.txt` (all subgroups of Sylow subgroups), `outputs/nm_iso_small_9_14.txt` (candidates). The groups that set the value:
 
 | n | μ\*_nm | largest m_iso(H) | from |
 |---|---|---|---|
@@ -172,7 +186,7 @@ Values for n = 4, …, 22: 3, 5, 5, 7, 7, 9, 9, 11, 11, 13, 13, 7, 8, 17, 17, 19
 
 **Reading.** So there is no "same formula" for the fusion rungs. The natural candidate is μ\*_{nm,iso}(n) = max over p-groups H of the least kp, as above. That is a subset-sum question about the signed class counts at the first few edge levels, the counting race at small budgets, not a closed formula. In each case found, the maximiser is a group of large p with few cycles (C_p, C_p+p), where only one or two levels need computing. A proof of an exact value at all n would need those levels' class counts for every such group (circulants and their two-cycle analogues), plus a bound showing the small-p groups never exceed them. Both look feasible but fiddly; the first is Turner-type counting, the second the counting race. Through n = 9 the max–min and min–max values agree; at n = 10 the min–max M\*_{nm,CR} is now at least 10, not 9.
 
-**Where the separation happens: between no fusion and N.** `nm_fusion_levels.py` computes one cyclic group's value at each fusion level with the same growing budget. N is built from the cycles, and N\* is found by brute force over S_n at n ≤ 10. Output: `outputs/nm_fusion_levels.txt`.
+**Where the separation happens: between no fusion and the first fusion.** `nm_fusion_levels.py` computes one cyclic group's value at each fusion level with the same growing budget. N is built from the cycles, and N\* is found by brute force over S_n at n ≤ 10. Output: `outputs/nm_fusion_levels.txt`.
 
 | H, on n | none | cyc | N | N\* | iso |
 |---|---|---|---|---|---|
@@ -185,10 +199,10 @@ Values for n = 4, …, 22: 3, 5, 5, 7, 7, 9, 9, 11, 11, 13, 13, 7, 8, 17, 17, 19
 | C₇+7, on 14 | 7 | 14 | 14 | not computed | 14 |
 
 - **The no-fusion rung is always μ\*_nm.** *Proposition:* m_none(H) is H's least edge orbit, so μ\*_{nm,none}(n) = μ\*_nm(n) for every n. Let O be a least edge orbit, and let f be true on ∅ and on the graph O only. For odd p, |O| is odd, so the signed count is 1 − 1 = 0. For p = 2 the congruence is mod 2, so the sign does not matter and the count is 2 ≡ 0. No nonempty fixed graph is smaller than O. ∎
-- **The jump happens at the first fusion, N.** Fusing by the normaliser is what groups the |S| = 1 circulants (or their two-cycle analogues) into one class of q graphs. That class cannot cancel ∅'s 1 by itself, so the budget doubles. In every case above, the group's value then stays the same up to iso, with one exception. C₃ with three fixed points goes 1 → 3 → 3 → 6: its normaliser cannot move the fixed triangle's edges onto edges between the cycle and the fixed points, but isomorphism can. That group is not the maximiser at n = 6 (C₃+3 is, at the N level), so the rung values themselves, as maxima over H, separate only at none → N. Through n = 7, the computed values agree: none = μ\*_nm, then N = N\* = iso.
-- **A cyc rung, the analogue of `threshold-beyond-mu.md`'s μ\*_cyc.** μ\*_{nm,cyc} is the max over H and one element σ of N(H) of the value with fusion by ⟨σ⟩. For every maximiser, cyc already equals N. The mechanism needs only one element: a primitive-root multiplier, which permutes the q classes at the first edge level cyclically, just as μ\*_cyc's proviso asks for an element of N(Γ) that permutes R's orbitals cyclically. For C_p the image of N on the orbits is itself cyclic (order q), so cyc = N there trivially.
-- **The fixed-point parallel.** The one group where cyc falls short is C₅ with 5 fixed points: cyc 5, N 10. Its N-value uses the multiplier on the 5-cycle together with permutations of the fixed points, and no single element provides both. This is the counterpart of the monotone side, where μ\*_cyc matches the *fixed-point-free* N\* level μ\*_{N\*}^fpf (`threshold-beyond-mu.md` §6). Here too the fixed-point-free maximisers (C_p, C_p+p) see no gap, and fixed points are where one element stops being enough. As maxima over H, cyc = N at every n computed, because the maximiser is fixed-point-free.
-- **N\\* never added anything** in these cases. Where N\* was computed (n = 6 and 10), it acts on H's edge orbits exactly as N does: the images have the same size, 12, 40 and 240.
+- **The jump happens at the first fusion, which one element already supplies.** Fusing by the normaliser is what groups the |S| = 1 circulants (or their two-cycle analogues) into one class of q graphs. That class cannot cancel ∅'s 1 by itself, so the budget doubles. In every case above, the group's value then stays the same up to iso, with one exception. C₃ with three fixed points goes 1 → 3 → 3 → 6: its normaliser cannot move the fixed triangle's edges onto edges between the cycle and the fixed points, but isomorphism can. That group is not the maximiser at n = 6 (C₃+3 is, at the N level), so the rung values themselves, as maxima over H, separate only at the first fusion. Through n = 7, the computed values agree: none = μ\*_nm, then N = N\* = iso.
+- **cyc = N on every maximiser.** The mechanism needs only one element: a primitive-root multiplier, which permutes the q classes at the first edge level cyclically, just as μ\*_cyc's proviso asks for an element of N(Γ) that permutes R's orbitals cyclically. For C_p the image of N on the orbits is itself cyclic (order q), so cyc = N there trivially.
+- **Fixed points.** The one group where cyc falls short is C₅ with 5 fixed points: cyc 5, N 10. Its N-value uses the multiplier on the 5-cycle together with permutations of the fixed points, and no single element provides both. This is the fixed-point effect from the parallel above: the fixed-point-free maximisers (C_p, C_p+p) see no gap. As maxima over H, cyc = N at every n computed, because the maximiser is fixed-point-free.
+- **N\* never added anything** in these cases. Where N\* was computed (n = 6 and 10), it acts on H's edge orbits exactly as N does: the images have the same size, 12, 40 and 240.
 
 **Other settings** (`nm_settings.py`; outputs `outputs/nm_settings_*_3_7.txt`). Here H runs over cyclic p-groups only, one generator per p-power cycle type, even permutations only when G = A_n. The fusion is by G-orbits of H-fixed sets: for A_n these are A_n-orbits, which are finer than isomorphism classes. Candidates with more than 16 coordinate orbits were skipped; these are all small-p groups, which the counting race predicts cannot force.
 
