@@ -710,3 +710,7 @@ Each section is appended at the end of its note, so nothing is renumbered.
 
 ### 74. Parity decision trees, checked and recorded
 - Raghav's parity-query example (minority on 3 is parity-non-evasive) checked against the literature and recorded in `literature-findings.md` beside his ITCS 2013 entry. The framework does not transfer, since there is no collapsibility for parity trees. The one surviving link: χ̃(Δ_P) odd ⇒ F₂-degree N ⇒ parity-evasive, and with mod-2 Smith theory, orbital annihilation for 2-groups reaches only O(n) edges. The coefficient identity was checked numerically; the combination is our sketch, not found stated.
+
+### 75. The three senses of "random", and randomized query complexity
+- **`literature-findings.md` §19b:** a new entry naming the three senses (random graphs, random properties, randomized algorithms) and pointing to each one's home. It records why the framework is silent on randomized complexity. First, R(f) = Ω(√D(f)) is the best general bound (OSSS 2005), so exact evasiveness gives only R = Ω(n). Second, the AND–OR tree is monotone, transitive and evasive with R₀ = Θ(N^{0.753…}) (Saks–Wigderson 1986; Santha 1995), so the randomized analogue of evasiveness is false; the graph question is Karp–Yao's Ω(n²).
+- **Backlinks:** `oen` §7.10 and A45 now say that their "random" is on the property side, and point to the new entry.

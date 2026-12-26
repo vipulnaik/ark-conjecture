@@ -423,6 +423,17 @@ At least one survey attributes the Ω(n²/3) bound to **unpublished work of Sant
 - deterministic, all nontrivial monotone properties: **¼n²** (Kahn–Saks–Sturtevant 1984), **(8/25)n² − o(n²)** (Korneffel–Triesch 2010), **n²/3 − o(n²)** (commonly cited to Scheidweiler–Triesch 2013 — *but see item 19, which records that at least one survey attributes it to unpublished work of Santha and Yao; unresolved*), all by the KSS method;
 - randomized: Ω(n log^{1/12} n) (Yao), Ω(n^{5/4}) (King), Ω(n^{4/3}) (Hajnal), **Ω(n^{4/3} log^{1/3} n)** (Chakrabarti–Khot), conjectured Ω(n²); no nontrivial monotone property is known with randomized complexity below n²/4. Friedgut–Kahn–Wigderson give Ω(n²/max{pn, log n}) in terms of the threshold probability p.
 
+**Randomized query complexity, and why the framework is silent on it.** "Random" means three different things in this repo:
+1. **random graphs** (G(n, p)), which enter only through threshold probabilities, as in Friedgut–Kahn–Wigderson's bound above;
+2. **random properties**, a property drawn at random from a model: `orbital-evasiveness-notes.md` §7.10 and `pending-checks.md` A45;
+3. **randomized algorithms**, the randomized decision tree complexity R(f) of a fixed property: this entry.
+
+On the third, two facts explain why the framework says nothing:
+- *Exactness carries almost no randomized information.* For every Boolean function R(f) = Ω(√D(f)), and that is the best general lower bound known (O'Donnell–Saks–Schramm–Servedio, FOCS 2005, §2.1). So even full evasiveness, D = C(n, 2), gives only R = Ω(n), weaker than Hajnal's Ω(n^{4/3}). The known randomized bounds come from Yao's minimax principle with graph packing, and from influences (OSSS give Ω(n^{4/3}/p^{1/3}) at threshold probability p); topology plays no part.
+- *The randomized analogue of "evasive" is false even in the symmetric monotone setting.* The complete binary AND–OR (NAND) tree on N = 2^h leaves is monotone, transitive and deterministically evasive, yet its zero-error randomized complexity is Θ(N^{0.753…}), with 0.753… = log₂((1 + √33)/4) (Saks–Wigderson 1986; Santha 1995 for bounded error). So the randomized question for graphs is the Karp–Yao conjecture R = Ω(n²), about growth up to constants, not about exactness, and the fixed-point method does not reach it.
+
+The one overlap is regime, not method: the framework's sparse theorems concern properties whose members have few edges, which tend to have low thresholds, where FKW's bound is strong.
+
 > **The lesson, and it is sharper than the attribution errors elsewhere in this corpus:** there the fact was missing; here it was **present and unconsulted**. A result reached through the framework should be checked against the literature for the *specific property* before being described as settled — and "the literature" starts with this file. The framework is general, so it re-derives special cases easily, and a re-derivation reads exactly like a new result unless someone asks. *§2a is still worth keeping — it shows how the routes partition one property's domain, which the 1974 and 2001 papers do not — but it is labelled as a re-derivation now.*
 
 ## 19c. How the general quadratic bounds are actually proved, and what each author's tools forced

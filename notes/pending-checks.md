@@ -658,6 +658,8 @@ Arguments: the largest orbital count t to check, and a wall-clock budget in seco
 
 ### A45. Random monotone properties
 
+*Random on the property side; for randomized query complexity see `literature-findings.md` §19b.*
+
 *Recorded* (`oen` §7.10, expanded): the uniform model, the duality identity, exact membership at n = 4, 5 and sampled at n = 6, the fractions reached by the sparse and biclique criteria, the ladder rungs on random properties at n = 6. *Open*: (1) a Korshunov-type theorem for the graph poset (literature check; *one search 2026-12-21*: the hereditary/monotone-property literature — Alekseev, Bollobás–Thomason, Balogh–Bollobás–Simonovits — counts the graphs *inside* a property, its speed, not the number of properties as down-sets of the graph poset; nothing on the latter found, so still open); (2) the anti-concentration conjecture — almost every monotone graph property evasive via global χ — and whether it is already known; (3) resistance → probability 1 is heuristic and not visible at n = 6; (4) a sampler at n = 10 (needs a representation not enumerating graph classes).
 
 ### A46. The OpenAI batch as a conditional input
