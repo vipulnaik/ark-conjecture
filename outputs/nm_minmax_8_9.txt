@@ -1,0 +1,9 @@
+n=8 E=6: 582 subgroups, 99 classes met
+  CR with e_max <= 6: INFEASIBLE
+  CR+bal with e_max <= 6: INFEASIBLE
+n=8 E=7: 582 subgroups, 210 classes met
+  CR with e_max <= 7: OPTIMAL
+  CR+bal with e_max <= 7: OPTIMAL
+n=9 E=9: 626 subgroups, 1282 classes met
+  CR with e_max <= 9: OPTIMAL
+  CR+bal with e_max <= 9: OPTIMAL

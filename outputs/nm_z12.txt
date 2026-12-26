@@ -1,0 +1,8 @@
+Z/12 regular on 12 points: 352 orbits of subsets
+least orbit on points: C2 2, C4 4, C3 3, so mu*_nm = 4 (from C4)
+C2 no fusion: 2  G-fusion: 4  mismatched possible at G-fusion: True
+C4 no fusion: 4  G-fusion: 4  mismatched possible at G-fusion: True
+C3 no fusion: 3  G-fusion: 3  mismatched possible at G-fusion: True
+CR: 4  mismatched: 4
+CR+bal: 4  mismatched: 4
+CR+bal+halves: 4  mismatched: 4

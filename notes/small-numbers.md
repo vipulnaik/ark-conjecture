@@ -94,14 +94,15 @@ The last column asks whether some non-evasive graph property, not necessarily mo
 
 *The nm ladder for graph properties* (`rv-mismatched-endpoints.md` §3a, with the definitions and footnotes). Value N = C(n,2) means that rung forces matched endpoints.
 
-| n | N | μ\*_nm | μ\*_{nm,N} = μ\*_{nm,N\*} = μ\*_{nm,iso} | M\*_{nm,OCR} (with balance) | M\*_{nm,NE} |
+| n | N | μ\*_nm | μ\*_{nm,N} = μ\*_{nm,N\*} = μ\*_{nm,iso} | M\*_{nm,CR} (with balance) | M\*_{nm,NE} |
 |---|---|---|---|---|---|
 | 4 | 6 | 3 | 3 | 3 | 6 |
 | 5 | 10 | 5 | **10** | 10 | 10 |
 | 6 | 15 | 5 | 6 | 6 | open |
 | 7 | 21 | 7 | **21** | 21 | 21 |
-| 8 | 28 | 7 | 7 | not computed | not known |
-| 9–13 | 36–78 | ≥ 9, 9, 11, 11, 13 (candidates) | < N (candidates; values not computed) | not computed | 11: open; others not known |
+| 8 | 28 | 7 | 7 | 7 | not known |
+| 9 | 36 | 9 | 9 | 9 | not known |
+| 10–13 | 45–78 | 9, 11, 11, 13 (closed formula, §3a) | < N (candidates; values not computed) | not computed | 11: open; others not known |
 
 ---
 
@@ -120,7 +121,7 @@ The KSS argument transfers only where A_n contains a suitable Oliver group (`chi
 | 4 | evasive: AGL(1,4) ≤ A₄ is 2-transitive and Oliver (`chi` §4) | **counterexample**: A₄ on the 6 edges of K₄, eight systems with D = 5 (`rv-mismatched-endpoints.md` §2.1; this is §1's N = 6 example) |
 | **5** | evasive, **closed** by exhaustion: A₅ on the 10 pairs (`chi` §6 item 5; `mtn` §3 table). The first case where the KSS argument fails (5 ≡ 1 mod 4). | **counterexample**: 23 of the 40 A₅-classes, D = 9 of 10 (`chi` §6; `nonevasive_search.py --chiral`, checked by `depth_verify.py`). No S₅-invariant one exists. |
 | **6** | evasive, **closed** by census (`chi` §6; `oen` §7.9). 7,894 OCR properties; all 860 𝔽₂-acyclic ones are evasive. 336 are contractible (168 mirror pairs; 336 = 4·84). 12 of the pairs are certified non-collapsible and 156 are undecided. | undecided: CP-SAT UNKNOWN after about 9 minutes, also when restricted to anti-self-dual f (`oen` §7.14) |
-| 7 | evasive (Theorem 2; 7 ≡ 3 mod 4) | not examined |
+| 7 | evasive (Theorem 2; 7 ≡ 3 mod 4) | **none**: the C₇ congruence, with A₇-fusion, forces matched endpoints (nm rungs, `rv-mismatched-endpoints.md` §3a) |
 | 8 | evasive (Theorem 2; 2³) | not examined |
 | 9 | evasive, closed twice (`chi` §4 box and §6 item 5) | not examined |
 | 10 | open. The chiral Iso frame needs the same ≥ 20-edge spanning member as graphs (`oen` §7.9). | not examined |
@@ -148,9 +149,9 @@ KSS covered digraphs from the start; this is Karp's own formulation, and every p
 | 2 | evasive: S₂ is transitive on 2 arcs (RV) | none: RV on 2 coordinates |
 | 3 | evasive (KSS) | none (`nonevasive_search.py --arcs`, exhaustive) |
 | 4 | evasive (KSS) | undecided (solver UNKNOWN after 250 s) |
-| 5 | evasive (KSS). There is no nontrivial OCR property at all: AGL(1,5) is arc-transitive (`oen` §7.9). | not examined |
-| 6 | not settled in these notes (whether KSS's n = 6 argument covers digraphs is not recorded). **M\*_OCR = 12 = μ\*_dir exactly**: an OCR digraph property with e_max 12 exists, and it is not 𝔽₂-acyclic (`bsr` §7.10). | not examined |
-| 7 | evasive (KSS) | not examined |
+| 5 | evasive (KSS). There is no nontrivial OCR property at all: AGL(1,5) is arc-transitive (`oen` §7.9). | not known. No cyclic p-group's congruence forces matched endpoints (nm rungs, `rv-mismatched-endpoints.md` §3a) |
+| 6 | not settled in these notes (whether KSS's n = 6 argument covers digraphs is not recorded). **M\*_OCR = 12 = μ\*_dir exactly**: an OCR digraph property with e_max 12 exists, and it is not 𝔽₂-acyclic (`bsr` §7.10). | not known. No cyclic p-group's congruence forces matched endpoints (nm rungs, `rv-mismatched-endpoints.md` §3a) |
+| 7 | evasive (KSS) | not known. No cyclic p-group's congruence forces matched endpoints (nm rungs, `rv-mismatched-endpoints.md` §3a) |
 | 8 | evasive (KSS) | not examined |
 | 9 | evasive (KSS) | not examined |
 | 10 | not settled in these notes. Forcing stops at μ\*_dir = 40 (provisional). The 2p and 3p constructions fail on arcs (`dir` §6a). | not examined |
@@ -178,9 +179,9 @@ KSS covered digraphs from the start; this is Karp's own formulation, and every p
 | 2 | not weakly symmetric (A₂ trivial); need not be evasive | **yes, trivially**: "contains arc 12" has f(∅) = 0, f(full) = 1 and D = 1 (no symmetry) |
 | 3 | not weakly symmetric (two arc orbits); not examined | **yes**, D = 3 of 6 (`outputs/rv_dirchiral3_mismatched.txt`). Unsurprising without weak symmetry. |
 | 4 | evasive (derivation above) | undecided (solver UNKNOWN after 250 s) |
-| **5** | **OCR properties exist**, least e_max 10 (`oen` §7.9). Whether any is non-evasive has not been checked. | not examined |
-| 6 | not examined | not examined |
-| 7 | not examined (two arc orbits under the index-2 affine group) | not examined |
+| **5** | **OCR properties exist**, least e_max 10 (`oen` §7.9). Whether any is non-evasive has not been checked. | not known. No cyclic p-group's congruence forces matched endpoints (nm rungs, `rv-mismatched-endpoints.md` §3a) |
+| 6 | not examined | not known. No cyclic p-group's congruence forces matched endpoints (nm rungs, `rv-mismatched-endpoints.md` §3a) |
+| 7 | not examined (two arc orbits under the index-2 affine group) | not known. No cyclic p-group's congruence forces matched endpoints (nm rungs, `rv-mismatched-endpoints.md` §3a) |
 | 8 | evasive (derivation above) | not examined |
 | 9 | evasive (derivation above) | not examined |
 | 10 | not examined | not examined |
@@ -206,8 +207,8 @@ The KSS argument needs an Oliver group transitive on the triples. AGL(1, c) is 3
 | 3 | degenerate | none (degenerate) |
 | 4 | evasive: S₄ on 4 complements (RV) | none: RV on 4 coordinates |
 | 5 | evasive: the same as graph properties at 5 | none: the same as graphs at 5 (Adamaszek, matched) |
-| **6** | **open**. M\*_OCR = 12 exactly; 0 of 903 sampled OCR properties are 𝔽₂-acyclic (`oen` §7.9; `bsr` ledger). Chiral 3-uniform: least e_max 8; 0 of 2,240 sampled are 𝔽₂-acyclic. | not examined |
-| 7 | not settled | not examined |
+| **6** | **open**. M\*_OCR = 12 exactly; 0 of 903 sampled OCR properties are 𝔽₂-acyclic (`oen` §7.9; `bsr` ledger). Chiral 3-uniform: least e_max 8; 0 of 2,240 sampled are 𝔽₂-acyclic. | not known. No cyclic p-group's congruence forces matched endpoints (nm rungs, `rv-mismatched-endpoints.md` §3a) |
+| 7 | not settled | not known. No cyclic p-group's congruence forces matched endpoints (nm rungs, `rv-mismatched-endpoints.md` §3a) |
 | 8 | evasive: AGL(1,8) is 3-homogeneous and Oliver | not examined |
 | 9 | not settled | not examined |
 | 10 | not settled | not examined |

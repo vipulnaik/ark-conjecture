@@ -12,7 +12,7 @@ Usage: nm_exhaustive.py n [MAXT]
 """
 import sys
 from nm_ladder import (primes_upto, young_sylow_candidates, analyse, group_elements,
-                       edge_orbits, global_and_ocr)
+                       edge_orbits, global_and_cr)
 
 
 def subgroups(n, gens):
@@ -62,8 +62,8 @@ def main():
               f"{len(subs) - 1} nontrivial subgroups, {checked} checked, {skipped} skipped (t > {maxt}); "
               f"forcing at iso: {sorted(forcing) if forcing else 'none'}", flush=True)
     if n <= 6:
-        g = global_and_ocr(n, allsubs)
-        print(f"n={n} simultaneous over all checked subgroups: {g['ocr']}; with balance: {g['ocr+bal']}")
+        g = global_and_cr(n, allsubs)
+        print(f"n={n} simultaneous over all checked subgroups: {g['cr']}; with balance: {g['cr+bal']}")
 
 
 if __name__ == "__main__":

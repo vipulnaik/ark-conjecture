@@ -1,0 +1,22 @@
+aarcs n=3 N=6 mu*_nm(cyclic) >= 3 forcing-at-iso: none skipped: none
+    3 C3 2 3 no
+aarcs n=4 N=12 mu*_nm(cyclic) >= 3 forcing-at-iso: none skipped: none
+    2 C2+2 6 2 no
+    3 C3 4 3 no
+aarcs n=5 N=20 mu*_nm(cyclic) >= 5 forcing-at-iso: none skipped: none
+    2 C2+2 10 2 no
+    3 C3 8 1 no
+    5 C5 4 5 no
+aarcs n=6 N=30 mu*_nm(cyclic) >= 5 forcing-at-iso: none skipped: none
+    2 C2+2 16 1 no
+    2 C2+4 8 2 no
+    3 C3 14 1 no
+    3 C3+3 10 3 no
+    5 C5 6 5 no
+aarcs n=7 N=42 mu*_nm(cyclic) >= 7 forcing-at-iso: none skipped: ['C2+2', 'C3']
+    2 C2+2 24 1 skipped
+    2 C2+4 12 2 no
+    3 C3 22 1 skipped
+    3 C3+3 14 3 no
+    5 C5 10 1 no
+    7 C7 6 7 no

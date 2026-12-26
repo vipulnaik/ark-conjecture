@@ -106,10 +106,10 @@ Every known counterexample works the same way.
 **The rungs.** For a p-subgroup H ≤ G (p ranging over all primes) and a fusion level X:
 - **μ\*_nm(n)** = max over H of H's least orbit on the coordinates. A non-evasive f has a true nonempty H-fixed set, so a true set of size ≥ μ\*_nm. Like μ\*, this rung is monotone in f, so its max–min and min–max agree.
 - **μ\*_{nm,X}(n)** = max over H of m_X(H), the least e_max of an f that satisfies H's congruence and is constant on the X-classes of H-fixed sets. The levels are: no fusion; **N**, the orbits of N_G(H); **N\***, the stabiliser of H's orbit partition; **iso**, the G-orbits (for graphs, isomorphism classes). Each is legitimate because f is G-invariant. iso is everything one H can see.
-- **M\*_{nm,OCR}(n)**: one f passes every H's congruence at once (min–max). **M\*_{nm,OCR+bal}**: with exact global balance as well.
+- **M\*_{nm,CR}(n)**: one f passes every H's congruence at once (min–max). CR is for *congruence-resistant*: this is the nm analogue of the monotone M\*_OCR (Oliver-χ-resistant), but the groups are p-groups rather than Oliver groups, and the condition is a congruence rather than an Euler characteristic. **M\*_{nm,CR+bal}**: with exact global balance as well.
 - **M\*_{nm,NE}(n)** = min e_max over non-evasive f. **Rivest–Vuillemin at (n, G) is M\*_{nm,NE} = N**, the analogue of "ARK at n is M\*_NE = C(n,2)".
 
-The chain is μ\*_nm ≤ μ\*_{nm,none} ≤ μ\*_{nm,N} ≤ μ\*_{nm,N\*} ≤ μ\*_{nm,iso} ≤ M\*_{nm,OCR} ≤ M\*_{nm,OCR+bal} ≤ M\*_{nm,hered} ≤ M\*_{nm,NE}. Here M\*_{nm,hered} is hereditary balance (balance on the subcubes of a query-tree prefix), the analogue of collapsibility.
+The chain is μ\*_nm ≤ μ\*_{nm,none} ≤ μ\*_{nm,N} ≤ μ\*_{nm,N\*} ≤ μ\*_{nm,iso} ≤ M\*_{nm,CR} ≤ M\*_{nm,CR+bal} ≤ M\*_{nm,hered} ≤ M\*_{nm,NE}. Here M\*_{nm,hered} is hereditary balance (balance on the subcubes of a query-tree prefix), the analogue of collapsibility.
 
 **How it differs from the monotone ladder.**
 - *Exact balance sits on top of every p-group rung.* Sets not fixed by H fall into orbits of size a positive power of p, so Σ over Fix(H) ≡ σ(f) (mod p), and σ(f) = 0 implies every congruence. In the monotone ladder the trivial group's rung G\* is incomparable with the Oliver rungs, because trivial-top Oliver groups give *exact* χ = 1 through the cyclic layer. Here there is no cyclic layer, so the nm rungs form a chain.
@@ -117,32 +117,88 @@ The chain is μ\*_nm ≤ μ\*_{nm,none} ≤ μ\*_{nm,N} ≤ μ\*_{nm,N\*} ≤ μ
 - *At prime n, N = N\* = iso for H = C_n.* Turner (J. Combin. Theory 3 (1967) 136–145): two circulants Cay(ℤ_p, S), Cay(ℤ_p, S′) are isomorphic iff S′ = aS for a unit a, i.e. via the normaliser AGL(1, p).
 - *The collapse target is matched endpoints, not triviality.* In the good cases the rungs force f(∅) = f(K_n). That class is rich: scorpions, Adamaszek's property at n = 5. So there is no full collapse. The rungs are necessary conditions, and "matched endpoints" does not imply non-evasive. The informative question is the weakest rung from which matched endpoints follow. On the mismatched slice every rung is empty in the good cases, which is the equality-all-the-way analogue of "nontrivial ∧ non-evasive = ∅".
 
-**Which primes help: a counting race.** Leave out ∅ and K_n; a fusion level gives k middle classes with residues cᵢ (mod p). Mismatched endpoints survive iff some subset of the cᵢ sums to −1 (mod p). k residues typically cover ℤ/p once 2^k exceeds p, so forcing needs k at most about log₂ p. Small primes are hopeless: at p = 2, one class with an odd signed count already defeats the rung. What helps is a large p whose p-groups have few orbits on the coordinates: for graphs, p = n. For C_p at prime n the middle classes number about 2^{(p−1)/2}/((p−1)/2) — 1 at p = 5, 2 at p = 7, 6 at p = 11 (2⁶ > 11), 12 at p = 13 — so the single-group rungs force only at n = 5 and 7. There is no analogue of the bounded-cofactor number theory: without a cyclic layer, no group mixes primes, so only one prime's orbit structure counts at a time. The heuristic is checked through n = 13 below. It is not proved for all n.
+**Which primes help: a counting race.** Leave out ∅ and K_n; a fusion level gives k middle classes with residues cᵢ (mod p). Mismatched endpoints survive iff some subset of the cᵢ sums to −1 (mod p). k residues typically cover ℤ/p once 2^k exceeds p, so forcing needs k at most about log₂ p. Small primes are hopeless: at p = 2, one class with an odd signed count already defeats the rung. What helps is a large p whose p-groups have few orbits on the coordinates: for graphs, p = n. For C_p at prime n the middle classes number about 2^{(p−1)/2}/((p−1)/2) — 1 at p = 5, 2 at p = 7, 6 at p = 11 (2⁶ > 11), 12 at p = 13 — so the single-group rungs force only at n = 5 and 7. There is no analogue of the bounded-cofactor number theory: without a cyclic layer, no group mixes primes, so only one prime's orbit structure counts at a time. The heuristic is checked through n = 13 below. For the groups that matter most it is now a theorem:
+
+*Proposition (C_p does not force at prime p ≥ 11).* Let p = 2q + 1 be a prime with q ≥ 5, and let H = C_p act on K_p, or on K_{p+1} fixing one vertex. Then at every fusion level up to iso (so N, N\* and iso, by Turner) there is an f with f(∅) = 1 and f(K) = 0 satisfying H's congruence.
+
+*Proof.* The H-fixed graphs are the circulants Cay(ℤ_p, S), with S a set of the q difference classes ±d. By Turner, the iso classes among them are the orbits of ℤ_p\*/{±1} ≅ C_q, acting regularly on the q difference classes. A circulant with |S| = 2 has 2p edges, so sign +1. Identifying the difference classes with ℤ/q, the 2-sets {0, 1} and {0, 2} lie in different orbits, each of size q, since q ≥ 5 and neither set is periodic. Let f be 1 on ∅ and on those two classes, and 0 on every other H-fixed graph. The signed count is 1 + q + q = p ≡ 0 (mod p). With one fixed vertex, the circulants on the other p vertices keep the same classes, and the new orbits (stars at the fixed vertex) are set to 0. ∎
+
+At q = 3 (p = 7) there is only one orbit of 2-sets, and at q = 2 there is none; that is where forcing happens. The same count settles the other settings at prime n. *Directed:* the classes are orbits of ℤ_p\* on subsets of ℤ_p\*, and for p ≥ 5 the orbit of {1, 2} has size p − 1 and sign +1, so 1 + (p − 1) ≡ 0. Hence C_p never forces for digraphs at p ≥ 5, matching the computation at 5 and 7. *Chiral:* A_p-fusion is finer than iso, so non-forcing at iso carries over; chiral C_p can force only at p ≤ 7, and does at 7. What remains open is every other p-group, at n ≥ 8.
 
 **Values for graph properties.** H runs over every nontrivial subgroup of a Sylow p-subgroup of S_n, for every p; every p-subgroup is conjugate to one of these. The exception is n ≥ 9, where only the cyclic groups of p-power cycle type and the Sylow subgroups of Young subgroups were run ("candidates").
 
-| n | N | μ\*_nm | none | N | N\* | iso | OCR | OCR + bal | NE |
+| n | N | μ\*_nm | none | N | N\* | iso | CR | CR + bal | NE |
 |---|---|---|---|---|---|---|---|---|---|
 | 4 | 6 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 6 ᵃ |
 | 5 | 10 | 5 | 5 | **10** | **10** | **10** | 10 | 10 | 10 |
 | 6 | 15 | 5 | 5 | 6 | 6 | 6 | 6 | 6 | open |
 | 7 | 21 | 7 | 7 | **21** | **21** | **21** | 21 | 21 | 21 |
-| 8 | 28 | 7 | 7 | 7 ᵇ | 7 ᵇ | 7 | — | — | not known |
-| 9 | 36 | ≥ 9 ᶜ | — | — | — | < 36 ᶜ | — | — | not known |
-| 10 | 45 | ≥ 9 ᶜ | — | — | — | < 45 ᶜ | — | — | not known |
-| 11 | 55 | ≥ 11 ᶜ | — | — | — | < 55 ᶜ | — | — | open |
-| 12 | 66 | ≥ 11 ᶜ | — | — | — | < 66 ᶜ | — | — | not known |
-| 13 | 78 | ≥ 13 ᶜ | — | — | — | < 78 ᶜ | — | — | not known |
+| 8 | 28 | 7 | 7 | 7 ᵇ | 7 ᵇ | 7 | 7 ᵉ | 7 ᵉ | not known |
+| 9 | 36 | 9 | 9 ᵉ | 9 ᵉ | 9 ᵉ | 9 ᵉ | 9 ᵉ | 9 ᵉ | not known |
+| 10 | 45 | 9 | — | — | — | < 45 ᶜ | — | — | not known |
+| 11 | 55 | 11 | — | — | — | < 55 ᶜ | — | — | open |
+| 12 | 66 | 11 | — | — | — | < 66 ᶜ | — | — | not known |
+| 13 | 78 | 13 | — | — | — | < 78 ᶜ | — | — | not known |
 
-ᵃ Every graph property at n = 4 is evasive (`orbital-evasiveness-notes.md` §7.14), so NE = 6, while the rungs stop at 3: a gap between M\*_{nm,OCR} and M\*_{nm,NE}, like the monotone M\*_OCR(6) = 9.
-ᵇ Not computed directly; sandwiched between the no-fusion and iso values. At n = 8 the 20 subgroups with more than 16 orbits on pairs were run separately (`nm_skipped8.py`); each has value ≤ 4.
-ᶜ Candidate groups only. "< N" means no candidate forces matched endpoints at the iso level; the values themselves were not computed.
+ᵃ Every graph property at n = 4 is evasive (`orbital-evasiveness-notes.md` §7.14), so NE = 6, while the rungs stop at 3: a gap between M\*_{nm,CR} and M\*_{nm,NE}, like the monotone M\*_OCR(6) = 9.
+ᵇ Not computed directly; sandwiched between the no-fusion and iso values. At n = 8 the 20 subgroups with more than 16 orbits on pairs were run separately (`nm_skipped8.py`); each has value 1 with no fusion and 4 at iso (`outputs/nm_skipped8.txt`).
+ᵉ By `nm_minmax8.py` (`outputs/nm_minmax_8_9.txt`), over every subgroup of every Sylow subgroup: some f with e_max = μ\*_nm passes all their congruences at once, with balance, and at n = 8 none with e_max 6 does. Since μ\*_nm is a lower bound for every rung, the whole row through CR + bal equals μ\*_nm. At n = 10 the subgroup enumeration of the Sylow 2-subgroup of S₁₀ did not finish in 25 minutes.
+ᶜ Candidate groups only (the μ\*_nm column is exact by the formula below). "< N" means no candidate forces matched endpoints at the iso level; the values themselves were not computed.
 
-**Exhaustive check of the single-group verdict** (`nm_exhaustive.py`, iso level, which covers N and N\*): at n = 4, 6 and 8 no p-subgroup forces matched endpoints; at n = 5 and 7 exactly one subgroup class does, C_n. At n = 4 and 6, all congruences together with exact balance still admit a mismatched solution. **μ\*_nm among the candidates** is the largest prime power q ≤ n with n − q ≤ 1, realised by C_q. One fixed point only adds cross orbits of size q, but two fixed points give an orbit of size 1.
+**Exhaustive check of the single-group verdict** (`nm_exhaustive.py`, iso level, which covers N and N\*): at n = 4, 6 and 8 no p-subgroup forces matched endpoints; at n = 5 and 7 exactly one subgroup class does, C_n. At n = 4 and 6, all congruences together with exact balance still admit a mismatched solution. **A closed formula for μ\*_nm (graphs).** μ\*_nm(n) = max over f ∈ {0, 1} and primes p of w_p(n − f), where w_p(m) = p^{ν_p(m)} for odd p and w_2(m) = 2^{ν_2(m) − 1}. In words: the largest odd prime-power divisor of n or n − 1, or half the largest power of 2 dividing either, whichever is bigger.
+
+*Proof.* Let H be a p-group with f fixed vertices. If f ≥ 2, the edge joining two fixed vertices is a single orbit, so take f ≤ 1. Let a be the smallest non-trivial vertex orbit. Every orbit is a power of p that is at least a, so a divides n − f, and a ≤ p^{ν_p(n−f)}. Choose x in an orbit A of size a.
+- *Odd p.* H_x permutes A ∖ {x}, which has a − 1 ≡ −1 (mod p) points, in orbits of p-power size, so it fixes some y. The orbit of {x, y} then has size at most |H : H_x| = a.
+- *p = 2.* The image of H on A is a transitive 2-group. Its centre acts semiregularly, so it contains an involution z with no fixed points on A. The images of {x, zx} are the edges {hx, z·hx}, at most a/2 of them.
+
+For the matching lower bound, let C_{p^j} act as (n − f)/p^j regular cycles, with p^j = p^{ν_p(n−f)}. For odd p every edge orbit then has size p^j; for p = 2 the smallest is 2^{j−1}, from the antipodal edges. ∎
+
+Values for n = 4, …, 22: 3, 5, 5, 7, 7, 9, 9, 11, 11, 13, 13, 7, 8, 17, 17, 19, 19, 7, 11. `nm_mu_formula.py` checks these by brute force over every cyclic p-group cycle type, which bears on the lower-bound side (`outputs/nm_mu_formula.txt`). The simpler rule "the largest prime power q with n − q ≤ 1" holds only when n or n − 1 is an odd prime power. It fails at n = 15, which has value 7 from C₇ on 14 points, and at n = 16, which has value 8 from C₁₆ and is the first case where p = 2 wins. In general μ\*_nm(n) ≤ n, with equality iff n is an odd prime power, and the value is at most about n/2 unless n or n − 1 is an odd prime power. The formula is not yet in Lean; that is deferred until the ladder's results are settled.
+
+**Other settings** (`nm_settings.py`; outputs `outputs/nm_settings_*_3_7.txt`). Here H runs over cyclic p-groups only, one generator per p-power cycle type, even permutations only when G = A_n. The fusion is by G-orbits of H-fixed sets: for A_n these are A_n-orbits, which are finer than isomorphism classes. Candidates with more than 16 coordinate orbits were skipped; these are all small-p groups, which the counting race predicts cannot force.
+
+| n | chiral graphs (A_n on pairs) | directed (S_n on arcs) | directed chiral (A_n on arcs) | 3-uniform (S_n on triples) |
+|---|---|---|---|---|
+| 3 | **C₃ forces** | **C₃ forces** | nothing forces | (one coordinate) |
+| 4 | nothing forces | nothing forces | nothing forces | **C₂, C₂+2, C₄ force** |
+| 5 | nothing forces | nothing forces | nothing forces | **C₅ forces** |
+| 6 | nothing forces | nothing forces ᵈ | nothing forces | nothing forces |
+| 7 | **C₇ forces** | nothing forces ᵈ | nothing forces ᵈ | nothing forces ᵈ |
+
+ᵈ Some candidates were skipped (more than 16 coordinate orbits): C₂ at n = 6 on arcs; at n = 7, C₂+2 and C₃ (A_n on arcs), C₂, C₂+2 and C₃ (S_n on arcs), and C₂, C₂+2 and C₂+2+2 (triples).
+
+The entries agree with every known data point: the chiral counterexamples at n = 4 and 5, the directed chiral one at n = 3, the exhaustive "none" for directed n = 3, and RV on 3 or 4 coordinates. Three readings:
+- **Chiral graphs at n = 7 are settled: no non-evasive chiral graph property has mismatched endpoints.** C₇ ≤ A₇. By Turner, circulants on ℤ₇ are isomorphic exactly via the multipliers a ∈ ℤ₇\*; the even ones, the squares {1, 2, 4}, are the ones in A₇. The A₇-fusion is therefore finer than iso, but it still forces, and the computation confirms this. At n = 5 the only even nontrivial multiplier is −1 (x ↦ 2x is a 4-cycle), so the fusion is too weak. That is consistent with the A₅ counterexamples.
+- **Directed: nothing forces at prime n.** Circulant digraphs Cay(ℤ_p, S) have arbitrary S, so there are about 2^{p−1}/(p − 1) classes, against about 2^{(p−1)/2}/((p − 1)/2) for graphs. By the counting race, C_p loses already at p = 5.
+- **3-uniform at n = 5 is the graph case** (complementation of triples gives pairs). At n = 6 and 7, nothing forces.
+
+μ\*_nm in these settings uses the same proof. *Directed:* the a/2 step is lost, because an arc's orbit is at least |H : H_x| = a for every p, and for p = 2 the stabiliser H_x again fixes a second point (a − 1 is odd). So μ\*_{nm,dir}(n) is the largest prime-power divisor of n or n − 1, for any p including 2. This gives 3, 4, 5, 5, 7 at n = 3, …, 7, matching the computation. *Chiral:* **μ\*_{nm,chi}(n) = μ\*_nm(n) for every n ≥ 4.** The upper bound holds because A_n's p-groups are among S_n's. For odd p the cyclic groups of the lower bound are even. For p = 2 with block size 2^j ≥ 4 (the only case where p = 2 can win, since its value 2^{j−1} must be at least 2), replace each cyclic block by a regular action of the non-cyclic group C_{2^{j−1}} × C₂, acting diagonally on the blocks. A regular action of a non-cyclic 2-group is an even permutation group. Edge orbits within a block are a/2 for {x, hx} with h an involution and a otherwise; cross-block orbits are a. So the least orbit is again 2^{j−1}. *Directed chiral:* by the same replacement, μ\*_{nm} on arcs under A_n equals the directed value for n ≥ 4. The one exception is a block size of 2 with an odd number of blocks, but then n − f = 2m with m odd ≥ 3, and an odd prime divisor of m already exceeds 2.
+
+**How sharp the ladder is where counterexamples exist.** The known counterexamples all have mismatched endpoints and are not monotone: the A₄ example at N = 6, Illies at 12, and the A₅ and 2⁴:5 ones at 10. The monotone weakly symmetric question has none, so this setting is the only place where the method's sense of where a counterexample can live is tested against real ones. The counting filter of §4 (`rv_counting_degree.py`) is, in this section's terms, M\*_{nm,CR+bal} plus balance on the two halves of the first query, applied group by group.
+- **Group by group, it is exact at the minimal level at N = 6 and 10.** The minimal survivors are exactly the groups that carry counterexamples: A₄ at 6; A₅ and 2⁴:5 at 10 (`outputs/rv_minimal_survivors.txt`). It errs only at larger groups that survive the filter but carry nothing: S₄ and A₅ on 6 points, and 6 groups at degree 10 that needed exact search. There the extra symmetry kills every candidate deeper in the decision tree, which the congruences do not see.
+- **At N = 12 it is weak.** It rules out 13 of the 301 transitive groups. This is consistent with counterexamples being widespread there (Illies's ℤ/12, compositions of the degree-6 one), but it does not single them out.
+- **Function by function** (`rv_rung_census.py`, `outputs/rv_rung_census_6.txt`), counting f with f(∅) = 1 and f(X) = 0:
+
+| G on the 6 edges of K₄ | all | CR | + balance | + first-query halves | non-evasive |
+|---|---|---|---|---|---|
+| A₄ | 1,024 | 256 | 56 | 12 | 4 |
+| S₄ | 512 | 128 | 24 | 4 | 0 |
+
+  The 4 for A₄ become §2.1's eight systems once both endpoint orders are counted. So the congruence rungs narrow the field by a factor of about 20, the first query by a further factor of about 5, and the true examples are a third of what remains. The last step, from 12 to 4 and from 4 to 0, is the part only exact search does: it is the deeper-query structure, the analogue of collapsibility beyond the first query. `rv_counting_level2.py` adds the conditions for the second to fourth queries; at degree 15 it rules out neither survivor.
+- **Reading.** Where counterexamples exist, the ladder draws the boundary well at the level of which groups can host one, and loosely at the level of which functions. It gives no hint of a construction: the 12 survivors at A₄ include the 4 examples, with nothing distinguishing them short of the depth computation.
+
+**Illies's group itself: the ladder is flat and tight** (`nm_z12.py`, `outputs/nm_z12.txt`). Let G = ℤ/12 act regularly. Its p-subgroups are C₂ = ⟨6⟩, C₄ = ⟨3⟩ and C₃ = ⟨4⟩, with point orbits of sizes 2, 4 and 3, so μ\*_nm = 4, from C₄. G is abelian, so the N, N\* and iso fusions all equal G-fusion. Each value below is the least e_max over G-invariant f with f(∅) = 1 satisfying that rung, computed with CP-SAT.
+
+| rung | C₂ | C₄ | C₃ | all at once (CR) | + balance | + first-query halves | non-evasive |
+|---|---|---|---|---|---|---|---|
+| no fusion | 2 | 4 | 3 | | | | |
+| G-fusion | 4 | 4 | 3 | 4 | 4 | 4 | **4** (Illies) |
+
+Every rung from μ\*_nm up to the first query gives 4, whether or not mismatched endpoints are imposed. Illies's family is non-evasive with e_max = 4 (its largest members are the 3 full rows), so **M\*_{nm,NE}(ℤ/12) = 4** and the whole ladder is equal to it. Here the ladder does hint at the counterexample in one sense: it says a non-evasive ℤ/12-function needs a true set of size 4, which can be the orbit of the subgroup that gives μ\*_nm, and Illies's rows are exactly C₄'s orbits. What it does not say is which sets of size ≤ 4 to take: the bound is met, but the rungs leave that choice open.
 
 **n = 6.** Fusion lifts the value from 5 to 6, and nothing in the table lifts it further. Settling n = 6 needs hereditary balance or more, which is what the searches of §4 and `orbital-evasiveness-notes.md` §7.14 attempt.
 
-**Standing.** Definitions, chain and the balance-on-top argument: proved (one line each). Values: computed as stated. The prime-selection heuristic and "the single-group rungs force only at n = 5 and 7": checked through n = 13, not proved. The long paper may mention this ladder in a paragraph; the details stay here.
+**Standing.** Definitions, chain and the balance-on-top argument: proved (one line each). Values: computed as stated; μ\*_nm: proved for all n (closed formula above). The prime-selection heuristic and "the single-group rungs force only at n = 5 and 7": checked through n = 13, not proved. The long paper may mention this ladder in a paragraph; the details stay here.
 
 ---
 
@@ -197,4 +253,4 @@ Its outputs are in `outputs/rv_counting_degree{6,10,12,14,15,21}.txt`. A counter
 | `depth_verify.py FILE N points GROUPFILE` | independent check: the exact decision-tree depth by DP over all 3^N subcubes |
 | `rv_counting_degree.py`, `rv_counting_level2.py` | the counting filters |
 | `rv_wreath_ties.py` | structured ansatzes for 2^{q−1}:q |
-| `nm_ladder.py`, `nm_exhaustive.py`, `nm_values.py`, `nm_skipped8.py` | the nm ladder of §3a: per-group verdicts and values at each fusion level, the exhaustive subgroup check, and the min–max values |
+| `nm_ladder.py`, `nm_exhaustive.py`, `nm_values.py`, `nm_skipped8.py`, `nm_mu_formula.py`, `nm_settings.py`, `rv_rung_census.py`, `nm_z12.py`, `nm_minmax8.py` | the nm ladder of §3a: per-group verdicts and values at each fusion level, the exhaustive subgroup check, and the min–max values |

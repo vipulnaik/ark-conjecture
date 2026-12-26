@@ -1,0 +1,33 @@
+triples n=3 N=1 mu*_nm(cyclic) >= 1 forcing-at-iso: ['C2', 'C3'] skipped: none
+    2 C2 1 1 FORCES
+    3 C3 1 1 FORCES
+triples n=4 N=4 mu*_nm(cyclic) >= 4 forcing-at-iso: ['C2', 'C2+2', 'C4'] skipped: none
+    2 C2 3 1 FORCES
+    2 C2+2 2 2 FORCES
+    2 C4 1 4 FORCES
+    3 C3 2 1 no
+triples n=5 N=10 mu*_nm(cyclic) >= 5 forcing-at-iso: ['C5'] skipped: none
+    2 C2 7 1 no
+    2 C2+2 6 1 no
+    2 C4 3 2 no
+    3 C3 4 1 no
+    5 C5 2 5 FORCES
+triples n=6 N=20 mu*_nm(cyclic) >= 5 forcing-at-iso: none skipped: none
+    2 C2 14 1 no
+    2 C2+2 12 1 no
+    2 C2+2+2 10 2 no
+    2 C2+4 6 2 no
+    2 C4 6 2 no
+    3 C3 8 1 no
+    3 C3+3 8 1 no
+    5 C5 4 5 no
+triples n=7 N=35 mu*_nm(cyclic) >= 7 forcing-at-iso: none skipped: ['C2', 'C2+2', 'C2+2+2']
+    2 C2 25 1 skipped
+    2 C2+2 21 1 skipped
+    2 C2+2+2 19 1 skipped
+    2 C2+4 11 1 no
+    2 C4 11 1 no
+    3 C3 15 1 no
+    3 C3+3 13 1 no
+    5 C5 7 5 no
+    7 C7 5 7 no

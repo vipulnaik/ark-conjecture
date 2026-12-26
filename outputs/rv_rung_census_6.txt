@@ -1,0 +1,12 @@
+A4 on the 6 edges of K4: 12 classes
+    1024  all mismatched G-invariant f
+     256  pass every cyclic p-congruence (CR)
+      56  + exact balance
+      12  + balance on both halves at point 0
+       4  non-evasive
+S4 on the 6 edges of K4: 11 classes
+     512  all mismatched G-invariant f
+     128  pass every cyclic p-congruence (CR)
+      24  + exact balance
+       4  + balance on both halves at point 0
+       0  non-evasive

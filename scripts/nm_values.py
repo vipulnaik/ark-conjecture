@@ -163,8 +163,8 @@ def main():
                     best[k] = max(best[k], N if r[k] is None else r[k])
     row = {k: best.get(k, "-") for k in ("nm", "none", "N", "Nstar", "iso")}
     if n <= 7:
-        row["ocr"] = minmax(n, allH, False)
-        row["ocr+bal"] = minmax(n, allH, True)
+        row["cr"] = minmax(n, allH, False)
+        row["cr+bal"] = minmax(n, allH, True)
     print(f"n={n} N={N} skipped={skipped} " + " ".join(f"{k}={v}" for k, v in row.items()), flush=True)
 
 

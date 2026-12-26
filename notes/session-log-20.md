@@ -719,3 +719,35 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **`rv-mismatched-endpoints.md` §3a:** a new section. With f(∅) = 1 normalised, it defines μ\*_nm, μ\*_{nm,N}, μ\*_{nm,N\*}, μ\*_{nm,iso}, M\*_{nm,OCR} and M\*_{nm,NE}; Rivest–Vuillemin at n is M\*_{nm,NE} = N. Exact balance implies every p-congruence, so unlike the monotone ladder the rungs form a chain; χ = iso; at prime n, N = N\* = iso by Turner (1967). The collapse target is matched endpoints, a rich class, so the question is the weakest rung that forces it. A counting race (k fused classes against modulus p) explains why only p = n helps.
 - **Computed** (`nm_ladder.py`, `nm_exhaustive.py`, `nm_values.py`, `nm_skipped8.py`): graph values at n ≤ 8 over every p-subgroup, and at n ≤ 13 over candidate groups. The single-group rungs force matched endpoints only at n = 5 and 7. At n = 6 every congruence together with exact balance still admits a mismatched solution, and the value stops at 6 of 15.
 - **`small-numbers.md` §2:** the mismatched-endpoint cells for n = 8, 9, 10, 12, 13 now say what the nm rungs show, and a second table gives the nm values. **`pending-checks.md` A54** records what is open.
+
+### 77. A closed formula for μ\*_nm
+- **`rv-mismatched-endpoints.md` §3a:** μ\*_nm(n) is the largest odd prime-power divisor of n or n − 1, or half the largest power of 2 dividing either. Proof: two fixed points give an orbit of size 1; the smallest vertex orbit a divides n − f; for odd p, H_x fixes a second point of the orbit; for p = 2, a central involution halves the bound. Cyclic groups give the matching lower bound. `nm_mu_formula.py` checks it by brute force through n = 22.
+- This corrects the earlier pattern "the largest prime power q with n − q ≤ 1", which fails at n = 15 (value 7) and at n = 16 (value 8, from p = 2). The n = 9–13 cells of the values tables are now exact.
+- Lean: deferred until the ladder's results are settled. The orbit-counting lemmas fit better once the structure is decided.
+
+### 78. The nm ladder in the other settings
+- **`nm_settings.py`:** cyclic p-group candidates, iso-level forcing by G-orbits (A_n-orbits for the chiral settings), for chiral graphs, directed, directed chiral and 3-uniform at n = 3–7.
+- **New:** C₇ forces for chiral graphs, so chiral n = 7 has no non-evasive property with mismatched endpoints. The fusion is by the square multipliers {1, 2, 4}, which are the even ones. Elsewhere, beyond RV-on-few-coordinates and 3-uniform n = 5 (the graph case), nothing forces. Every known counterexample (chiral 4 and 5, directed chiral 3) and the exhaustive directed n = 3 agree.
+- **Directed μ\*_nm** is the largest prime-power divisor of n or n − 1, including p = 2; the computation matches at n ≤ 7.
+- A bug in a first run (the directed setting was filtered to even permutations because its name starts with "a") was caught by the μ\*_dir formula failing at n = 4, and fixed before recording.
+- **`small-numbers.md` §§3–6:** the cells for chiral 7, directed 5–7, directed chiral 5–7 and 3-uniform 6–7 are filled.
+
+### 79. How sharp the ladder is where counterexamples exist
+- **`rv-mismatched-endpoints.md` §3a:** the counting filter is M\*_{nm,CR+bal} plus first-query halves. Group by group it is exact at the minimal level at N = 6 and 10 (minimal survivors = carriers), and weak at 12 (13 of 301 groups ruled out).
+- **Function by function** (`rv_rung_census.py`), A₄ on 6 points: 1,024 → 256 (CR) → 56 (balance) → 12 (first query) → 4 non-evasive. S₄: 512 → 128 → 24 → 4 → 0.
+- The A₄ count of 4 is with f(∅) = 1, f(X) = 0. It matches §2.1's eight systems once both endpoint orders are counted.
+- A first version also required balance on every subcube. That is not a necessary condition, since only subcubes along the tree must balance, and it wrongly gave 0 at A₄; that rung was dropped.
+
+### 80. The ladder at Illies's group
+- **ℤ/12 regular** (`nm_z12.py`): μ\*_nm = 4 (from C₄), and every rung through CR, balance and the first-query halves has value 4, with or without mismatched endpoints. Illies's family has e_max 4, so M\*_{nm,NE}(ℤ/12) = 4: flat and tight. Its rows are the C₄ orbits that give μ\*_nm.
+
+### 81. OCR renamed to CR in the nm ladder
+- The nm min–max rung is now **M\*_{nm,CR}**, for *congruence-resistant*, with M\*_{nm,CR+bal} above it. "Oliver-χ-resistant" does not apply: the groups are p-groups and the condition is a congruence. §3a has a line at the definition saying this. The scripts and outputs were relabelled to match (`global_and_cr`, `cr=`). §76 above keeps the old name as written.
+
+### 82. Two proofs for the nm ladder
+- **C_p does not force at prime p ≥ 11** (graphs, at n = p and p + 1): with Turner's classes, f true on ∅ and on two orbits of 2-difference circulants gives signed count 1 + 2q = p. The same count settles directed at p ≥ 5 (the orbit of {1, 2}) and, by finer fusion, chiral at p ≥ 11. This explains why the forcing primes are exactly 5 and 7.
+- **Chiral and directed-chiral μ\*_nm equal the graph and directed values** for n ≥ 4, using regular non-cyclic 2-groups (even permutations) for the p = 2 lower bound. Checked at n = 16: C₈ × C₂ acting regularly is even, with least pair orbit 8.
+
+### 83. The graph ladder at n = 8 and 9 is pinned at μ\*_nm
+- **`nm_minmax8.py`:** only graphs with at most E edges can be true, so each subgroup's congruence runs over its fixed graphs with at most E edges. This makes the simultaneous check cheap. At n = 8, over all 582 subgroups of Sylow subgroups, E = 7 is feasible (with balance too) and E = 6 is not, so M\*_{nm,CR}(8) = M\*_{nm,CR+bal}(8) = 7. At n = 9, over 626 subgroups, E = 9 = μ\*_nm is feasible, so every rung through CR + bal is 9.
+- **n = 10:** the subgroup enumeration did not finish in 25 minutes and was stopped. It goes on the long-run list.

@@ -14,7 +14,7 @@ Fusion levels (f is constant on each class of H-fixed sets):
   Nstar: orbits of the stabiliser of H's orbit partition on pairs      (n <= 8)
   iso  : isomorphism classes of the fixed graphs (pynauty)
 Also: mu*_nm candidates (max over H of min orbit size on pairs), the simultaneous (min-max,
-"nm-OCR") verdict over all candidate H, and global balance alone, both for n <= 7.
+"nm-CR") verdict over all candidate H, and global balance alone, both for n <= 7.
 
 Candidate H: the cyclic group of every cycle type whose cycles have p-power length, and the
 Sylow p-subgroup of every Young subgroup prod S_{p^k_i} (n = sum p^k_i). Not every p-subgroup
@@ -256,7 +256,7 @@ def analyse(n, name, p, gens, do_N):
     return res
 
 
-def global_and_ocr(n, cands):
+def global_and_cr(n, cands):
     """All graphs on n vertices by iso class; global balance and simultaneous congruences."""
     from ortools.sat.python import cp_model
     E = pairs(n)
@@ -311,7 +311,7 @@ def global_and_ocr(n, cands):
         sol = cp_model.CpSolver()
         sol.parameters.max_time_in_seconds = 300
         st = sol.Solve(m)
-        out["ocr" + ("+bal" if with_bal else "")] = sol.StatusName(st)
+        out["cr" + ("+bal" if with_bal else "")] = sol.StatusName(st)
     return out
 
 
@@ -340,10 +340,10 @@ def main():
                   f"{extra} iso={v('iso')}[{r['iso_classes']}]", flush=True)
         print(f"  mu*_nm candidate max: {best[0]} via {best[1]}")
         if n <= 7:
-            g = global_and_ocr(n, cands)
+            g = global_and_cr(n, cands)
             print(f"  all {g['classes']} classes: global balance alone "
                   f"{'mismatch-feasible' if g['balance_feasible'] else 'FORCES'}; "
-                  f"simultaneous congruences: {g['ocr']}; with balance: {g['ocr+bal']}", flush=True)
+                  f"simultaneous congruences: {g['cr']}; with balance: {g['cr+bal']}", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-n=4 N=6 skipped=0 nm=3 none=3 N=3 Nstar=3 iso=3 ocr=3 ocr+bal=3
-n=5 N=10 skipped=0 nm=5 none=5 N=10 Nstar=10 iso=10 ocr=10 ocr+bal=10
-n=6 N=15 skipped=0 nm=5 none=5 N=6 Nstar=6 iso=6 ocr=6 ocr+bal=6
-n=7 N=21 skipped=0 nm=7 none=7 N=21 Nstar=21 iso=21 ocr=21 ocr+bal=21
+n=4 N=6 skipped=0 nm=3 none=3 N=3 Nstar=3 iso=3 cr=3 cr+bal=3
+n=5 N=10 skipped=0 nm=5 none=5 N=10 Nstar=10 iso=10 cr=10 cr+bal=10
+n=6 N=15 skipped=0 nm=5 none=5 N=6 Nstar=6 iso=6 cr=6 cr+bal=6
+n=7 N=21 skipped=0 nm=7 none=7 N=21 Nstar=21 iso=21 cr=21 cr+bal=21
