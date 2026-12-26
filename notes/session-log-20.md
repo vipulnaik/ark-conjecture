@@ -751,3 +751,20 @@ Each section is appended at the end of its note, so nothing is renumbered.
 ### 83. The graph ladder at n = 8 and 9 is pinned at μ\*_nm
 - **`nm_minmax8.py`:** only graphs with at most E edges can be true, so each subgroup's congruence runs over its fixed graphs with at most E edges. This makes the simultaneous check cheap. At n = 8, over all 582 subgroups of Sylow subgroups, E = 7 is feasible (with balance too) and E = 6 is not, so M\*_{nm,CR}(8) = M\*_{nm,CR+bal}(8) = 7. At n = 9, over 626 subgroups, E = 9 = μ\*_nm is feasible, so every rung through CR + bal is 9.
 - **n = 10:** the subgroup enumeration did not finish in 25 minutes and was stopped. It goes on the long-run list.
+
+### 84. The fusion rungs do not follow μ\*_nm
+- **`nm_iso_small.py`:** per-group iso values with a growing edge budget. Checked against the earlier values at n = 4–8. Candidates at n = 9–14; n = 15 and 16 timed out at 250 s.
+- **The guess iso = μ\*_nm away from forcing is false.** Largest per-group values: 10 at n = 10 (C₅+5), 22 at 11 and 26 at 13 (C_p, against μ\*_nm = p), and 14 at n = 14 (C₇+7). The n = 6 exception (6 against 5) is the same effect at p = 3.
+- **Mechanism:** when every edge orbit has size divisible by p, edge counts of fixed graphs are multiples of p, and the value is the least multiple at which the classes cancel ∅'s 1. Proved: m_iso(C_p) = 2p at prime p ≥ 11.
+- **Effect on other entries:** the n = 10 long run now starts at E = 10.
+
+### 85. Where the fusion ladder separates
+- **`nm_fusion_levels.py`:** none, N, N\* and iso values for one cyclic group.
+- **Proved:** μ\*_{nm,none} = μ\*_nm for all n. f true on ∅ and on one least edge orbit already passes the congruence.
+- **The jump is at the first fusion, N:** C₃+3 gives 3 → 6, C₅+5 gives 5 → 10, C₇+7 gives 7 → 14, and C₁₁ and C₁₃ give p → 2p. After the jump, N = N\* = iso for every maximiser.
+- **One non-maximiser moves again at iso:** C₃ with three fixed points on 6 goes 1 → 3 → 3 → 6.
+
+### 86. A cyc rung for the nm ladder
+- **`nm_fusion_levels.py` now also gives cyc:** the value with fusion by one element of N, maximised over the element.
+- **Every maximiser has cyc = N:** C₃+3, C₅+5, C₇+7, C₁₁, C₁₃. A primitive-root multiplier merges the first-level classes cyclically.
+- **One shortfall:** C₅ with 5 fixed points on 10 gives cyc 5 against N 10. It needs the multiplier and the fixed-point permutations together. This parallels μ\*_cyc = μ\*_{N\*}^fpf on the monotone side, where fixed points are also where the gap sits.

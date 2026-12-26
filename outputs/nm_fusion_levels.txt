@@ -1,0 +1,39 @@
+H = C3^2 with 0 fixed points on n = 6: 5 edge orbits, |N image| = 12, |N* image| = 12
+  none: 3
+  N: 6
+  Nstar: 6
+  iso: 6
+  cyc (one element of N): 6
+H = C3^1 with 3 fixed points on n = 6: 7 edge orbits, |N image| = 6, |N* image| = 6
+  none: 1
+  N: 3
+  Nstar: 3
+  iso: 6
+  cyc (one element of N): 3
+H = C11^1 with 0 fixed points on n = 11: 5 edge orbits, |N image| = 5, |N* image| = not computed
+  none: 11
+  N: 22
+  iso: 22
+  cyc (one element of N): 22
+H = C13^1 with 0 fixed points on n = 13: 6 edge orbits, |N image| = 6, |N* image| = not computed
+  none: 13
+  N: 26
+  iso: 26
+  cyc (one element of N): 26
+H = C7^2 with 0 fixed points on n = 14: 13 edge orbits, |N image| = 84, |N* image| = not computed
+  none: 7
+  N: 14
+  iso: 14
+  cyc (one element of N): 14
+H = C5^2 with 0 fixed points on n = 10: 9 edge orbits, |N image| = 40, |N* image| = 40
+  none: 5
+  N: 10
+  Nstar: 10
+  iso: 10
+  cyc (one element of N): 10
+H = C5^1 with 5 fixed points on n = 10: 17 edge orbits, |N image| = 240, |N* image| = 240
+  none: 1
+  N: 10
+  Nstar: 10
+  iso: 10
+  cyc (one element of N): 5

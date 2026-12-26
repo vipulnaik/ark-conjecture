@@ -102,7 +102,7 @@ The last column asks whether some non-evasive graph property, not necessarily mo
 | 7 | 21 | 7 | **21** | 21 | 21 |
 | 8 | 28 | 7 | 7 | 7 | not known |
 | 9 | 36 | 9 | 9 | 9 | not known |
-| 10–13 | 45–78 | 9, 11, 11, 13 (closed formula, §3a) | < N (candidates; values not computed) | not computed | 11: open; others not known |
+| 10–13 | 45–78 | 9, 11, 11, 13 (closed formula, §3a) | iso ≥ 10, 22, 11, 26 (candidates; 2p at prime p from C_p) | not computed | 11: open; others not known |
 
 ---
 

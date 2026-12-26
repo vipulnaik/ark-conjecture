@@ -135,15 +135,15 @@ At q = 3 (p = 7) there is only one orbit of 2-sets, and at q = 2 there is none; 
 | 7 | 21 | 7 | 7 | **21** | **21** | **21** | 21 | 21 | 21 |
 | 8 | 28 | 7 | 7 | 7 ᵇ | 7 ᵇ | 7 | 7 ᵉ | 7 ᵉ | not known |
 | 9 | 36 | 9 | 9 ᵉ | 9 ᵉ | 9 ᵉ | 9 ᵉ | 9 ᵉ | 9 ᵉ | not known |
-| 10 | 45 | 9 | — | — | — | < 45 ᶜ | — | — | not known |
-| 11 | 55 | 11 | — | — | — | < 55 ᶜ | — | — | open |
-| 12 | 66 | 11 | — | — | — | < 66 ᶜ | — | — | not known |
-| 13 | 78 | 13 | — | — | — | < 78 ᶜ | — | — | not known |
+| 10 | 45 | 9 | — | — | — | ≥ 10 ᶜ | — | — | not known |
+| 11 | 55 | 11 | — | — | — | ≥ 22 ᶜ | — | — | open |
+| 12 | 66 | 11 | — | — | — | ≥ 11 ᶜ | — | — | not known |
+| 13 | 78 | 13 | — | — | — | ≥ 26 ᶜ | — | — | not known |
 
 ᵃ Every graph property at n = 4 is evasive (`orbital-evasiveness-notes.md` §7.14), so NE = 6, while the rungs stop at 3: a gap between M\*_{nm,CR} and M\*_{nm,NE}, like the monotone M\*_OCR(6) = 9.
 ᵇ Not computed directly; sandwiched between the no-fusion and iso values. At n = 8 the 20 subgroups with more than 16 orbits on pairs were run separately (`nm_skipped8.py`); each has value 1 with no fusion and 4 at iso (`outputs/nm_skipped8.txt`).
 ᵉ By `nm_minmax8.py` (`outputs/nm_minmax_8_9.txt`), over every subgroup of every Sylow subgroup: some f with e_max = μ\*_nm passes all their congruences at once, with balance, and at n = 8 none with e_max 6 does. Since μ\*_nm is a lower bound for every rung, the whole row through CR + bal equals μ\*_nm. At n = 10 the subgroup enumeration of the Sylow 2-subgroup of S₁₀ did not finish in 25 minutes.
-ᶜ Candidate groups only (the μ\*_nm column is exact by the formula below). "< N" means no candidate forces matched endpoints at the iso level; the values themselves were not computed.
+ᶜ Candidate groups only (the μ\*_nm column is exact by the formula below). The iso entry is the largest per-candidate iso value (`nm_iso_small.py`), so a lower bound for μ\*_{nm,iso}; no candidate forces matched endpoints. At 11 and 13 it is C_p's value 2p (see the paragraph on a formula for the fusion rungs).
 
 **Exhaustive check of the single-group verdict** (`nm_exhaustive.py`, iso level, which covers N and N\*): at n = 4, 6 and 8 no p-subgroup forces matched endpoints; at n = 5 and 7 exactly one subgroup class does, C_n. At n = 4 and 6, all congruences together with exact balance still admit a mismatched solution. **A closed formula for μ\*_nm (graphs).** μ\*_nm(n) = max over f ∈ {0, 1} and primes p of w_p(n − f), where w_p(m) = p^{ν_p(m)} for odd p and w_2(m) = 2^{ν_2(m) − 1}. In words: the largest odd prime-power divisor of n or n − 1, or half the largest power of 2 dividing either, whichever is bigger.
 
@@ -154,6 +154,41 @@ At q = 3 (p = 7) there is only one orbit of 2-sets, and at q = 2 there is none; 
 For the matching lower bound, let C_{p^j} act as (n − f)/p^j regular cycles, with p^j = p^{ν_p(n−f)}. For odd p every edge orbit then has size p^j; for p = 2 the smallest is 2^{j−1}, from the antipodal edges. ∎
 
 Values for n = 4, …, 22: 3, 5, 5, 7, 7, 9, 9, 11, 11, 13, 13, 7, 8, 17, 17, 19, 19, 7, 11. `nm_mu_formula.py` checks these by brute force over every cyclic p-group cycle type, which bears on the lower-bound side (`outputs/nm_mu_formula.txt`). The simpler rule "the largest prime power q with n − q ≤ 1" holds only when n or n − 1 is an odd prime power. It fails at n = 15, which has value 7 from C₇ on 14 points, and at n = 16, which has value 8 from C₁₆ and is the first case where p = 2 wins. In general μ\*_nm(n) ≤ n, with equality iff n is an odd prime power, and the value is at most about n/2 unless n or n − 1 is an odd prime power. The formula is not yet in Lean; that is deferred until the ladder's results are settled.
+
+**Is there a formula for the fusion rungs?** The values through n = 9 suggested that μ\*_{nm,X} = μ\*_nm away from forcing. That is false. `nm_iso_small.py` computes each group's iso value m_iso(H) with a growing edge budget: only H-fixed graphs with at most E edges enter, which makes it cheap. Results: `outputs/nm_iso_small_6_8.txt` (all subgroups of Sylow subgroups), `outputs/nm_iso_small_9_14.txt` (candidates). The groups that set the value:
+
+| n | μ\*_nm | largest m_iso(H) | from |
+|---|---|---|---|
+| 6 | 5 | 6 | C₃+3, C₃ × C₃, and C₃ with three fixed points (p = 3) |
+| 8 | 7 | 7 | C₇ |
+| 9 | 9 | 9 | the 3-groups |
+| 10 | 9 | **10** | C₅+5, C₅ × C₅ |
+| 11 | 11 | **22** | C₁₁ |
+| 12 | 11 | 11 | C₁₁ with a fixed vertex |
+| 13 | 13 | **26** | C₁₃ |
+| 14 | 13 | **14** | C₇+7, C₇ × C₇ |
+
+**The mechanism.** μ\*_nm is about orbit *size*: a true set at least as large as the least orbit. m_iso(H) is about orbit *arithmetic*: the least edge budget at which the signed counts of the fixed classes can reach −1 (mod p). When every edge orbit of H has size divisible by p, every H-fixed graph has edge count divisible by p. Then m_iso(H) is a multiple of p, and it is kp for the least k at which the classes with at most kp edges can cancel the 1 from ∅. At prime p ≥ 11, C_p's only classes with p edges are the circulants with |S| = 1: one class, q of them, sign −1, and 1 − q ≢ 0. So k = 2, and **m_iso(C_p) = 2p exactly** (the Proposition's construction attains it). The n = 6 exception is the same effect at p = 3, and n = 10 and 14 are it at C_p acting with two cycles. A fixed vertex adds stars, which can cancel earlier: hence 11 at n = 12, not 22.
+
+**Reading.** So there is no "same formula" for the fusion rungs. The natural candidate is μ\*_{nm,iso}(n) = max over p-groups H of the least kp, as above. That is a subset-sum question about the signed class counts at the first few edge levels, the counting race at small budgets, not a closed formula. In each case found, the maximiser is a group of large p with few cycles (C_p, C_p+p), where only one or two levels need computing. A proof of an exact value at all n would need those levels' class counts for every such group (circulants and their two-cycle analogues), plus a bound showing the small-p groups never exceed them. Both look feasible but fiddly; the first is Turner-type counting, the second the counting race. Through n = 9 the max–min and min–max values agree; at n = 10 the min–max M\*_{nm,CR} is now at least 10, not 9.
+
+**Where the separation happens: between no fusion and N.** `nm_fusion_levels.py` computes one cyclic group's value at each fusion level with the same growing budget. N is built from the cycles, and N\* is found by brute force over S_n at n ≤ 10. Output: `outputs/nm_fusion_levels.txt`.
+
+| H, on n | none | cyc | N | N\* | iso |
+|---|---|---|---|---|---|
+| C₃+3, on 6 | 3 | 6 | 6 | 6 | 6 |
+| C₃ with 3 fixed points, on 6 | 1 | 3 | 3 | 3 | 6 |
+| C₅+5, on 10 | 5 | 10 | 10 | 10 | 10 |
+| C₅ with 5 fixed points, on 10 | 1 | **5** | 10 | 10 | 10 |
+| C₁₁, on 11 | 11 | 22 | 22 | = N (Turner) | 22 |
+| C₁₃, on 13 | 13 | 26 | 26 | = N (Turner) | 26 |
+| C₇+7, on 14 | 7 | 14 | 14 | not computed | 14 |
+
+- **The no-fusion rung is always μ\*_nm.** *Proposition:* m_none(H) is H's least edge orbit, so μ\*_{nm,none}(n) = μ\*_nm(n) for every n. Let O be a least edge orbit, and let f be true on ∅ and on the graph O only. For odd p, |O| is odd, so the signed count is 1 − 1 = 0. For p = 2 the congruence is mod 2, so the sign does not matter and the count is 2 ≡ 0. No nonempty fixed graph is smaller than O. ∎
+- **The jump happens at the first fusion, N.** Fusing by the normaliser is what groups the |S| = 1 circulants (or their two-cycle analogues) into one class of q graphs. That class cannot cancel ∅'s 1 by itself, so the budget doubles. In every case above, the group's value then stays the same up to iso, with one exception. C₃ with three fixed points goes 1 → 3 → 3 → 6: its normaliser cannot move the fixed triangle's edges onto edges between the cycle and the fixed points, but isomorphism can. That group is not the maximiser at n = 6 (C₃+3 is, at the N level), so the rung values themselves, as maxima over H, separate only at none → N. Through n = 7, the computed values agree: none = μ\*_nm, then N = N\* = iso.
+- **A cyc rung, the analogue of `threshold-beyond-mu.md`'s μ\*_cyc.** μ\*_{nm,cyc} is the max over H and one element σ of N(H) of the value with fusion by ⟨σ⟩. For every maximiser, cyc already equals N. The mechanism needs only one element: a primitive-root multiplier, which permutes the q classes at the first edge level cyclically, just as μ\*_cyc's proviso asks for an element of N(Γ) that permutes R's orbitals cyclically. For C_p the image of N on the orbits is itself cyclic (order q), so cyc = N there trivially.
+- **The fixed-point parallel.** The one group where cyc falls short is C₅ with 5 fixed points: cyc 5, N 10. Its N-value uses the multiplier on the 5-cycle together with permutations of the fixed points, and no single element provides both. This is the counterpart of the monotone side, where μ\*_cyc matches the *fixed-point-free* N\* level μ\*_{N\*}^fpf (`threshold-beyond-mu.md` §6). Here too the fixed-point-free maximisers (C_p, C_p+p) see no gap, and fixed points are where one element stops being enough. As maxima over H, cyc = N at every n computed, because the maximiser is fixed-point-free.
+- **N\\* never added anything** in these cases. Where N\* was computed (n = 6 and 10), it acts on H's edge orbits exactly as N does: the images have the same size, 12, 40 and 240.
 
 **Other settings** (`nm_settings.py`; outputs `outputs/nm_settings_*_3_7.txt`). Here H runs over cyclic p-groups only, one generator per p-power cycle type, even permutations only when G = A_n. The fusion is by G-orbits of H-fixed sets: for A_n these are A_n-orbits, which are finer than isomorphism classes. Candidates with more than 16 coordinate orbits were skipped; these are all small-p groups, which the counting race predicts cannot force.
 
@@ -253,4 +288,4 @@ Its outputs are in `outputs/rv_counting_degree{6,10,12,14,15,21}.txt`. A counter
 | `depth_verify.py FILE N points GROUPFILE` | independent check: the exact decision-tree depth by DP over all 3^N subcubes |
 | `rv_counting_degree.py`, `rv_counting_level2.py` | the counting filters |
 | `rv_wreath_ties.py` | structured ansatzes for 2^{q−1}:q |
-| `nm_ladder.py`, `nm_exhaustive.py`, `nm_values.py`, `nm_skipped8.py`, `nm_mu_formula.py`, `nm_settings.py`, `rv_rung_census.py`, `nm_z12.py`, `nm_minmax8.py` | the nm ladder of §3a: per-group verdicts and values at each fusion level, the exhaustive subgroup check, and the min–max values |
+| `nm_ladder.py`, `nm_exhaustive.py`, `nm_values.py`, `nm_skipped8.py`, `nm_mu_formula.py`, `nm_settings.py`, `rv_rung_census.py`, `nm_z12.py`, `nm_minmax8.py`, `nm_iso_small.py`, `nm_fusion_levels.py` | the nm ladder of §3a: per-group verdicts and values at each fusion level, the exhaustive subgroup check, and the min–max values |
