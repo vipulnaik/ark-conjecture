@@ -844,3 +844,8 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - The parallel paragraph's "proofs cover particular families only" now excepts the iso rung, which has an all-n theorem.
 - No nm result is affected: the comparison was the only place the monotone quantities entered.
 - Added the unconditional and claimed rungs (`arithmetic-of-density.md` §3.6) to the same sentence, so the comparison does not read as resting on (BCG).
+
+### 101. Digraphs, and Wright's hypotheses
+- **`nm_mp_dir.py`:** the directed iso rung for n = 3–16 satisfies Q_dir ≤ value ≤ 2Q_dir, with 2Q_dir at primes ≥ 5 and at n = 9, as predicted. Only n = 3 forces. m(2) = 2^a with no halving.
+- **Proved:** the directed first level is m(p) = p iff k ≡ −1 (mod p) for n = kp, because all p − 1 arc orbits of C_p give one class, the directed p-cycle. Not proved: the directed block rule.
+- **Wright:** the counting term's citation is split into its three inputs (asymmetry, unlabelled ~ labelled/s!, no isolated vertices), with the ranges read from the papers. The Glasgow paper's volume and pages are still to be confirmed.

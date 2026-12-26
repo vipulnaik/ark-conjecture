@@ -1,0 +1,14 @@
+n=3 mu_iso_dir=6 (= all 6 arcs: forced by C3) Q_dir=3 m(3)=6
+n=4 mu_iso_dir=4 Q_dir=4 m(2)=4 m(3)=3
+n=5 mu_iso_dir=10 Q_dir=5 m(2)=4 m(5)=10
+n=6 mu_iso_dir=5 Q_dir=5 m(3)=3 m(5)=5
+n=7 mu_iso_dir=14 Q_dir=7 m(3)=3 m(7)=14
+n=8 mu_iso_dir=8 Q_dir=8 m(2)=8 m(7)=7
+n=9 mu_iso_dir=18 Q_dir=9 m(2)=8 m(3)=18
+n=10 mu_iso_dir=10 Q_dir=9 m(3)=9 m(5)=10
+n=11 mu_iso_dir=22 Q_dir=11 m(5)=10 m(11)=22
+n=12 mu_iso_dir=11 Q_dir=11 m(2)=4 m(3)=6 m(11)=11
+n=13 mu_iso_dir=26 Q_dir=13 m(2)=4 m(3)=3 m(13)=26
+n=14 mu_iso_dir=14 Q_dir=13 m(7)=14 m(11)=3 m(13)=13
+n=15 mu_iso_dir=14 Q_dir=7 m(3)=3 m(5)=10 m(7)=14
+n=16 mu_iso_dir=16 Q_dir=16 m(2)=16 m(3)=3 m(5)=5

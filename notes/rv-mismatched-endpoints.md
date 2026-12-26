@@ -234,7 +234,12 @@ The reason is structural. With at most E edges the subset sums 1 + Σ are finite
 
 *Proof.* With isolated vertices added, each such class has |X| = C(n, s)·s!, and Lucas gives C(n, s) ≡ C(r, s) (mod p). So every one of them contributes the same residue a = (−1)^e s!·C(r, s), and a ≢ 0 because s ≤ r < p. Choosing j of them gives 1 + ja, and j ≡ −a^{−1} (mod p) is available with 0 ≤ j ≤ p − 1. ∎
 
-No subset-sum theorem is needed: the asymmetric graphs supply one residue with large multiplicity, as the circulants did in the window argument. By Wright (Acta Math. 126 (1971)), once e/s − (log s)/2 → ∞ almost all labelled (s, e) graphs are asymmetric and have no isolated vertex. So A(s, e) ~ C(C(s, 2), e)/s!. Taking e ≈ s log s, log A(s, e) grows like s(log s)², so A(s, e) ≥ p as soon as s is of order log p/(log log p)², with e of order log p / log log p. Hence:
+No subset-sum theorem is needed: the asymmetric graphs supply one residue with large multiplicity, as the circulants did in the window argument. Three facts give A(s, e) ~ C(C(s, 2), e)/s! once e/s − (log s)/2 → ∞:
+- almost all labelled (s, e) graphs are asymmetric (Wright, *Asymmetric and symmetric graphs*, Glasgow Math. J., received 1972, Theorem 1, the Erdős–Rényi announcement);
+- the number of unlabelled (s, e) graphs is then asymptotic to the labelled number divided by s! (Wright, *Graphs on unlabelled nodes with a given number of edges*, Acta Math. 126 (1971), whose range is s(log s + 2ω(s))/2 ≤ e ≤ C(s, 2) − s(log s + 2ω(s))/2 with ω → ∞);
+- in the same range almost no (s, e) graph has an isolated vertex (Erdős–Rényi).
+
+The hypotheses were read from the papers' opening pages and abstracts; the volume and pages of the Glasgow paper are still to be confirmed. Taking e ≈ s log s, log A(s, e) grows like s(log s)², so A(s, e) ≥ p as soon as s is of order log p/(log log p)², with e of order log p / log log p. Hence:
 - if n mod p ≥ c·log p/(log log p)², then **m(p) = O(log p / log log p)**;
 - otherwise m(p) ≤ M_bal(r) ≤ C(r, 2) = O((log p)²/(log log p)⁴).
 
@@ -310,6 +315,20 @@ These are arithmetic coincidences among highly symmetric classes: stars, cliques
 - **cyc = N on every maximiser.** The mechanism needs only one element: a primitive-root multiplier, which permutes the q classes at the first edge level cyclically, just as μ\*_cyc's proviso asks for an element of N(Γ) that permutes R's orbitals cyclically. For C_p the image of N on the orbits is itself cyclic (order q), so cyc = N there trivially.
 - **Fixed points.** The one group where cyc falls short is C₅ with 5 fixed points: cyc 5, N 10. Its N-value uses the multiplier on the 5-cycle together with permutations of the fixed points, and no single element provides both. This is the fixed-point effect from the parallel above: the fixed-point-free maximisers (C_p, C_p+p) see no gap. As maxima over H, cyc = N at every n computed, because the maximiser is fixed-point-free.
 - **N\* never added anything** in these cases. Where N\* was computed (n = 6 and 10), it acts on H's edge orbits exactly as N does: the images have the same size, 12, 40 and 240.
+
+**The iso rung for digraphs** (`nm_mp_dir.py`, `outputs/nm_mp_dir.txt`). The class-size lemma holds for any G-set, so m(p) again depends only on p, and can be computed from a Sylow subgroup acting on arcs. Let Q_dir(n) be the largest prime power dividing n or n − 1, with p = 2 included at full size.
+
+| n | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Q_dir | 3 | 4 | 5 | 5 | 7 | 8 | 9 | 9 | 11 | 11 | 13 | 13 | 7 | 16 |
+| μ\*_{nm,iso,dir} | forced | 4 | 10 | 5 | 14 | 8 | 18 | 10 | 22 | 11 | 26 | 14 | 14 | 16 |
+
+The prediction holds through n = 16: Q_dir ≤ μ\*_{nm,iso,dir} ≤ 2Q_dir, with 2Q_dir at every prime n ≥ 5 and at n = 9. Only n = 3 forces. Three differences from graphs:
+- **p = 2 is not halved:** m(2) = 2^a (8 at n = 8, 9; 16 at n = 16). Arc orbits of a 2-group have no antipodal halving, as in the directed μ\*_nm formula.
+- **No forcing at n = 5, 7.** Directed C_p has p − 1 arc orbits that all give the same class, the directed p-cycle. That class contributes −k(p − 1) ≡ k for n = kp, so the first level works iff k ≡ −1 (mod p), and n = p always goes to 2p. The richer second level then always succeeds in the data, unlike graphs at p = 5, 7.
+- **Constant 2 rather than 3, so far.** No directed value exceeds 2Q_dir to n = 16.
+
+Not proved here: the directed analogue of the block rule and window argument. The first-level criterion above is the only directed statement proved.
 
 **Other settings** (`nm_settings.py`; outputs `outputs/nm_settings_*_3_7.txt`). Here H runs over cyclic p-groups only, one generator per p-power cycle type, even permutations only when G = A_n. The fusion is by G-orbits of H-fixed sets: for A_n these are A_n-orbits, which are finer than isomorphism classes. Candidates with more than 16 coordinate orbits were skipped; these are all small-p groups, which the counting race predicts cannot force.
 
@@ -409,4 +428,4 @@ Its outputs are in `outputs/rv_counting_degree{6,10,12,14,15,21}.txt`. A counter
 | `depth_verify.py FILE N points GROUPFILE` | independent check: the exact decision-tree depth by DP over all 3^N subcubes |
 | `rv_counting_degree.py`, `rv_counting_level2.py` | the counting filters |
 | `rv_wreath_ties.py` | structured ansatzes for 2^{q−1}:q |
-| `nm_ladder.py`, `nm_exhaustive.py`, `nm_values.py`, `nm_skipped8.py`, `nm_mu_formula.py`, `nm_settings.py`, `rv_rung_census.py`, `nm_z12.py`, `nm_minmax8.py`, `nm_iso_small.py`, `nm_fusion_levels.py`, `nm_iso_by_p.py`, `nm_mp.py`, `nm_level2p.py`, `nm_level3p_bound.py`, `nm_fixedpts.py`, `nm_fixedpts_scan.py`, `nm_fixedpts_r.py`, `nm_blockrule.py`, `nm_blockrule_general.py`, `nm_crbal.py` | the nm ladder of §3a: per-group verdicts and values at each fusion level, the exhaustive subgroup check, and the min–max values |
+| `nm_ladder.py`, `nm_exhaustive.py`, `nm_values.py`, `nm_skipped8.py`, `nm_mu_formula.py`, `nm_settings.py`, `rv_rung_census.py`, `nm_z12.py`, `nm_minmax8.py`, `nm_iso_small.py`, `nm_fusion_levels.py`, `nm_iso_by_p.py`, `nm_mp.py`, `nm_level2p.py`, `nm_level3p_bound.py`, `nm_fixedpts.py`, `nm_fixedpts_scan.py`, `nm_fixedpts_r.py`, `nm_blockrule.py`, `nm_blockrule_general.py`, `nm_crbal.py`, `nm_mp_dir.py` | the nm ladder of §3a: per-group verdicts and values at each fusion level, the exhaustive subgroup check, and the min–max values |
