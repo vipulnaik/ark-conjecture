@@ -1,0 +1,289 @@
+=== n = 7 (N = 21) ===
+  p=2 C2               t= 16 minorb=  1 none=mismatch-feasible N=mismatch-feasible[1088] N*=mismatch-feasible[1088] iso=mismatch-feasible[720]
+  p=2 C2+2             t= 13 minorb=  1 none=mismatch-feasible N=mismatch-feasible[804] N*=mismatch-feasible[804] iso=mismatch-feasible[596]
+  p=2 C2+2+2           t= 12 minorb=  1 none=mismatch-feasible N=mismatch-feasible[384] N*=mismatch-feasible[384] iso=mismatch-feasible[336]
+  p=2 C2+4             t=  7 minorb=  1 none=mismatch-feasible N=mismatch-feasible[96] N*=mismatch-feasible[96] iso=mismatch-feasible[96]
+  p=2 C4               t=  8 minorb=  1 none=mismatch-feasible N=mismatch-feasible[80] N*=mismatch-feasible[80] iso=mismatch-feasible[80]
+  p=2 Syl2             t= 16 minorb=  1 none=mismatch-feasible N=mismatch-feasible[1088] N*=mismatch-feasible[1088] iso=mismatch-feasible[720]
+  p=2 Syl2+2           t= 12 minorb=  1 none=mismatch-feasible N=mismatch-feasible[536] N*=mismatch-feasible[536] iso=mismatch-feasible[368]
+  p=2 Syl2+2+2         t=  9 minorb=  1 none=mismatch-feasible N=mismatch-feasible[120] N*=mismatch-feasible[120] iso=mismatch-feasible[120]
+  p=2 Syl2+4           t=  6 minorb=  1 none=mismatch-feasible N=mismatch-feasible[64] N*=mismatch-feasible[64] iso=mismatch-feasible[64]
+  p=2 Syl4             t=  8 minorb=  1 none=mismatch-feasible N=mismatch-feasible[80] N*=mismatch-feasible[80] iso=mismatch-feasible[80]
+  p=3 C3               t= 11 minorb=  1 none=mismatch-feasible N=mismatch-feasible[180] N*=mismatch-feasible[180] iso=mismatch-feasible[168]
+  p=3 C3+3             t=  7 minorb=  3 none=mismatch-feasible N=mismatch-feasible[40] N*=mismatch-feasible[40] iso=mismatch-feasible[40]
+  p=3 Syl3             t= 11 minorb=  1 none=mismatch-feasible N=mismatch-feasible[180] N*=mismatch-feasible[180] iso=mismatch-feasible[168]
+  p=3 Syl3+3           t=  5 minorb=  3 none=mismatch-feasible N=mismatch-feasible[20] N*=mismatch-feasible[20] iso=mismatch-feasible[20]
+  p=5 C5               t=  5 minorb=  1 none=mismatch-feasible N=mismatch-feasible[18] N*=mismatch-feasible[18] iso=mismatch-feasible[18]
+  p=5 Syl5             t=  5 minorb=  1 none=mismatch-feasible N=mismatch-feasible[18] N*=mismatch-feasible[18] iso=mismatch-feasible[18]
+  p=7 C7               t=  3 minorb=  7 none=mismatch-feasible N=FORCES[4] N*=FORCES[4] iso=FORCES[4]
+  p=7 Syl7             t=  3 minorb=  7 none=mismatch-feasible N=FORCES[4] N*=FORCES[4] iso=FORCES[4]
+  mu*_nm candidate max: 7 via C7 (p=7)
+  all 1044 classes: global balance alone FORCES; simultaneous congruences: INFEASIBLE; with balance: INFEASIBLE
+=== n = 8 (N = 28) ===
+  p=2 C2               t= 22 minorb=  1 none=mismatch-feasible N=mismatch-feasible[10192] N*=mismatch-feasible[10192] iso=mismatch-feasible[7066]
+  p=2 C2+2             t= 18 minorb=  1 none=mismatch-feasible N=mismatch-feasible[6420] N*=mismatch-feasible[6420] iso=mismatch-feasible[4655]
+  p=2 C2+2+2           t= 16 minorb=  1 none=mismatch-feasible N=mismatch-feasible[3184] N*=mismatch-feasible[3184] iso=mismatch-feasible[2572]
+  p=2 C2+2+2+2         t= 16 minorb=  1 none=mismatch-feasible N=mismatch-feasible[862] N*=mismatch-feasible[862] iso=mismatch-feasible[694]
+  p=2 C2+2+4           t= 10 minorb=  1 none=mismatch-feasible N=mismatch-feasible[264] N*=mismatch-feasible[264] iso=mismatch-feasible[218]
+  p=2 C2+4             t= 10 minorb=  1 none=mismatch-feasible N=mismatch-feasible[480] N*=mismatch-feasible[480] iso=mismatch-feasible[420]
+  p=2 C4               t= 12 minorb=  1 none=mismatch-feasible N=mismatch-feasible[360] N*=mismatch-feasible[360] iso=mismatch-feasible[348]
+  p=2 C4+4             t=  8 minorb=  2 none=mismatch-feasible N=mismatch-feasible[60] N*=mismatch-feasible[60] iso=mismatch-feasible[50]
+  p=2 C8               t=  4 minorb=  4 none=mismatch-feasible N=mismatch-feasible[12] N*=mismatch-feasible[12] iso=mismatch-feasible[12]
+  p=2 Syl2             t= 22 minorb=  1 none=mismatch-feasible N=mismatch-feasible[10192] N*=mismatch-feasible[10192] iso=mismatch-feasible[7066]
+  p=2 Syl2+2           t= 17 minorb=  1 none=mismatch-feasible N=mismatch-feasible[4280] N*=mismatch-feasible[4280] iso=mismatch-feasible[2842]
+  p=2 Syl2+2+2         t= 13 minorb=  1 none=mismatch-feasible N=mismatch-feasible[968] N*=mismatch-feasible[968] iso=mismatch-feasible[818]
+  p=2 Syl2+2+2+2       t= 10 minorb=  1 none=mismatch-feasible N=mismatch-feasible[90] N*=mismatch-feasible[90] iso=mismatch-feasible[90]
+  p=2 Syl2+2+4         t=  7 minorb=  1 none=mismatch-feasible N=mismatch-feasible[80] N*=mismatch-feasible[80] iso=mismatch-feasible[68]
+  p=2 Syl2+4           t=  9 minorb=  1 none=mismatch-feasible N=mismatch-feasible[320] N*=mismatch-feasible[320] iso=mismatch-feasible[260]
+  p=2 Syl4             t= 12 minorb=  1 none=mismatch-feasible N=mismatch-feasible[360] N*=mismatch-feasible[360] iso=mismatch-feasible[348]
+  p=2 Syl4+4           t=  5 minorb=  2 none=mismatch-feasible N=mismatch-feasible[20] N*=mismatch-feasible[20] iso=mismatch-feasible[20]
+  p=2 Syl8             t=  3 minorb=  4 none=mismatch-feasible N=mismatch-feasible[8] N*=mismatch-feasible[8] iso=mismatch-feasible[8]
+  p=3 C3               t= 16 minorb=  1 none=mismatch-feasible N=mismatch-feasible[1088] N*=mismatch-feasible[1088] iso=mismatch-feasible[1024]
+  p=3 C3+3             t= 10 minorb=  1 none=mismatch-feasible N=mismatch-feasible[192] N*=mismatch-feasible[192] iso=mismatch-feasible[192]
+  p=3 Syl3             t= 16 minorb=  1 none=mismatch-feasible N=mismatch-feasible[1088] N*=mismatch-feasible[1088] iso=mismatch-feasible[1024]
+  p=3 Syl3+3           t=  8 minorb=  1 none=mismatch-feasible N=mismatch-feasible[96] N*=mismatch-feasible[96] iso=mismatch-feasible[96]
+  p=5 C5               t=  8 minorb=  1 none=mismatch-feasible N=mismatch-feasible[60] N*=mismatch-feasible[60] iso=mismatch-feasible[60]
+  p=5 Syl5             t=  8 minorb=  1 none=mismatch-feasible N=mismatch-feasible[60] N*=mismatch-feasible[60] iso=mismatch-feasible[60]
+  p=7 C7               t=  4 minorb=  7 none=mismatch-feasible N=mismatch-feasible[8] N*=mismatch-feasible[8] iso=mismatch-feasible[8]
+  p=7 Syl7             t=  4 minorb=  7 none=mismatch-feasible N=mismatch-feasible[8] N*=mismatch-feasible[8] iso=mismatch-feasible[8]
+  mu*_nm candidate max: 7 via C7 (p=7)
+=== n = 9 (N = 36) ===
+  p=2 C2               t= 29 minorb=  1 skipped (t > 16)
+  p=2 C2+2             t= 24 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2           t= 21 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2+2         t= 20 minorb=  1 skipped (t > 16)
+  p=2 C2+2+4           t= 13 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[1764]
+  p=2 C2+4             t= 14 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[2376]
+  p=2 C4               t= 17 minorb=  1 skipped (t > 16)
+  p=2 C4+4             t= 10 minorb=  2 none=mismatch-feasible iso=mismatch-feasible[196]
+  p=2 C8               t=  5 minorb=  4 none=mismatch-feasible iso=mismatch-feasible[24]
+  p=2 Syl2             t= 29 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2           t= 23 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2         t= 18 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2+2       t= 14 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[996]
+  p=2 Syl2+2+4         t= 10 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[520]
+  p=2 Syl2+4           t= 13 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[1416]
+  p=2 Syl4             t= 17 minorb=  1 skipped (t > 16)
+  p=2 Syl4+4           t=  7 minorb=  2 none=mismatch-feasible iso=mismatch-feasible[72]
+  p=2 Syl8             t=  4 minorb=  4 none=mismatch-feasible iso=mismatch-feasible[16]
+  p=3 C3               t= 22 minorb=  1 skipped (t > 16)
+  p=3 C3+3             t= 14 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[1052]
+  p=3 C3+3+3           t= 12 minorb=  3 none=mismatch-feasible iso=mismatch-feasible[137]
+  p=3 C9               t=  4 minorb=  9 none=mismatch-feasible iso=mismatch-feasible[8]
+  p=3 Syl3             t= 22 minorb=  1 skipped (t > 16)
+  p=3 Syl3+3           t= 12 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[516]
+  p=3 Syl3+3+3         t=  6 minorb=  3 none=mismatch-feasible iso=mismatch-feasible[20]
+  p=3 Syl9             t=  2 minorb=  9 none=mismatch-feasible iso=mismatch-feasible[4]
+  p=5 C5               t= 12 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[270]
+  p=5 Syl5             t= 12 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[270]
+  p=7 C7               t=  6 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[24]
+  p=7 Syl7             t=  6 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[24]
+  mu*_nm candidate max: 9 via C9 (p=3)
+=== n = 10 (N = 45) ===
+  p=2 C2               t= 37 minorb=  1 skipped (t > 16)
+  p=2 C2+2             t= 31 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2           t= 27 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2+2         t= 25 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2+2+2       t= 25 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2+4         t= 17 minorb=  1 skipped (t > 16)
+  p=2 C2+2+4           t= 17 minorb=  1 skipped (t > 16)
+  p=2 C2+4             t= 19 minorb=  1 skipped (t > 16)
+  p=2 C2+4+4           t= 13 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[936]
+  p=2 C2+8             t=  7 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[72]
+  p=2 C4               t= 23 minorb=  1 skipped (t > 16)
+  p=2 C4+4             t= 13 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[996]
+  p=2 C8               t=  7 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[72]
+  p=2 Syl2             t= 37 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2           t= 30 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2         t= 24 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2+2       t= 19 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2+2+2     t= 15 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[544]
+  p=2 Syl2+2+2+4       t= 11 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[368]
+  p=2 Syl2+2+4         t= 14 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[4032]
+  p=2 Syl2+4           t= 18 minorb=  1 skipped (t > 16)
+  p=2 Syl2+4+4         t=  8 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[144]
+  p=2 Syl2+8           t=  5 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[32]
+  p=2 Syl4             t= 23 minorb=  1 skipped (t > 16)
+  p=2 Syl4+4           t= 10 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[352]
+  p=2 Syl8             t=  6 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[48]
+  p=3 C3               t= 29 minorb=  1 skipped (t > 16)
+  p=3 C3+3             t= 19 minorb=  1 skipped (t > 16)
+  p=3 C3+3+3           t= 15 minorb=  3 none=mismatch-feasible iso=mismatch-feasible[930]
+  p=3 C9               t=  5 minorb=  9 none=mismatch-feasible iso=mismatch-feasible[16]
+  p=3 Syl3             t= 29 minorb=  1 skipped (t > 16)
+  p=3 Syl3+3           t= 17 minorb=  1 skipped (t > 16)
+  p=3 Syl3+3+3         t=  9 minorb=  3 none=mismatch-feasible iso=mismatch-feasible[120]
+  p=3 Syl9             t=  3 minorb=  9 none=mismatch-feasible iso=mismatch-feasible[8]
+  p=5 C5               t= 17 minorb=  1 skipped (t > 16)
+  p=5 C5+5             t=  9 minorb=  5 none=mismatch-feasible iso=mismatch-feasible[46]
+  p=5 Syl5             t= 17 minorb=  1 skipped (t > 16)
+  p=5 Syl5+5           t=  5 minorb=  5 none=mismatch-feasible iso=mismatch-feasible[12]
+  p=7 C7               t=  9 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[80]
+  p=7 Syl7             t=  9 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[80]
+  mu*_nm candidate max: 9 via C9 (p=3)
+=== n = 11 (N = 55) ===
+  p=2 C2               t= 46 minorb=  1 skipped (t > 16)
+  p=2 C2+2             t= 39 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2           t= 34 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2+2         t= 31 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2+2+2       t= 30 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2+4         t= 21 minorb=  1 skipped (t > 16)
+  p=2 C2+2+4           t= 22 minorb=  1 skipped (t > 16)
+  p=2 C2+4             t= 25 minorb=  1 skipped (t > 16)
+  p=2 C2+4+4           t= 16 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[7392]
+  p=2 C2+8             t=  9 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[288]
+  p=2 C4               t= 30 minorb=  1 skipped (t > 16)
+  p=2 C4+4             t= 17 minorb=  1 skipped (t > 16)
+  p=2 C8               t= 10 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[240]
+  p=2 Syl2             t= 46 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2           t= 38 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2         t= 31 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2+2       t= 25 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2+2+2     t= 20 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2+4       t= 15 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[5568]
+  p=2 Syl2+2+4         t= 19 minorb=  1 skipped (t > 16)
+  p=2 Syl2+4           t= 24 minorb=  1 skipped (t > 16)
+  p=2 Syl2+4+4         t= 11 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[1088]
+  p=2 Syl2+8           t=  7 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[128]
+  p=2 Syl4             t= 30 minorb=  1 skipped (t > 16)
+  p=2 Syl4+4           t= 14 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[2032]
+  p=2 Syl8             t=  9 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[160]
+  p=3 C3               t= 37 minorb=  1 skipped (t > 16)
+  p=3 C3+3             t= 25 minorb=  1 skipped (t > 16)
+  p=3 C3+3+3           t= 19 minorb=  1 skipped (t > 16)
+  p=3 C9               t=  7 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[48]
+  p=3 Syl3             t= 37 minorb=  1 skipped (t > 16)
+  p=3 Syl3+3           t= 23 minorb=  1 skipped (t > 16)
+  p=3 Syl3+3+3         t= 13 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[968]
+  p=3 Syl9             t=  5 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[24]
+  p=5 C5               t= 23 minorb=  1 skipped (t > 16)
+  p=5 C5+5             t= 11 minorb=  5 none=mismatch-feasible iso=mismatch-feasible[162]
+  p=5 Syl5             t= 23 minorb=  1 skipped (t > 16)
+  p=5 Syl5+5           t=  7 minorb=  5 none=mismatch-feasible iso=mismatch-feasible[42]
+  p=7 C7               t= 13 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[360]
+  p=7 Syl7             t= 13 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[360]
+  p=11 C11              t=  5 minorb= 11 none=mismatch-feasible iso=mismatch-feasible[8]
+  p=11 Syl11            t=  5 minorb= 11 none=mismatch-feasible iso=mismatch-feasible[8]
+  mu*_nm candidate max: 11 via C11 (p=11)
+=== n = 12 (N = 66) ===
+  p=2 C2               t= 56 minorb=  1 skipped (t > 16)
+  p=2 C2+2             t= 48 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2           t= 42 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2+2         t= 38 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2+2+2       t= 36 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2+2+2+2     t= 36 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2+2+4       t= 26 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2+4         t= 26 minorb=  1 skipped (t > 16)
+  p=2 C2+2+4           t= 28 minorb=  1 skipped (t > 16)
+  p=2 C2+2+4+4         t= 20 minorb=  1 skipped (t > 16)
+  p=2 C2+2+8           t= 12 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[720]
+  p=2 C2+4             t= 32 minorb=  1 skipped (t > 16)
+  p=2 C2+4+4           t= 20 minorb=  1 skipped (t > 16)
+  p=2 C2+8             t= 12 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[1296]
+  p=2 C4               t= 38 minorb=  1 skipped (t > 16)
+  p=2 C4+4             t= 22 minorb=  1 skipped (t > 16)
+  p=2 C4+4+4           t= 18 minorb=  2 skipped (t > 16)
+  p=2 C4+8             t= 10 minorb=  2 none=mismatch-feasible iso=mismatch-feasible[288]
+  p=2 C8               t= 14 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[1080]
+  p=2 Syl2             t= 56 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2           t= 47 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2         t= 39 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2+2       t= 32 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2+2+2     t= 26 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2+2+2+2   t= 21 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2+2+4     t= 16 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[2984]
+  p=2 Syl2+2+2+4       t= 20 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+4         t= 25 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+4+4       t= 12 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[1080]
+  p=2 Syl2+2+8         t=  8 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[160]
+  p=2 Syl2+4           t= 31 minorb=  1 skipped (t > 16)
+  p=2 Syl2+4+4         t= 15 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[8504]
+  p=2 Syl2+8           t= 10 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[544]
+  p=2 Syl4             t= 38 minorb=  1 skipped (t > 16)
+  p=2 Syl4+4           t= 19 minorb=  1 skipped (t > 16)
+  p=2 Syl4+4+4         t=  9 minorb=  2 none=mismatch-feasible iso=mismatch-feasible[120]
+  p=2 Syl4+8           t=  6 minorb=  2 none=mismatch-feasible iso=mismatch-feasible[64]
+  p=2 Syl8             t= 13 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[720]
+  p=3 C3               t= 46 minorb=  1 skipped (t > 16)
+  p=3 C3+3             t= 32 minorb=  1 skipped (t > 16)
+  p=3 C3+3+3           t= 24 minorb=  1 skipped (t > 16)
+  p=3 C3+3+3+3         t= 22 minorb=  3 skipped (t > 16)
+  p=3 C3+9             t=  8 minorb=  3 none=mismatch-feasible iso=mismatch-feasible[64]
+  p=3 C9               t= 10 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[160]
+  p=3 Syl3             t= 46 minorb=  1 skipped (t > 16)
+  p=3 Syl3+3           t= 30 minorb=  1 skipped (t > 16)
+  p=3 Syl3+3+3         t= 18 minorb=  1 skipped (t > 16)
+  p=3 Syl3+3+3+3       t= 10 minorb=  3 none=mismatch-feasible iso=mismatch-feasible[90]
+  p=3 Syl3+9           t=  4 minorb=  3 none=mismatch-feasible iso=mismatch-feasible[16]
+  p=3 Syl9             t=  8 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[80]
+  p=5 C5               t= 30 minorb=  1 skipped (t > 16)
+  p=5 C5+5             t= 14 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[788]
+  p=5 Syl5             t= 30 minorb=  1 skipped (t > 16)
+  p=5 Syl5+5           t= 10 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[204]
+  p=7 C7               t= 18 minorb=  1 skipped (t > 16)
+  p=7 Syl7             t= 18 minorb=  1 skipped (t > 16)
+  p=11 C11              t=  6 minorb= 11 none=mismatch-feasible iso=mismatch-feasible[16]
+  p=11 Syl11            t=  6 minorb= 11 none=mismatch-feasible iso=mismatch-feasible[16]
+  mu*_nm candidate max: 11 via C11 (p=11)
+=== n = 13 (N = 78) ===
+  p=2 C2               t= 67 minorb=  1 skipped (t > 16)
+  p=2 C2+2             t= 58 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2           t= 51 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2+2         t= 46 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2+2+2       t= 43 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2+2+2+2     t= 42 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2+2+4       t= 31 minorb=  1 skipped (t > 16)
+  p=2 C2+2+2+4         t= 32 minorb=  1 skipped (t > 16)
+  p=2 C2+2+4           t= 35 minorb=  1 skipped (t > 16)
+  p=2 C2+2+4+4         t= 24 minorb=  1 skipped (t > 16)
+  p=2 C2+2+8           t= 15 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[5568]
+  p=2 C2+4             t= 40 minorb=  1 skipped (t > 16)
+  p=2 C2+4+4           t= 25 minorb=  1 skipped (t > 16)
+  p=2 C2+8             t= 16 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[7296]
+  p=2 C4               t= 47 minorb=  1 skipped (t > 16)
+  p=2 C4+4             t= 28 minorb=  1 skipped (t > 16)
+  p=2 C4+4+4           t= 21 minorb=  2 skipped (t > 16)
+  p=2 C4+8             t= 12 minorb=  2 none=mismatch-feasible iso=mismatch-feasible[1152]
+  p=2 C8               t= 19 minorb=  1 skipped (t > 16)
+  p=2 Syl2             t= 67 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2           t= 57 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2         t= 48 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2+2       t= 40 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2+2+2     t= 33 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2+2+2+2   t= 27 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2+2+4     t= 21 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+2+4       t= 26 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+4         t= 32 minorb=  1 skipped (t > 16)
+  p=2 Syl2+2+4+4       t= 16 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[16688]
+  p=2 Syl2+2+8         t= 11 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[1152]
+  p=2 Syl2+4           t= 39 minorb=  1 skipped (t > 16)
+  p=2 Syl2+4+4         t= 20 minorb=  1 skipped (t > 16)
+  p=2 Syl2+8           t= 14 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[2944]
+  p=2 Syl4             t= 47 minorb=  1 skipped (t > 16)
+  p=2 Syl4+4           t= 25 minorb=  1 skipped (t > 16)
+  p=2 Syl4+4+4         t= 12 minorb=  2 none=mismatch-feasible iso=mismatch-feasible[816]
+  p=2 Syl4+8           t=  8 minorb=  2 none=mismatch-feasible iso=mismatch-feasible[256]
+  p=2 Syl8             t= 18 minorb=  1 skipped (t > 16)
+  p=3 C3               t= 56 minorb=  1 skipped (t > 16)
+  p=3 C3+3             t= 40 minorb=  1 skipped (t > 16)
+  p=3 C3+3+3           t= 30 minorb=  1 skipped (t > 16)
+  p=3 C3+3+3+3         t= 26 minorb=  3 skipped (t > 16)
+  p=3 C3+9             t= 10 minorb=  3 none=mismatch-feasible iso=mismatch-feasible[256]
+  p=3 C9               t= 14 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[720]
+  p=3 Syl3             t= 56 minorb=  1 skipped (t > 16)
+  p=3 Syl3+3           t= 38 minorb=  1 skipped (t > 16)
+  p=3 Syl3+3+3         t= 24 minorb=  1 skipped (t > 16)
+  p=3 Syl3+3+3+3       t= 14 minorb=  3 none=mismatch-feasible iso=mismatch-feasible[996]
+  p=3 Syl3+9           t=  6 minorb=  3 none=mismatch-feasible iso=mismatch-feasible[64]
+  p=3 Syl9             t= 12 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[360]
+  p=5 C5               t= 38 minorb=  1 skipped (t > 16)
+  p=5 C5+5             t= 18 minorb=  1 skipped (t > 16)
+  p=5 Syl5             t= 38 minorb=  1 skipped (t > 16)
+  p=5 Syl5+5           t= 14 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[1164]
+  p=7 C7               t= 24 minorb=  1 skipped (t > 16)
+  p=7 Syl7             t= 24 minorb=  1 skipped (t > 16)
+  p=11 C11              t=  8 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[48]
+  p=11 Syl11            t=  8 minorb=  1 none=mismatch-feasible iso=mismatch-feasible[48]
+  p=13 C13              t=  6 minorb= 13 none=mismatch-feasible iso=mismatch-feasible[14]
+  p=13 Syl13            t=  6 minorb= 13 none=mismatch-feasible iso=mismatch-feasible[14]
+  mu*_nm candidate max: 13 via C13 (p=13)

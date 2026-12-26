@@ -67,7 +67,7 @@
 
 KSS give evasiveness at every prime power, and at n = 6 as a separate case (`pc` A33). The large-n density results are in `aod` and `oen` and are not repeated here.
 
-The last column asks whether some non-evasive graph property, not necessarily monotone, has f(∅) ≠ f(K_n). "Counting" refers to the parity argument of `oen` §7.14.
+The last column asks whether some non-evasive graph property, not necessarily monotone, has f(∅) ≠ f(K_n). "Counting" refers to the parity argument of `oen` §7.14. "nm rungs" are the ladder of `rv-mismatched-endpoints.md` §3a. Its values at n ≤ 13 are in the second table below.
 
 | n | monotone | non-evasive with mismatched endpoints |
 |---|---|---|
@@ -78,12 +78,12 @@ The last column asks whether some non-evasive graph property, not necessarily mo
 | 5 | evasive (KSS). Up to negation there is exactly one non-evasive property, Adamaszek's (11 classes; not monotone), and its endpoints are **matched** (`sdv` §13a, `oen` §7.14). | none: Adamaszek's is the only candidate, and counting forces matched |
 | **6** | evasive (KSS). OCR census (`oen` §7.9): only P1 and its dual P2 are OCR. Both are ℚ-acyclic with torsion, not ℤ-acyclic. | **undecided** after about 5 h across CP-SAT, two DFS versions and counting (`oen` §7.14). All four second-level skeletons pass the counting. |
 | 7 | evasive (KSS) | none: counting forces matched |
-| 8 | evasive (KSS) | not examined |
-| 9 | evasive (KSS) | not examined |
-| **10** | **open**, and the first open case. The Iso frame forces a spanning member with ≥ 20 edges. The 2K₅, +K₅₅, +Petersen and small templates all fail. Small-support groups have too many invariant graphs to enumerate (`oen` §7.9; `sdv` for the CSP runs). | not examined |
+| 8 | evasive (KSS) | not known. No p-subgroup's congruence forces matched endpoints, at any fusion level (nm rungs, exhaustive) |
+| 9 | evasive (KSS) | not known. No candidate p-group forces matched endpoints at the iso level (nm rungs) |
+| **10** | **open**, and the first open case. The Iso frame forces a spanning member with ≥ 20 edges. The 2K₅, +K₅₅, +Petersen and small templates all fail. Small-support groups have too many invariant graphs to enumerate (`oen` §7.9; `sdv` for the CSP runs). | not known. No candidate p-group forces matched endpoints at the iso level (nm rungs) |
 | 11 | evasive (KSS) | **open**: counting forces nothing (k = ±2) (`oen` §7.14) |
-| 12 | open (`sdv` for the battery status) | not examined |
-| 13 | evasive (KSS) | not examined |
+| 12 | open (`sdv` for the battery status) | not known. No candidate p-group forces matched endpoints at the iso level (nm rungs) |
+| 13 | evasive (KSS) | not known. C₁₃ and the other candidates force nothing at the iso level (nm rungs) |
 | 14 | open | not examined |
 | 15 | open | not examined |
 | 16 | evasive (KSS) | not examined |
@@ -91,6 +91,17 @@ The last column asks whether some non-evasive graph property, not necessarily mo
 | 18 | open. M\*_OCR(18) ≥ 81 has a hand proof (`bsr` §7.9, §7.11 ledger) | not examined |
 | 19 | evasive (KSS) | not examined |
 | 34, 50, 98 | open. The field family fails at each (`bsr` §7.11 ledger) | not examined |
+
+*The nm ladder for graph properties* (`rv-mismatched-endpoints.md` §3a, with the definitions and footnotes). Value N = C(n,2) means that rung forces matched endpoints.
+
+| n | N | μ\*_nm | μ\*_{nm,N} = μ\*_{nm,N\*} = μ\*_{nm,iso} | M\*_{nm,OCR} (with balance) | M\*_{nm,NE} |
+|---|---|---|---|---|---|
+| 4 | 6 | 3 | 3 | 3 | 6 |
+| 5 | 10 | 5 | **10** | 10 | 10 |
+| 6 | 15 | 5 | 6 | 6 | open |
+| 7 | 21 | 7 | **21** | 21 | 21 |
+| 8 | 28 | 7 | 7 | not computed | not known |
+| 9–13 | 36–78 | ≥ 9, 9, 11, 11, 13 (candidates) | < N (candidates; values not computed) | not computed | 11: open; others not known |
 
 ---
 

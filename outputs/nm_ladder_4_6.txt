@@ -1,0 +1,43 @@
+=== n = 4 (N = 6) ===
+  p=2 C2               t=  4 minorb=  1 none=mismatch-feasible N=mismatch-feasible[12] N*=mismatch-feasible[12] iso=mismatch-feasible[10]
+  p=2 C2+2             t=  4 minorb=  1 none=mismatch-feasible N=mismatch-feasible[9] N*=mismatch-feasible[9] iso=mismatch-feasible[7]
+  p=2 C4               t=  2 minorb=  2 none=mismatch-feasible N=mismatch-feasible[4] N*=mismatch-feasible[4] iso=mismatch-feasible[4]
+  p=2 Syl2             t=  4 minorb=  1 none=mismatch-feasible N=mismatch-feasible[12] N*=mismatch-feasible[12] iso=mismatch-feasible[10]
+  p=2 Syl2+2           t=  3 minorb=  1 none=mismatch-feasible N=mismatch-feasible[6] N*=mismatch-feasible[6] iso=mismatch-feasible[6]
+  p=2 Syl4             t=  2 minorb=  2 none=mismatch-feasible N=mismatch-feasible[4] N*=mismatch-feasible[4] iso=mismatch-feasible[4]
+  p=3 C3               t=  2 minorb=  3 none=mismatch-feasible N=mismatch-feasible[4] N*=mismatch-feasible[4] iso=mismatch-feasible[4]
+  p=3 Syl3             t=  2 minorb=  3 none=mismatch-feasible N=mismatch-feasible[4] N*=mismatch-feasible[4] iso=mismatch-feasible[4]
+  mu*_nm candidate max: 3 via C3 (p=3)
+  all 11 classes: global balance alone mismatch-feasible; simultaneous congruences: OPTIMAL; with balance: OPTIMAL
+=== n = 5 (N = 10) ===
+  p=2 C2               t=  7 minorb=  1 none=mismatch-feasible N=mismatch-feasible[40] N*=mismatch-feasible[40] iso=mismatch-feasible[28]
+  p=2 C2+2             t=  6 minorb=  1 none=mismatch-feasible N=mismatch-feasible[30] N*=mismatch-feasible[30] iso=mismatch-feasible[26]
+  p=2 C4               t=  3 minorb=  2 none=mismatch-feasible N=mismatch-feasible[8] N*=mismatch-feasible[8] iso=mismatch-feasible[8]
+  p=2 Syl2             t=  7 minorb=  1 none=mismatch-feasible N=mismatch-feasible[40] N*=mismatch-feasible[40] iso=mismatch-feasible[28]
+  p=2 Syl2+2           t=  5 minorb=  1 none=mismatch-feasible N=mismatch-feasible[20] N*=mismatch-feasible[20] iso=mismatch-feasible[20]
+  p=2 Syl4             t=  3 minorb=  2 none=mismatch-feasible N=mismatch-feasible[8] N*=mismatch-feasible[8] iso=mismatch-feasible[8]
+  p=3 C3               t=  4 minorb=  1 none=mismatch-feasible N=mismatch-feasible[12] N*=mismatch-feasible[12] iso=mismatch-feasible[12]
+  p=3 Syl3             t=  4 minorb=  1 none=mismatch-feasible N=mismatch-feasible[12] N*=mismatch-feasible[12] iso=mismatch-feasible[12]
+  p=5 C5               t=  2 minorb=  5 none=mismatch-feasible N=FORCES[3] N*=FORCES[3] iso=FORCES[3]
+  p=5 Syl5             t=  2 minorb=  5 none=mismatch-feasible N=FORCES[3] N*=FORCES[3] iso=FORCES[3]
+  mu*_nm candidate max: 5 via C5 (p=5)
+  all 34 classes: global balance alone FORCES; simultaneous congruences: INFEASIBLE; with balance: INFEASIBLE
+=== n = 6 (N = 15) ===
+  p=2 C2               t= 11 minorb=  1 none=mismatch-feasible N=mismatch-feasible[180] N*=mismatch-feasible[180] iso=mismatch-feasible[120]
+  p=2 C2+2             t=  9 minorb=  1 none=mismatch-feasible N=mismatch-feasible[144] N*=mismatch-feasible[144] iso=mismatch-feasible[112]
+  p=2 C2+2+2           t=  9 minorb=  1 none=mismatch-feasible N=mismatch-feasible[60] N*=mismatch-feasible[60] iso=mismatch-feasible[48]
+  p=2 C2+4             t=  5 minorb=  1 none=mismatch-feasible N=mismatch-feasible[24] N*=mismatch-feasible[24] iso=mismatch-feasible[24]
+  p=2 C4               t=  5 minorb=  1 none=mismatch-feasible N=mismatch-feasible[24] N*=mismatch-feasible[24] iso=mismatch-feasible[24]
+  p=2 Syl2             t= 11 minorb=  1 none=mismatch-feasible N=mismatch-feasible[180] N*=mismatch-feasible[180] iso=mismatch-feasible[120]
+  p=2 Syl2+2           t=  8 minorb=  1 none=mismatch-feasible N=mismatch-feasible[96] N*=mismatch-feasible[96] iso=mismatch-feasible[76]
+  p=2 Syl2+2+2         t=  6 minorb=  1 none=mismatch-feasible N=mismatch-feasible[20] N*=mismatch-feasible[20] iso=mismatch-feasible[20]
+  p=2 Syl2+4           t=  4 minorb=  1 none=mismatch-feasible N=mismatch-feasible[16] N*=mismatch-feasible[16] iso=mismatch-feasible[16]
+  p=2 Syl4             t=  5 minorb=  1 none=mismatch-feasible N=mismatch-feasible[24] N*=mismatch-feasible[24] iso=mismatch-feasible[24]
+  p=3 C3               t=  7 minorb=  1 none=mismatch-feasible N=mismatch-feasible[40] N*=mismatch-feasible[40] iso=mismatch-feasible[38]
+  p=3 C3+3             t=  5 minorb=  3 none=mismatch-feasible N=mismatch-feasible[12] N*=mismatch-feasible[12] iso=mismatch-feasible[12]
+  p=3 Syl3             t=  7 minorb=  1 none=mismatch-feasible N=mismatch-feasible[40] N*=mismatch-feasible[40] iso=mismatch-feasible[38]
+  p=3 Syl3+3           t=  3 minorb=  3 none=mismatch-feasible N=mismatch-feasible[6] N*=mismatch-feasible[6] iso=mismatch-feasible[6]
+  p=5 C5               t=  3 minorb=  5 none=mismatch-feasible N=mismatch-feasible[6] N*=mismatch-feasible[6] iso=mismatch-feasible[6]
+  p=5 Syl5             t=  3 minorb=  5 none=mismatch-feasible N=mismatch-feasible[6] N*=mismatch-feasible[6] iso=mismatch-feasible[6]
+  mu*_nm candidate max: 5 via C5 (p=5)
+  all 156 classes: global balance alone mismatch-feasible; simultaneous congruences: OPTIMAL; with balance: OPTIMAL

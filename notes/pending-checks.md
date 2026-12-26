@@ -691,6 +691,10 @@ Arguments: the largest orbital count t to check, and a wall-clock budget in seco
 2. **Recheck the status of PD Thm 3.1** at the next literature pass. Lichtman (arXiv:2611.28392) and Hughes (arXiv:2612.15815) build on its framework; neither is a referee report.
 3. **The rate** (`pd1-and-marked-type-ii.md` §7): Bhargava's §§4–9 read for uniformity; they appear to allow ε ≥ C·L^{a_K−1}·log L, giving n²·exp(−(log n)^{a_K+o(1)}) for almost all n. *Still owed:* explicit constants in the o(1) terms; his Lean development (not in the TeX-only source archive); tracing PD Thm 3.1's a_i > 0.1.
 
+### A54. The nm ladder (`rv-mismatched-endpoints.md` §3a)
+
+*Recorded:* the definitions; the chain with exact balance on top; Turner's theorem for N = N\* = iso at prime n; values for graphs at n ≤ 8 over all p-subgroups and at n ≤ 13 over candidates; the single-group rungs force matched endpoints only at n = 5 and 7 (exhaustive through 8, candidates through 13). *Open:* (1) prove the counting-race heuristic, that the single-group rungs force nothing at any graph n ≥ 8; (2) the values at n ≥ 9 over all p-subgroups; (3) hereditary balance as a rung: its value at n = 6 is the open case itself; (4) the same ladder in the chiral, directed and k-uniform settings, where `small-numbers.md` has the counterexample data; (5) whether any known non-evasive family satisfies a congruence through its members, rather than because the p-fixed graphs miss it, as scorpions do.
+
 ### A51. Reruns that need GAP, and the n = 10 condition tables
 
 *Blocked — the environments used so far had no GAP, and the inputs are not committed:*

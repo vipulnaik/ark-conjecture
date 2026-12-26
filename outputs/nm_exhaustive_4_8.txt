@@ -1,0 +1,19 @@
+n=4 p=2: Sylow Syl4 order 8, 9 nontrivial subgroups, 9 checked, 0 skipped (t > 16); forcing at iso: none
+n=4 p=3: Sylow Syl3 order 3, 1 nontrivial subgroups, 1 checked, 0 skipped (t > 16); forcing at iso: none
+n=4 simultaneous over all checked subgroups: OPTIMAL; with balance: OPTIMAL
+n=5 p=2: Sylow Syl4 order 8, 9 nontrivial subgroups, 9 checked, 0 skipped (t > 16); forcing at iso: none
+n=5 p=3: Sylow Syl3 order 3, 1 nontrivial subgroups, 1 checked, 0 skipped (t > 16); forcing at iso: none
+n=5 p=5: Sylow Syl5 order 5, 1 nontrivial subgroups, 1 checked, 0 skipped (t > 16); forcing at iso: [(5, 2)]
+n=5 simultaneous over all checked subgroups: INFEASIBLE; with balance: INFEASIBLE
+n=6 p=2: Sylow Syl2+4 order 16, 34 nontrivial subgroups, 34 checked, 0 skipped (t > 16); forcing at iso: none
+n=6 p=3: Sylow Syl3+3 order 9, 5 nontrivial subgroups, 5 checked, 0 skipped (t > 16); forcing at iso: none
+n=6 p=5: Sylow Syl5 order 5, 1 nontrivial subgroups, 1 checked, 0 skipped (t > 16); forcing at iso: none
+n=6 simultaneous over all checked subgroups: OPTIMAL; with balance: OPTIMAL
+n=7 p=2: Sylow Syl2+4 order 16, 34 nontrivial subgroups, 34 checked, 0 skipped (t > 16); forcing at iso: none
+n=7 p=3: Sylow Syl3+3 order 9, 5 nontrivial subgroups, 5 checked, 0 skipped (t > 16); forcing at iso: none
+n=7 p=5: Sylow Syl5 order 5, 1 nontrivial subgroups, 1 checked, 0 skipped (t > 16); forcing at iso: none
+n=7 p=7: Sylow Syl7 order 7, 1 nontrivial subgroups, 1 checked, 0 skipped (t > 16); forcing at iso: [(7, 3)]
+n=8 p=2: Sylow Syl8 order 128, 575 nontrivial subgroups, 555 checked, 20 skipped (t > 16); forcing at iso: none
+n=8 p=3: Sylow Syl3+3 order 9, 5 nontrivial subgroups, 5 checked, 0 skipped (t > 16); forcing at iso: none
+n=8 p=5: Sylow Syl5 order 5, 1 nontrivial subgroups, 1 checked, 0 skipped (t > 16); forcing at iso: none
+n=8 p=7: Sylow Syl7 order 7, 1 nontrivial subgroups, 1 checked, 0 skipped (t > 16); forcing at iso: none

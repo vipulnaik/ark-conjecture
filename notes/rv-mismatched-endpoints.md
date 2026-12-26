@@ -95,6 +95,57 @@ Every known counterexample works the same way.
 
 ---
 
+## 3a. The nm ladder: the μ\*-type quantities without monotonicity
+
+`orbital-evasiveness-notes.md` §7.14 has the basic facts: a non-evasive f is balanced, and for a p-subgroup H, Σ over H-invariant inputs of (−1)^{|x|} f(x) ≡ 0 (mod p). This section organises those facts into a ladder with the same shape as the monotone one (`threshold-beyond-mu.md` §1), and records its values for graph properties at small n. Scripts: `nm_ladder.py`, `nm_exhaustive.py`, `nm_values.py`, `nm_skipped8.py`; outputs `outputs/nm_*.txt`.
+
+**Normalisation.** f is G-invariant with **f(∅) = 1**, replacing f by 1 − f if needed; this preserves non-evasiveness. The normalisation matters for reading existence statements. The scorpion property excludes ∅, so the f to study is "not a scorpion". Read without the flip, scorpions look like a counterexample to "some nonempty H-fixed graph is true"; with it, every circulant is true, since a regular graph is never a scorpion, and the statement holds as fully as it can. For odd p the congruences themselves do not depend on the normalisation: every H-orbit on the coordinates has odd size, so the all-ones assignment contributes Π(1 + (−1)^{|O|}) = 0, and f and 1 − f satisfy the same congruence up to sign. For p = 2 they can differ.
+
+**No endpoint hypothesis.** Every rung below is a statement about every non-evasive f, whatever f(K_n) is. With mismatched endpoints a rung strong enough gives a contradiction. With matched endpoints it gives structure: which H-fixed graphs can be true together.
+
+**The rungs.** For a p-subgroup H ≤ G (p ranging over all primes) and a fusion level X:
+- **μ\*_nm(n)** = max over H of H's least orbit on the coordinates. A non-evasive f has a true nonempty H-fixed set, so a true set of size ≥ μ\*_nm. Like μ\*, this rung is monotone in f, so its max–min and min–max agree.
+- **μ\*_{nm,X}(n)** = max over H of m_X(H), the least e_max of an f that satisfies H's congruence and is constant on the X-classes of H-fixed sets. The levels are: no fusion; **N**, the orbits of N_G(H); **N\***, the stabiliser of H's orbit partition; **iso**, the G-orbits (for graphs, isomorphism classes). Each is legitimate because f is G-invariant. iso is everything one H can see.
+- **M\*_{nm,OCR}(n)**: one f passes every H's congruence at once (min–max). **M\*_{nm,OCR+bal}**: with exact global balance as well.
+- **M\*_{nm,NE}(n)** = min e_max over non-evasive f. **Rivest–Vuillemin at (n, G) is M\*_{nm,NE} = N**, the analogue of "ARK at n is M\*_NE = C(n,2)".
+
+The chain is μ\*_nm ≤ μ\*_{nm,none} ≤ μ\*_{nm,N} ≤ μ\*_{nm,N\*} ≤ μ\*_{nm,iso} ≤ M\*_{nm,OCR} ≤ M\*_{nm,OCR+bal} ≤ M\*_{nm,hered} ≤ M\*_{nm,NE}. Here M\*_{nm,hered} is hereditary balance (balance on the subcubes of a query-tree prefix), the analogue of collapsibility.
+
+**How it differs from the monotone ladder.**
+- *Exact balance sits on top of every p-group rung.* Sets not fixed by H fall into orbits of size a positive power of p, so Σ over Fix(H) ≡ σ(f) (mod p), and σ(f) = 0 implies every congruence. In the monotone ladder the trivial group's rung G\* is incomparable with the Oliver rungs, because trivial-top Oliver groups give *exact* χ = 1 through the cyclic layer. Here there is no cyclic layer, so the nm rungs form a chain.
+- *χ = iso.* Going from iso to χ in the monotone ladder adds the embedding relations through down-closure. Without monotonicity there is nothing to add.
+- *At prime n, N = N\* = iso for H = C_n.* Turner (J. Combin. Theory 3 (1967) 136–145): two circulants Cay(ℤ_p, S), Cay(ℤ_p, S′) are isomorphic iff S′ = aS for a unit a, i.e. via the normaliser AGL(1, p).
+- *The collapse target is matched endpoints, not triviality.* In the good cases the rungs force f(∅) = f(K_n). That class is rich: scorpions, Adamaszek's property at n = 5. So there is no full collapse. The rungs are necessary conditions, and "matched endpoints" does not imply non-evasive. The informative question is the weakest rung from which matched endpoints follow. On the mismatched slice every rung is empty in the good cases, which is the equality-all-the-way analogue of "nontrivial ∧ non-evasive = ∅".
+
+**Which primes help: a counting race.** Leave out ∅ and K_n; a fusion level gives k middle classes with residues cᵢ (mod p). Mismatched endpoints survive iff some subset of the cᵢ sums to −1 (mod p). k residues typically cover ℤ/p once 2^k exceeds p, so forcing needs k at most about log₂ p. Small primes are hopeless: at p = 2, one class with an odd signed count already defeats the rung. What helps is a large p whose p-groups have few orbits on the coordinates: for graphs, p = n. For C_p at prime n the middle classes number about 2^{(p−1)/2}/((p−1)/2) — 1 at p = 5, 2 at p = 7, 6 at p = 11 (2⁶ > 11), 12 at p = 13 — so the single-group rungs force only at n = 5 and 7. There is no analogue of the bounded-cofactor number theory: without a cyclic layer, no group mixes primes, so only one prime's orbit structure counts at a time. The heuristic is checked through n = 13 below. It is not proved for all n.
+
+**Values for graph properties.** H runs over every nontrivial subgroup of a Sylow p-subgroup of S_n, for every p; every p-subgroup is conjugate to one of these. The exception is n ≥ 9, where only the cyclic groups of p-power cycle type and the Sylow subgroups of Young subgroups were run ("candidates").
+
+| n | N | μ\*_nm | none | N | N\* | iso | OCR | OCR + bal | NE |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | 6 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 6 ᵃ |
+| 5 | 10 | 5 | 5 | **10** | **10** | **10** | 10 | 10 | 10 |
+| 6 | 15 | 5 | 5 | 6 | 6 | 6 | 6 | 6 | open |
+| 7 | 21 | 7 | 7 | **21** | **21** | **21** | 21 | 21 | 21 |
+| 8 | 28 | 7 | 7 | 7 ᵇ | 7 ᵇ | 7 | — | — | not known |
+| 9 | 36 | ≥ 9 ᶜ | — | — | — | < 36 ᶜ | — | — | not known |
+| 10 | 45 | ≥ 9 ᶜ | — | — | — | < 45 ᶜ | — | — | not known |
+| 11 | 55 | ≥ 11 ᶜ | — | — | — | < 55 ᶜ | — | — | open |
+| 12 | 66 | ≥ 11 ᶜ | — | — | — | < 66 ᶜ | — | — | not known |
+| 13 | 78 | ≥ 13 ᶜ | — | — | — | < 78 ᶜ | — | — | not known |
+
+ᵃ Every graph property at n = 4 is evasive (`orbital-evasiveness-notes.md` §7.14), so NE = 6, while the rungs stop at 3: a gap between M\*_{nm,OCR} and M\*_{nm,NE}, like the monotone M\*_OCR(6) = 9.
+ᵇ Not computed directly; sandwiched between the no-fusion and iso values. At n = 8 the 20 subgroups with more than 16 orbits on pairs were run separately (`nm_skipped8.py`); each has value ≤ 4.
+ᶜ Candidate groups only. "< N" means no candidate forces matched endpoints at the iso level; the values themselves were not computed.
+
+**Exhaustive check of the single-group verdict** (`nm_exhaustive.py`, iso level, which covers N and N\*): at n = 4, 6 and 8 no p-subgroup forces matched endpoints; at n = 5 and 7 exactly one subgroup class does, C_n. At n = 4 and 6, all congruences together with exact balance still admit a mismatched solution. **μ\*_nm among the candidates** is the largest prime power q ≤ n with n − q ≤ 1, realised by C_q. One fixed point only adds cross orbits of size q, but two fixed points give an orbit of size 1.
+
+**n = 6.** Fusion lifts the value from 5 to 6, and nothing in the table lifts it further. Settling n = 6 needs hereditary balance or more, which is what the searches of §4 and `orbital-evasiveness-notes.md` §7.14 attempt.
+
+**Standing.** Definitions, chain and the balance-on-top argument: proved (one line each). Values: computed as stated. The prime-selection heuristic and "the single-group rungs force only at n = 5 and 7": checked through n = 13, not proved. The long paper may mention this ladder in a paragraph; the details stay here.
+
+---
+
 ## 4. The open degrees, and what is in hand
 
 **The counting filter** (`rv_counting_degree.g`, `rv_counting_degree.py`) imposes necessary conditions:
@@ -146,3 +197,4 @@ Its outputs are in `outputs/rv_counting_degree{6,10,12,14,15,21}.txt`. A counter
 | `depth_verify.py FILE N points GROUPFILE` | independent check: the exact decision-tree depth by DP over all 3^N subcubes |
 | `rv_counting_degree.py`, `rv_counting_level2.py` | the counting filters |
 | `rv_wreath_ties.py` | structured ansatzes for 2^{q−1}:q |
+| `nm_ladder.py`, `nm_exhaustive.py`, `nm_values.py`, `nm_skipped8.py` | the nm ladder of §3a: per-group verdicts and values at each fusion level, the exhaustive subgroup check, and the min–max values |
