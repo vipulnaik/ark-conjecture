@@ -632,6 +632,18 @@ The conjectured square-root refinement π_f(x) = (1/D)·𝔖(f)·Li_k(x) + O_ε(
 
 **One consistency check worth recording.** The obstructions of §3.3 were derived there from the structure of r − 1 — which twists Lemma B′ permits. They also fall out of the singular series: 𝔖(n) vanishes precisely when ω(2) = 2 or ω(3) = 3, which is exactly n ≡ 3 (mod 4) or n ≡ 2 (mod 3). Two independent routes to the same obstructions.
 
+**The ladder as gadgets: input, gadget, mechanism (Lean: `NTGadgets`).** Every row of the table above has the same three layers, and only the first changes from row to row.
+- **The arithmetic input**, stated in number-theory language with a strength parameter:
+  - *for the almost-all rows*, the shifted-prime count #{r ≤ z prime : P(r − 1) > r^α} ≥ B·z/(log z)^k. Shparlinski's form is k = 1, and Result A of `shparlinski-constants.md` §4 uses k > 1;
+  - *for the all-large rows*, a Linnik bound: every coprime progression mod m has a prime ≤ C·m^L.
+- **The gadget**, the combinatorial or sieve step:
+  - *Shparlinski's Theorem 2 argument* turns the shifted-prime input at strength α into decompositions n = F·p + r with p, q ≥ c·n^γ, for every γ ≤ α with γ < 1. The exceptional set has at most C·x^{max(0, 2γ−1)}(log x)^{k+3} + C elements, so it has density zero.
+  - *BBKN's Theorem 1.4 argument* turns the Linnik input at exponent L into decompositions with p, q ≥ c·n^{1/(2L)} for all large n. BBKN prove L = 1 + ε (Chowla) and L = 2 + ε (ERH); the general-L form interpolates them and is still to be checked against their proof.
+  - Bombieri–Vinogradov is not a Linnik bound, so Shparlinski's Theorem 1 (θ = 1/4) stays a separate row.
+- **The mechanism**, which is the same for every row: a decomposition with p, q ≥ s gives μ\*(n) ≥ (n/A)·s/4 for any size s ≤ n/A. A polylog loss in s therefore passes straight through to the bound, and only the exponent statements discard it.
+
+So the almost-all instances are one gadget applied at different α: Baker–Harman (0.677), Li (0.679), and every α < 1 from Elliott–Halberstam, the claimed PD(1) law (with B = 1 − ρ(1/α)) or Bhargava's count. The all-large instances are the other gadget applied at different L. In Lean the inputs are definitions, the two gadgets are named hypotheses, and the mechanism is proved: the constant-carrying bounds μ\*(n) ≥ c'·n^{1+γ} (almost all n) and ≥ c'·n^{1+1/(2L)} (all large n), the exponent rows, and AA-exp = 1 from every α < 1.
+
 ### 3.7 Empirical data on the existence of representations
 
 *The conjectural apparatus of §3.6 is asymptotic and ineffective. What §5 actually needs at each n is not that apparatus but a finite check, and the finite check is cheap. This section is what that check returns; §3.8 is the finer question of whether the **number** of representations matches prediction.*

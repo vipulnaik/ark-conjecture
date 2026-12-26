@@ -849,3 +849,15 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **`nm_mp_dir.py`:** the directed iso rung for n = 3–16 satisfies Q_dir ≤ value ≤ 2Q_dir, with 2Q_dir at primes ≥ 5 and at n = 9, as predicted. Only n = 3 forces. m(2) = 2^a with no halving.
 - **Proved:** the directed first level is m(p) = p iff k ≡ −1 (mod p) for n = kp, because all p − 1 arc orbits of C_p give one class, the directed p-cycle. Not proved: the directed block rule.
 - **Wright:** the counting term's citation is split into its three inputs (asymmetry, unlabelled ~ labelled/s!, no isolated vertices), with the ranges read from the papers. The Glasgow paper's volume and pages are still to be confirmed.
+
+### 102. The historical results for the human draft: μ\*_VT and the number-theory gadgets
+- **μ\*_VT(n) = n(q(n) − 1)/2 was already in the repo:** prose in `oen` §7.2 fact 8, Lean in `VertexTransitive.muVT_eq`. The lower bound is unconditional; the upper bound needs `HypHuppert` (solvable primitive ⇒ affine). Nothing was added.
+- **New `lean/NTGadgets.lean`** separates arithmetic input, gadget and mechanism:
+  - inputs as parametrised definitions (`ShiftedPrimeInput α B k`, `LinnikInput L C`);
+  - gadgets as named hypotheses (`HypShparlinskiGadget`, `HypLinnikGadget`);
+  - mechanism proved: `mu_ge_S` with a general size, so polylogs pass through; `densityOne_of_pow`; the constant-carrying AA and AL bounds; the exponent rows; AA-exp = 1.
+  - It builds with no `sorry` (two warnings, copied with the proof from `ExpoRungs`).
+- **Prose:** a paragraph "The ladder as gadgets" in `aod` §3.6.
+- **Lookup lists** in `claude-understanding-of-project-plan.md` §10.
+- **Flagged:** the general-L Linnik gadget interpolates BBKN's two instances and is still to be checked against their proof.
+- **Not touched:** the short note, as asked.

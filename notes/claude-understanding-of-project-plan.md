@@ -145,3 +145,57 @@ Little. Two items, both small:
 - **Whether the note's arXiv version mentions `Note.lean`.** One sentence — "the arithmetic between the hypothesis and the conclusion is machine-checked; the group-theoretic inputs are named as hypotheses" — is accurate now and stays accurate whatever October adds.
 - **Whether the KSS–Oliver hypothesis, once stated, becomes the note's official statement of what it assumes.** A Lean structure is the most precise possible form of "assuming Oliver's theorem in the form KSS use it", and the note could cite it.
 
+---
+
+## 10. Lookup lists for the historical section of the human draft
+
+Where each historical-results item is proved, in prose and in Lean, so the write-up can cite them without another search. Nothing here is in the LLM-written short note.
+
+### 10.1 μ\*_VT(n) = n(q(n) − 1)/2
+
+- **Statement.** μ\*_VT(n), the largest least orbital over Oliver groups *transitive* on the n vertices, equals n(q(n) − 1)/2, where q(n) is the largest prime-power divisor of n.
+- **Prose proof:** `orbital-evasiveness-notes.md` §7.2, fact 8.
+  - *Upper bound.* Take a minimal block of the transitive group. Oliver groups are solvable, so the block carries a primitive solvable action, and its size b is therefore a prime power dividing n, hence b ≤ q(n). The pairs inside the minimal blocks form a union of orbitals with n(b − 1)/2 pairs.
+  - *Lower bound.* The fused class S2 with block size c = q(n), at full twist: its intra orbital has n(q(n) − 1)/2 pairs, and every cross orbital has at least n·q(n)/2.
+- **Lean:** `lean/VertexTransitive.lean`.
+  - `muVT_ge`: the lower bound, unconditional. It builds the group from n/q(n) blocks of 𝔽_{q(n)} at full twist (`PartEG`).
+  - `vt_orbLe`, `muVT_le`: the upper bound, through `blockSys_card`, `block_kind` and `blocks_orbLe`.
+  - `muVT_eq`: the equality.
+  - `muVT_le_muStar`, `muStar_ge_qmax`: hence μ\*(n) ≥ n(q(n) − 1)/2 unconditionally.
+- **The one assumption:** `HypHuppert` (`lean/Part0Fr.lean`): a primitive Oliver group whose degree is divisible by p has p-power degree. This is the classical "solvable primitive ⇒ affine" step, used only for the upper bound.
+- **For the write-up.** The lower bound is the BBKN-type construction. The equality says the vertex-transitive family cannot do better, which is the cleanest way to say why the arithmetic supply (non-transitive groups with foreign blocks) is needed to go beyond n log n.
+
+### 10.2 The number-theory gadgets (BBKN, Shparlinski)
+
+- **Where:** prose in `arithmetic-of-density.md` §3.6 (the paragraph "The ladder as gadgets", after the rung table) and `shparlinski-constants.md` §§1, 4. Lean in `lean/NTGadgets.lean`, building on `lean/ExpoRungs.lean`.
+- **Layer 1, the inputs.** These are definitions, with a strength parameter, not hypotheses:
+  - `ShiftedPrimeInput α B k`: #{r ≤ z prime : r − 1 has a prime factor > r^α} ≥ B·z/(log z)^k for all large z. Shparlinski's form is k = 1.
+  - `LinnikInput L C`: every coprime progression mod m contains a prime ≤ C·m^L.
+- **Layer 2, the gadgets.** These are named hypotheses for the combinatorial or sieve steps:
+  - `HypShparlinskiGadget` (almost all n): Shparlinski's Thm 2 argument, i.e. the Balog–Sárközy transfer (his Lemma 7) plus the coherence conditions. From the input at (α, B, k) and any 0 < γ ≤ α with γ < 1, it gives decompositions n = F·p + r with p, q ≥ c·n^γ, for all but C·x^{max(0, 2γ−1)}(log x)^{k+3} + C integers n ≤ x.
+  - `HypLinnikGadget` (all large n): BBKN's Thm 1.4 in our parametrisation. From the input at exponent L ≥ 1, it gives decompositions with p, q ≥ c·n^{1/(2L)}. BBKN prove L = 1 + ε (Chowla) and L = 2 + ε (ERH); **the general-L form is our interpolation and should be checked against their proof before it is quoted.**
+- **Layer 3, the mechanism.** All proved:
+  - `mu_ge_S`: a decomposition with p, q ≥ s gives μ\*(n) ≥ (n/A)·s/4 for any size 0 ≤ s ≤ n/A. Polylog losses therefore pass through.
+  - `mu_ge_pow`: the case s = c·n^θ, which gives μ\*(n) ≥ min(c, 1/A)/(4A)·n^{1+θ}.
+  - `densityOne_of_pow`: an exceptional count x^e(log x)^k with e < 1 has density zero.
+  - `aa_mu_bound`, `aa_expo`, `aa_ess_lim_one`: μ\*(n) ≥ c'·n^{1+γ} for almost all n; AA-exp ≥ (1 + γ)/2; AA-exp = 1 if every α < 1 is available.
+  - `al_mu_bound`, `al_expo`, `al_expo_chowla`: μ\*(n) ≥ c'·n^{1+1/(2L)} for all large n; AL-exp ≥ (1 + 1/(2L))/2; AL-exp ≥ 3/4 under Chowla.
+  - The older `ExpoRungs` rows (`row_unconditional`, `row_chowla`, `row_baker_harman`) take the rung directly as `HypRung θ L`; `rung_of_pow` connects the two forms.
+- **Instances to plug in** (status as in `arithmetic-of-density.md` §3.6):
+
+| input | gadget | strength | result |
+|---|---|---|---|
+| Bombieri–Vinogradov | Shparlinski Thm 1 (not of Linnik form, so `ExpoRungs.row_unconditional`) | θ = 1/4 | n^{5/4+o(1)}, all large n, unconditional |
+| ERH (L = 2 + ε) | Linnik | 1/(2L) → 1/4 | n^{5/4−ε}, all large n; superseded by the row above |
+| Chowla (L = 1 + ε) | Linnik | 1/(2L) → 1/2 | n^{3/2−ε}, all large n, conditional; `al_expo_chowla` |
+| Baker–Harman, α = 0.677 | Shparlinski | γ = α | n^{1.677}, almost all n, unconditional |
+| Li, α = 0.679 | Shparlinski | γ = α | n^{1.679}, almost all n, unconditional; `row_baker_harman_li` |
+| Elliott–Halberstam | Shparlinski | every α < 1 | n^{2−ε}, almost all n, conditional; `aa_ess_lim_one` |
+| claimed PD(1) law (OpenAI), B = 1 − ρ(1/α) | Shparlinski | every α < 1 | as E–H; unrefereed |
+| Bhargava's count | Shparlinski | every α < 1 | as E–H; unrefereed |
+| bounded-cofactor (BCP) at density 1/log^C | Shparlinski with k = C + 1 | every γ < 1 | n^{2−ε}, almost all n (Result A); conditional |
+
+- **Not formalised:**
+  - the inputs themselves, which are theorems or conjectures outside Mathlib;
+  - the two gadgets' combinatorial steps;
+  - a polylog form of the Linnik input (C·m^L(log m)^j). `mu_ge_S` already accepts such a size, but the gadget is stated in power form.
