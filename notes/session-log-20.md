@@ -1126,3 +1126,10 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **`mFull_le_three_pow`:** with s = p^{a−1}, m(p) ≤ 3p^a for p ≥ 29.
 - **Left in the hypothesis:** Turner per block, i.e. which H-fixed graphs lie in which class.
 - **Axioms:** propext, Classical.choice and Quot.sound only.
+
+## 125. Lean tidy-up
+
+- **`LemmaB.mem_zpowers_of_orderOf_eq`:** now proved from Mathlib's `IsCyclic.subgroup_eq_iff_card_eq`: ⟨y⟩ = ⟨z⟩ since both have order r. This replaces the hand count of r-th roots of unity. The `0 < r` argument is kept (as `_hr`) so callers are unchanged.
+- **`NMLadder.leastOrbit_ge`:** now a one-line corollary of `orbE_card_ge`, which was a verbatim copy of its body. `orbE_card_ge` moved up to sit before it.
+- **Left as is:** `orbV` (in `NMFormula`) stays a `Finset` filter like `orbE`, with `card_orbV` linking it to `MulAction.orbit`. Rewriting both on `MulAction.orbit` would touch every orbit proof for no change in results.
+- **Axioms:** unchanged (propext, Classical.choice and Quot.sound).

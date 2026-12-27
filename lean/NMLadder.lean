@@ -474,14 +474,9 @@ theorem isPGroup_zpowers {p : ℕ} (hp : p.Prime) {σ : Perm V} {a : ℕ} (h : �
   obtain ⟨k, -, hk⟩ := (Nat.dvd_prime_pow hp).mp hd
   exact IsPGroup.of_card (n := k) (by rw [Nat.card_zpowers, hk])
 
-/-- If some σ ∈ H moves every edge under σ^k for 0 < k < N, every H-orbit on edges has ≥ N
-elements. -/
-theorem leastOrbit_ge {H : Subgroup (Perm V)} {σ : Perm V} (hσ : σ ∈ H) {N : ℕ}
-    (hmove : ∀ e : Edge V, ∀ k : ℕ, 0 < k → k < N → (σ ^ k) • e ≠ e)
-    (hE : Nonempty (Edge V)) : N ≤ leastOrbit H := by
-  haveI := hE
-  apply le_csInf (Set.range_nonempty _)
-  rintro _ ⟨e, rfl⟩
+/-- Each edge orbit is at least N when every σ^k, 0 < k < N, moves the edge. -/
+theorem orbE_card_ge {H : Subgroup (Perm V)} {σ : Perm V} (hσ : σ ∈ H) {N : ℕ} (e : Edge V)
+    (hmove : ∀ k : ℕ, 0 < k → k < N → (σ ^ k) • e ≠ e) : N ≤ (orbE H e).card := by
   have hsub : (Finset.range N).image (fun k => (σ ^ k) • e) ⊆ orbE H e := by
     intro e' he'
     simp only [Finset.mem_image, Finset.mem_range] at he'
@@ -490,7 +485,7 @@ theorem leastOrbit_ge {H : Subgroup (Perm V)} {σ : Perm V} (hσ : σ ∈ H) {N 
     exact ⟨σ ^ k, H.pow_mem hσ k, rfl⟩
   have key : ∀ i j, i < j → j < N → (σ ^ i) • e = (σ ^ j) • e → False := by
     intro i j hij hjN h
-    apply hmove e (j - i) (by omega) (by omega)
+    apply hmove (j - i) (by omega) (by omega)
     have hp : σ ^ j = σ ^ i * σ ^ (j - i) := by rw [← pow_add]; congr 1; omega
     rw [hp, mul_smul] at h
     exact (smul_left_cancel _ h).symm
@@ -505,6 +500,16 @@ theorem leastOrbit_ge {H : Subgroup (Perm V)} {σ : Perm V} (hσ : σ ∈ H) {N 
   calc N = ((Finset.range N).image (fun k => (σ ^ k) • e)).card := by
         rw [Finset.card_image_of_injOn hinj, Finset.card_range]
     _ ≤ _ := Finset.card_le_card hsub
+
+/-- If some σ ∈ H moves every edge under σ^k for 0 < k < N, every H-orbit on edges has ≥ N
+elements. -/
+theorem leastOrbit_ge {H : Subgroup (Perm V)} {σ : Perm V} (hσ : σ ∈ H) {N : ℕ}
+    (hmove : ∀ e : Edge V, ∀ k : ℕ, 0 < k → k < N → (σ ^ k) • e ≠ e)
+    (hE : Nonempty (Edge V)) : N ≤ leastOrbit H := by
+  haveI := hE
+  apply le_csInf (Set.range_nonempty _)
+  rintro _ ⟨e, rfl⟩
+  exact orbE_card_ge hσ e (hmove e)
 
 /-- **Every rung at H is at least N** when some σ ∈ H moves every edge for 0 < k < N. -/
 theorem rung_ge {p : ℕ} [Fact p.Prime] {H : Subgroup (Perm V)} (hH : IsPGroup p H) {σ : Perm V}
@@ -925,33 +930,6 @@ theorem exists_pow_of_zpow {G : Type*} [Group G] [Finite G] (x : G) (z : ℤ) :
   have ho : (orderOf x : ℤ) ≠ 0 := by exact_mod_cast (orderOf_pos x).ne'
   refine ⟨(z % orderOf x).toNat, ?_⟩
   rw [← zpow_mod_orderOf, ← zpow_natCast, Int.toNat_of_nonneg (Int.emod_nonneg z ho)]
-
-/-- Each edge orbit is at least N when every σ^k, 0 < k < N, moves the edge. -/
-theorem orbE_card_ge {H : Subgroup (Perm V)} {σ : Perm V} (hσ : σ ∈ H) {N : ℕ} (e : Edge V)
-    (hmove : ∀ k : ℕ, 0 < k → k < N → (σ ^ k) • e ≠ e) : N ≤ (orbE H e).card := by
-  have hsub : (Finset.range N).image (fun k => (σ ^ k) • e) ⊆ orbE H e := by
-    intro e' he'
-    simp only [Finset.mem_image, Finset.mem_range] at he'
-    obtain ⟨k, -, rfl⟩ := he'
-    simp only [orbE, Finset.mem_filter, Finset.mem_univ, true_and]
-    exact ⟨σ ^ k, H.pow_mem hσ k, rfl⟩
-  have key : ∀ i j, i < j → j < N → (σ ^ i) • e = (σ ^ j) • e → False := by
-    intro i j hij hjN h
-    apply hmove (j - i) (by omega) (by omega)
-    have hp : σ ^ j = σ ^ i * σ ^ (j - i) := by rw [← pow_add]; congr 1; omega
-    rw [hp, mul_smul] at h
-    exact (smul_left_cancel _ h).symm
-  have hinj : Set.InjOn (fun k => (σ ^ k) • e) (Finset.range N : Set ℕ) := by
-    intro i hi j hj hij
-    simp only [Finset.coe_range, Set.mem_Iio] at hi hj
-    simp only at hij
-    by_contra hne
-    rcases lt_or_gt_of_ne hne with h | h
-    · exact key i j h hj hij
-    · exact key j i h hi hij.symm
-  calc N = ((Finset.range N).image (fun k => (σ ^ k) • e)).card := by
-        rw [Finset.card_image_of_injOn hinj, Finset.card_range]
-    _ ≤ _ := Finset.card_le_card hsub
 
 theorem orbE_eq_of_mem {H : Subgroup (Perm V)} {e e' : Edge V} (h : e ∈ orbE H e') :
     orbE H e = orbE H e' := by

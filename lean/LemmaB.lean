@@ -71,28 +71,11 @@ theorem normal_pgroup_trivial {G X : Type*} [Group G] [MulAction G X] [Finite G]
 /-- In a finite cyclic group, two elements of the same order r generate the same subgroup:
 y ∈ ⟨z⟩.  (At most r elements satisfy xʳ = 1, and ⟨z⟩ already supplies r of them.) -/
 theorem mem_zpowers_of_orderOf_eq {A : Type*} [Group A] [Fintype A] [DecidableEq A]
-    [IsCyclic A] {r : ℕ} (hr : 0 < r) {y z : A} (hy : orderOf y = r) (hz : orderOf z = r) :
+    [IsCyclic A] {r : ℕ} (_hr : 0 < r) {y z : A} (hy : orderOf y = r) (hz : orderOf z = r) :
     y ∈ Subgroup.zpowers z := by
-  classical
-  let S : Finset A := Finset.univ.filter fun x => x ^ r = 1
-  let T : Finset A := Finset.univ.filter fun x => x ∈ Subgroup.zpowers z
-  have hTS : T ⊆ S := by
-    intro x hx
-    simp only [T, S, Finset.mem_filter, Finset.mem_univ, true_and] at hx ⊢
-    obtain ⟨k, rfl⟩ := hx
-    rw [← zpow_natCast, ← zpow_mul, mul_comm, zpow_mul, zpow_natCast, ← hz, pow_orderOf_eq_one,
-      one_zpow]
-  have hS : S.card ≤ r := IsCyclic.card_pow_eq_one_le hr
-  have hT : T.card = r := by
-    rw [← hz, ← Nat.card_zpowers]
-    simp only [T]
-    rw [Nat.card_eq_fintype_card, ← Fintype.card_subtype]
-  have hEq : T = S := Finset.eq_of_subset_of_card_le hTS (by omega)
-  have hyS : y ∈ S := by
-    simp only [S, Finset.mem_filter, Finset.mem_univ, true_and]
-    rw [← hy]; exact pow_orderOf_eq_one y
-  rw [← hEq] at hyS
-  simpa [T] using hyS
+  have h : Subgroup.zpowers y = Subgroup.zpowers z :=
+    IsCyclic.subgroup_eq_iff_card_eq.mpr (by rw [Nat.card_zpowers, Nat.card_zpowers, hy, hz])
+  rw [← h]; exact Subgroup.mem_zpowers y
 
 /-- **Step 2 of the route: an element of order r in a cyclic normal subgroup is normalised by
 everything** — every conjugate h z h⁻¹ is a power of z. -/
