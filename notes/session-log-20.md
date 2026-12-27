@@ -1041,3 +1041,19 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **So the Λ_∀ row subsumes the Λ_LP row.** The converse fails as stated: Chowla is a first-occurrence bound. The note has the explanation in §5.5.
 - **Markdown fix:** two doubled backslashes before μ's star in note §5.5 are now single.
 - **Axioms:** propext, Classical.choice and Quot.sound only.
+
+## 118. Bhargava's Proposition 3 (MR) as a named hypothesis
+
+- **New `NTMarked.lean`:** MR stated with Bhargava's §3 definitions:
+  - the marked groups, Vᵢ, ωᵢ and 𝒲;
+  - R_γ and B_γ, with Buchstab's function given by its integral equation;
+  - Ψ smooth with tsupport ⊆ (1, 2);
+  - ℂ-valued b and F.
+
+  The quantifier order follows the paper: K₀, then K and the band exponents, then one C and one X₀ for all dyads, intervals, coefficients and invariant selectors.
+- **Further hypotheses and theorems:**
+  - `HypBhargavaDeduction` (his §§4–9, MR ⇒ (33)–(34));
+  - `row_bhargava_mr` (MR + deduction + Balog–Sárközy ⇒ AA-exp = 1);
+  - sanity lemmas on 𝒲 and Buchstab.
+- **Checked against the TeX:** `prop:mr`, `eq:marks`, `eq:rough` and `eq:invariance`.
+- **Remaining layers back to PD Thm 3.1, not formalised:** the Artin paper's Lemma 10.2 and Prop. 10.3, and Bhargava's deduction of MR from them.
