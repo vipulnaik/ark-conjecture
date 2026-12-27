@@ -289,3 +289,40 @@ Stated as targets rather than hopes, in decreasing order of plausibility:
 > **The general lesson, and the purpose of this note.** Every quantity imported from the literature here is stated up to constants, and in each case the constant was absorbed by an unspecified factor somewhere downstream — Lemma 5's `c` for the objective function, Lemma 7's `c` and `c₁` for the sieve. That is correct practice at exponent 1.677 and silently wrong at exponent 2. **The rule this suggests for the rest of the project: any expression taken from a source that works up to constants must be re-derived from the underlying object — here, from the orbital structure — before it is allowed to touch a δ₀.**
 >
 > **The rule extends past constants, to hypotheses, and the second case is easier to miss.** BBKN decompose the cofactor into a sum of primes by Vinogradov's theorem, purely to manage coprimality in the cyclic layer — an analytic input the entangled generator makes unnecessary at any fusion count (`literature-findings.md` §15b). Nothing about that is loose: at `θ ≤ 0.677` the companion prime binds and any admissible family gives the same order, so an unneeded hypothesis costs nothing. **Constants get absorbed by an unspecified `c`; hypotheses get absorbed by an exponent gap.** Both are invisible until the argument is run at `θ = 1`, and then both surface together. So the rule should read: any expression **or hypothesis** taken from a source working below the endpoint must be re-derived from the underlying object before it is allowed to touch a δ₀ — and in the hypothesis case the re-derivation may find the assumption simply unnecessary rather than merely imprecise.
+
+---
+
+## 10. Formalising the sieve step: what is a real barrier and what is a gap
+
+The almost-all gadget (`lean/NTGadgetsGen.lean`, `HypShparlinskiGadgetGen`) bundles Shparlinski's whole Theorem 2 argument. Splitting it, there are three pieces.
+
+**(i) Balog–Sárközy's lemma (his Lemma 7) is the one real barrier.** It is a sieve result: its proof uses the arithmetic large sieve, which Mathlib does not have. Formalising it is possible in principle, but it is a separate project of a different size from everything else here. Its statement is clean and pure-cardinality (§3(a)), so it is the natural thing to leave as a named hypothesis: `lean/NTShparlinski.lean`, `HypBalogSarkozy c c₁`.
+
+**(ii) The endpoint cap is a theorem about the lemma's form, now proved.** `bs_certificate_le` shows that for any A, B ⊆ [1, N] the certified prime is at most c₁·N/log N. Hence `bs_certificate_sublinear`: it is below δ·N once log N > c₁/δ. This is §3(b)'s cap with the √2 and the (log N)^{1/2} dropped. It needs no input hypothesis at all, so it holds equally for Baker–Harman, PD(1), Bhargava and the bounded-cofactor input. It is the formal reason the (BCG) endpoint needs a different tool.
+
+**(iii) The reduction from the lemma to decompositions has two gaps that Shparlinski's text does not address, and both close.** Take Shparlinski's choices: R ⊆ [c₀x, x/4] the input primes, n ∈ [x/2, x], and p a prime factor of n − r with p ≥ s, as certified by the lemma.
+- **F = 1.** The certified prime may be n − r itself, so F = 1. The fused group (`PartEF`) needs F ≥ 2, but the one-block group `PartE1` realises F = 1. It has the same coherence condition r ∤ p − 1 and orbitals ≥ min{C(p, 2), q·r, p·r}, so this case is covered by a different construction, not lost.
+- **r ∤ F** is automatic: F = (n − r)/p ≤ x^{1−γ} < c₀x ≤ r for large x.
+- **r ∤ p − 1 is the real gap.** The certified p can exceed r, and r | p − 1 is then possible. The lemma speaks about the full product A × B, so single bad pairs cannot simply be excluded. *The fix is a bounded partition.*
+  - *Bad pairs per n are few.* For fixed n, a bad r has n − r = F·p with p ≡ 1 (mod r) and F ≤ 1/c₀. That forces r | n − F, and each of the at most 1/c₀ numbers n − F has at most 1/c₀ divisors ≥ c₀x. So at most D = ⌈1/c₀⌉² values of r are bad for n.
+  - *Partition and apply the lemma per part.* Split R into D + 1 parts R₁, …, R_{D+1} of nearly equal size. For each exceptional n, some part contains no bad r for n. Let E_j be the exceptional n whose good part is R_j. Applying the lemma to (E_j, R_j) gives the same bound as before with #R replaced by #R/(D + 1), and summing over j costs another factor D + 1.
+  - *Net effect:* the constants change by a factor (D + 1)² = O(c₀^{−4}), and the exponents and the log-powers do not change.
+
+**What a full formalisation would therefore be:** the lemma as hypothesis; the window form of the input, #{r ∈ [c₀z, z/4] prime : P(r − 1) > r^α} ≥ ρ(z), stated directly to avoid needing a Chebyshev upper bound for π; the bounded-partition argument; and both constructions (F ≥ 2 by `PartEF`, F = 1 by `PartE1`). All of that is within the repo's reach and needs no new analytic input. The one external piece left would be Balog–Sárközy. Doing it is a few hundred lines; it is not started.
+
+### 10.4 What is now formalised (`NTShparlinski`)
+
+The per-block reduction is a Lean theorem, `block_bound`, from `HypBalogSarkozy` alone. Two refinements over §10.2:
+
+- **The unusable set includes r | n.** §10.2 said r ∤ F is automatic because F < r. That holds only if p is large compared with X/r, which the threshold s does not guarantee. The formal version adds the divisors r ≥ L of n to the unusable set: if r | F then r | n. There are at most X/L of them, so J > (X/L)² + X/L parts suffice, again a constant when L ≍ X.
+- **The partition is by index residue mod J.** Each part has at least ⌊#W/J⌋ elements, and any set of fewer than J unusable r misses some part (pigeonhole).
+
+The statement: for the block (X/2, X], let W be primes r ∈ [L, X/4], each with an odd prime q | r − 1, q ≥ Q. If no decomposition (A = 2, p ≥ s, q ≥ Q, r ≥ L) exists for n ∈ E, then #E·⌊#W/J⌋ ≤ J·max(cX(log X)², s²(log X)²/c₁²). This is Shparlinski's exceptional-set bound per block, up to the constant J.
+
+**The dyadic assembly is also formalised.** `density_of_blocks` goes from block exceptions o(X) to density one. `shparlinski_density` combines it with `block_bound`: a window count ρ(X) > 0, a monotone threshold s and (X + s(X)²)(log X)²/ρ(X) = o(X) give a decomposition with A = K for almost all n. `aa_expo_shp` and `row_baker_harman_li_shp` give the exponent forms. So **Shparlinski's Theorem 2 is formalised with `HypBalogSarkozy` as its only hypothesis** apart from the arithmetic input.
+
+Two differences from `HypShparlinskiGadgetGen` remain, and both are deliberate:
+- **The input is a window count**, the primes in (X/K, X/4], because that is what the argument uses. The cumulative `shiftCount` does not bound it from below.
+- **The conclusion allows F = 1.**
+
+The exceptional function is (log X)², one log better than the (log X)³ written in the old hypothesis. That is because the dyadic sum needs no extra log factor once block exceptions are o(X).

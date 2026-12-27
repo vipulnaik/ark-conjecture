@@ -206,7 +206,7 @@ Where each historical-results item is proved, in prose and in Lean, so the write
 | Chowla, L = 1 + ε | least-prime (proved) | Y ≍ Z ≍ n^{1/(2L)−ε}, T constant | n^{3/2−O(ε)}, all large n, conditional |
 | a least-prime exponent 1 ≤ L < 2 | least-prime (proved) | Y ≍ Z ≍ n^{1/(2L)−ε} | n^{3/(2L)−ε} |
 | Baker–Harman, α = 0.677 | Shparlinski | γ = α | n^{1.677}, almost all n, unconditional |
-| Li, α = 0.679 | Shparlinski | γ = α | n^{1.679}, almost all n, unconditional; `row_baker_harman_li` |
+| Li, α = 0.679 | Shparlinski | γ = α | n^{1.679}, almost all n, unconditional; `row_baker_harman_li`; from Balog–Sárközy alone (window form of the input): `row_baker_harman_li_shp` |
 | Elliott–Halberstam | Shparlinski | every α < 1 | n^{2−ε}, almost all n, conditional; `aa_ess_lim_one` |
 | claimed PD(1) law (OpenAI), B = 1 − ρ(1/α) | Shparlinski | every α < 1 | as E–H; unrefereed |
 | Bhargava's count | Shparlinski | every α < 1 | as E–H; unrefereed |

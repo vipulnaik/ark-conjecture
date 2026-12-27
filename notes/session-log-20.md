@@ -881,3 +881,34 @@ Each section is appended at the end of its note, so nothing is renumbered.
   - level 3: `row_erh` (5/8), `row_chowla_leastprime` (3/4), `row_baker_harman_li_gen` (0.8395);
   - tools: `ev_pow_le`, `ev_rpow_ge`, `floor_ge_half`, `expo_of_pow_bound`.
 - **Docs:** the three levels are listed in `aod` §3.6, `lean/README.md`, `lean/file-notes.md` and project-plan §10.2.
+
+### 105. Shparlinski's sieve step: the barrier, the cap, and two gaps
+- **New `lean/NTShparlinski.lean`:**
+  - `HypBalogSarkozy` (his Lemma 7, pure cardinality) as a named hypothesis;
+  - `bs_certificate_le` and `bs_certificate_sublinear`, proved: the certified prime is ≤ c₁·N/log N for any sets, so it is never linear. This is the formal basis for the (BCG)-endpoint commentary.
+- **`shparlinski-constants.md` §10 records three things:**
+  - Balog–Sárközy (large sieve) is the only real barrier;
+  - Shparlinski's reduction has two gaps relative to our groups. F = 1 is covered by `PartE1`. r | p − 1 is fixed by a bounded partition of R into ⌈1/c₀⌉² + 1 parts, costing only constants;
+  - what a full formalisation of the reduction would take.
+
+## 106. Shparlinski's reduction per block, formalised from Balog–Sárközy
+
+- **`NTShparlinski.lean` additions:**
+  - `DecompOne` and `mu_ge_one` (F = 1 via `PartE1`); `DecompAny` and `mu_ge_any`;
+  - the counting lemmas `card_divisors_ge`, `card_bad_le` and `card_unusable_le`;
+  - `balanced_partition` and `part_misses`;
+  - `cert_ge` and `decomp_of_usable`;
+  - **`block_bound`**: the exceptional set of a dyadic block satisfies #E·⌊#W/J⌋ ≤ J·max(cX log²X, s² log²X/c₁²).
+- **Correction to §10.2 of `shparlinski-constants.md`:** r ∤ F is not automatic. It is handled by adding the divisors of n to the unusable set.
+- **Recorded in §10.4:** what is left, all elementary. That is the dyadic summation, the window count, and size matching to `HypShparlinskiGadgetGen`.
+
+## 107. Shparlinski's Theorem 2 with Balog–Sárközy as the only hypothesis
+
+- **`NTShparlinski.lean` additions:**
+  - `density_of_blocks`: block exceptions o(X) give density one;
+  - `window` and `blk_shp_le`;
+  - **`shparlinski_density`** and `shparlinski_mu`;
+  - `WindowInput`, **`aa_expo_shp`** and **`row_baker_harman_li_shp`** (0.8395).
+- **Status of `HypShparlinskiGadgetGen`:** it is no longer needed for the almost-all rows. The input is stated as a window count. The conclusion covers F = 1, and the exceptional function is (log X)² rather than (log X)³.
+- **Axioms:** `#print axioms row_baker_harman_li_shp` gives propext, Classical.choice and Quot.sound only.
+- **Theorem 1** (the Bombieri–Vinogradov route, θ = 1/4 for all large n) has not been done yet.
