@@ -650,7 +650,13 @@ The conjectured square-root refinement π_f(x) = (1/D)·𝔖(f)·Li_k(x) + O_ε(
   - a shifted-prime input at strength α gives AA-exp ≥ (1 + γ)/2 for every γ ≤ α with γ < 1, and AA-exp = 1 when every α < 1 is available.
 - *Level 3, named rows*: each is a short proof from level 2. ERH gives 5/8; Chowla gives 3/4; Baker–Harman with Li gives 0.8395; E–H, the claimed PD(1) law or Bhargava's count give AA-exp = 1.
 
-So the almost-all instances are one gadget applied at different α: Baker–Harman (0.677), Li (0.679), and every α < 1 from Elliott–Halberstam, the claimed PD(1) law (with B = 1 − ρ(1/α)) or Bhargava's count. The all-large instances are the two BBKN routes, each applied to its own input. In Lean the inputs are definitions; Shparlinski's sieve step is a named hypothesis, in power form and in a general form with any input count ρ and size s (exceptions C·(log x)³(x + s(x)²)/ρ(x)); the two all-large gadgets and the whole mechanism are proved. The exponent instances (choosing the size functions for Chowla or ERH) are written here, not in Lean.
+So the almost-all instances are one gadget applied at different α: Baker–Harman (0.677), Li (0.679), and every α < 1 from Elliott–Halberstam, the claimed PD(1) law (with B = 1 − ρ(1/α)) or Bhargava's count. The all-large instances are the two BBKN routes, each applied to its own input. In Lean the inputs are definitions, and the gadgets and the whole mechanism are proved. That includes the level-of-distribution route of Shparlinski's Thm 1 (`NTLevel.level_gadget`) and his Thm 2 sieve step, which is proved from Balog–Sárközy (`NTShparlinski`).
+
+E–H enters as `NTLevel.HypEH`. It has two fields because the two rungs use two different consequences:
+- **`level`** (level ϑ < 1) gives `row_eh_al`: n^{3/2−ε} for all large n, independent of the Chowla row;
+- **`window`** (the shifted-prime count at every α < 1, by Baker–Harman's method) gives `row_eh_aa`: n^{2−ε} for almost all n.
+
+`HypBV` gives `row_bv` (5/4). The PD(1) and Bhargava rows feed `window`-shaped inputs into the same almost-all theorem (`aa_ess_lim_one_shp`), and do not pass through E–H. For Bhargava this is formal (`NTBhargava`): his (33)–(34), as stated, are the hypothesis `HypBhargava33`, and `bhargava_window` proves the window input from them.
 
 ### 3.7 Empirical data on the existence of representations
 

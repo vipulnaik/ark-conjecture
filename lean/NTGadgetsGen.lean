@@ -1,4 +1,5 @@
 import NTGadgets
+import MuStarDec
 
 /-!
 # The gadgets with arbitrary size functions; the all-large gadgets proved
@@ -48,18 +49,16 @@ def DecompG (A P Q R : ℝ) (n : ℕ) : Prop :=
 noncomputable def gbound (A P Q R : ℝ) (n : ℕ) : ℝ :=
   min (min ((n : ℝ) / A * P / 4) (Q * R)) (min (R * R / 4) ((n : ℝ) / A * R))
 
-/-- **μ\*(n) ≥ min{(n/A)·P/4, Q·R, R²/4, (n/A)·R}** for a decomposition with these sizes. -/
-theorem mu_ge_gen {n : ℕ} {A P Q R : ℝ} (hA : 1 ≤ A) (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hR : 0 ≤ R)
-    (h : DecompG A P Q R n) : gbound A P Q R n ≤ Part0Mu.muStar n := by
+/-- **gbound ≤ μ\*_dec(n)** for a decomposition with these sizes (the bound passes through the
+gadget value, `MuStarDec`). -/
+theorem gbound_le_muStarDec_gen {n : ℕ} {A P Q R : ℝ} (hA : 1 ≤ A) (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hR : 0 ≤ R)
+    (h : DecompG A P Q R n) : gbound A P Q R n ≤ MuStarDec.muStarDec n := by
   obtain ⟨F, p, q, r, hF, hp, hq, hr, hqo, hqr, hrp, hrF, hnd, hFp, hpP, hqQ, hrR⟩ := h
   have : Fact p.Prime := ⟨hp⟩
   have : Fact r.Prime := ⟨hr⟩
-  have : Fact (1 < F) := ⟨by omega⟩
-  obtain ⟨X, _, _, G, hX, ⟨ch⟩, horb⟩ := PartEF.partE_F_exists (F := F) (r := r) p q 1
-    one_ne_zero hq hqo hqr (by rwa [pow_one]) hrF
-  have hX2 : 2 ≤ Fintype.card X := by rw [hX]; have := hr.two_le; nlinarith
-  have hmu := PartEMu.mu_ge G hp hq ch hX2 horb
-  rw [hX, pow_one, ← hnd] at hmu
+  have hmu := MuStarDec.le_muStarDec (n := n) (F := F) (p := p) (b := 1) (q := q) (r := r)
+    ⟨by omega, hp, le_rfl, hq, hqo, hr, hqr, by rwa [pow_one], hrF, by rw [pow_one]; exact hnd⟩
+  rw [pow_one] at hmu
   set b := gbound A P Q R n with hb
   have hA0 : 0 < A := by linarith
   have hnA : 0 ≤ (n : ℝ) / A := by positivity
@@ -136,7 +135,12 @@ theorem mu_ge_gen {n : ℕ} {A P Q R : ℝ} (hA : 1 ≤ A) (hP : 0 ≤ P) (hQ : 
     simp [SigmaHalf.cfg, E6.CPart.safeTerms]
   have hs : ⌈b⌉₊ ≤ (SigmaHalf.cfg p q F p r).safe := E6.le_minL key hne
   calc b ≤ ⌈b⌉₊ := Nat.le_ceil b
-    _ ≤ (Part0Mu.muStar n : ℝ) := by exact_mod_cast hs.trans hmu
+    _ ≤ (MuStarDec.muStarDec n : ℝ) := by exact_mod_cast hs.trans hmu
+
+/-- **μ\*(n) ≥ min{(n/A)·P/4, Q·R, R²/4, (n/A)·R}** for a decomposition with these sizes. -/
+theorem mu_ge_gen {n : ℕ} {A P Q R : ℝ} (hA : 1 ≤ A) (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hR : 0 ≤ R)
+    (h : DecompG A P Q R n) : gbound A P Q R n ≤ Part0Mu.muStar n :=
+  (gbound_le_muStarDec_gen hA hP hQ hR h).trans (by exact_mod_cast MuStarDec.muStarDec_le n)
 
 /-! ## A prime in (Y, 2^K·Y] not dividing n -/
 

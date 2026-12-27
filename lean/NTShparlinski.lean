@@ -102,17 +102,17 @@ def DecompOne (A P Q R : ℝ) (n : ℕ) : Prop :=
   ∃ p q r : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧ q % 2 = 1 ∧ q ∣ r - 1 ∧ ¬ r ∣ p - 1 ∧
     n = p + r ∧ (n : ℝ) / A ≤ p ∧ P ≤ p ∧ Q ≤ q ∧ R ≤ r
 
-/-- **μ\*(n) ≥ gbound** for a one-block decomposition. -/
-theorem mu_ge_one {n : ℕ} {A P Q R : ℝ} (hA : 1 ≤ A) (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hR : 0 ≤ R)
-    (h : DecompOne A P Q R n) : gbound A P Q R n ≤ Part0Mu.muStar n := by
+/-- **gbound ≤ μ\*_dec(n)** for a one-block decomposition. -/
+theorem gbound_le_muStarDec_one {n : ℕ} {A P Q R : ℝ} (hA : 1 ≤ A) (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hR : 0 ≤ R)
+    (h : DecompOne A P Q R n) : gbound A P Q R n ≤ MuStarDec.muStarDec n := by
   obtain ⟨p, q, r, hp, hq, hr, hqo, hqr, hrp, hnd, hpA, hpP, hqQ, hrR⟩ := h
   have : Fact p.Prime := ⟨hp⟩
   have : Fact r.Prime := ⟨hr⟩
-  obtain ⟨X, _, _, G, hX, ⟨ch⟩, horb⟩ := PartE1.partE_F1_exists p q r 1 one_ne_zero hq hqo hqr
-    (by rwa [pow_one])
-  have hX2 : 2 ≤ Fintype.card X := by rw [hX]; have := hr.two_le; omega
-  have hmu := PartEMu.mu_ge G hp hq ch hX2 horb
-  rw [hX, pow_one, ← hnd] at hmu
+  have hmu := MuStarDec.le_muStarDec (n := n) (F := 1) (p := p) (b := 1) (q := q) (r := r)
+    ⟨le_rfl, hp, le_rfl, hq, hqo, hr, hqr, by rwa [pow_one],
+      fun h => by have := Nat.le_of_dvd one_pos h; have := hr.two_le; omega,
+      by rw [pow_one, one_mul]; exact hnd⟩
+  rw [pow_one] at hmu
   set b := gbound A P Q R n with hb
   have hA0 : 0 < A := by linarith
   have hb1 : b ≤ (n : ℝ) / A * P / 4 := (min_le_left _ _).trans (min_le_left _ _)
@@ -164,10 +164,19 @@ theorem mu_ge_one {n : ℕ} {A P Q R : ℝ} (hA : 1 ≤ A) (hP : 0 ≤ P) (hQ : 
     simp [SigmaHalf.cfg, E6.CPart.safeTerms]
   have hs : ⌈b⌉₊ ≤ (SigmaHalf.cfg p q 1 p r).safe := E6.le_minL key hne
   calc b ≤ ⌈b⌉₊ := Nat.le_ceil b
-    _ ≤ (Part0Mu.muStar n : ℝ) := by exact_mod_cast hs.trans hmu
+    _ ≤ (MuStarDec.muStarDec n : ℝ) := by exact_mod_cast hs.trans hmu
+
+/-- **μ\*(n) ≥ gbound** for a one-block decomposition. -/
+theorem mu_ge_one {n : ℕ} {A P Q R : ℝ} (hA : 1 ≤ A) (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hR : 0 ≤ R)
+    (h : DecompOne A P Q R n) : gbound A P Q R n ≤ Part0Mu.muStar n :=
+  (gbound_le_muStarDec_one hA hP hQ hR h).trans (by exact_mod_cast MuStarDec.muStarDec_le n)
 
 /-- A decomposition of either shape. -/
 def DecompAny (A P Q R : ℝ) (n : ℕ) : Prop := DecompG A P Q R n ∨ DecompOne A P Q R n
+
+theorem gbound_le_muStarDec_any {n : ℕ} {A P Q R : ℝ} (hA : 1 ≤ A) (hP : 0 ≤ P) (hQ : 0 ≤ Q)
+    (hR : 0 ≤ R) (h : DecompAny A P Q R n) : gbound A P Q R n ≤ MuStarDec.muStarDec n :=
+  h.elim (gbound_le_muStarDec_gen hA hP hQ hR) (gbound_le_muStarDec_one hA hP hQ hR)
 
 theorem mu_ge_any {n : ℕ} {A P Q R : ℝ} (hA : 1 ≤ A) (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hR : 0 ≤ R)
     (h : DecompAny A P Q R n) : gbound A P Q R n ≤ Part0Mu.muStar n :=
@@ -808,5 +817,21 @@ theorem row_baker_harman_li_shp {c c₁ : ℝ} (BS : HypBalogSarkozy c c₁) (hc
     EssLiminfGe {n | 6 ≤ n} LimitForms.expo 0.8395 := by
   have := aa_expo_shp BS hc hc₁ hK hB (by norm_num) le_rfl (by norm_num) hin
   norm_num at this ⊢; exact this
+
+open ExpoRungs EssLimits NTGadgetsExpo in
+/-- **AA-exp = 1, from Balog–Sárközy**, when the window input holds at every α < 1 (Elliott–
+Halberstam via Baker–Harman's method, the claimed PD(1) law, or Bhargava's count). -/
+theorem aa_ess_lim_one_shp {c c₁ : ℝ} (BS : HypBalogSarkozy c c₁) (hc : 0 ≤ c) (hc₁ : 0 < c₁)
+    {k : ℕ} (hin : ∀ α : ℝ, α < 1 → ∃ K : ℕ, ∃ B : ℝ, 2 ≤ K ∧ 0 < B ∧ WindowInput α K B k) :
+    EssLiminfGe {n | 6 ≤ n} LimitForms.expo 1 := by
+  intro c' hc'
+  set γ := max (1 / 2) (2 * c' - 1 + (1 - c')) with hγ
+  have hγ0 : 0 < γ := lt_of_lt_of_le (by norm_num) (le_max_left _ _)
+  have hγ1 : γ < 1 := max_lt (by norm_num) (by linarith)
+  obtain ⟨K, B, hK, hB, h⟩ := hin γ hγ1
+  have hc2 : c' < (1 + γ) / 2 := by
+    have : 2 * c' - 1 + (1 - c') ≤ γ := le_max_right _ _
+    linarith
+  exact aa_expo_shp BS hc hc₁ hK hB hγ0 le_rfl hγ1 h c' hc2
 
 end NTShparlinski

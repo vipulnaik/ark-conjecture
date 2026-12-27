@@ -912,3 +912,111 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **Status of `HypShparlinskiGadgetGen`:** it is no longer needed for the almost-all rows. The input is stated as a window count. The conclusion covers F = 1, and the exceptional function is (log X)² rather than (log X)³.
 - **Axioms:** `#print axioms row_baker_harman_li_shp` gives propext, Classical.choice and Quot.sound only.
 - **Theorem 1** (the Bombieri–Vinogradov route, θ = 1/4 for all large n) has not been done yet.
+
+## 108. The E–H nuances in Lean: level route, named inputs, AA-exp = 1 from Balog–Sárközy
+
+- **New `NTLevel.lean`:**
+  - `primes_Ioc_32` (Chebyshev, via Mathlib);
+  - `LevelInput ϑ A` (counting form);
+  - **`level_gadget`** (proved): many prime pairs pq beat the bad moduli;
+  - `level_expo` (level ϑ ⇒ AL-exp ≥ (1 + ϑ/2)/2) and `level_limit`;
+  - `HypBV` and `HypEH`, the latter with fields `level` and `window`, kept separate because they come by different arguments;
+  - `row_bv` (5/8), `row_eh_al` (3/4) and `row_eh_aa` (AA-exp = 1).
+- **`NTShparlinski`:** added `aa_ess_lim_one_shp`.
+- **What this settles:**
+  - The 5/4 row no longer needs the bare `HypRung (1/4) atTop`.
+  - The 3/2 rung for all large n has two independent formal routes: Chowla, and E–H's `level` field.
+  - The almost-all 2 − ε needs only `window` plus Balog–Sárközy. PD(1) and Bhargava feed the same theorem without E–H.
+- **Not proved:** the passage from E–H or Bombieri–Vinogradov as usually stated to these fields.
+- **Axioms:** propext, Classical.choice and Quot.sound only, for all three rows.
+
+## 109. Bhargava's (33)–(34) as a named hypothesis, and the window lemma
+
+- **New `NTBhargava.lean`:**
+  - `cand M u c ε Y x` is his 𝒞(x; Y): primes p ∈ (x, 2x), the support of Ψ(·/x), with the (34) structure.
+  - `HypBhargava33` states (33) with his quantifier order. M, u, c ∈ {2, 4}, A, ε_a and Y_a are fixed first (for one a), then any ε < ε_a and Y ≥ Y_a, then all large x.
+  - **`bhargava_window`** (ours) proves `WindowInput α 8 B 1` at every α < 1.
+  - **`row_bhargava_aa`** gives AA-exp = 1 with `HypBalogSarkozy`.
+- **Checked against the TeX:** `eq:candidates` and `eq:candidatestructure`, and the Ψ support (1, 2).
+- **Axioms:** propext, Classical.choice and Quot.sound only.
+- **Next, if wanted:** state PD Thm 3.1 or the Artin paper's Prop. 10.3 (Bhargava's Prop. 3, MR), and take his §§4–9 as a further named implication.
+
+## 110. μ\*_dec, the value of the decomposition gadget (new note `decomposition-value.md`)
+
+- **New `MuStarDec.lean`:**
+  - `muStarDec n` is the best SAFE score over coherent decompositions n = F·p^b + r;
+  - `muStarDec_le` proves μ\*_dec ≤ μ\*;
+  - `le_muStarDec`.
+- **Refactor:** `mu_ge_gen` and `mu_ge_one` now factor through it, via `gbound_le_muStarDec_gen`, `_one` and `_any`. Their statements are unchanged.
+- **Computation:** `scripts/mu_dec.c`, for 6 ≤ n ≤ 2·10⁵.
+  - μ\*_dec is 0 only at n = 6, 7, 8.
+  - μ\*_dec/C(n, 2) has smallest value 0.0432 (n = 1019) and rises to 0.0615 on [10⁵, 2·10⁵).
+  - It never exceeds the certified bound, and equals it at most n ≥ 1000.
+  - Reading: the intermediate exponents lose in what can be proved, not in the gadget.
+- **Planned:** the Λ_∀, Λ_most and Λ_∃ pair quantities and the r-first dual (note §5).
+- **Kept out of the main documents for now, at the user's request.**
+
+## 111. The pair quantities and the r-first dual (`NTPairs`)
+
+- **Definitions:** `GoodPair` and the boxes, then Λ_∀, Λ_most(·; A) and Λ_∃.
+- **The chain and the link:** Λ_∀ ≤ Λ_most ≤ Λ_∃, and μ\*_dec ≥ n·Λ_∃/8.
+- **Input theorems:**
+  - ERH-type interval input ⇒ Λ_∀ ≥ Y;
+  - level input at A + 3 ⇒ Λ_most(·; A) ≥ Y;
+  - exponent forms: Bombieri–Vinogradov gives Λ_most ≥ n^β for β < 1/4, and E–H for β < 1/2.
+- **The r-first dual:** `rFirst`, with μ\*_dec ≥ gbound at P = rFirst. Balog–Sárközy plus the window input give rFirst ≥ n^γ for almost all n, every γ < 1.
+- **Refactor in `NTLevel`:** `level_sizes` and `box_cards` were extracted from `level_expo` and `level_gadget`.
+- **The two routes bound different quantities:**
+  - pair-first bounds Λ, for all large n, capped near n^{1/2} (heuristic);
+  - r-first bounds rFirst, for almost all n, reaching exponent 1.
+- **Computing Λ** needs dyadic, constant-free boxes (note §7).
+- **Axioms:** propext, Classical.choice and Quot.sound only.
+- **Main documents not updated, as agreed.**
+
+## 112. The box ratio as a parameter
+
+- **Definitions:** `pBox`, `qBox`, `badPairs`, `lamAll`, `lamMost` and `lamEx` now take a box ratio C, with p ∈ (y, C·y] and q ∈ (C·y, C²·y]. The range condition is 4 ≤ y, C ≤ y, 4C·y ≤ n.
+- **Where C is needed:** the chain and μ\*_dec ≥ n·Λ_∃/8 need only C ≥ 2. The input theorems need C ≥ 32 for Chebyshev, with the size conditions in `SizeCond` (`pair_sizes` gives them for ⌊n^β⌋ at any C).
+- **New:** `pair_modulus_gt`, `pairs_out_of_scope` and `sizeCond_sq_le`. Every box modulus exceeds C·y², and the certified y is at most (E(n)/C³)^{1/2}, so no choice of C moves an exponent.
+- **The argument is recorded in the note:** improving the exponents needs a larger level ϑ (note §5.3), not a better constant.
+- **The computation can use C = 2** (note §7).
+
+## 113. The availability cap
+
+- **`lamMost_cap` and `lamAll_cap`:** for every δ > 0, Λ_most(C, A; n) and Λ_∀(C; n) are at most n^{1/2+δ} for all large n. No arithmetic input is used.
+- **The proof** ignores whether r is prime. For fixed p there are at most n/(2p) + 1 candidate r in the class, and each r − 1 has at most log n/log y prime factors above y. So for y ≥ n^{1/2+δ} at most half the q-box can be good.
+- **Consequence:** the pair-first route can never certify more than n^{3/2+o(1)}, i.e. AL-exponent 3/4, whatever the input. Λ_∃ is not capped.
+- **Next:** the Chowla (least-prime) variant, then the Montgomery-type row.
+
+## 114. Chowla and Montgomery-type rows for the pair quantities
+
+- **The least-prime variant:**
+  - `GoodPairLP`: a prime r with p·q ≤ r ≤ n/2, r ∤ n, in the CRT class;
+  - `lamLP`, with μ\*_dec ≥ min(n·Λ_LP/8, Λ_LP³) and the trivial cap C·Λ_LP² ≤ n/2;
+  - `lp_good_of_linnik`: BBKN's t-trick with t = 7, for one pair;
+  - **`lamLP_chowla`**: Chowla (every ε) gives Λ_LP ≥ n^β for every β < 1/2.
+- **Λ_∀ rows:**
+  - **`lamAll_erh`**: β < 1/4;
+  - `HypMontgomeryAP` (every class mod m ≤ x^{1−ε} has a prime in [x/4, x/2]), with **`lamAll_montgomery`**: β < 1/2.
+- **The pair-first route is now complete:**
+  - each quantity has its availability cap n^{1/2+o(1)};
+  - each quantity has the conjecture that reaches the cap: Montgomery-type for Λ_∀, E–H for Λ_most, Chowla for Λ_LP;
+  - ERH and Bombieri–Vinogradov reach n^{1/4}.
+
+  The summary table is in note §5.5.
+- **Axioms:** propext, Classical.choice and Quot.sound only.
+- **Main documents not yet updated.**
+
+## 115. The two tests: computing the pair quantities, and the r-first side
+
+- **Computation** (`scripts/pair_quantities.c`, C = 2, five n up to 10⁷):
+  - Λ_{1/2} matches the a priori Poisson prediction (n/(12.5·log n))^{1/2} to within the grid.
+  - Exponents are 0.23–0.34, approaching 1/2 only logarithmically.
+  - Λ_∀ sits a factor of 2.5–3 below Λ_{1/2}.
+  - rFirst sits at its trivial ceiling of 7n/16 for odd n and 7n/8 for even n.
+- **Lean:**
+  - `rFirst_ge_of_decompG` and `rFirst_level`;
+  - `rFirst_bv` (all large n, β < 1/4) and `rFirst_eh` (β < 1/2);
+  - `rFirst_le` (the trivial cap).
+- **The quantifier gap on rFirst:** all large n is known at 1/4 unconditionally, almost all n at every exponent below 1. The objects match the numbers, and the r-first side loses nothing numerically.
+- **Note:** results in `decomposition-value.md` §7 and §5.2.

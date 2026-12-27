@@ -213,6 +213,11 @@ None engages with Thm 6.1 or S's transference theorems. So the half that has bee
 **How much Bhargava adds.** Given the disclosed AI involvement, his preprint is not evidence that its author checked or endorses the marked Type II method, which he cites rather than reproves. What it adds is the deduction from Thm 3.1 to the candidate count, checked in Lean from stated hypotheses. That is a modest update over the OpenAI result alone, not an independent confirmation of Thm 3.1.
 
 **Lean.**
+- *In this repository* (`NTBhargava`):
+  - Bhargava's (33)–(34) are the named hypothesis `HypBhargava33`, stated as in his §9 for one fixed a, with the candidates in (x, 2x).
+  - Our step from there to the window input is proved, in `bhargava_window`.
+  - `row_bhargava_aa` gives AA-exp = 1 with Balog–Sárközy.
+  - Not formalised: PD Thm 3.1, the Artin paper's Prop. 10.3, and Bhargava's deduction of (33) from them (his §§4–9).
 - The official marker of an OpenAI formalization is a per-family page `lean/docs/<family>.md` in github.com/openai/math. There is still no `lean/docs/011.md` or `029.md` (last checked in A46), and `lean/formalization.yaml` lists nothing on prime factors of p − 1 or on shifted primes.
 - The only related Lean file there, `TotientFibers/FiniteFiber.lean`, formalizes the elementary pigeonhole transfer, with the smooth-prime count as a hypothesis.
 - *Why it's absent* (our inference; the repository gives no reasons): Mathlib v4.37 has Dirichlet's theorem, Wiener–Ikehara, Chebyshev and a basic Selberg sieve. It has no Siegel–Walfisz, Bombieri–Vinogradov, large sieve, Brun–Titchmarsh or Dickman function. OpenAI's own tree has substantial analytic infrastructure, so this is a cost they haven't yet paid, not a hard barrier.

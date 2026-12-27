@@ -178,7 +178,8 @@ Where each historical-results item is proved, in prose and in Lean, so the write
   - **All large n: both proved** in `NTGadgetsGen`, with arbitrary size functions.
     - `interval_gadget` and `interval_mu_bound` (the ERH route): for any size function Y with 4 ≤ Y(n), n < Y(n)^K, 2^{2K+1}·Y(n)² ≤ D(n) and 2^{K+2}·Y(n) ≤ n eventually, μ\*(n) ≥ n·Y(n)/8 for all large n.
     - `leastprime_gadget` (the Chowla route, BBKN §5.4): size functions Y, Z, T give decompositions with p ≥ Y, q ≥ Z and r ≥ Y·Z·(T − 2). The foreign prime comes from a class a + pq·j mod pqt with j ∈ {t − 1, t − 2, t − 3}, which forces r ≥ pq(t − 3). Two good classes give two primes above √n, so one of them does not divide n, which gives r ∤ F.
-  - **Almost all n: Shparlinski's sieve step stays a named hypothesis**, in two forms:
+  - **All large n from a level of distribution: proved** in `NTLevel` (`level_gadget`, `level_expo`). This is Shparlinski's Thm 1 route: level ϑ gives AL-exp ≥ (1 + ϑ/2)/2. Bombieri–Vinogradov (`HypBV`) gives 5/8, E–H (`HypEH`) gives 3/4.
+  - **Almost all n: Shparlinski's sieve step is proved from `HypBalogSarkozy`** (`NTShparlinski`: `shparlinski_density`, `aa_expo_shp`, `aa_ess_lim_one_shp`). The older named forms are kept:
     - `HypShparlinskiGadget` (`NTGadgets`, power form): exceptions C·x^{max(0, 2γ−1)}(log x)^{k+3};
     - `HypShparlinskiGadgetGen` (`NTGadgetsGen`, any input count ρ, any target size s): exceptions C·(log x)³(x + s(x)²)/ρ(x).
 - **Layer 3, the mechanism.** All proved:
@@ -201,17 +202,19 @@ Where each historical-results item is proved, in prose and in Lean, so the write
 
 | input | gadget | size choice | result |
 |---|---|---|---|
-| Bombieri–Vinogradov | Shparlinski Thm 1 (neither BBKN form, so `ExpoRungs.row_unconditional`) | — | n^{5/4+o(1)}, all large n, unconditional |
+| Bombieri–Vinogradov | level gadget, ϑ < 1/2 (proved) | Y ≍ n^{β}, β < 1/4 | n^{5/4−o(1)}, all large n, unconditional; `row_bv` |
+| Elliott–Halberstam, `level` field | level gadget, ϑ < 1 (proved) | Y ≍ n^{β}, β < 1/2 | n^{3/2−ε}, all large n, conditional; `row_eh_al`, independent of the Chowla row |
 | ERH, D(x) ≍ √x/log²x | interval (proved) | Y ≍ n^{1/4}/log n | n^{5/4}/log n, all large n; superseded by the row above |
 | Chowla, L = 1 + ε | least-prime (proved) | Y ≍ Z ≍ n^{1/(2L)−ε}, T constant | n^{3/2−O(ε)}, all large n, conditional |
 | a least-prime exponent 1 ≤ L < 2 | least-prime (proved) | Y ≍ Z ≍ n^{1/(2L)−ε} | n^{3/(2L)−ε} |
 | Baker–Harman, α = 0.677 | Shparlinski | γ = α | n^{1.677}, almost all n, unconditional |
 | Li, α = 0.679 | Shparlinski | γ = α | n^{1.679}, almost all n, unconditional; `row_baker_harman_li`; from Balog–Sárközy alone (window form of the input): `row_baker_harman_li_shp` |
-| Elliott–Halberstam | Shparlinski | every α < 1 | n^{2−ε}, almost all n, conditional; `aa_ess_lim_one` |
+| Elliott–Halberstam, `window` field | Shparlinski (from Balog–Sárközy) | every α < 1 | n^{2−ε}, almost all n, conditional; `row_eh_aa` |
 | claimed PD(1) law (OpenAI), B = 1 − ρ(1/α) | Shparlinski | every α < 1 | as E–H; unrefereed |
-| Bhargava's count | Shparlinski | every α < 1 | as E–H; unrefereed |
+| Bhargava's count, (33)–(34) as `HypBhargava33` | Shparlinski (from Balog–Sárközy) | every α < 1 | n^{2−ε}, almost all n; unrefereed; `bhargava_window` (ours) and `row_bhargava_aa` |
 | bounded-cofactor (BCP) at density 1/log^C | Shparlinski, k = C + 1 | every γ < 1 | n^{2−ε}, almost all n (Result A); conditional |
 
 - **Not formalised:**
-  - the inputs themselves (ERH, Chowla, Baker–Harman, Li, E–H, PD(1), Bhargava, BCP), and Shparlinski's sieve step (`HypShparlinskiGadgetGen`, with the power form `HypShparlinskiGadget` kept alongside);
+  - the inputs themselves (ERH, Chowla, Baker–Harman, Li, E–H, PD(1), Bhargava, BCP). The passage from E–H or Bombieri–Vinogradov as usually stated to the `HypEH`/`HypBV` fields is not proved: short for `level`, Baker–Harman's method for `window`;
+  - Balog–Sárközy (`HypBalogSarkozy`), the one external lemma of Shparlinski's sieve step;
   - the least-prime route's general exponent 3/(4L) for AL-exp, i.e. μ\* ≫ n^{3/(2L)}, is ours, from optimising the proved gadget, which takes q > p. A variant with q < p could reach 1/2 + 1/L for 1 < L < 2 but is not proved. BBKN state only L = 1 + ε.
