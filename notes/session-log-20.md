@@ -1057,3 +1057,72 @@ Each section is appended at the end of its note, so nothing is renumbered.
   - sanity lemmas on 𝒲 and Buchstab.
 - **Checked against the TeX:** `prop:mr`, `eq:marks`, `eq:rough` and `eq:invariance`.
 - **Remaining layers back to PD Thm 3.1, not formalised:** the Artin paper's Lemma 10.2 and Prop. 10.3, and Bhargava's deduction of MR from them.
+
+## 119. The non-monotone ladder in Lean: Tiers 1–2 (`NMLadder`)
+
+- **Input:** evasiveness is abstract, with the one hypothesis `HypRV` (non-evasive ⇒ balanced).
+- **Tier 1:**
+  - `fixed_congr` and `congr_of_balanced`;
+  - the rungs `mRung p H K` and the subgroup N\*, with N ≤ N\*;
+  - the per-H chain and the global chain `muChain`: μ\*_nm = none ≤ N ≤ N\* ≤ iso, with the cyc rung between none and N (`cyc_between`);
+  - the upper rungs CR, CR + bal and NE (the last under `HypRV`);
+  - `mRung_bot` (first rung = least edge orbit);
+  - `classSize_congr` and `mRung_top` (m_iso(H) = m(p), any p-group).
+- **Tier 2:**
+  - block groups (one p^a-cycle per block, with or without a fixed vertex) give every rung ≥ p^a for odd p, and ≥ 2^{a−1} for p = 2;
+  - hence m(p) ≥ p^a, m(2) ≥ 2^{a−1}, μ\*_nm ≥ p^a and μ\*_{nm,iso} ≥ p^a.
+- **Not yet:** the upper halves (m(2) ≤ 2^{a−1}, m(p) ≤ 3p^a, the μ\*_nm formula's upper bound) and hereditary balance.
+- **Note:** `rv-mismatched-endpoints.md` has a Lean-status paragraph.
+- **Axioms:** propext, Classical.choice and Quot.sound only.
+
+## 120. m(2) = 2^{a−1} exactly (upper half)
+
+- **`mFull_two_eq`:** on an odd number m of blocks of size 2^a, m(2) = 2^{a−1}.
+- **The upper half (`mRung_two_le`):**
+  - the only short ⟨σ⟩-orbits on edges are the antipodal matchings Aᵢ;
+  - a nonempty fixed graph with at most 2^{a−1} edges is some Aᵢ;
+  - block swaps carry A₀ to every Aᵢ;
+  - so {∅} ∪ the class of A₀ has 1 + m fixed members, an even number.
+- **Not yet:** the cone version (n = m·2^a + 1), m(p) ≤ 3p^a, and the μ\*_nm formula's upper bound.
+- **Axioms:** propext, Classical.choice and Quot.sound only.
+
+## 121. The cone version, and the μ\*_nm formula's upper half
+
+- **`mFullC_two_eq`:** m(2) = 2^{a−1} at n = m·2^a + 1 (odd m, a ≥ 1). It is the §120 argument with a fixed cone vertex (`optionCongr`).
+- **`NMFormula`, `leastOrbit_le_formula`:** for a nontrivial p-group H, either
+  - two vertices are fixed, so the least edge orbit is 1; or
+  - f ≤ 1 vertices are fixed, the smallest nontrivial vertex orbit has size p^k ∣ n − f, and the least edge orbit is ≤ p^k (odd p) or ≤ p^k/2 (p = 2).
+- **Odd p:** the point stabiliser fixes a second point of the orbit.
+- **p = 2:** a degree count replaces the note's central involution:
+  - the edge-orbit degrees at x inside its orbit A sum to |A| − 1, which is odd;
+  - |A|·deg = 2|orbit|, so an odd degree is 1, giving an orbit of |A|/2 edges.
+- **`muNm_le`:** μ\*_nm ≤ B for any B ≥ 1 bounding those values. With the §119 lower bounds, both halves of the formula are now in Lean.
+- **Not yet:** m(p) ≤ 3p^a (it needs a Turner-type circulant input and the small-p scan).
+- **Axioms:** propext, Classical.choice and Quot.sound only.
+
+## 122. m(p) ≤ 3p for p ≥ 29, from a named circulant input (`NMWindow`)
+
+- **`mFull_le_of_window`:** with disjoint iso-invariant classes avoiding ∅, each with at most E edges, B + 1 of them of residue +u and A of residue −u (u a unit mod p), and A + B + 2 ≥ p, {∅} plus t classes of one sign reaches signed count 0, so m(p) ≤ E.
+- **`HypCirculant`:** names the input. It covers the level-p class and the 4- and 6-regular circulant classes, their residues ±k/2 (Lucas, Wilson), and their numbers (Turner per block; the rotation-orbit counts on 2- and 3-subsets of ℤ/q).
+- **`mFull_le_three_mul`:** m(p) ≤ 3p for p ≥ 29, via `window_count`.
+- **Not yet:** discharging `HypCirculant`; the p ≤ 23 scan; the prime-power case.
+- **Axioms:** propext, Classical.choice and Quot.sound only.
+
+## 123. The rotation-orbit counts, proved (`NMOrbits`)
+
+- **`card_orb_mul` (Burnside):** translation acts freely on the full j-subsets of ℤ/q, so the number of orbits times q equals the number of full j-subsets.
+- **`card_full_ge`:** for j = 2, 3 there are at most q non-full j-subsets, each a coset of the unique subgroup of order j (`eq_half`, `eq_third`, `nonfull_two`, `nonfull_three`). Hence C(q, j) ≤ |Orb| · q + q.
+- **`HypCirculantOrb` and `mFull_le_three_mul_orb`:** the classes are indexed by the orbits, and m(p) ≤ 3p for p ≥ 29. The hypothesis now holds only Turner per block and the Lucas and Wilson residues.
+- **Bound used:** the cruder bound q (not q/2 or q/3) on non-full subsets is enough: the window inequality reduces to q² > 12q + 1, true for q ≥ 14.
+- **Axioms:** propext, Classical.choice and Quot.sound only.
+
+## 124. The residues, and the prime-power form (`NMWindow`)
+
+- **`res_of_fixed`:** a class whose members all have e edges has residue (−1)^e times its number of members fixed by a p-group H.
+- **`HypCirculantCounts`:** keeps only structure. It has orbit-indexed classes with p·s, 3p·s or 2p·s edges (s odd), each with k·q members fixed by H (k prime to p).
+- **Uniform counting:** the level-p class is counted through its fixed members too. So the p-cycle count, Lucas and Wilson all drop out. `choose_lucas` (C(kp + r, p) ≡ k) is proved but no longer needed.
+- **`toOrb`:** derives the residues, u = −kq (≡ k/2) and −u.
+- **`mFull_le_three_mul_counts`:** m(p) ≤ 3p·s for p ≥ 29.
+- **`mFull_le_three_pow`:** with s = p^{a−1}, m(p) ≤ 3p^a for p ≥ 29.
+- **Left in the hypothesis:** Turner per block, i.e. which H-fixed graphs lie in which class.
+- **Axioms:** propext, Classical.choice and Quot.sound only.
