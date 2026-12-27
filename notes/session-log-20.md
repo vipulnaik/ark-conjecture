@@ -1034,3 +1034,10 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **Lean (`NTPairs`):** the rows on μ\*_dec, namely `dec_bv`, `dec_erh`, `dec_eh`, `dec_montgomery`, `dec_chowla` and `dec_window`.
 - **Pointers added:** `arithmetic-of-density.md` §3.6 and the project plan now point to `decomposition-value.md`.
 - **Deferred:** Bhargava's Prop. 3. A faithful statement needs Buchstab's function and smooth weights, neither of which is in Mathlib.
+
+## 117. Montgomery-type implies Chowla; a markdown fix
+
+- **`montgomery_linnik`:** `HypMontgomeryAP` gives `LinnikInput (1 + ε′) C` for every ε′ > 0, with C = X₀ + 2.
+- **So the Λ_∀ row subsumes the Λ_LP row.** The converse fails as stated: Chowla is a first-occurrence bound. The note has the explanation in §5.5.
+- **Markdown fix:** two doubled backslashes before μ's star in note §5.5 are now single.
+- **Axioms:** propext, Classical.choice and Quot.sound only.

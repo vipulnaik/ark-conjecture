@@ -169,7 +169,7 @@ BBKN's Chowla route does not put r in the window: it takes the least prime of a 
 - **The quantity.** **Λ_LP(C; n)** (`lamLP C`) is the largest y in range whose pairs are all least-prime good.
 
 **Proved:**
-- **The link to μ\\*_dec.** μ\\*_dec(n) ≥ min(n·Λ_LP/8, Λ_LP³) (`muStarDec_ge_lamLP`, C ≥ 2). This is the same exponent 3/2 at Λ_LP ≈ n^{1/2}.
+- **The link to μ\*_dec.** μ\*_dec(n) ≥ min(n·Λ_LP/8, Λ_LP³) (`muStarDec_ge_lamLP`, C ≥ 2). This is the same exponent 3/2 at Λ_LP ≈ n^{1/2}.
 - **The availability cap is immediate.** C·Λ_LP² ≤ n/2 (`lamLP_sq_lt`), since a good pair has C·y² < p·q ≤ r ≤ n/2.
 - **One pair from a Chowla-type input.** Under `LinnikInput L C₀`, a pair is least-prime good (`lp_good_of_linnik`) when n < (4pq)² and C₀·(7pq)^L ≤ n/2. This is BBKN §5.4's trick with t = 7: the classes a + pq·j mod 7pq, j ∈ {6, 5, 4}, give primes r ≥ 4pq. Two of the classes avoid 7, and two such primes cannot both divide n.
 - **All pairs in a box.** `lamLP_of_linnik` lifts this to every pair in the box.
@@ -189,7 +189,11 @@ BBKN's Chowla route does not put r in the window: it takes the least prime of a 
 | Λ_most | n^{1/2+o(1)} | (via Λ_∀) | n^{1/4−o(1)} | n^{1/2−o(1)} | — | (via Λ_∀) |
 | Λ_LP (r just above pq) | (n/2C)^{1/2} | — | — | — | n^{1/2−o(1)} | — |
 
-Every entry feeds μ\\*_dec at about n·Λ or Λ³, so the n-exponents are 5/4 at Λ = n^{1/4} and 3/2 at the cap.
+**The Montgomery-type input implies Chowla** (`montgomery_linnik`). Given m, take x = m^{1+ε′} (rounded up, and beyond the input's threshold). Then m ≤ x^{1−ε} with ε = ε′/(1 + ε′), so every class mod m has a prime at most x/2 ≲ m^{1+ε′}.
+- The converse fails as stated: a first-occurrence bound says nothing about primes in [x/4, x/2]. So the Λ_∀ row subsumes the Λ_LP row.
+- Λ_LP is the honest home for Chowla only if it is taken exactly as stated. Any realistic proof of Chowla's exponent would come with counts at that height. GRH reaches only m ≈ x^{1/2}, the ERH row.
+
+Every entry feeds μ\*_dec at about n·Λ or Λ³, so the n-exponents are 5/4 at Λ = n^{1/4} and 3/2 at the cap.
 
 ### 5.2 The r-first dual
 

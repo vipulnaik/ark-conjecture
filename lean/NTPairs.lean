@@ -1410,4 +1410,47 @@ theorem dec_window {c c₁ : ℝ} (BS : HypBalogSarkozy c c₁) (hc : 0 ≤ c) (
   exact (gbound_mono_P (by exact_mod_cast (by omega : 0 < K)) h).trans
     (muStarDec_ge_rFirst (by omega) n)
 
+/-! ## The Montgomery-type input implies Chowla -/
+
+/-- **`HypMontgomeryAP` implies Chowla's least-prime bound in BBKN's form**: for every ε′ > 0 there
+is C with every coprime class mod m containing a prime ≤ C·m^{1+ε′}. Take x = max(X₀, ⌈m^{1+ε′}⌉)
+and ε = ε′/(1 + ε′), so that m ≤ x^{1−ε}; the window prime is ≤ x/2. The converse fails: a
+first-occurrence bound says nothing about primes in [x/4, x/2]. So the Montgomery-type row (Λ_∀)
+subsumes the Chowla row (Λ_LP). -/
+theorem montgomery_linnik (H : HypMontgomeryAP) :
+    ∀ ε' : ℝ, 0 < ε' → ∃ C0 : ℝ, LinnikInput (1 + ε') C0 := by
+  intro ε' hε'
+  set ε := ε' / (1 + ε')
+  have hε : 0 < ε := by positivity
+  have hinv : 1 - ε = (1 + ε')⁻¹ := by simp only [ε]; field_simp; ring
+  obtain ⟨X0, hX0⟩ := Filter.eventually_atTop.mp (H ε hε)
+  refine ⟨X0 + 2, fun m a hm hcop => ?_⟩
+  have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
+  have hmL : (1 : ℝ) ≤ (m : ℝ) ^ (1 + ε') := Real.one_le_rpow hm1 (by linarith)
+  set x := max X0 ⌈(m : ℝ) ^ (1 + ε')⌉₊
+  have hxm : (m : ℝ) ^ (1 + ε') ≤ x := by
+    have := Nat.le_ceil ((m : ℝ) ^ (1 + ε'))
+    have h2 : (⌈(m : ℝ) ^ (1 + ε')⌉₊ : ℝ) ≤ x := by exact_mod_cast le_max_right _ _
+    linarith
+  have hmx : (m : ℝ) ≤ (x : ℝ) ^ (1 - ε) := by
+    rw [hinv]
+    calc (m : ℝ) = ((m : ℝ) ^ (1 + ε')) ^ (1 + ε')⁻¹ :=
+          (Real.rpow_rpow_inv (by positivity) (by linarith)).symm
+      _ ≤ (x : ℝ) ^ (1 + ε')⁻¹ :=
+          Real.rpow_le_rpow (by positivity) hxm (by positivity)
+  obtain ⟨r, hr, hrm, -, h2⟩ := hX0 x (le_max_left _ _) m a hm hmx hcop
+  refine ⟨r, hr, hrm, ?_⟩
+  have hrx : (r : ℝ) ≤ x := by exact_mod_cast (by omega : r ≤ x)
+  have hxle : (x : ℝ) ≤ X0 + ((m : ℝ) ^ (1 + ε') + 1) := by
+    have h1 : (⌈(m : ℝ) ^ (1 + ε')⌉₊ : ℝ) < (m : ℝ) ^ (1 + ε') + 1 :=
+      Nat.ceil_lt_add_one (by positivity)
+    rcases le_total X0 ⌈(m : ℝ) ^ (1 + ε')⌉₊ with h | h
+    · have : x = ⌈(m : ℝ) ^ (1 + ε')⌉₊ := max_eq_right h
+      rw [this]; have : (0 : ℝ) ≤ X0 := by positivity
+      linarith
+    · have : x = X0 := max_eq_left h
+      rw [this]; linarith
+  have hX0r : (0 : ℝ) ≤ X0 := by positivity
+  nlinarith
+
 end NTPairs
