@@ -861,3 +861,23 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **Lookup lists** in `claude-understanding-of-project-plan.md` §10.
 - **Flagged:** the general-L Linnik gadget interpolates BBKN's two instances and is still to be checked against their proof.
 - **Not touched:** the short note, as asked.
+
+### 103. The all-large gadgets proved, and the gadgets with arbitrary functions
+- **`HypLinnikGadget` is removed.** It assumed a linear foreign block r ≥ n/A with p, q ≥ c·n^{1/(2L)}. BBKN's Chowla route (arXiv:1001.4829 §5.4) gives r ≈ pq instead, so the map 1/(2L) was not what the least-prime input supports for L > 1. Its theorems (`al_*`) went with it.
+- **New `lean/NTGadgetsGen.lean`, no `sorry`, standard axioms only:**
+  - `mu_ge_gen`: the general mechanism μ\* ≥ min{(n/A)P/4, QR, R²/4, (n/A)R}, with any size functions;
+  - `prime_not_dvd`: Bertrand intervals give a prime avoiding n;
+  - `interval_gadget` and `interval_mu_bound`: BBKN's ERH route, μ\* ≥ n·Y(n)/8;
+  - `leastprime_gadget`: BBKN's Chowla route, r ≥ pq(t − 3) via classes near t, and r ∤ n from two primes above √n;
+  - `HypShparlinskiGadgetGen` and `aa_general`: the almost-all gadget with any count ρ and size s;
+  - `expo_ge_of_bound`.
+- **The least-prime gadget optimises to n^{3/(2L)−ε}** for 1 ≤ L < 2 (with p ≍ q, since it takes q > p), which is 3/2 at Chowla. A least-prime bound with L ≈ 2 would give less than n, so BBKN's 5/4 under ERH comes from the interval route. A first draft of this entry claimed 1/2 + 1/L, which needs q < p and is not proved.
+- **Docs updated:** `aod` §3.6, `lean/README.md`, `lean/file-notes.md`, and the lookup table in project-plan §10.2.
+
+### 104. The gadgets in three levels; the exponent corollaries proved
+- **Least-prime gadget fixed.** It had forced the auxiliary prime t above q, so pqt ≍ n^{3β} and the exponent dropped to 4/3 at Chowla. t is now a small prime below p (5 ≤ T, 2T < Y), so pqt ≍ n^{2β} and 3/(2L) is attained.
+- **New `lean/NTGadgetsExpo.lean`, no `sorry`, standard axioms only:**
+  - level 2: `interval_expo`, `leastprime_expo`, and `aa_expo_gen` / `aa_ess_lim_one_gen` (from the general Shparlinski gadget, via `exc_tendsto`);
+  - level 3: `row_erh` (5/8), `row_chowla_leastprime` (3/4), `row_baker_harman_li_gen` (0.8395);
+  - tools: `ev_pow_le`, `ev_rpow_ge`, `floor_ge_half`, `expo_of_pow_bound`.
+- **Docs:** the three levels are listed in `aod` §3.6, `lean/README.md`, `lean/file-notes.md` and project-plan §10.2.

@@ -638,11 +638,19 @@ The conjectured square-root refinement π_f(x) = (1/D)·𝔖(f)·Li_k(x) + O_ε(
   - *for the all-large rows*, a Linnik bound: every coprime progression mod m has a prime ≤ C·m^L.
 - **The gadget**, the combinatorial or sieve step:
   - *Shparlinski's Theorem 2 argument* turns the shifted-prime input at strength α into decompositions n = F·p + r with p, q ≥ c·n^γ, for every γ ≤ α with γ < 1. The exceptional set has at most C·x^{max(0, 2γ−1)}(log x)^{k+3} + C elements, so it has density zero.
-  - *BBKN's Theorem 1.4 argument* turns the Linnik input at exponent L into decompositions with p, q ≥ c·n^{1/(2L)} for all large n. BBKN prove L = 1 + ε (Chowla) and L = 2 + ε (ERH); the general-L form interpolates them and is still to be checked against their proof.
+  - *BBKN's two all-large routes* are proved in Lean (`NTGadgetsGen`), for arbitrary size functions. The *interval route* (their Lemma 5.1, under ERH) takes a prime in every coprime class mod m ≤ D(x) inside [x/4, x/2]. It gives p, q ≈ √D(n)/O(1) and r ≥ n/4, hence μ\*(n) ≥ n·Y(n)/8 for any admissible Y ≍ √D(n). With D ≍ √x/log²x this is n^{5/4}/log n. The *least-prime route* (their §5.4, under Chowla) takes the least prime ≤ C·m^L. A class a + pq·j mod pqt with j near t forces r ≥ pq(t − 3), so r is only about pq, not linear. With p, q ≍ n^{1/(2L)} (the gadget takes q > p) that gives μ\* ≫ n^{3/(2L)−ε} for 1 ≤ L < 2, which is n^{3/2−ε} at L = 1 + ε.
   - Bombieri–Vinogradov is not a Linnik bound, so Shparlinski's Theorem 1 (θ = 1/4) stays a separate row.
-- **The mechanism**, which is the same for every row: a decomposition with p, q ≥ s gives μ\*(n) ≥ (n/A)·s/4 for any size s ≤ n/A. A polylog loss in s therefore passes straight through to the bound, and only the exponent statements discard it.
+- **The mechanism**, which is the same for every row: a decomposition with F·p ≥ n/A and p ≥ P, q ≥ Q, r ≥ R, for any functions P, Q, R, gives μ\*(n) ≥ min{(n/A)·P/4, Q·R, R²/4, (n/A)·R}. This is BBKN's (5.1), m\* = Ω(min{p²k, pkr, qr}), with the constants written out. A polylog loss in s therefore passes straight through to the bound, and only the exponent statements discard it.
 
-So the almost-all instances are one gadget applied at different α: Baker–Harman (0.677), Li (0.679), and every α < 1 from Elliott–Halberstam, the claimed PD(1) law (with B = 1 − ρ(1/α)) or Bhargava's count. The all-large instances are the other gadget applied at different L. In Lean the inputs are definitions, the two gadgets are named hypotheses, and the mechanism is proved: the constant-carrying bounds μ\*(n) ≥ c'·n^{1+γ} (almost all n) and ≥ c'·n^{1+1/(2L)} (all large n), the exponent rows, and AA-exp = 1 from every α < 1.
+**Three levels, for plugging in at any precision** (Lean: `NTGadgetsGen`, `NTGadgetsExpo`).
+- *Level 1, exact functions*: arbitrary size functions in, the literal bound out. Examples: μ\* ≥ n·Y(n)/8 from the interval input; μ\* ≥ min{(n/A)·s(n)/4, (n/A)^{1+α}, (n/A)²/4} for almost all n from the general Shparlinski gadget.
+- *Level 2, exponents*:
+  - an interval input with D(x) ≥ x^λ gives AL-exp ≥ (1 + λ/2)/2;
+  - a least-prime input with exponent 1 ≤ L < 2 gives AL-exp ≥ 3/(4L);
+  - a shifted-prime input at strength α gives AA-exp ≥ (1 + γ)/2 for every γ ≤ α with γ < 1, and AA-exp = 1 when every α < 1 is available.
+- *Level 3, named rows*: each is a short proof from level 2. ERH gives 5/8; Chowla gives 3/4; Baker–Harman with Li gives 0.8395; E–H, the claimed PD(1) law or Bhargava's count give AA-exp = 1.
+
+So the almost-all instances are one gadget applied at different α: Baker–Harman (0.677), Li (0.679), and every α < 1 from Elliott–Halberstam, the claimed PD(1) law (with B = 1 − ρ(1/α)) or Bhargava's count. The all-large instances are the two BBKN routes, each applied to its own input. In Lean the inputs are definitions; Shparlinski's sieve step is a named hypothesis, in power form and in a general form with any input count ρ and size s (exceptions C·(log x)³(x + s(x)²)/ρ(x)); the two all-large gadgets and the whole mechanism are proved. The exponent instances (choosing the size functions for Chowla or ERH) are written here, not in Lean.
 
 ### 3.7 Empirical data on the existence of representations
 

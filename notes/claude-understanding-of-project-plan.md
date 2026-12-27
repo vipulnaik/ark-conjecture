@@ -167,35 +167,51 @@ Where each historical-results item is proved, in prose and in Lean, so the write
 
 ### 10.2 The number-theory gadgets (BBKN, Shparlinski)
 
-- **Where:** prose in `arithmetic-of-density.md` §3.6 (the paragraph "The ladder as gadgets", after the rung table) and `shparlinski-constants.md` §§1, 4. Lean in `lean/NTGadgets.lean`, building on `lean/ExpoRungs.lean`.
-- **Layer 1, the inputs.** These are definitions, with a strength parameter, not hypotheses:
-  - `ShiftedPrimeInput α B k`: #{r ≤ z prime : r − 1 has a prime factor > r^α} ≥ B·z/(log z)^k for all large z. Shparlinski's form is k = 1.
-  - `LinnikInput L C`: every coprime progression mod m contains a prime ≤ C·m^L.
-- **Layer 2, the gadgets.** These are named hypotheses for the combinatorial or sieve steps:
-  - `HypShparlinskiGadget` (almost all n): Shparlinski's Thm 2 argument, i.e. the Balog–Sárközy transfer (his Lemma 7) plus the coherence conditions. From the input at (α, B, k) and any 0 < γ ≤ α with γ < 1, it gives decompositions n = F·p + r with p, q ≥ c·n^γ, for all but C·x^{max(0, 2γ−1)}(log x)^{k+3} + C integers n ≤ x.
-  - `HypLinnikGadget` (all large n): BBKN's Thm 1.4 in our parametrisation. From the input at exponent L ≥ 1, it gives decompositions with p, q ≥ c·n^{1/(2L)}. BBKN prove L = 1 + ε (Chowla) and L = 2 + ε (ERH); **the general-L form is our interpolation and should be checked against their proof before it is quoted.**
+- **Where:**
+  - prose: `arithmetic-of-density.md` §3.6, the paragraph "The ladder as gadgets", after the rung table, plus `shparlinski-constants.md` §§1 and 4;
+  - Lean: `lean/NTGadgets.lean` (inputs, power-form Shparlinski gadget, exponent rows) and `lean/NTGadgetsGen.lean` (arbitrary size functions, the all-large gadgets proved), both building on `lean/ExpoRungs.lean`.
+- **Layer 1, the inputs.** These are definitions with a strength parameter:
+  - `ShiftedPrimeInput α B k`: #{r ≤ z prime : r − 1 has a prime factor > r^α} ≥ B·z/(log z)^k for all large z. Shparlinski's form is k = 1; the general form allows any lower count function ρ.
+  - `LinnikInput L C`: every coprime progression mod m contains a prime ≤ C·m^L. This is the least-prime form: Chowla gives L = 1 + ε.
+  - `IntervalAPInput D`: for all large x, every coprime class mod m ≤ D(x) has a prime in [x/4, x/2]. This is BBKN's Lemma 5.1 form: ERH gives D(x) = o(√x/log²x).
+- **Layer 2, the gadgets.**
+  - **All large n: both proved** in `NTGadgetsGen`, with arbitrary size functions.
+    - `interval_gadget` and `interval_mu_bound` (the ERH route): for any size function Y with 4 ≤ Y(n), n < Y(n)^K, 2^{2K+1}·Y(n)² ≤ D(n) and 2^{K+2}·Y(n) ≤ n eventually, μ\*(n) ≥ n·Y(n)/8 for all large n.
+    - `leastprime_gadget` (the Chowla route, BBKN §5.4): size functions Y, Z, T give decompositions with p ≥ Y, q ≥ Z and r ≥ Y·Z·(T − 2). The foreign prime comes from a class a + pq·j mod pqt with j ∈ {t − 1, t − 2, t − 3}, which forces r ≥ pq(t − 3). Two good classes give two primes above √n, so one of them does not divide n, which gives r ∤ F.
+  - **Almost all n: Shparlinski's sieve step stays a named hypothesis**, in two forms:
+    - `HypShparlinskiGadget` (`NTGadgets`, power form): exceptions C·x^{max(0, 2γ−1)}(log x)^{k+3};
+    - `HypShparlinskiGadgetGen` (`NTGadgetsGen`, any input count ρ, any target size s): exceptions C·(log x)³(x + s(x)²)/ρ(x).
 - **Layer 3, the mechanism.** All proved:
-  - `mu_ge_S`: a decomposition with p, q ≥ s gives μ\*(n) ≥ (n/A)·s/4 for any size 0 ≤ s ≤ n/A. Polylog losses therefore pass through.
-  - `mu_ge_pow`: the case s = c·n^θ, which gives μ\*(n) ≥ min(c, 1/A)/(4A)·n^{1+θ}.
-  - `densityOne_of_pow`: an exceptional count x^e(log x)^k with e < 1 has density zero.
-  - `aa_mu_bound`, `aa_expo`, `aa_ess_lim_one`: μ\*(n) ≥ c'·n^{1+γ} for almost all n; AA-exp ≥ (1 + γ)/2; AA-exp = 1 if every α < 1 is available.
-  - `al_mu_bound`, `al_expo`, `al_expo_chowla`: μ\*(n) ≥ c'·n^{1+1/(2L)} for all large n; AL-exp ≥ (1 + 1/(2L))/2; AL-exp ≥ 3/4 under Chowla.
-  - The older `ExpoRungs` rows (`row_unconditional`, `row_chowla`, `row_baker_harman`) take the rung directly as `HypRung θ L`; `rung_of_pow` connects the two forms.
+  - `mu_ge_gen`: F·p ≥ n/A, p ≥ P, q ≥ Q, r ≥ R give μ\*(n) ≥ min{(n/A)·P/4, Q·R, R²/4, (n/A)·R}, for any functions P, Q, R. This is BBKN's (5.1) with constants.
+  - `mu_ge_S`, `mu_ge_pow`: the special case of a linear r.
+  - `densityOne_of_bound`: an exceptional count E(x) + C with E(x) = o(x) has density zero, for any E. `densityOne_of_pow` is the case E = x^e(log x)^k with e < 1.
+  - `expo_ge_of_bound`: any eventual lower bound g ≤ μ\* gives the exponent statement.
+  - `aa_general`, `aa_mu_bound`, `aa_expo`, `aa_ess_lim_one`, `row_baker_harman_li`: the almost-all bounds and exponents.
+  - The older `ExpoRungs` rows (`row_unconditional`, `row_chowla`, `row_baker_harman`) take the rung directly; `rung_of_pow` connects the two forms.
+- **Three levels, so a result can be plugged in at whichever precision is wanted:**
+  - *Level 1, exact functions* (`NTGadgetsGen`): `mu_ge_gen`, `interval_mu_bound`, `leastprime_gadget`, `aa_general`. Arbitrary size functions in, the literal bound out, polylogs included.
+  - *Level 2, exponents* (`NTGadgetsExpo`):
+    - `interval_expo`: D(x) ≥ x^λ ⇒ AL-exp ≥ (1 + λ/2)/2;
+    - `leastprime_expo`: least prime ≤ C·m^L with 1 ≤ L < 2 ⇒ AL-exp ≥ 3/(4L);
+    - `aa_expo_gen`: shifted-prime input at (α, B, k) ⇒ AA-exp ≥ (1 + γ)/2 for 0 < γ ≤ α, γ < 1;
+    - `aa_ess_lim_one_gen`: every α < 1 ⇒ AA-exp = 1.
+  - *Level 3, named rows* (`NTGadgetsExpo`, a few lines each): `row_erh` (5/8), `row_chowla_leastprime` (3/4), `row_baker_harman_li_gen` (0.8395). For E–H, PD(1), Bhargava and BCP, `aa_ess_lim_one_gen` applies directly.
+  - Here AL-exp and AA-exp are the lower limits of log μ\*(n)/log C(n,2), so a bound μ\* ≫ n^e gives exponent ≥ e/2.
 - **Instances to plug in** (status as in `arithmetic-of-density.md` §3.6):
 
-| input | gadget | strength | result |
+| input | gadget | size choice | result |
 |---|---|---|---|
-| Bombieri–Vinogradov | Shparlinski Thm 1 (not of Linnik form, so `ExpoRungs.row_unconditional`) | θ = 1/4 | n^{5/4+o(1)}, all large n, unconditional |
-| ERH (L = 2 + ε) | Linnik | 1/(2L) → 1/4 | n^{5/4−ε}, all large n; superseded by the row above |
-| Chowla (L = 1 + ε) | Linnik | 1/(2L) → 1/2 | n^{3/2−ε}, all large n, conditional; `al_expo_chowla` |
+| Bombieri–Vinogradov | Shparlinski Thm 1 (neither BBKN form, so `ExpoRungs.row_unconditional`) | — | n^{5/4+o(1)}, all large n, unconditional |
+| ERH, D(x) ≍ √x/log²x | interval (proved) | Y ≍ n^{1/4}/log n | n^{5/4}/log n, all large n; superseded by the row above |
+| Chowla, L = 1 + ε | least-prime (proved) | Y ≍ Z ≍ n^{1/(2L)−ε}, T constant | n^{3/2−O(ε)}, all large n, conditional |
+| a least-prime exponent 1 ≤ L < 2 | least-prime (proved) | Y ≍ Z ≍ n^{1/(2L)−ε} | n^{3/(2L)−ε} |
 | Baker–Harman, α = 0.677 | Shparlinski | γ = α | n^{1.677}, almost all n, unconditional |
 | Li, α = 0.679 | Shparlinski | γ = α | n^{1.679}, almost all n, unconditional; `row_baker_harman_li` |
 | Elliott–Halberstam | Shparlinski | every α < 1 | n^{2−ε}, almost all n, conditional; `aa_ess_lim_one` |
 | claimed PD(1) law (OpenAI), B = 1 − ρ(1/α) | Shparlinski | every α < 1 | as E–H; unrefereed |
 | Bhargava's count | Shparlinski | every α < 1 | as E–H; unrefereed |
-| bounded-cofactor (BCP) at density 1/log^C | Shparlinski with k = C + 1 | every γ < 1 | n^{2−ε}, almost all n (Result A); conditional |
+| bounded-cofactor (BCP) at density 1/log^C | Shparlinski, k = C + 1 | every γ < 1 | n^{2−ε}, almost all n (Result A); conditional |
 
 - **Not formalised:**
-  - the inputs themselves, which are theorems or conjectures outside Mathlib;
-  - the two gadgets' combinatorial steps;
-  - a polylog form of the Linnik input (C·m^L(log m)^j). `mu_ge_S` already accepts such a size, but the gadget is stated in power form.
+  - the inputs themselves (ERH, Chowla, Baker–Harman, Li, E–H, PD(1), Bhargava, BCP), and Shparlinski's sieve step (`HypShparlinskiGadgetGen`, with the power form `HypShparlinskiGadget` kept alongside);
+  - the least-prime route's general exponent 3/(4L) for AL-exp, i.e. μ\* ≫ n^{3/(2L)}, is ours, from optimising the proved gadget, which takes q > p. A variant with q < p could reach 1/2 + 1/L for 1 < L < 2 but is not proved. BBKN state only L = 1 + ε.

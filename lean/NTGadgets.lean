@@ -25,10 +25,9 @@ without touching the rest.
      Balog–Sárközy transfer (his Lemma 7) and the coherence conditions. From the input at
      (α, B, k) and any γ ≤ α, γ < 1, all but C·x^{max(0, 2γ−1)}·(log x)^{k+3} + C integers n ≤ x
      have a decomposition with p, q ≥ c·n^γ.
-   * `HypLinnikGadget`, the all-large gadget, in our parametrisation of BBKN's Theorem 1.4: from
-     `LinnikInput L C`, every large n has a decomposition with p, q ≥ c·n^{1/(2L)}. BBKN state
-     L = 1 + ε (Chowla) and L = 2 + ε (ERH); the general-L form interpolates them and should be
-     checked against their proof. Bombieri–Vinogradov is not of Linnik form: its rung, θ = 1/4
+   * the all-large gadgets are not hypotheses: they are proved in `NTGadgetsGen`
+     (`interval_gadget`, BBKN's ERH route, and `leastprime_gadget`, BBKN's Chowla route), with
+     arbitrary size functions. Bombieri–Vinogradov is not of either form: its rung, θ = 1/4
      (Shparlinski's Theorem 1), stays `ExpoRungs.row_unconditional`.
 3. **The mechanism, proved here:**
    * `mu_ge_S`: a decomposition with p, q ≥ s gives μ\*(n) ≥ (n/A)·s/4 for any size s ≤ n/A, so a
@@ -36,8 +35,6 @@ without touching the rest.
    * `densityOne_of_pow`: an exceptional count C·x^e·(log x)^k + C with e < 1 is density zero;
    * `aa_mu_bound`, `aa_expo`, `aa_ess_lim_one`: the input and the gadget give μ\*(n) ≥ c'·n^{1+γ}
      for almost all n, AA-exp ≥ (1 + γ)/2, and AA-exp = 1 when every α < 1 is available;
-   * `al_mu_bound`, `al_expo`, `al_expo_chowla`: the input and the gadget give μ\*(n) ≥
-     c'·n^{1 + 1/(2L)} for all large n, AL-exp ≥ (1 + 1/(2L))/2, hence AL-exp ≥ 3/4 under Chowla.
 -/
 
 open Filter Real
@@ -276,14 +273,6 @@ structure HypShparlinskiGadget : Prop where
       (exc {n | DecompS A (c * (n : ℝ) ^ γ) n} x : ℝ) ≤
         C * (x : ℝ) ^ (max 0 (2 * γ - 1)) * Real.log x ^ (k + 3) + C
 
-/-- **The all-large gadget**, in our parametrisation of BBKN's Theorem 1.4: from the Linnik input
-at (L, C), every large n has a decomposition with p, q ≥ c·n^{1/(2L)}. BBKN prove the instances
-L = 1 + ε (Chowla) and L = 2 + ε (ERH); the general-L interpolation is to be checked against their
-proof. -/
-structure HypLinnikGadget : Prop where
-  out : ∀ L C : ℝ, 1 ≤ L → LinnikInput L C →
-    ∃ A c : ℝ, 1 ≤ A ∧ 0 < c ∧ ∀ᶠ n : ℕ in atTop, DecompS A (c * (n : ℝ) ^ (1 / (2 * L))) n
-
 /-! ## The mechanism: almost all n -/
 
 theorem aa_eventually (G : HypShparlinskiGadget) {α B γ : ℝ} {k : ℕ} (hB : 0 < B) (hγ : 0 < γ)
@@ -331,42 +320,5 @@ theorem row_baker_harman_li (G : HypShparlinskiGadget) {B : ℝ} (hB : 0 < B)
     EssLiminfGe {n | 6 ≤ n} LimitForms.expo 0.8395 := by
   have := aa_expo G hB (by norm_num) le_rfl (by norm_num) hin
   norm_num at this ⊢; exact this
-
-/-! ## The mechanism: all large n -/
-
-/-- **The all-large bound with constants**: μ\*(n) ≥ c'·n^{1 + 1/(2L)} for all large n. -/
-theorem al_mu_bound (G : HypLinnikGadget) {L C : ℝ} (hL : 1 ≤ L) (hin : LinnikInput L C) :
-    ∃ c' : ℝ, 0 < c' ∧ ∀ᶠ n : ℕ in atTop, c' * (n : ℝ) ^ (1 + 1 / (2 * L)) ≤ Part0Mu.muStar n := by
-  obtain ⟨A, c, hA, hc, hD⟩ := G.out L C hL hin
-  have hA0 : 0 < A := by linarith
-  have hθ0 : 0 ≤ 1 / (2 * L) := by positivity
-  have hθ1 : 1 / (2 * L) ≤ 1 := by rw [div_le_one (by linarith)]; linarith
-  refine ⟨min c A⁻¹ / (4 * A), by have := lt_min hc (inv_pos.mpr hA0); positivity, ?_⟩
-  filter_upwards [hD, eventually_ge_atTop 1] with n hn hn1
-  exact mu_ge_pow hA hc hθ0 hθ1 hn1 hn
-
-/-- **AL-exp ≥ (1 + 1/(2L))/2** from the Linnik input at strength L and the gadget. -/
-theorem al_expo (G : HypLinnikGadget) {L C : ℝ} (hL : 1 ≤ L) (hin : LinnikInput L C) :
-    LiminfGe {n | 6 ≤ n} LimitForms.expo ((1 + 1 / (2 * L)) / 2) := by
-  obtain ⟨A, c, hA, hc, hD⟩ := G.out L C hL hin
-  have hθ0 : 0 ≤ 1 / (2 * L) := by positivity
-  have hθ1 : 1 / (2 * L) ≤ 1 := by rw [div_le_one (by linarith)]; linarith
-  exact liminf_ge hθ0 hθ1 (rung_of_pow hA hc hD)
-
-/-- **AL-exp ≥ 3/4 under Chowla**: the Linnik input at every L = 1 + ε. (ERH, L = 2 + ε, gives
-5/8, which Shparlinski's Theorem 1 already reaches unconditionally.) -/
-theorem al_expo_chowla (G : HypLinnikGadget)
-    (hin : ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, LinnikInput (1 + ε) C) :
-    LiminfGe {n | 6 ≤ n} LimitForms.expo (3 / 4) := by
-  intro c' hc'
-  set ε : ℝ := 3 / 4 - c' with hε
-  have hε0 : 0 < ε := by rw [hε]; linarith
-  obtain ⟨C, h⟩ := hin ε hε0
-  have hL : (1 : ℝ) ≤ 1 + ε := by linarith
-  have h1 : (1 : ℝ) / 2 - ε / 2 ≤ 1 / (2 * (1 + ε)) := by
-    rw [le_div_iff₀ (by positivity)]
-    nlinarith [sq_nonneg ε]
-  have hc'' : c' < (1 + 1 / (2 * (1 + ε))) / 2 := by linarith
-  exact al_expo G hL h c' hc''
 
 end NTGadgets
