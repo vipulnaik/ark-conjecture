@@ -198,6 +198,7 @@ Where each historical-results item is proved, in prose and in Lean, so the write
     - `aa_ess_lim_one_gen`: every α < 1 ⇒ AA-exp = 1.
   - *Level 3, named rows* (`NTGadgetsExpo`, a few lines each): `row_erh` (5/8), `row_chowla_leastprime` (3/4), `row_baker_harman_li_gen` (0.8395). For E–H, PD(1), Bhargava and BCP, `aa_ess_lim_one_gen` applies directly.
   - Here AL-exp and AA-exp are the lower limits of log μ\*(n)/log C(n,2), so a bound μ\* ≫ n^e gives exponent ≥ e/2.
+- **Objects the rows factor through** (`decomposition-value.md`, a working note): μ\*_dec, the pair quantities Λ_∀, Λ_most and Λ_LP with their availability caps, and rFirst. Lean: `MuStarDec`, `NTPairs`.
 - **Instances to plug in** (status as in `arithmetic-of-density.md` §3.6):
 
 | input | gadget | size choice | result |

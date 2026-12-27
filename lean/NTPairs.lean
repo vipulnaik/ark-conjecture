@@ -1333,4 +1333,81 @@ theorem rFirst_le (α : ℝ) (K n : ℕ) : rFirst α K n ≤ n := by
   simp only [Finset.mem_filter, Finset.mem_range] at hs
   simp only [id]; omega
 
+/-! ## The rows on μ\*_dec
+
+Every decomposition-based row bounds μ\*_dec before μ\*. Stated here directly, through the pair
+quantities (all large n) and rFirst (almost all n). -/
+
+theorem lamMost_le_lamEx_ev {A : ℕ} (hA : 1 ≤ A) :
+    ∀ᶠ n : ℕ in atTop, lamMost C A n ≤ lamEx C n := by
+  filter_upwards [eventually_ge_atTop 3] with n hn using lamMost_le_lamEx hA hn
+
+/-- From Λ_most ≥ ⌊n^β⌋ to μ\*_dec ≥ n·⌊n^β⌋/8. -/
+theorem dec_of_lamMost {β : ℝ} {A : ℕ} (hA : 1 ≤ A) (hC : 2 ≤ C)
+    (h : ∀ᶠ n : ℕ in atTop, ⌊(n : ℝ) ^ β⌋₊ ≤ lamMost C A n) :
+    ∀ᶠ n : ℕ in atTop, (n : ℝ) * ⌊(n : ℝ) ^ β⌋₊ / 8 ≤ muStarDec n := by
+  filter_upwards [h, lamMost_le_lamEx_ev (C := C) hA] with n h1 h2
+  refine le_trans ?_ (muStarDec_ge_lamEx hC n)
+  have : (⌊(n : ℝ) ^ β⌋₊ : ℝ) ≤ lamEx C n := by exact_mod_cast h1.trans h2
+  gcongr
+
+/-- **Bombieri–Vinogradov: μ\*_dec(n) ≥ n·⌊n^β⌋/8 for all large n, every β < 1/4.** -/
+theorem dec_bv (H : HypBV) {β : ℝ} (hβ0 : 0 < β) (hβ : β < 1 / 4) :
+    ∀ᶠ n : ℕ in atTop, (n : ℝ) * ⌊(n : ℝ) ^ β⌋₊ / 8 ≤ muStarDec n :=
+  dec_of_lamMost (C := 32) le_rfl (by norm_num) (lamMost_bv H (by norm_num) 1 hβ0 hβ)
+
+/-- **E–H: μ\*_dec(n) ≥ n·⌊n^β⌋/8 for all large n, every β < 1/2.** -/
+theorem dec_eh (H : HypEH) {β : ℝ} (hβ0 : 0 < β) (hβ : β < 1 / 2) :
+    ∀ᶠ n : ℕ in atTop, (n : ℝ) * ⌊(n : ℝ) ^ β⌋₊ / 8 ≤ muStarDec n :=
+  dec_of_lamMost (C := 32) le_rfl (by norm_num) (lamMost_eh H (by norm_num) 1 hβ0 hβ)
+
+/-- **ERH (BBKN's Lemma 5.1 range): μ\*_dec(n) ≥ n·⌊n^β⌋/8 for all large n, every β < 1/4.** -/
+theorem dec_erh {D : ℕ → ℝ} (hin : IntervalAPInput D)
+    (hD : ∀ η : ℝ, 0 < η → ∀ᶠ x : ℕ in atTop, (x : ℝ) ^ (1 / 2 - η) ≤ D x)
+    {β : ℝ} (hβ0 : 0 < β) (hβ : β < 1 / 4) :
+    ∀ᶠ n : ℕ in atTop, (n : ℝ) * ⌊(n : ℝ) ^ β⌋₊ / 8 ≤ muStarDec n := by
+  refine dec_of_lamMost (C := 32) (A := 1) le_rfl (by norm_num) ?_
+  filter_upwards [lamAll_erh hin (C := 32) (by norm_num) hD hβ0 hβ] with n h
+  exact h.trans (lamAll_le_lamMost 1 n)
+
+/-- **The Montgomery-type input: μ\*_dec(n) ≥ n·⌊n^β⌋/8 for all large n, every β < 1/2.** -/
+theorem dec_montgomery (H : HypMontgomeryAP) {β : ℝ} (hβ0 : 0 < β) (hβ : β < 1 / 2) :
+    ∀ᶠ n : ℕ in atTop, (n : ℝ) * ⌊(n : ℝ) ^ β⌋₊ / 8 ≤ muStarDec n := by
+  refine dec_of_lamMost (C := 32) (A := 1) le_rfl (by norm_num) ?_
+  filter_upwards [lamAll_montgomery H (C := 32) (by norm_num) hβ0 hβ] with n h
+  exact h.trans (lamAll_le_lamMost 1 n)
+
+/-- **Chowla: μ\*_dec(n) ≥ min(n·⌊n^β⌋/8, ⌊n^β⌋³) for all large n, every β < 1/2.** -/
+theorem dec_chowla (hin : ∀ ε : ℝ, 0 < ε → ∃ C0 : ℝ, LinnikInput (1 + ε) C0) {β : ℝ}
+    (hβ0 : 0 < β) (hβ : β < 1 / 2) :
+    ∀ᶠ n : ℕ in atTop, min ((n : ℝ) * ⌊(n : ℝ) ^ β⌋₊ / 8) ((⌊(n : ℝ) ^ β⌋₊ : ℝ) ^ 3) ≤
+      muStarDec n := by
+  filter_upwards [lamLP_chowla hin (C := 32) (by norm_num) hβ0 hβ] with n h
+  refine le_trans ?_ (muStarDec_ge_lamLP (C := 32) (by norm_num) n)
+  have h' : (⌊(n : ℝ) ^ β⌋₊ : ℝ) ≤ lamLP 32 n := by exact_mod_cast h
+  apply min_le_min
+  · gcongr
+  · gcongr
+
+/-- gbound is monotone in P. -/
+theorem gbound_mono_P {A P P' Q R : ℝ} {n : ℕ} (hA : 0 < A) (h : P ≤ P') :
+    gbound A P Q R n ≤ gbound A P' Q R n := by
+  unfold gbound
+  have : (n : ℝ) / A * P / 4 ≤ (n : ℝ) / A * P' / 4 := by
+    have : (0 : ℝ) ≤ (n : ℝ) / A := by positivity
+    have := mul_le_mul_of_nonneg_left h this; linarith
+  exact min_le_min (min_le_min this le_rfl) le_rfl
+
+open ExpoRungs EssLimits in
+/-- **Almost all n, from Balog–Sárközy and the window input: μ\*_dec(n) ≥ gbound at P = n^γ,
+q ≥ (n/K)^α, r ≥ n/K, i.e. ≥ min{(n/K)·n^γ/4, (n/K)^{1+α}, (n/K)²/4}, every γ < 1.** -/
+theorem dec_window {c c₁ : ℝ} (BS : HypBalogSarkozy c c₁) (hc : 0 ≤ c) (hc₁ : 0 < c₁)
+    {α B γ : ℝ} {K k : ℕ} (hK : 2 ≤ K) (hα : 0 < α) (hB : 0 < B) (hγ0 : 0 < γ) (hγ1 : γ < 1)
+    (hin : WindowInput α K B k) :
+    ∀ᶠ n : ℕ in densityOne,
+      gbound K ((n : ℝ) ^ γ) (((n : ℝ) / K) ^ α) ((n : ℝ) / K) n ≤ muStarDec n := by
+  filter_upwards [rFirst_of_window BS hc hc₁ hK hα hB hγ0 hγ1 hin] with n h
+  exact (gbound_mono_P (by exact_mod_cast (by omega : 0 < K)) h).trans
+    (muStarDec_ge_rFirst (by omega) n)
+
 end NTPairs

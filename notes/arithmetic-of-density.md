@@ -658,6 +658,13 @@ E–H enters as `NTLevel.HypEH`. It has two fields because the two rungs use two
 
 `HypBV` gives `row_bv` (5/4). The PD(1) and Bhargava rows feed `window`-shaped inputs into the same almost-all theorem (`aa_ess_lim_one_shp`), and do not pass through E–H. For Bhargava this is formal (`NTBhargava`): his (33)–(34), as stated, are the hypothesis `HypBhargava33`, and `bhargava_window` proves the window input from them.
 
+**The objects behind these rows** are in `decomposition-value.md`, a working note:
+- the gadget value μ\*_dec, through which every row factors;
+- the pair quantities Λ_∀, Λ_most and Λ_LP, which the all-large inputs bound, each with an availability cap n^{1/2+o(1)} proved without arithmetic input;
+- rFirst, which the almost-all inputs bound.
+
+The note's summary table says which input reaches which cap.
+
 ### 3.7 Empirical data on the existence of representations
 
 *The conjectural apparatus of §3.6 is asymptotic and ineffective. What §5 actually needs at each n is not that apparatus but a finite check, and the finite check is cheap. This section is what that check returns; §3.8 is the finer question of whether the **number** of representations matches prediction.*

@@ -1020,3 +1020,17 @@ Each section is appended at the end of its note, so nothing is renumbered.
   - `rFirst_le` (the trivial cap).
 - **The quantifier gap on rFirst:** all large n is known at 1/4 unconditionally, almost all n at every exponent below 1. The objects match the numbers, and the r-first side loses nothing numerically.
 - **Note:** results in `decomposition-value.md` §7 and §5.2.
+
+## 116. μ\*_dec versus μ\*, the μ\*_dec rows, and main-document pointers
+
+- **`decomposition-value.md` §1 now states what μ\*_dec is for.**
+  - It is a convenience through which proofs factor, graspable with only Part E's two constructions and none of `enumeration-proof.md`.
+  - It is not a quantity of computational interest, since μ\* = B is known exactly on n ≤ 10⁶.
+- **New §4.1 on the gap:**
+  - where it comes from: multi-part, fused and fallback configurations;
+  - how large it is: equality at 70–82% of n ≥ 1000, worst ratio 0.144 rising to 0.25, floors 0.0432 against 0.0462;
+  - what it could affect: only coefficient values, never exponents.
+- **Correction in §4:** the `mu_bound` column is μ\* itself on this range, not just a certified bound.
+- **Lean (`NTPairs`):** the rows on μ\*_dec, namely `dec_bv`, `dec_erh`, `dec_eh`, `dec_montgomery`, `dec_chowla` and `dec_window`.
+- **Pointers added:** `arithmetic-of-density.md` §3.6 and the project plan now point to `decomposition-value.md`.
+- **Deferred:** Bhargava's Prop. 3. A faithful statement needs Buchstab's function and smooth weights, neither of which is in Mathlib.

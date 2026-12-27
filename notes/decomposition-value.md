@@ -4,7 +4,17 @@
 
 ## 1. Why a gadget value
 
-μ\*_VT(n) = n(q(n) − 1)/2 made the vertex-transitive rung concrete. It is an exact, computable quantity, and the number theory only enters when you ask how large it is. This note does the same for the intermediate rungs: BBKN's 5/4, the conditional 3/2, Shparlinski's almost-all 2 − ε. Every one of them is a lower bound on a single computable quantity, the best value the decomposition construction can certify.
+μ\*_VT(n) = n(q(n) − 1)/2 made the vertex-transitive rung concrete. It is an exact, computable quantity, and the number theory only enters when you ask how large it is. This note does the same for the intermediate rungs: BBKN's 5/4, the conditional 3/2, Shparlinski's almost-all 2 − ε. Every one of them is a lower bound on a single quantity, the best value the two-part decomposition construction can certify.
+
+**What μ\*_dec is for (and what it is not for).** μ\*_dec is a *convenience through which proofs factor*, not a quantity of direct computational interest.
+- **It is graspable on its own.** Its definition (§2) is one formula over two-part configurations n = F·p^b + r. Its lower bound μ\*_dec ≤ μ\* needs only Part E's two constructions (`PartEF`, `PartE1`). It needs none of `enumeration-proof.md`:
+  - no Part 0 shape census and its completeness;
+  - no Lemmas C/D or fallback analysis;
+  - no Theorem E.5 or Corollary E.6.
+
+  A reader can follow every number-theoretic row from the definition of μ\*_dec and the two constructions, without the classification of Oliver configurations.
+- **It is not the right object to compute.** On the computed range μ\* itself is known exactly. `enumeration-proof.md` proves μ\*(n) = B(n) at every eligible n ≤ 10⁶, and B(n) is the `mu_bound` column of `outputs/mu_table_ladder.csv`. μ\*_dec is a lower bound on that, strictly smaller at about one n in five (§4.1). So whenever an actual value is wanted, the table answers it and μ\*_dec only loses information.
+- **What it does buy.** It is the interface between the group theory and the arithmetic. Every arithmetic input sees only this quantity, and through it the pair quantities and rFirst of §5. The lemma μ\*_dec ≤ μ\* is the one place the group theory enters. §4.1 shows the gap between the two costs at most a bounded factor on the computed range, so nothing exponent-level is lost by factoring through it.
 
 ## 2. Definition
 
@@ -36,7 +46,11 @@ The old μ\* statements (`mu_ge_gen`, `mu_ge_one`, `mu_ge_any`) are one-line cor
 - Shparlinski's Thm 2 from Balog–Sárközy (`NTShparlinski`);
 - Bhargava (`NTBhargava`).
 
-The exponent theorems are still stated for μ\*; their μ\*_dec forms are mechanical and not yet written.
+The rows are also stated directly for μ\*_dec (`NTPairs`), through the pair quantities and rFirst:
+- `dec_bv` (n·⌊n^β⌋/8 for β < 1/4) and `dec_erh` (β < 1/4);
+- `dec_eh` and `dec_montgomery` (β < 1/2);
+- `dec_chowla`: min(n·⌊n^β⌋/8, ⌊n^β⌋³) for β < 1/2;
+- `dec_window`, for almost all n: gbound at P = n^γ, every γ < 1, from Balog–Sárközy and the window input.
 
 ## 4. What μ\*_dec looks like numerically
 
@@ -53,7 +67,7 @@ Computed for 6 ≤ n ≤ 200000 by `scripts/mu_dec.c`. It runs in under two minu
   | [10⁵, 2·10⁵) | 0.0615 | 0.167 |
 
   The largest ratio is 1/4 in every range. The smallest ratios rise with n.
-- **Against the certified bound** (`outputs/mu_table_ladder.csv`, the `mu_bound` column, which allows the richer configurations of `E6`):
+- **Against μ\* itself.** The `mu_bound` column of `outputs/mu_table_ladder.csv` is B(n), which equals μ\*(n) on this range by `enumeration-proof.md`. It allows the richer configurations of `E6`.
   - μ\*_dec never exceeds it, a consistency check;
   - it equals it at most n ≥ 1000, but at fewer than half below that: 331 of 742 table rows in [100, 1000), 5569 of 7913 in [1000, 10⁴), 64967 of 81580 in [10⁴, 10⁵), 74700 of 91580 in [10⁵, 2·10⁵);
   - its smallest ratio to it rises from 0.144 (n = 314) to 0.25 on [10⁵, 2·10⁵).
@@ -61,8 +75,27 @@ Computed for 6 ≤ n ≤ 200000 by `scripts/mu_dec.c`. It runs in under two minu
   - F = 1 in 42% of cases, and a prime power p^b with b ≥ 2 in 3.4%;
   - the binding term is the intra-class term F·C(c, 2) in about half the cases and the foreign orbital min(qr, C(r, 2)) in the rest. The cross term F·c·r never binds at the optimum.
 
+### 4.1 The gap between μ\*_dec and μ\*
+
+**Where the gap comes from.** μ\*_dec sees only two-part configurations: one p-characteristic class of F orbits of size p^b, plus one foreign orbit of prime size r. μ\* (= B on the computed range) also allows:
+- several p-classes;
+- several foreign orbits, including fused and repeated ones (the `fo` parts of `E6`);
+- the bounded-cofactor fallbacks that Part E‴ classifies.
+
+These win exactly where no single r gives a good two-part split. Typically n − r then has no large prime-power factor coherent with r for any usable r, and splitting the remainder over several parts does better.
+
+**How large it is.**
+- **Equality is the norm.** μ\*_dec = μ\* at 70–82% of n ≥ 1000 in each range, and at fewer than half below 1000.
+- **The worst ratio is bounded and improving.** It is 0.144 (n = 314) overall and rises to 0.25 on [10⁵, 2·10⁵).
+- **The floors are close.** μ\*_dec's smallest density is 0.0432 (n = 1019), against μ\*'s proved floor of 0.0462 on n ≤ 10⁶ (`enumeration-proof.md`).
+
+**What the gap does not affect, and what it might.**
+- A factor-of-four gap cannot move an exponent. Nor does it matter for whether a positive coefficient exists, since both quantities are a positive fraction of C(n, 2) throughout the range.
+- It would matter for the *value* of an AL- or AA-coefficient: a (BCG)-type statement proved through μ\*_dec would give the coefficient of the two-part construction, not of μ\*.
+- That is the only place where routing a proof through μ\*_dec rather than the full configuration space could cost something. It does not arise for any row in this note.
+
 **Reading.**
-- Numerically, μ\*_dec behaves like the certified bound: a positive fraction of C(n, 2) at every computed n. So the decomposition gadget is not where the intermediate exponents lose.
+- Numerically, μ\*_dec is a positive fraction of C(n, 2) at every computed n and within a factor of four of μ\* above 10⁵. So the decomposition gadget is not where the intermediate exponents lose.
 - The losses are in what can be *proved* about μ\*_dec. A lower bound μ\*_dec(n) ≥ c·n² for all large n is a (BCG-AL)-type statement: it needs r with r − 1 having a prime factor of linear size and n − r having one too.
 - n^{5/4}, n^{3/2−ε} and n^{2−ε} are what current or conjectural inputs certify about this quantity, not its true size.
 
@@ -184,7 +217,8 @@ Both feed μ\*_dec.
 - **Proved in Lean (`NTPairs`):** the Λ quantities, the r-first dual, the chain, the bounds on μ\*_dec, the input theorems of §5, and the availability cap.
 - **Proved:** the least-prime variant with the Chowla row, and the ERH and Montgomery-type rows for Λ_∀ (§§5.4–5.5).
 - **Computed:** the pair quantities at C = 2 and rFirst, for n up to 10⁷ (§7).
-- **Not yet:** the μ\*_dec forms of the exponent rows.
+- **Proved:** the μ\*_dec forms of the rows (§3).
+- **Not yet:** Bhargava's Prop. 3 (marked replacement) as a named hypothesis, the next layer back towards PD Thm 3.1. A faithful statement needs Buchstab's function, smooth compactly supported weights and the marked-prime weight 𝒲; none of them is in Mathlib.
 - **Not yet in the main documents:** `arithmetic-of-density.md` §3.6 and the project plan's gadget lists will point here once the framing settles.
 
 ## 7. Computing the pair quantities and rFirst
