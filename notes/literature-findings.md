@@ -659,3 +659,22 @@ The construction, unfindable in earlier searches, is reproduced in arXiv:1409.78
 On top of that, ARK lets us **choose** the group among all transitive groups preserving the property, and its constructions combine disjoint orbits, so n splits *additively*. Together these turn "which n are covered" into an optimisation over Oliver groups, μ\*, whose arithmetic is additive prime distribution: (BCG), and in general (PHL) of `parametric-hardy-littlewood.md`. Tverberg-type problems have only a multiplicative or prime-gap shadow of this. Their non-prime-power bounds step down to a nearby prime power, as the pre-BBKN evasiveness bounds did (§23 and the "largest prime ≤ n" peel). An optimised version of that step, in the style of μ\*, does not appear to have been attempted; that would be their analogue of BBKN.
 
 *Not checked:* whether such an optimised non-prime-power Tverberg bound exists in the literature (Frick–Soberón, arXiv:2005.05251, is the place to look), and the current lowest dimension of a counterexample at r = 6.
+
+## 30. Henriksson, "A counterexample to the Rivest–Vuillemin conjecture on monotone Boolean functions" (preprint, Zenodo, December 2026; Lean proof at github.com/ad-he-nx/rivest-vuillemin-lean)
+
+- **Claim.** A nonconstant monotone weakly symmetric f with D(f) ≤ m − 1 exists for some m, and by Kulkarni's iteration (ITCS 2013, cited as the paper's [16]) D ≤ n^{1−ε} along n = m^j. It is not independently reviewed. The Lean statements were read here and are faithful; the build was not run here.
+- **Method.** Lutz's ℤ-acyclic seed, then duals and ghost coordinates (a suspension), a symmetry-restoring substitution, and a transitivity-preserving gadget from collapsible to non-evasive. Full analysis, sizes and consequences in `henriksson-counterexample.md`.
+- **Provenance.** AI assistance is disclosed (GPT-6.3 Astra for research, programs and draft; GPT-6 via Codex for the Lean port). The author publishes Lean repositories on many named problems at scale.
+
+## 31. Adiprasito–Benedetti–Menara, "On the Topological Evasiveness Conjecture" (in preparation, announced 2026)
+
+- **Announced** in talks at Miami (April 2026) and Pisa (23 June 2026, https://indico.sns.it/event/134/contributions/1080/). The abstract says a counterexample to the Kahn–Saks–Sturtevant conjecture (the simplex is the only vertex-transitive non-evasive complex) is given.
+- **Listed** as in preparation at https://www.math.miami.edu/~bruno/publications.html. No preprint or slides were found. Henriksson describes it as a complex of very high dimension.
+
+## 32. Welker (1999), via Adiprasito, "Collapsibility of CAT(0) spaces" (arXiv:1107.5789)
+
+- The derived subdivision of every collapsible complex is non-evasive. So the step from collapsible to non-evasive is classical when symmetry is not required. It does not keep vertex-transitivity, since faces of different dimensions become vertices, which is what Henriksson's gadget supplies.
+
+## 33. A process lesson from §§30–31
+
+The literature passes here searched published papers and the arXiv. They missed an announced result whose authors were already in these notes (Benedetti, §27). They also left a lead unchased: Barmak–Minian's "even collapsible" (§25), which Joswig–Lutz later listed as open. **For every open question tracked, also check the current publication pages and recent talk listings of active researchers already cited** (here Benedetti, Adiprasito, Lutz, Barmak), not just their papers.

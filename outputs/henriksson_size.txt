@@ -1,0 +1,4 @@
+475 moves: 176 additions, 299 removals; ghost/dual pairs from the certificate: 145
+total ghost/dual pairs 149; ground set of K: u = 30 * 12 * 2^149 = 2^157.49
+log2 log2 m ~ u/2 + log2(u/2) ~ 2^156.49, so log2 log2 log2 m ~ 156.49
+reordered certificate (all additions, then all removals): ghost/dual pairs 1

@@ -1189,3 +1189,27 @@ Each section is appended at the end of its note, so nothing is renumbered.
   - Before/after on a battery, the new code run with `ORTOOLS_STRICT=1`, gave the same outputs: `nonevasive_search.py` at n = 4, the degree-6 A₄ split (counterexample found), `cyclic_chi_small.py 30 5`, `rv_element_congruences.py` on A₄, `lemma_c_check.py 3 4` and `crt_pure_check.py 3 4`.
   - **Byte-identical models.** The CP-SAT models built by the old and new `nonevasive_search.py` were exported (via `export_to_file`, hooked in front of the solve) and compared: identical at n = 4 (17,826 bytes) and on the degree-15 counterexample cube with `SELFDUAL=plain` and its full FIX string (33,636,744 bytes), the latter also under `ORTOOLS_STRICT=1`. So the solver sees exactly the same problem. A re-solve of that cube on the cloud's 2 cores did not finish in 1,800 s; on the laptop it took 157 s.
 - **A bug found on the way.** `cyclic_chi_small.py` never imported `sys` or `itertools`, so it could not have run as committed. Fixed; `30 5` gives FEASIBLE (reported OPTIMAL) again.
+
+## 130. Henriksson's counterexample to the monotone weakly symmetric conjecture
+
+- **What was read.** Henriksson's preprint and Lean repo (github.com/ad-he-nx/rivest-vuillemin-lean), cloned and analysed. The write-up is the new `henriksson-counterexample.md`. Updates went to:
+  - `monotone-transitive-note.md` §6, a status box;
+  - `hardness-of-evasiveness.md` §4 item 2;
+  - `orbital-evasiveness-notes.md`, the ladder paragraph and §7.9;
+  - `small-numbers.md`, n = 15;
+  - `literature-findings.md` §§30–33.
+- **The size, computed here.** The paper does not state m. Replaying the 475-move certificate and simulating the Lean transfer lemma gives 149 ghost/dual pairs, u = 360 · 2¹⁴⁹ and log₂ log₂ log₂ m ≈ 156.5 (`henriksson_size.py`, `outputs/henriksson_size.txt`). Reordering the certificate would cut this to about 5 pairs.
+- **Two consequences drawn here.**
+  - The step from collapsible to non-evasive, and Lemmas 2–3, are general.
+  - So, for vertex-homogeneous complexes, the ladder collapses existentially down to ℤ-acyclic. This is an inference, with the two checks listed in the note.
+- **Our 336 contractible chiral complexes at n = 6** are 15-vertex vertex-homogeneous non-simplices, against the literature's smallest known 60. 156 of the 168 pairs are undecided for collapsibility. If one is collapsible, the gadget gives a counterexample with log₂ m ≈ 128,000. `collapse_exact.py` (new) decides collapsibility exactly. The run is §131.
+- **Vipul's prior, recorded.** Checked against the chat transcripts, since the session logs never held it:
+  - in part 13 (September 2026) Vipul said the weakly symmetric conjecture felt much less likely than the graph version, and suspected a counterexample;
+  - in part 15 (October) I put it near even odds, and predicted that a first counterexample would be large and come from a non-solvable regular action.
+
+  The notes' "may simply be true" (`hardness-of-evasiveness.md`) was a grudging concession, not a prior.
+- **Framing points from the discussion:**
+  - the counterexample means any proof for graphs must use structure specific to S_n acting on pairs, so the arithmetic here may be capturing what matters rather than being overkill;
+  - progress came from removing one obstruction after another at the price of size, not from improving a quantity, which answers the "binary feel" of the rungs;
+  - nothing in the construction transfers to graphs or k-uniform hypergraphs: the symmetries act independently on the pieces of a coordinate, and the groups are imprimitive.
+- **Provenance** is recorded factually in the note's §9 (disclosed AI assistance; many Lean repositories from the same author; the parallel Adiprasito–Benedetti–Menara announcement). Speculation about the author's process is deliberately left out.
