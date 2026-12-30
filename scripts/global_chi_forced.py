@@ -150,28 +150,28 @@ c0 = sum(sgn(H) * cnt(H) for H in forced)
 print(f"n = {n}: {len(forced)} classes of subgraphs of {NAME} (chi of that property alone: {c0}); "
       f"{len(free)} free classes with at most {E} edges", flush=True)
 idx = {H: i for i, H in enumerate(free)}
-M = cp_model.CpModel(); X = [M.NewBoolVar(str(i)) for i in range(len(free))]
+M = cp_model.CpModel(); X = [M.new_bool_var(str(i)) for i in range(len(free))]
 for H in free:
     if len(H) > 1:
         for d in H:
             k = canon(tuple(x for x in H if x != d))[0]
             if k in idx:
-                M.AddImplication(X[idx[H]], X[idx[k]])
+                M.add_implication(X[idx[H]], X[idx[k]])
 tot = sum(cnt(H) for H in free) + abs(c0)
 prod = 1
 for p in [2147483647, 2147483629, 2147483587, 2147483579, 2147483563]:
-    z = M.NewIntVar(-len(free) - 2, len(free) + 2, f"z{p}")
-    M.Add(sum((sgn(H) * cnt(H) % p) * X[idx[H]] for H in free) + (c0 % p) == 1 + p * z)
+    z = M.new_int_var(-len(free) - 2, len(free) + 2, f"z{p}")
+    M.add(sum((sgn(H) * cnt(H) % p) * X[idx[H]] for H in free) + (c0 % p) == 1 + p * z)
     prod *= p
     if prod > 2 * tot + 2:
         break
 assert prod > 2 * tot + 2
 S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = float(os.environ.get('SOLVER_SECONDS', 420)); S.parameters.num_workers = int(os.environ.get('WORKERS', 8))
-r = S.Solve(M)
+r = S.solve(M)
 if r not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
     print("no family D found:", "infeasible" if r == cp_model.INFEASIBLE else "solver stopped without an answer")
     sys.exit(0)
-D = [H for H in free if S.Value(X[idx[H]])]
+D = [H for H in free if S.value(X[idx[H]])]
 chi = c0 + sum(sgn(H) * cnt(H) for H in D)
 Dset = set(D)
 gens = [H for H in D if not any(H != G and len(G) == len(H) + 1 and

@@ -62,21 +62,21 @@ def least(orbs,acts,cls):
     tot={S:sum(sz[i] for i in S) for S in faces}
     for B in sorted(set(tot.values())):
         F=[S for S in faces if tot[S]<=B]; Fs=set(F)
-        m=cp_model.CpModel(); x={S:m.NewBoolVar('') for S in F}
+        m=cp_model.CpModel(); x={S:m.new_bool_var('') for S in F}
         for S in F:
             for i in range(len(S)):
                 T=S[:i]+S[i+1:]
-                if T: m.Add(x[S]<=x[T])
+                if T: m.add(x[S]<=x[T])
             for a in acts:
                 T=tuple(sorted(a[i] for i in S))
-                m.Add(x[S]==x[T]) if T in Fs else m.Add(x[S]==0)
+                m.add(x[S]==x[T]) if T in Fs else m.add(x[S]==0)
         if cls:
             for i in range(t):
                 for j in range(t):
-                    if cls[i]==cls[j] and i<j and (i,) in Fs and (j,) in Fs: m.Add(x[(i,)]==x[(j,)])
-        m.Add(sum((1 if len(S)%2 else -1)*x[S] for S in F)==1)
+                    if cls[i]==cls[j] and i<j and (i,) in Fs and (j,) in Fs: m.add(x[(i,)]==x[(j,)])
+        m.add(sum((1 if len(S)%2 else -1)*x[S] for S in F)==1)
         s=cp_model.CpSolver(); s.parameters.max_time_in_seconds=30
-        if s.Solve(m) in (cp_model.OPTIMAL,cp_model.FEASIBLE): return B
+        if s.solve(m) in (cp_model.OPTIMAL,cp_model.FEASIBLE): return B
 random.seed(11); seenc=set()
 for (b,m) in [(4,3),(4,2)]:
     W=wreath(agl1(b),m,[tuple((i+1)%m for i in range(m))] if m>2 else [(1,0)]); n=b*m

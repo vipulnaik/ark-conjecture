@@ -73,14 +73,14 @@ def size(F, k, h):
 
 def feasible(fams, sub, k, p, h):
     use = [F for F in fams if len(F) <= k]
-    M = cp_model.CpModel(); X = {F: M.NewBoolVar('') for F in use}
+    M = cp_model.CpModel(); X = {F: M.new_bool_var('') for F in use}
     for F in use:
         for G in sub[F]:
-            M.AddImplication(X[F], X[G])
-    z = M.NewIntVar(-10 ** 9, 10 ** 9, '')
-    M.Add(sum((1 if sum(map(len, F)) % 2 else -1) * (size(F, k, h) % p) * X[F] for F in use) == 1 + p * z)
+            M.add_implication(X[F], X[G])
+    z = M.new_int_var(-10 ** 9, 10 ** 9, '')
+    M.add(sum((1 if sum(map(len, F)) % 2 else -1) * (size(F, k, h) % p) * X[F] for F in use) == 1 + p * z)
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 120; S.parameters.num_workers = 2
-    r = S.Solve(M)
+    r = S.solve(M)
     return {cp_model.OPTIMAL: True, cp_model.FEASIBLE: True, cp_model.INFEASIBLE: False}.get(r)
 
 

@@ -46,7 +46,7 @@ for order, exact, qs, orbs in rows:
         k = cls[c]; terms[k] = terms.get(k, 0) + (1 if len(F) % 2 else -1)
     conds.append((exact, qs, terms))
 K = len(graphs)
-M = cp_model.CpModel(); X = [M.NewBoolVar('') for _ in range(K)]
+M = cp_model.CpModel(); X = [M.new_bool_var('') for _ in range(K)]
 order_ = sorted(range(K), key=lambda i: E[i]); nrel = 0
 down = [0] * K                     # bitset of classes embedding in each (transitivity: what lies below an embedded
 for j in order_:                   # class is inherited without a test; candidates are tried largest first)
@@ -59,29 +59,29 @@ for j in order_:                   # class is inherited without a test; candidat
     b = got
     while b:
         i = (b & -b).bit_length() - 1; b &= b - 1
-        M.AddImplication(X[j], X[i]); nrel += 1
+        M.add_implication(X[j], X[i]); nrel += 1
 CORE = '--core' in sys_argv
 A = []
 for exact, qs, terms in conds:
-    a = M.NewBoolVar(''); A.append(a)
+    a = M.new_bool_var(''); A.append(a)
     chi = sum(v * X[k] for k, v in terms.items())
-    if exact: M.Add(chi == 1).OnlyEnforceIf(a)
+    if exact: M.add(chi == 1).only_enforce_if(a)
     else:
         for q in qs:
-            z = M.NewIntVar(-10**6, 10**6, ''); M.Add(chi == 1 + q * z).OnlyEnforceIf(a)
-    if not CORE: M.Add(a == 1)
-if CORE: M.AddAssumptions(A)
+            z = M.new_int_var(-10**6, 10**6, ''); M.add(chi == 1 + q * z).only_enforce_if(a)
+    if not CORE: M.add(a == 1)
+if CORE: M.add_assumptions(A)
 S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 1800; S.parameters.num_workers = 2
-t0 = time.time(); st = S.Solve(M)
+t0 = time.time(); st = S.solve(M)
 res = {cp_model.OPTIMAL: 'feasible', cp_model.FEASIBLE: 'feasible', cp_model.INFEASIBLE: 'INFEASIBLE'}.get(st, 'unknown')
 line = f"B={B} CAP={CAP}{'' if EMBLIM is None else ' EMBLIMIT=' + str(EMBLIM)}: {len(rows)} groups, {K} graph classes, {nrel} embedding relations -> {res} ({time.time()-t0:.0f}s)"
 if CORE and res == 'INFEASIBLE':
     core = [A.index(l) if isinstance(l, int) is False else l for l in []]
-    idx = [i for i, a in enumerate(A) if a.Index() in set(S.SufficientAssumptionsForInfeasibility())]
+    idx = [i for i, a in enumerate(A) if a.index in set(S.sufficient_assumptions_for_infeasibility())]
     def feas(sub):
-        M.ClearAssumptions(); M.AddAssumptions([A[i] for i in sub])
+        M.clear_assumptions(); M.add_assumptions([A[i] for i in sub])
         S2 = cp_model.CpSolver(); S2.parameters.max_time_in_seconds = 300; S2.parameters.num_workers = 2
-        return S2.Solve(M) != cp_model.INFEASIBLE
+        return S2.solve(M) != cp_model.INFEASIBLE
     keep = list(idx)
     for i in list(keep):
         t = [j for j in keep if j != i]

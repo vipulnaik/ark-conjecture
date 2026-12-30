@@ -11,12 +11,12 @@ sys.path.insert(0, '.')
 from lemma_c_data import orbits, model
 from ortools.sat.python import cp_model
 import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
-M, psi = model(9, 4); M.Add(psi[1] == 30)
-S = cp_model.CpSolver(); S.parameters.num_workers = 2; assert S.Solve(M) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+M, psi = model(9, 4); M.add(psi[1] == 30)
+S = cp_model.CpSolver(); S.parameters.num_workers = 2; assert S.solve(M) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
 orbs = orbits(9, 4)
 X = set()
 for i, (r, f, sz, st) in enumerate(orbs):
-    if S.Value(M.GetBoolVarFromProtoIndex(i)):
+    if S.value(M.get_bool_var_from_proto_index(i)):
         X |= {frozenset((x + d) % 9 for x in f) for d in range(9)}
 assert sum((-1) ** (len(F) - 1) for F in X) == 30 and all(frozenset(G) in X for F in X for G in itertools.combinations(F, len(F) - 1) if G)
 Yedges = {frozenset({x, (x + d) % 29}) for d in range(1, 6) for x in range(29)}

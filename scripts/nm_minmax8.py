@@ -44,10 +44,10 @@ for k in range(E + 1):
     break
 print(f"n={n} E={E}: {len(cons)} subgroups, {len(classes)} classes met", flush=True)
 for bal in (False, True):
-    M = cp_model.CpModel(); x = {c: M.NewBoolVar("") for c in classes}
-    empty = cls_of([]); M.Add(x[empty] == 1)
+    M = cp_model.CpModel(); x = {c: M.new_bool_var("") for c in classes}
+    empty = cls_of([]); M.add(x[empty] == 1)
     for p, cnt in cons:
-        k = M.NewIntVar(-10**7, 10**7, ""); M.Add(sum(v * x[c] for c, v in cnt.items()) == p * k)
+        k = M.new_int_var(-10**7, 10**7, ""); M.add(sum(v * x[c] for c, v in cnt.items()) == p * k)
     if bal:
         # need every class with <= E edges, not only those met as fixed graphs: enumerate by orderly growth
         allc = set([empty]); layer = {empty: []}
@@ -60,8 +60,8 @@ for bal in (False, True):
                     if c2 not in nl and c2 not in allc: nl[c2] = es2
             allc |= set(nl); layer = nl
         for c in allc:
-            if c not in x: x[c] = M.NewBoolVar("")
-        M.Add(sum((-1 if classes[c][0] % 2 else 1) * classes[c][1] * x[c] for c in allc) == 0)
+            if c not in x: x[c] = M.new_bool_var("")
+        M.add(sum((-1 if classes[c][0] % 2 else 1) * classes[c][1] * x[c] for c in allc) == 0)
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 300; S.parameters.num_workers = 2
-    r = S.Solve(M)
-    print(f"  {'CR+bal' if bal else 'CR'} with e_max <= {E}: {S.StatusName(r)}", flush=True)
+    r = S.solve(M)
+    print(f"  {'CR+bal' if bal else 'CR'} with e_max <= {E}: {S.status_name(r)}", flush=True)

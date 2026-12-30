@@ -40,20 +40,20 @@ def decide(kA, wA, kB, wB, T, exact, R):
         o = {key([(x + u) % kA for x in SA], [(y + v) % kB for y in SB]) for u in range(kA) for v in range(kB)}
         idx = len(reps); reps.append((SA, SB, len(o)))
         for f in o: orb[f] = idx
-    M = cp_model.CpModel(); X = [M.NewBoolVar(f"x{i}") for i in range(len(reps))]
+    M = cp_model.CpModel(); X = [M.new_bool_var(f"x{i}") for i in range(len(reps))]
     for i, (SA, SB, sz) in enumerate(reps):
         F = [('a', x) for x in SA] + [('b', y) for y in SB]
         if len(F) > 1:
             for drop in range(len(F)):
                 G = F[:drop] + F[drop + 1:]
                 g = key([x for t, x in G if t == 'a'], [y for t, y in G if t == 'b'])
-                M.AddImplication(X[i], X[orb[g]])
+                M.add_implication(X[i], X[orb[g]])
     chi = sum((-1) ** (len(SA) + len(SB) - 1) * sz * X[i] for i, (SA, SB, sz) in enumerate(reps))
-    if exact: M.Add(chi == 1)
+    if exact: M.add(chi == 1)
     else:
-        Q = reduce(lambda u, v: u * v, R, 1); z = M.NewIntVar(-10**9, 10**9, 'z'); M.Add(chi - 1 == Q * z)
+        Q = reduce(lambda u, v: u * v, R, 1); z = M.new_int_var(-10**9, 10**9, 'z'); M.add(chi - 1 == Q * z)
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 60; S.parameters.num_workers = 2
-    st = S.Solve(M)
+    st = S.solve(M)
     return {cp_model.OPTIMAL: 'complex', cp_model.FEASIBLE: 'complex', cp_model.INFEASIBLE: 'NONE'}.get(st, 'unknown')
 if __name__ == "__main__":
     res = []; counts = {}

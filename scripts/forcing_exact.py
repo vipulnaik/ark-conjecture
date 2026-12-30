@@ -60,13 +60,13 @@ K = len(reps)
 print(f'{K} classes with 1..{B} elements ({time.time()-t0:.0f}s)', flush=True)
 
 M = cp_model.CpModel()
-X = [M.NewBoolVar('') for _ in range(K)]
+X = [M.new_bool_var('') for _ in range(K)]
 nimp = 0
 for k, es in enumerate(reps):
     for i in range(len(es)):
         ch = es[:i] + es[i + 1:]
         if ch:
-            M.AddImplication(X[k], X[cls[cert(ch)]]); nimp += 1
+            M.add_implication(X[k], X[cls[cert(ch)]]); nimp += 1
 print(f'{nimp} deletion links ({time.time()-t0:.0f}s)', flush=True)
 
 
@@ -91,7 +91,7 @@ for line in open(TOM):
             if GLOBAL == 'mod' and w == nf: continue          # rigid: a multiple of n!
             terms[k] = (-1) ** (len(es) - 1) * w
         if GLOBAL == 'mod':
-            z = M.NewIntVar(-10 ** 12, 10 ** 12, ''); M.Add(sum(v * X[k] for k, v in terms.items()) == 1 + nf * z)
+            z = M.new_int_var(-10 ** 12, 10 ** 12, ''); M.add(sum(v * X[k] for k, v in terms.items()) == 1 + nf * z)
             ngroups += 1; continue
     else:
         orbs = [[tuple(x - 1 for x in e) if ACT == 'arcs' else tuple(sorted(x - 1 for x in e)) for e in o]
@@ -108,10 +108,10 @@ for line in open(TOM):
                 rec(kk + 1, tot + sz[i], T)
         rec(0, 0, [])
     chi = sum(v * X[k] for k, v in terms.items() if v)
-    if exact: M.Add(chi == 1)
+    if exact: M.add(chi == 1)
     else:
         for q in qs:
-            z = M.NewIntVar(-10 ** 12, 10 ** 12, ''); M.Add(chi == 1 + q * z)
+            z = M.new_int_var(-10 ** 12, 10 ** 12, ''); M.add(chi == 1 + q * z)
     ngroups += 1
 print(f'{ngroups} groups ({time.time()-t0:.0f}s)', flush=True)
 if 'FIX' in os.environ:                    # fix every NON-RIGID class to its value in a previous SOLUTION file
@@ -119,16 +119,16 @@ if 'FIX' in os.environ:                    # fix every NON-RIGID class to its va
     nf = math.factorial(N); nfix = 0
     for k, es in enumerate(reps):
         if nf // pynauty.autgrp(pg(es))[1].__round__() != nf:
-            M.Add(X[k] == (1 if k in chosen else 0)); nfix += 1
-        else: M.AddHint(X[k], 1 if k in chosen else 0)
+            M.add(X[k] == (1 if k in chosen else 0)); nfix += 1
+        else: M.add_hint(X[k], 1 if k in chosen else 0)
     print(f'FIX: {nfix} non-rigid classes fixed, {K - nfix} rigid ones free', flush=True)
 S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = SECS; S.parameters.num_workers = 2
-st = S.Solve(M)
-verdict = {cp_model.INFEASIBLE: 'INFEASIBLE', cp_model.OPTIMAL: 'feasible', cp_model.FEASIBLE: 'feasible'}.get(st, S.StatusName(st))
+st = S.solve(M)
+verdict = {cp_model.INFEASIBLE: 'INFEASIBLE', cp_model.OPTIMAL: 'feasible', cp_model.FEASIBLE: 'feasible'}.get(st, S.status_name(st))
 line = f"n={N} {ACT} B={B} exact: {ngroups} groups (GLOBAL={GLOBAL}{', FIX' if 'FIX' in os.environ else ''}), {B} budget, {K} classes, {nimp} deletion links -> {verdict} ({time.time()-t0:.0f}s)"
 print(line)
 if verdict == 'feasible' and 'SOLUTION' in os.environ:
     with open(os.environ['SOLUTION'], 'w') as f:
         for k, es in enumerate(reps):
-            if S.Value(X[k]): f.write(json.dumps(es) + '\n')
+            if S.value(X[k]): f.write(json.dumps(es) + '\n')
 open(f'../outputs/forcing_exact_{ACT}{N}.txt', 'a').write(line + '\n')

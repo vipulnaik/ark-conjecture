@@ -29,17 +29,17 @@ def ppow(o):
         while x%p==0: x//=p
         if x==1 and o>1: return p
     return None
-M=cp_model.CpModel(); f=[M.NewBoolVar('') for _ in range(K)]
-M.Add(f[ci[0]]==1); M.Add(f[ci[(1<<m)-1]]==0)
+M=cp_model.CpModel(); f=[M.new_bool_var('') for _ in range(K)]
+M.add(f[ci[0]]==1); M.add(f[ci[(1<<m)-1]]==0)
 import os
 if os.environ.get('SELFDUAL'):   # anti-self-dual: f(complement) = 1 - f  (session log 129)
-    for x in range(1<<m): M.Add(f[ci[x]] + f[ci[((1<<m)-1)^x]] == 1)
+    for x in range(1<<m): M.add(f[ci[x]] + f[ci[((1<<m)-1)^x]] == 1)
 def require(fixed0, fixed1, tag):
     # subcube: edges in fixed0 absent, fixed1 present, rest free
     F0=sum(1<<i for i in fixed0); F1=sum(1<<i for i in fixed1)
     xs=ALL[((ALL & F0)==0) & ((ALL & F1)==F1)]
     coef=np.bincount(ci[xs],weights=sign[xs],minlength=K).astype(int)
-    M.Add(sum(int(coef[k])*f[k] for k in range(K) if coef[k])==0)
+    M.add(sum(int(coef[k])*f[k] for k in range(K) if coef[k])==0)
     n=1; seen=set()
     for g in perms:
         p=ppow(order(g))
@@ -52,7 +52,7 @@ def require(fixed0, fixed1, tag):
         t=tuple(c)
         if t in seen: continue
         seen.add(t)
-        z=M.NewIntVar(-10**6,10**6,''); M.Add(sum(int(c[k])*f[k] for k in range(K) if c[k])==p*z); n+=1
+        z=M.new_int_var(-10**6,10**6,''); M.add(sum(int(c[k])*f[k] for k in range(K) if c[k])==p*z); n+=1
     return n
 e=idx[(0,1)]
 tot=require([],[], 'root')+require([e],[], 'half0')+require([],[e],'half1')
@@ -62,5 +62,5 @@ for spec in sys.argv[1:]:
     e2=idx[(1,2)] if kind=='a' else idx[(2,3)]
     base0=[e] if side=='0' else []; base1=[e] if side=='1' else []
     tot+=require(base0+[e2],base1,'g')+require(base0,base1+[e2],'g')
-S=cp_model.CpSolver(); S.parameters.max_time_in_seconds=900; S.parameters.num_workers=2; st=S.Solve(M)
-print(sys.argv[1:], tot, "constraints:", S.StatusName(st))
+S=cp_model.CpSolver(); S.parameters.max_time_in_seconds=900; S.parameters.num_workers=2; st=S.solve(M)
+print(sys.argv[1:], tot, "constraints:", S.status_name(st))

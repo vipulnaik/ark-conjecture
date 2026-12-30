@@ -12,13 +12,13 @@ for f in faces:
     o=[frozenset((x+s)%k for x in f) for s in range(k)]
     i=len(rep); rep.append((f,len(set(o))))
     for g in o: orb[g]=i
-M=cp_model.CpModel(); X=[M.NewBoolVar('') for _ in rep]
+M=cp_model.CpModel(); X=[M.new_bool_var('') for _ in rep]
 for i,(f,sz) in enumerate(rep):
     if len(f)>1:
-        for x in f: M.AddImplication(X[i], X[orb[f-{x}]])
-M.Add(sum((1 if len(f)%2 else -1)*sz*X[i] for i,(f,sz) in enumerate(rep))==1)
+        for x in f: M.add_implication(X[i], X[orb[f-{x}]])
+M.add(sum((1 if len(f)%2 else -1)*sz*X[i] for i,(f,sz) in enumerate(rep))==1)
 S=cp_model.CpSolver(); S.parameters.max_time_in_seconds=1500; S.parameters.num_workers=2
-st=S.Solve(M); print(k, J, len(rep), S.StatusName(st))
+st=S.solve(M); print(k, J, len(rep), S.status_name(st))
 if st in (cp_model.OPTIMAL,cp_model.FEASIBLE):
-    mx=[sorted(f) for i,(f,sz) in enumerate(rep) if S.Value(X[i])]
+    mx=[sorted(f) for i,(f,sz) in enumerate(rep) if S.value(X[i])]
     print(' faces (orbit reps):', len(mx), 'sizes', sorted(len(f) for f in mx)[-5:])

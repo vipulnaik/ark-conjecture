@@ -30,8 +30,8 @@ for r in range(int(sys.argv[1]), int(sys.argv[2]) + 1):
     N = r * (r - 1) // 2; val = None
     for E in range(int(sys.argv[3]) if len(sys.argv) > 3 else 1, N + 1):
         cl = classes_upto(r, E)
-        M = cp_model.CpModel(); x = [M.NewBoolVar("") for _ in cl]
-        M.Add(1 + sum((-1) ** k * c * xi for (k, c), xi in zip(cl, x)) == 0)
+        M = cp_model.CpModel(); x = [M.new_bool_var("") for _ in cl]
+        M.add(1 + sum((-1) ** k * c * xi for (k, c), xi in zip(cl, x)) == 0)
         S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 120; S.parameters.num_workers = 2
-        if S.Solve(M) in (cp_model.OPTIMAL, cp_model.FEASIBLE): val = E; break
+        if S.solve(M) in (cp_model.OPTIMAL, cp_model.FEASIBLE): val = E; break
     print(f"r={r}: M_bal(r) = {val}", flush=True)

@@ -137,8 +137,8 @@ while frontier:
             edges.append((k, c))
             if new: nxt.append(c)
     frontier = nxt
-X = [M.NewBoolVar('') for _ in nreps]
-for a, b in set(edges): M.AddImplication(X[a], X[b])
+X = [M.new_bool_var('') for _ in nreps]
+for a, b in set(edges): M.add_implication(X[a], X[b])
 rel = len(set(edges))
 # FORBID=2Km,Kmm,... (pairs only): require these named graphs out of P, to test which graph a solution relies on
 for nm in filter(None, os.environ.get('FORBID', '').split(',')):
@@ -146,28 +146,28 @@ for nm in filter(None, os.environ.get('FORBID', '').split(',')):
     es = {'2Km': [(a, b) for a in range(h) for b in range(a + 1, h)] + [(a + h, b + h) for a in range(h) for b in range(a + 1, h)],
           'Kmm': [(a, b + h) for a in range(h) for b in range(h)]}[nm]
     c = cert(tuple(sorted(es)))
-    if c in node: M.Add(X[node[c]] == 0); print('forbidding', nm)
+    if c in node: M.add(X[node[c]] == 0); print('forbidding', nm)
 conds = [(o, e, q, {classvar[k]: v for k, v in t.items()}) for o, e, q, t in conds]
 A = []
 for order, exact, qs, terms in conds:
     chi = sum(v * X[k] for k, v in terms.items())
-    a = M.NewBoolVar('')
-    if exact: M.Add(chi == 1).OnlyEnforceIf(a)
+    a = M.new_bool_var('')
+    if exact: M.add(chi == 1).only_enforce_if(a)
     else:
         for q in qs:
-            z = M.NewIntVar(-10 ** 6, 10 ** 6, ''); M.Add(chi == 1 + q * z).OnlyEnforceIf(a)
+            z = M.new_int_var(-10 ** 6, 10 ** 6, ''); M.add(chi == 1 + q * z).only_enforce_if(a)
     A.append(a)
-M.AddAssumptions(A)
+M.add_assumptions(A)
 S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 3600; S.parameters.num_workers = 2
-st = S.Solve(M)
-verdict = {cp_model.INFEASIBLE: 'INFEASIBLE', cp_model.OPTIMAL: 'feasible', cp_model.FEASIBLE: 'feasible'}.get(st, S.StatusName(st))
+st = S.solve(M)
+verdict = {cp_model.INFEASIBLE: 'INFEASIBLE', cp_model.OPTIMAL: 'feasible', cp_model.FEASIBLE: 'feasible'}.get(st, S.status_name(st))
 line = f"n={N} {'chiral ' if CHIRAL else ''}{ACT} B={B} CAP={CAP}{' FORBID=' + os.environ['FORBID'] if os.environ.get('FORBID') else ''}: {len(rows)} groups, {K} classes, {len(nreps)} subgraph classes{' (MAXNODES hit)' if len(nreps) >= MAXNODES else ''}, {rel} deletion edges -> {verdict} ({time.time()-t0:.0f}s)"
 if CORE and st == cp_model.INFEASIBLE:
-    keep = [i for i, a in enumerate(A) if a.Index() in set(S.SufficientAssumptionsForInfeasibility())]
+    keep = [i for i, a in enumerate(A) if a.index in set(S.sufficient_assumptions_for_infeasibility())]
     for i in list(keep):
         t = [j for j in keep if j != i]
-        M.ClearAssumptions(); M.AddAssumptions([A[j] for j in t])
-        if cp_model.CpSolver().Solve(M) == cp_model.INFEASIBLE: keep = t
+        M.clear_assumptions(); M.add_assumptions([A[j] for j in t])
+        if cp_model.CpSolver().solve(M) == cp_model.INFEASIBLE: keep = t
     line += '\n  core: ' + str([(conds[i][0], 'exact' if conds[i][1] else f'mod {conds[i][2]}', sorted(len(o) for o in rows[i][3])) for i in keep])
 print(line)
 open(f"../outputs/forcing_{'chiral_' if CHIRAL else ''}{ACT}{N}.txt", 'a').write(line + '\n')

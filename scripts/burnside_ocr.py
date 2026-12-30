@@ -32,15 +32,15 @@ for k, (r, e) in enumerate(reps):
 full = max(range(len(reps)), key=lambda k: reps[k][1]); empty = min(range(len(reps)), key=lambda k: reps[k][1])
 def least_B(conds):
     for B in range(1, m + 1):
-        md = cp_model.CpModel(); x = [md.NewBoolVar(f'x{k}') for k in range(len(reps))]
-        md.Add(x[empty] == 1); md.Add(x[full] == 0)
+        md = cp_model.CpModel(); x = [md.new_bool_var(f'x{k}') for k in range(len(reps))]
+        md.add(x[empty] == 1); md.add(x[full] == 0)
         for k, (r, e) in enumerate(reps):
-            if e > B: md.Add(x[k] == 0)
-        for c, d in down: md.AddImplication(x[c], x[d])
+            if e > B: md.add(x[k] == 0)
+        for c, d in down: md.add_implication(x[c], x[d])
         for mk in conds:
-            md.Add(sum(mk[k] * x[k] for k in range(len(reps)) if reps[k][1] > 0) == 1)
+            md.add(sum(mk[k] * x[k] for k in range(len(reps)) if reps[k][1] > 0) == 1)
         s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = 120
-        st = s.Solve(md)
+        st = s.solve(md)
         if st in (cp_model.OPTIMAL, cp_model.FEASIBLE): return B
         if st != cp_model.INFEASIBLE: return f'>={B}?'
     return None
@@ -54,14 +54,14 @@ open(f'../outputs/burnside_ocr_{N}.txt', 'w').write('\n'.join(out) + '\n'); prin
 
 # Minimal infeasible subsystem at B = (M*_OCR - 1): which trivial-top classes jointly force the jump.
 def feasible(conds, B):
-    md = cp_model.CpModel(); x = [md.NewBoolVar(f'x{k}') for k in range(len(reps))]
-    md.Add(x[empty] == 1); md.Add(x[full] == 0)
+    md = cp_model.CpModel(); x = [md.new_bool_var(f'x{k}') for k in range(len(reps))]
+    md.add(x[empty] == 1); md.add(x[full] == 0)
     for k, (r, e) in enumerate(reps):
-        if e > B: md.Add(x[k] == 0)
-    for c, d in down: md.AddImplication(x[c], x[d])
-    for mk in conds: md.Add(sum(mk[k] * x[k] for k in range(len(reps)) if reps[k][1] > 0) == 1)
+        if e > B: md.add(x[k] == 0)
+    for c, d in down: md.add_implication(x[c], x[d])
+    for mk in conds: md.add(sum(mk[k] * x[k] for k in range(len(reps)) if reps[k][1] > 0) == 1)
     s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = 120
-    return s.Solve(md) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+    return s.solve(md) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
 ocr = least_B([g[3] for g in tt])
 if isinstance(ocr, int) and ocr > 1:
     keep = list(range(len(tt)))

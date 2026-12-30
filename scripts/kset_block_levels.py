@@ -89,16 +89,16 @@ def analyse(name, n, gens, q):
     below = {F: {rep[F ^ (1 << i)] for i in range(t) if F >> i & 1 and F ^ (1 << i)} for F in reps}
     for B in sorted({w[F] for F in reps}):
         use = [F for F in reps if w[F] <= B]
-        M = cp_model.CpModel(); X = {F: M.NewBoolVar(str(F)) for F in use}
+        M = cp_model.CpModel(); X = {F: M.new_bool_var(str(F)) for F in use}
         for F in use:
             for G in below[F]:
-                M.AddImplication(X[F], X[G])
-        z = M.NewIntVar(-10 ** 7, 10 ** 7, "z")
-        M.Add(sum((1 if bin(F).count("1") % 2 else -1) * osz[F] * X[F] for F in use) == 1 + q * z)
+                M.add_implication(X[F], X[G])
+        z = M.new_int_var(-10 ** 7, 10 ** 7, "z")
+        M.add(sum((1 if bin(F).count("1") % 2 else -1) * osz[F] * X[F] for F in use) == 1 + q * z)
         S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 120
-        r = S.Solve(M)
+        r = S.solve(M)
         if r in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-            chosen = sorted(bin(F).count("1") for F in use if S.Value(X[F]))
+            chosen = sorted(bin(F).count("1") for F in use if S.value(X[F]))
             print(f"   least budget with chi = 1 (mod {q}): {B}  (smallest orbit {min(size)}; all 3-sets {NK}); "
                   f"face-orbit sizes used {dict(Counter(chosen))}")
             return

@@ -63,15 +63,15 @@ def least_j(k, p, JMAX):
         reps = sorted(set(rep.values()))
         size = {}
         for F in rep: size[rep[F]] = size.get(rep[F], 0) + 1
-        M = cp_model.CpModel(); X = {F: M.NewBoolVar('') for F in reps}
+        M = cp_model.CpModel(); X = {F: M.new_bool_var('') for F in reps}
         for F in reps:
             if len(F) > 1:
                 for i in range(len(F)):
-                    M.AddImplication(X[F], X[rep[F[:i] + F[i + 1:]]])
-        z = M.NewIntVar(-10 ** 9, 10 ** 9, '')
-        M.Add(sum((1 if len(F) % 2 else -1) * size[F] * X[F] for F in reps) == 1 + p * z)
+                    M.add_implication(X[F], X[rep[F[:i] + F[i + 1:]]])
+        z = M.new_int_var(-10 ** 9, 10 ** 9, '')
+        M.add(sum((1 if len(F) % 2 else -1) * size[F] * X[F] for F in reps) == 1 + p * z)
         S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 120
-        r = S.Solve(M)
+        r = S.solve(M)
         if r in (cp_model.OPTIMAL, cp_model.FEASIBLE):
             return J
         if r != cp_model.INFEASIBLE:

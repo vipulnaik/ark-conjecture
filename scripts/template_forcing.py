@@ -107,7 +107,7 @@ def rows(m):
     return r
 def arr(r): return (ctypes.c_uint64 * (N * WD))(*[(x >> (64 * w)) & ((1 << 64) - 1) for x in r for w in range(WD)])
 ne = [bin(m).count('1') for m in rep]; AR = [arr(rows(m)) for m in rep]
-M = cp_model.CpModel(); V = [M.NewBoolVar('') for _ in range(K)]; nrel = 0; down = [0] * K
+M = cp_model.CpModel(); V = [M.new_bool_var('') for _ in range(K)]; nrel = 0; down = [0] * K
 for j in sorted(range(K), key=lambda k: ne[k]):
     got = 0
     for i in sorted((i for i in range(K) if ne[i] < ne[j]), key=lambda i: -ne[i]):
@@ -116,7 +116,7 @@ for j in sorted(range(K), key=lambda k: ne[k]):
             got |= (1 << i) | down[i]
     down[j] = got; b = got
     while b:
-        i = (b & -b).bit_length() - 1; b &= b - 1; M.AddImplication(V[j], V[i]); nrel += 1
+        i = (b & -b).bit_length() - 1; b &= b - 1; M.add_implication(V[j], V[i]); nrel += 1
 # a spanning template subgraph whose spanning subgraphs are not all template classes is still fine: those are excluded,
 # so it must be excluded too.  Enforce: if a class has a spanning one-edge deletion outside the pool, it is 0.
 known = set(cls)
@@ -124,25 +124,25 @@ for k in range(K):
     for i in range(len(X)):
         if rep[k] >> i & 1:
             s = rep[k] & ~(1 << i)
-            if cover(s) == FULL and bin(s).count('1') > SMALL and cert(s) not in known: M.Add(V[k] == 0); break
+            if cover(s) == FULL and bin(s).count('1') > SMALL and cert(s) not in known: M.add(V[k] == 0); break
 CORE = '--core' in sys.argv; Aa = []
 for o, ex, qs, d, terms in conds:
-    s = sum(v * V[k] for k, v in terms.items()); a = M.NewBoolVar(''); Aa.append(a)
-    if ex: M.Add(s == d).OnlyEnforceIf(a)
+    s = sum(v * V[k] for k, v in terms.items()); a = M.new_bool_var(''); Aa.append(a)
+    if ex: M.add(s == d).only_enforce_if(a)
     else:
         for q in qs:
-            z = M.NewIntVar(-10 ** 6, 10 ** 6, ''); M.Add(s == d + q * z).OnlyEnforceIf(a)
-    if not CORE: M.Add(a == 1)
-if CORE: M.AddAssumptions(Aa)
+            z = M.new_int_var(-10 ** 6, 10 ** 6, ''); M.add(s == d + q * z).only_enforce_if(a)
+    if not CORE: M.add(a == 1)
+if CORE: M.add_assumptions(Aa)
 S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 1800; S.parameters.num_workers = 2
-st = S.Solve(M)
+st = S.solve(M)
 res = {cp_model.OPTIMAL: 'feasible', cp_model.FEASIBLE: 'feasible', cp_model.INFEASIBLE: 'INFEASIBLE'}.get(st, 'unknown')
 print(f"{nrel} embedding relations -> {res} ({time.time()-t0:.0f}s); skipped: {skipped[:8]}{' ...' if len(skipped) > 8 else ''}")
 if CORE and st == cp_model.INFEASIBLE:
-    cs = set(S.SufficientAssumptionsForInfeasibility())
+    cs = set(S.sufficient_assumptions_for_infeasibility())
     for (o, ex, qs, d, terms), a in zip(conds, Aa):
-        if a.Index() in cs: print(f"   core: order {o}, {'exact' if ex else 'mod ' + str(qs)}, deficit {d}, {len(terms)} classes, max signed reach {sum(abs(v) for v in terms.values())}")
+        if a.index in cs: print(f"   core: order {o}, {'exact' if ex else 'mod ' + str(qs)}, deficit {d}, {len(terms)} classes, max signed reach {sum(abs(v) for v in terms.values())}")
 if OUT and res == 'feasible':
-    sol = [[list(X[i]) for i in range(len(X)) if rep[k] >> i & 1] for k in range(K) if S.Value(V[k])]
+    sol = [[list(X[i]) for i in range(len(X)) if rep[k] >> i & 1] for k in range(K) if S.value(V[k])]
     json.dump({'n': N, 'templates': json.load(open(TF)), 'spanning_members': sol}, open(OUT, 'w'))
     print(f"solution: {len(sol)} spanning classes, by edges {sorted(collections.Counter(len(x) for x in sol).items())}")

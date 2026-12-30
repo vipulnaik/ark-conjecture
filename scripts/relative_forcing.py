@@ -110,7 +110,7 @@ def even_ok(i, j):
     if not CHIRAL or keys[i][1] == 0 or keys[j][1] == 0: return True
     D.embw_img(IM); f = list(IM)
     return perm_parity(f) == 0
-M = cp_model.CpModel(); V = [M.NewBoolVar(f'c{k}') for k in range(K)]; nrel = 0
+M = cp_model.CpModel(); V = [M.new_bool_var(f'c{k}') for k in range(K)]; nrel = 0
 down = [0] * K
 for j in sorted(range(K), key=lambda k: nedge[k]):
     got = 0
@@ -120,28 +120,28 @@ for j in sorted(range(K), key=lambda k: nedge[k]):
             got |= (1 << i) | down[i]
     down[j] = got; b = got
     while b:
-        i = (b & -b).bit_length() - 1; b &= b - 1; M.AddImplication(V[j], V[i]); nrel += 1
+        i = (b & -b).bit_length() - 1; b &= b - 1; M.add_implication(V[j], V[i]); nrel += 1
 full_c = cls.get(cert(X))   # K_n has odd automorphisms, so its key is the same in both modes
-if full_c is not None: M.Add(V[full_c] == 0)       # nontrivial: K_n itself is not in P
+if full_c is not None: M.add(V[full_c] == 0)       # nontrivial: K_n itself is not in P
 CORE = '--core' in sys.argv; Aa = []
 for o, ex, qs, d, terms in conds:
-    s = sum(v * V[k] for k, v in terms.items()); a = M.NewBoolVar(''); Aa.append(a)
-    if ex: M.Add(s == d).OnlyEnforceIf(a)
+    s = sum(v * V[k] for k, v in terms.items()); a = M.new_bool_var(''); Aa.append(a)
+    if ex: M.add(s == d).only_enforce_if(a)
     else:
         for q in qs:
-            z = M.NewIntVar(-10 ** 6, 10 ** 6, ''); M.Add(s == d + q * z).OnlyEnforceIf(a)
-    if not CORE: M.Add(a == 1)
-if CORE: M.AddAssumptions(Aa)
+            z = M.new_int_var(-10 ** 6, 10 ** 6, ''); M.add(s == d + q * z).only_enforce_if(a)
+    if not CORE: M.add(a == 1)
+if CORE: M.add_assumptions(Aa)
 S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 1800; S.parameters.num_workers = 2
-st = S.Solve(M)
+st = S.solve(M)
 res = {cp_model.OPTIMAL: 'feasible', cp_model.FEASIBLE: 'feasible', cp_model.INFEASIBLE: 'INFEASIBLE'}.get(st, 'unknown')
 print(f"   {nrel} embedding relations -> {res} ({time.time()-t0:.0f}s)")
 if CORE and st == cp_model.INFEASIBLE:
-    core = set(S.SufficientAssumptionsForInfeasibility())
+    core = set(S.sufficient_assumptions_for_infeasibility())
     for (o, ex, qs, d, terms), a in zip(conds, Aa):
-        if a.Index() in core:
+        if a.index in core:
             print(f"   core: order {o}, {'exact' if ex else 'mod ' + str(qs)}, deficit {d}, spanning invariant classes <= B: {len(terms)}")
 if OUT and res == 'feasible':
-    sol = [[list(X[i]) for i in range(len(X)) if copies[k][0] >> i & 1] for k in range(K) if S.Value(V[k])]
+    sol = [[list(X[i]) for i in range(len(X)) if copies[k][0] >> i & 1] for k in range(K) if S.value(V[k])]
     json.dump({'n': N, 'B': B, 'spanning_members': sol}, open(OUT, 'w'))
     print(f"   solution: {len(sol)} spanning classes, by edges {sorted(collections.Counter(len(x) for x in sol).items())}")

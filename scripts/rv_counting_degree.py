@@ -51,15 +51,15 @@ for line in open(sys.argv[2]):
                 k=h[0]
                 if k not in to: to[k]=h; nf.append(k)
         frontier=nf
-    M=cp_model.CpModel(); f=[M.NewBoolVar('') for _ in range(K)]
-    M.Add(f[ci[0]]==1); M.Add(f[ci[F]]==0)
+    M=cp_model.CpModel(); f=[M.new_bool_var('') for _ in range(K)]
+    M.add(f[ci[0]]==1); M.add(f[ci[F]]==0)
     def lin(mask, w):
         co=np.bincount(ci[mask], weights=w[mask], minlength=K).astype(int)
         return sum(int(c)*f[k] for k,c in enumerate(co) if c)
     def cong(expr, p):
-        z=M.NewIntVar(-10**6,10**6,''); M.Add(expr==p*z)
+        z=M.new_int_var(-10**6,10**6,''); M.add(expr==p*z)
     full=np.ones(1<<n,bool); h0=(ALL&1)==0; h1=~h0
-    for mask in (full,h0,h1): M.Add(lin(mask,sgn)==0)
+    for mask in (full,h0,h1): M.add(lin(mask,sgn)==0)
     ncon=3
     for g in cyc:
         o=1; h=g[:]
@@ -77,5 +77,5 @@ for line in open(sys.argv[2]):
             fx=img(g2)==ALL
             for hm in (h0,h1): cong(lin(fx&hm,sgn),p); ncon+=1
     S=cp_model.CpSolver(); S.parameters.max_time_in_seconds=60; S.parameters.num_workers=2
-    st=S.StatusName(S.Solve(M))
+    st=S.status_name(S.solve(M))
     res.append((int(i),int(order),K,ncon,st)); print(i,order,K,ncon,st,flush=True)

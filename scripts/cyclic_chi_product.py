@@ -33,19 +33,19 @@ def nested_solve(m, db, b1, tl=8):
        (a2-a1)*db == (a1-1)*(b1-1); returns (a1,a2) or None."""
     if m not in _oc: _oc[m]=orbits(m)
     seen,orbs=_oc[m]; full=seen[(1<<m)-1]
-    Mo=cp_model.CpModel(); X1=[Mo.NewBoolVar('') for _ in orbs]; X2=[Mo.NewBoolVar('') for _ in orbs]
-    Mo.Add(X1[full]==0)
+    Mo=cp_model.CpModel(); X1=[Mo.new_bool_var('') for _ in orbs]; X2=[Mo.new_bool_var('') for _ in orbs]
+    Mo.add(X1[full]==0)
     for i,(r,_) in enumerate(orbs):
-        Mo.AddImplication(X1[i],X2[i])
+        Mo.add_implication(X1[i],X2[i])
         for b in range(m):
             if r>>b&1 and r^(1<<b):
-                j=seen[r^(1<<b)]; Mo.AddImplication(X1[i],X1[j]); Mo.AddImplication(X2[i],X2[j])
+                j=seen[r^(1<<b)]; Mo.add_implication(X1[i],X1[j]); Mo.add_implication(X2[i],X2[j])
     sg=lambda r:1 if bin(r).count('1')%2 else -1
     a1=sum(sg(r)*s*X1[i] for i,(r,s) in enumerate(orbs)); a2=sum(sg(r)*s*X2[i] for i,(r,s) in enumerate(orbs))
-    Mo.Add((a2-a1)*db == (a1-1)*(b1-1))
+    Mo.add((a2-a1)*db == (a1-1)*(b1-1))
     S=cp_model.CpSolver(); S.parameters.max_time_in_seconds=tl; S.parameters.num_workers=8
-    r=S.Solve(Mo)
-    if r in (cp_model.OPTIMAL,cp_model.FEASIBLE): return S.Value(a1),S.Value(a2),S.Value(X2[full])
+    r=S.solve(Mo)
+    if r in (cp_model.OPTIMAL,cp_model.FEASIBLE): return S.value(a1),S.value(a2),S.value(X2[full])
     return None
 def graph_pairs(m):
     sizes=[m if 2*d!=m else m//2 for d in range(1,m//2+1)]

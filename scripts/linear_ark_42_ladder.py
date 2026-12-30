@@ -37,13 +37,13 @@ for b in range(1, BMAX + 1):
 allc = [r for b in range(1, BMAX + 1) for r in level[b]]
 def solve(B, coeff):                 # exists GL-invariant down-closed P, e_max <= B, with sum coeff[C] x_C = 1 ?
     cs = [r for r in allc if bin(r).count('1') <= B]
-    m = cp_model.CpModel(); x = {r: m.NewBoolVar('') for r in cs}
+    m = cp_model.CpModel(); x = {r: m.new_bool_var('') for r in cs}
     for r in cs:
         for d in down[r]:
-            if d: m.AddImplication(x[r], x[d])
-    m.Add(sum(coeff.get(r, 0) * x[r] for r in cs) == 1)
+            if d: m.add_implication(x[r], x[d])
+    m.add(sum(coeff.get(r, 0) * x[r] for r in cs) == 1)
     s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = 20; s.parameters.num_workers = 2
-    st = s.Solve(m)
+    st = s.solve(m)
     return {cp_model.OPTIMAL: True, cp_model.FEASIBLE: True, cp_model.INFEASIBLE: False}.get(st, None)
 # G*
 chi = {r: osize[r] * (-1) ** (bin(r).count('1') - 1) for r in allc}

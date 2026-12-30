@@ -38,16 +38,16 @@ for F in faces:
     for y in orb: rep[y] = F
 reps = sorted(set(rep.values()), key=len); size = {F: sum(1 for y in rep if rep[y] == F) for F in reps}
 def solve(exclude=None):
-    M = cp_model.CpModel(); X = {F: M.NewBoolVar('') for F in reps if F}
+    M = cp_model.CpModel(); X = {F: M.new_bool_var('') for F in reps if F}
     for F in X:
         for i in F:
             G = F - {i}
-            if G: M.AddImplication(X[F], X[rep[G]])
-    if exclude is not None: M.Add(X[exclude] == 0)
-    z = M.NewIntVar(-10 ** 6, 10 ** 6, '')
-    M.Add(sum((1 if len(F) % 2 else -1) * size[F] * X[F] for F in X) == 1 + p * z)
+            if G: M.add_implication(X[F], X[rep[G]])
+    if exclude is not None: M.add(X[exclude] == 0)
+    z = M.new_int_var(-10 ** 6, 10 ** 6, '')
+    M.add(sum((1 if len(F) % 2 else -1) * size[F] * X[F] for F in X) == 1 + p * z)
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 60
-    return S.StatusName(S.Solve(M))
+    return S.status_name(S.solve(M))
 print(f'p = {p}: {t} orbitals {keys}; {len(reps) - 1} N*-orbits of faces with <= 2 orbitals; budget 2p feasible: {solve()}')
 for F in reps:
     if len(F) == 2 and solve(F) == 'INFEASIBLE':
@@ -56,16 +56,16 @@ for F in reps:
 two = [F for F in reps if len(F) == 2]
 print('  2-orbital face orbits:', [(i, [keys[j] for j in sorted(F)], size[F]) for i, F in enumerate(two)])
 def feasible_with(chosen):
-    M = cp_model.CpModel(); X = {F: M.NewBoolVar('') for F in reps if F}
+    M = cp_model.CpModel(); X = {F: M.new_bool_var('') for F in reps if F}
     for F in X:
         for i in F:
             G = F - {i}
-            if G: M.AddImplication(X[F], X[rep[G]])
-    for i, F in enumerate(two): M.Add(X[F] == (1 if i in chosen else 0))
-    z = M.NewIntVar(-10 ** 6, 10 ** 6, '')
-    M.Add(sum((1 if len(F) % 2 else -1) * size[F] * X[F] for F in X) == 1 + p * z)
+            if G: M.add_implication(X[F], X[rep[G]])
+    for i, F in enumerate(two): M.add(X[F] == (1 if i in chosen else 0))
+    z = M.new_int_var(-10 ** 6, 10 ** 6, '')
+    M.add(sum((1 if len(F) % 2 else -1) * size[F] * X[F] for F in X) == 1 + p * z)
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 20
-    return S.StatusName(S.Solve(M)) in ('OPTIMAL', 'FEASIBLE')
+    return S.status_name(S.solve(M)) in ('OPTIMAL', 'FEASIBLE')
 sols = [set(c) for r in range(len(two) + 1) for c in itertools.combinations(range(len(two)), r) if feasible_with(set(c))]
 minimal = [s for s in sols if not any(o < s for o in sols)]
 print('  minimal feasible choices of 2-orbital face orbits:', [sorted(s) for s in minimal])

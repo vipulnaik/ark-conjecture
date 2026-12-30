@@ -79,14 +79,14 @@ def level1(orbs, directed, chiral=False):
     typetot=sorted(sum(sizes[j] for j in range(t) if rep[1<<j]==T) for T in types)
     for B in sorted(set(w(F) for F,_ in reps)):
         use=[(F,c) for F,c in reps if w(F)<=B]; idx={F:i for i,(F,_) in enumerate(use)}
-        M=cp_model.CpModel(); X=[M.NewBoolVar('') for _ in use]
+        M=cp_model.CpModel(); X=[M.new_bool_var('') for _ in use]
         for i,(F,_) in enumerate(use):
             for j in range(t):
-                if F>>j&1 and F^(1<<j): M.AddImplication(X[i],X[idx[rep[F^(1<<j)]]])
-        z=M.NewIntVar(-10**6,10**6,'')
-        M.Add(sum((1 if bin(F).count('1')%2 else -1)*c*X[i] for i,(F,c) in enumerate(use))==1+3*z)
+                if F>>j&1 and F^(1<<j): M.add_implication(X[i],X[idx[rep[F^(1<<j)]]])
+        z=M.new_int_var(-10**6,10**6,'')
+        M.add(sum((1 if bin(F).count('1')%2 else -1)*c*X[i] for i,(F,c) in enumerate(use))==1+3*z)
         S=cp_model.CpSolver(); S.parameters.max_time_in_seconds=60
-        if S.Solve(M) in (cp_model.OPTIMAL,cp_model.FEASIBLE): return B, typetot
+        if S.solve(M) in (cp_model.OPTIMAL,cp_model.FEASIBLE): return B, typetot
     return None, typetot
 for directed,chiral,name in [(False,False,'undirected'),(True,False,'directed'),(False,True,'chiral (N* ∩ A_n)')]:
     orbs=dirorbs if directed else undorbs

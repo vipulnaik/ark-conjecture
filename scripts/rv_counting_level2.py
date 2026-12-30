@@ -50,8 +50,8 @@ for g in G:
     subs.setdefault(frozenset(els), (g, p))
 gens = list(subs.values())
 fixmask = [(img(g) == ALL, p, {i for i in range(n) if g[i] == i}) for g, p in gens]
-M = cp_model.CpModel(); f = [M.NewBoolVar('') for _ in range(K)]
-M.Add(f[ci[0]] == 1); M.Add(f[ci[FULL]] == 0)
+M = cp_model.CpModel(); f = [M.new_bool_var('') for _ in range(K)]
+M.add(f[ci[0]] == 1); M.add(f[ci[FULL]] == 0)
 def lin(mask):
     co = np.bincount(ci[mask], weights=sgn[mask], minlength=K).astype(int)
     return sum(int(c) * f[k] for k, c in enumerate(co) if c)
@@ -60,9 +60,9 @@ def conds(cube, fixedpts, lit=None):
     global ncon
     def add(expr, p=None):
         global ncon
-        if p is None: c = M.Add(expr == 0)
-        else: z = M.NewIntVar(-10 ** 6, 10 ** 6, ''); c = M.Add(expr == p * z)
-        if lit is not None: c.OnlyEnforceIf(lit)
+        if p is None: c = M.add(expr == 0)
+        else: z = M.new_int_var(-10 ** 6, 10 ** 6, ''); c = M.add(expr == p * z)
+        if lit is not None: c.only_enforce_if(lit)
         ncon += 1
     add(lin(cube))
     for fm, p, fx in fixmask:
@@ -84,9 +84,9 @@ def grow(cube, pts, lit, depth):
     if depth > LEVEL: return
     reps = stabreps(pts)
     if not reps: return
-    sel = [M.NewBoolVar('') for _ in reps]
-    if lit is None: M.AddExactlyOne(sel)
-    else: M.Add(sum(sel) == 1).OnlyEnforceIf(lit); M.Add(sum(sel) == 0).OnlyEnforceIf(lit.Not())
+    sel = [M.new_bool_var('') for _ in reps]
+    if lit is None: M.add_exactly_one(sel)
+    else: M.add(sum(sel) == 1).only_enforce_if(lit); M.add(sum(sel) == 0).only_enforce_if(lit.negated())
     for s, j in zip(sel, reps):
         for b in (0, 1):
             sub = cube & (((ALL >> j) & 1) == b)
@@ -94,5 +94,5 @@ def grow(cube, pts, lit, depth):
             grow(sub, pts | {j}, s, depth + 1)
 for h in (0, 1): grow(halves[h], {0}, None, 2)
 S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 300; S.parameters.num_workers = 2
-st = S.StatusName(S.Solve(M))
+st = S.status_name(S.solve(M))
 print(f'{sys.argv[1]}: degree {n}, |G| = {len(G)}, {K} classes, {len(gens)} cyclic p-subgroups, {ncon} constraints, level {LEVEL}: {st}')

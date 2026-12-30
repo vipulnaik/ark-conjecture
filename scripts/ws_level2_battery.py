@@ -35,12 +35,12 @@ for k in (10, 30):
     Hs = [(int(l[2]), l[3] == 'true', json.loads(l[4]), [[x - 1 for x in o] for o in json.loads(l[5])])
           for l in lines if l[0] == 'H' and l[1] == str(k)]
     def model(which, emax=None):
-        M = cp_model.CpModel(); X = [M.NewBoolVar('') for _ in range(nv)]
-        M.Add(X[orb[0]] == 1); M.Add(X[orb[FULL]] == 0)
+        M = cp_model.CpModel(); X = [M.new_bool_var('') for _ in range(nv)]
+        M.add(X[orb[0]] == 1); M.add(X[orb[FULL]] == 0)
         for v, S in enumerate(reps):
             for i in range(N):
-                if S >> i & 1: M.AddImplication(X[v], X[orb[S ^ (1 << i)]])
-            if emax is not None and size[v] > emax: M.Add(X[v] == 0)
+                if S >> i & 1: M.add_implication(X[v], X[orb[S ^ (1 << i)]])
+            if emax is not None and size[v] > emax: M.add(X[v] == 0)
         for order, exact, qs, orbs in which:
             t = len(orbs); masks = [sum(1 << x for x in o) for o in orbs]
             terms = {}
@@ -48,11 +48,11 @@ for k in (10, 30):
                 S = sum(masks[j] for j in range(t) if F >> j & 1)
                 terms[orb[S]] = terms.get(orb[S], 0) + (1 if bin(F).count('1') % 2 else -1)
             chi = sum(c * X[v] for v, c in terms.items())
-            if exact: M.Add(chi == 1)
+            if exact: M.add(chi == 1)
             for q in qs:
-                z = M.NewIntVar(-10 ** 6, 10 ** 6, ''); M.Add(chi == 1 + q * z)
+                z = M.new_int_var(-10 ** 6, 10 ** 6, ''); M.add(chi == 1 + q * z)
         S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 300; S.parameters.num_workers = 2
-        r = S.Solve(M)
+        r = S.solve(M)
         return {cp_model.OPTIMAL: 'feasible', cp_model.FEASIBLE: 'feasible', cp_model.INFEASIBLE: 'INFEASIBLE'}.get(r, 'unknown')
     print(f"14T{k}: {nv} G-orbits on subsets, {len(Hs)} Oliver subgroup classes")
     single = [model([H]) for H in Hs]

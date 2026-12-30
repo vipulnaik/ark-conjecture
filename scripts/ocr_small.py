@@ -60,18 +60,18 @@ K, lab = connected_components(A, directed=True, connection='weak')
 size = np.array([bin(x).count('1') for x in range(2 ** m)]) if m <= 16 else np.unpackbits(ALL.view(np.uint8).reshape(-1, 8), axis=1).sum(1)
 rep = np.full(K, -1, dtype=np.int64); rep[lab[::-1]] = ALL[::-1]   # smallest member of each class
 print(f"n={N} {ACT} sym={SYM}: |X|={m}, {K} classes ({time.time()-t0:.0f}s)", flush=True)
-M = cp_model.CpModel(); V = [M.NewBoolVar(f'c{k}') for k in range(K)]
+M = cp_model.CpModel(); V = [M.new_bool_var(f'c{k}') for k in range(K)]
 empty = lab[0]; full = lab[2 ** m - 1]
-M.Add(V[empty] == 1); M.Add(V[full] == 0)
-for i in range(m): M.Add(V[lab[1 << i]] == 1)
+M.add(V[empty] == 1); M.add(V[full] == 0)
+for i in range(m): M.add(V[lab[1 << i]] == 1)
 import os
 if 'EMAX' in os.environ:               # optional budget: every member has at most EMAX elements
     for k in range(K):
-        if size[rep[k]] > int(os.environ['EMAX']): M.Add(V[k] == 0)
+        if size[rep[k]] > int(os.environ['EMAX']): M.add(V[k] == 0)
 for k in range(K):
     r = int(rep[k])
     for i in range(m):
-        if r >> i & 1: M.AddImplication(V[k], V[lab[r & ~(1 << i)]])
+        if r >> i & 1: M.add_implication(V[k], V[lab[r & ~(1 << i)]])
 ngroups = 0
 for line in open(GF):
     o, ex, qs, gl = line.strip().split('|'); ex = ex == 'true'; qs = json.loads(qs); gl = json.loads(gl)
@@ -93,10 +93,10 @@ for line in open(GF):
                 coef[lab[sum(F)]] += 1 if r % 2 else -1
     nz = np.nonzero(coef)[0]
     chi = sum(int(coef[k]) * V[k] for k in nz)
-    if ex: M.Add(chi == 1)
+    if ex: M.add(chi == 1)
     else:
         for q in qs:
-            z = M.NewIntVar(-10 ** 9, 10 ** 9, ''); M.Add(chi == 1 + q * z)
+            z = M.new_int_var(-10 ** 9, 10 ** 9, ''); M.add(chi == 1 + q * z)
     ngroups += 1
 print(f"{ngroups} Oliver classes ({time.time()-t0:.0f}s)", flush=True)
 
@@ -113,22 +113,22 @@ STREAM = os.environ.get('STREAM')     # optional: write each solution to this fi
 class CB(cp_model.CpSolverSolutionCallback):
     def __init__(s): super().__init__(); s.sols = []; s.f = open(STREAM, 'w') if STREAM else None
     def on_solution_callback(s):
-        sol = [k for k in range(K) if s.Value(V[k])]; s.sols.append(sol)
+        sol = [k for k in range(K) if s.value(V[k])]; s.sols.append(sol)
         if s.f: s.f.write(fmt(sol) + '\n'); s.f.flush()
-        if len(s.sols) >= MAXSOL: s.StopSearch()
+        if len(s.sols) >= MAXSOL: s.stop_search()
 if os.environ.get('SAMPLE'):            # random-objective sampling instead of enumeration: SAMPLE=count, SEED=seed
     import random
     rnd = random.Random(int(os.environ.get('SEED', 0))); seen = set(); out = open(STREAM, 'w') if STREAM else None
     for t in range(int(os.environ['SAMPLE'])):
         if os.environ.get('MINIMIZE'):     # smallest properties: minimise labelled members, with a small random tie-break
-            M.Minimize(sum((1000 * int(cnt[k]) + rnd.randint(0, 999)) * V[k] for k in range(K)))
+            M.minimize(sum((1000 * int(cnt[k]) + rnd.randint(0, 999)) * V[k] for k in range(K)))
         else:
-            M.Maximize(sum(rnd.choice((-1, 1)) * rnd.randint(1, 1000) * V[k] for k in range(K)))
+            M.maximize(sum(rnd.choice((-1, 1)) * rnd.randint(1, 1000) * V[k] for k in range(K)))
         S = cp_model.CpSolver(); S.parameters.num_workers = 2; S.parameters.random_seed = t
         S.parameters.max_time_in_seconds = float(sys.argv[6]) if len(sys.argv) > 6 else 60
-        st = S.Solve(M)
+        st = S.solve(M)
         if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE): continue
-        sol = tuple(k for k in range(K) if S.Value(V[k]))
+        sol = tuple(k for k in range(K) if S.value(V[k]))
         if sol in seen: continue
         seen.add(sol)
         if out: out.write(fmt(list(sol)) + '\n'); out.flush()
@@ -136,7 +136,7 @@ if os.environ.get('SAMPLE'):            # random-objective sampling instead of e
     sys.exit(0)
 S = cp_model.CpSolver(); S.parameters.enumerate_all_solutions = True; S.parameters.num_workers = 1
 S.parameters.max_time_in_seconds = float(sys.argv[6]) if len(sys.argv) > 6 else 3600
-cb = CB(); st = S.Solve(M, cb)
-print(f"status {S.StatusName(st)}: {len(cb.sols)} OCR properties ({time.time()-t0:.0f}s)")
+cb = CB(); st = S.solve(M, cb)
+print(f"status {S.status_name(st)}: {len(cb.sols)} OCR properties ({time.time()-t0:.0f}s)")
 for s in cb.sols:
     print(fmt(s))

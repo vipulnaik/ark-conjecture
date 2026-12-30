@@ -44,21 +44,21 @@ if MODE == "two_foreign":
                 for z in orb: rep[z]=(a,b)
                 reps.append(((a,b),len(orb)))
         idx={F:i for i,(F,_) in enumerate(reps)}
-        M=cp_model.CpModel(); X=[M.NewBoolVar('') for _ in reps]
+        M=cp_model.CpModel(); X=[M.new_bool_var('') for _ in reps]
         for i,((a,b),_) in enumerate(reps):
             for j in range(k1):
                 if a>>j&1:
                     s=(a^(1<<j),b)
-                    if s!=(0,0): M.AddImplication(X[i],X[idx[rep[s]]])
+                    if s!=(0,0): M.add_implication(X[i],X[idx[rep[s]]])
             for j in range(k2):
                 if b>>j&1:
                     s=(a,b^(1<<j))
-                    if s!=(0,0): M.AddImplication(X[i],X[idx[rep[s]]])
+                    if s!=(0,0): M.add_implication(X[i],X[idx[rep[s]]])
         sg=lambda a,b:1 if (bin(a).count('1')+bin(b).count('1'))%2 else -1
-        z=M.NewIntVar(-10**7,10**7,'')
-        M.Add(sum(sg(*F)*sz*X[i] for i,(F,sz) in enumerate(reps))==1+q*z)
+        z=M.new_int_var(-10**7,10**7,'')
+        M.add(sum(sg(*F)*sz*X[i] for i,(F,sz) in enumerate(reps))==1+q*z)
         S=cp_model.CpSolver(); S.parameters.max_time_in_seconds=60; S.parameters.num_workers=2
-        r=S.Solve(M)
+        r=S.solve(M)
         _good[key]= (r==cp_model.INFEASIBLE)
         return _good[key]
     P=[r for r in range(3,4000) if isprime(r)]
@@ -112,16 +112,16 @@ else:
             for y in orb: rep[y]=F
             reps.append((F,len(orb)))
         idx={F:i for i,(F,_) in enumerate(reps)}
-        M=cp_model.CpModel(); X=[M.NewBoolVar('') for _ in reps]
+        M=cp_model.CpModel(); X=[M.new_bool_var('') for _ in reps]
         for i,(F,_) in enumerate(reps):
             for j in range(N):
-                if F>>j&1 and F^(1<<j): M.AddImplication(X[i],X[idx[rep[F^(1<<j)]]])
+                if F>>j&1 and F^(1<<j): M.add_implication(X[i],X[idx[rep[F^(1<<j)]]])
         chi=sum((1 if bin(F).count('1')%2 else -1)*c*X[i] for i,(F,c) in enumerate(reps))
-        if q==1: M.Add(chi==1)
+        if q==1: M.add(chi==1)
         else:
-            z=M.NewIntVar(-10**7,10**7,''); M.Add(chi==1+q*z)
+            z=M.new_int_var(-10**7,10**7,''); M.add(chi==1+q*z)
         S=cp_model.CpSolver(); S.parameters.max_time_in_seconds=60; S.parameters.num_workers=2
-        return S.Solve(M)==cp_model.INFEASIBLE
+        return S.solve(M)==cp_model.INFEASIBLE
     hits=[]
     for n in sorted(rows):
         if n%2==0: continue

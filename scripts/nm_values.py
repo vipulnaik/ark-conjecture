@@ -121,22 +121,22 @@ def minmax(n, allH, with_bal):
         cons.append((p, dict(coef), t))
     for s_max in range(1, N + 1):
         m = cp_model.CpModel()
-        x = {k: m.NewBoolVar("") for k in keys}
-        m.Add(x[empty] == 1)
+        x = {k: m.new_bool_var("") for k in keys}
+        m.add(x[empty] == 1)
         for k in keys:
             if cls[k][1] > s_max:
-                m.Add(x[k] == 0)
+                m.add(x[k] == 0)
         for p, coef, t in cons:
-            kv = m.NewIntVar(-(1 << t), 1 << t, "")
-            m.Add(sum(c * x[k] for k, c in coef.items()) == p * kv)
+            kv = m.new_int_var(-(1 << t), 1 << t, "")
+            m.add(sum(c * x[k] for k, c in coef.items()) == p * kv)
         if with_bal:
-            m.Add(sum((-1) ** cls[k][1] * cls[k][0] * x[k] for k in keys) == 0)
+            m.add(sum((-1) ** cls[k][1] * cls[k][0] * x[k] for k in keys) == 0)
         sol = cp_model.CpSolver()
         sol.parameters.max_time_in_seconds = 120
-        st = sol.Solve(m)
-        if sol.StatusName(st) in ("OPTIMAL", "FEASIBLE"):
+        st = sol.solve(m)
+        if sol.status_name(st) in ("OPTIMAL", "FEASIBLE"):
             return s_max
-        if sol.StatusName(st) == "UNKNOWN":
+        if sol.status_name(st) == "UNKNOWN":
             return f">={s_max} (timeout)"
     return N
 

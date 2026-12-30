@@ -34,16 +34,16 @@ def decide(W, T, exact, qs):
     U = [w for w in W if w <= T]; m = len(U)
     faces = [S for r in range(1, m + 1) for S in itertools.combinations(range(m), r) if sum(U[i] for i in S) <= T]
     idx = {S: i for i, S in enumerate(faces)}
-    M = cp_model.CpModel(); X = [M.NewBoolVar('') for _ in faces]
+    M = cp_model.CpModel(); X = [M.new_bool_var('') for _ in faces]
     for i, S in enumerate(faces):
         if len(S) > 1:
-            for j in range(len(S)): M.AddImplication(X[i], X[idx[S[:j] + S[j + 1:]]])
+            for j in range(len(S)): M.add_implication(X[i], X[idx[S[:j] + S[j + 1:]]])
     chi = sum((-1) ** (len(S) - 1) * X[i] for i, S in enumerate(faces))
-    if exact: M.Add(chi == 1)
+    if exact: M.add(chi == 1)
     else:
-        Q = reduce(lambda u, v: u * v, qs, 1); z = M.NewIntVar(-10**6, 10**6, 'z'); M.Add(chi - 1 == Q * z)
+        Q = reduce(lambda u, v: u * v, qs, 1); z = M.new_int_var(-10**6, 10**6, 'z'); M.add(chi - 1 == Q * z)
     S_ = cp_model.CpSolver(); S_.parameters.max_time_in_seconds = 60; S_.parameters.num_workers = 2
-    st = S_.Solve(M)
+    st = S_.solve(M)
     return {cp_model.OPTIMAL: 'complex', cp_model.FEASIBLE: 'complex', cp_model.INFEASIBLE: 'NONE'}.get(st, 'unknown')
 if __name__ == "__main__":
     counts = {}; res = []

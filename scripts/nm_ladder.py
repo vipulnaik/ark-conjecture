@@ -290,9 +290,9 @@ def global_and_cr(n, cands):
     out = {"classes": len(keys), "balance_feasible": bool(bal)}
     for with_bal in (False, True):
         m = cp_model.CpModel()
-        x = {k: m.NewBoolVar("") for k in keys}
-        m.Add(x[empty] == 1)
-        m.Add(x[fullc] == 0)
+        x = {k: m.new_bool_var("") for k in keys}
+        m.add(x[empty] == 1)
+        m.add(x[fullc] == 0)
         for name, p, gens in cands:
             orbs, _, _ = edge_orbits(n, gens)
             t = len(orbs)
@@ -305,14 +305,14 @@ def global_and_cr(n, cands):
                     if mask >> i & 1:
                         s.extend(orbs[i])
                 coef[canon(n, E, s)] += (-1) ** len(s)
-            kv = m.NewIntVar(-(1 << t), 1 << t, "")
-            m.Add(sum(c * x[k] for k, c in coef.items()) == p * kv)
+            kv = m.new_int_var(-(1 << t), 1 << t, "")
+            m.add(sum(c * x[k] for k, c in coef.items()) == p * kv)
         if with_bal:
-            m.Add(sum(w * x[k] for k, w in zip(keys, weights)) == 0)
+            m.add(sum(w * x[k] for k, w in zip(keys, weights)) == 0)
         sol = cp_model.CpSolver()
         sol.parameters.max_time_in_seconds = 300
-        st = sol.Solve(m)
-        out["cr" + ("+bal" if with_bal else "")] = sol.StatusName(st)
+        st = sol.solve(m)
+        out["cr" + ("+bal" if with_bal else "")] = sol.status_name(st)
     return out
 
 

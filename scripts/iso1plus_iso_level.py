@@ -47,23 +47,23 @@ def least_B(orbs,acts,cls):
     tot={S:sum(sz[i] for i in S) for S in faces}
     for B in sorted(set(tot.values())):
         F=[S for S in faces if tot[S]<=B]; Fs=set(F)
-        m=cp_model.CpModel(); x={S:m.NewBoolVar('') for S in F}
+        m=cp_model.CpModel(); x={S:m.new_bool_var('') for S in F}
         for S in F:
             for i in range(len(S)):
                 T=S[:i]+S[i+1:]
-                if T: m.Add(x[S]<=x[T])
+                if T: m.add(x[S]<=x[T])
             for a in acts:
                 T=tuple(sorted(a[i] for i in S))
-                if T in Fs: m.Add(x[S]==x[T])
-                else: m.Add(x[S]==0)
+                if T in Fs: m.add(x[S]==x[T])
+                else: m.add(x[S]==0)
         if cls is not None:
             for i in range(t):
                 j=cls[i]
-                if j!=i: m.Add(x[(i,)]==x[(j,)]) if (i,) in Fs and (j,) in Fs else None
+                if j!=i: m.add(x[(i,)]==x[(j,)]) if (i,) in Fs and (j,) in Fs else None
                 # isomorphic orbitals have equal size, so both singletons are in F together
-        m.Add(sum((1 if len(S)%2 else -1)*x[S] for S in F)==1)
+        m.add(sum((1 if len(S)%2 else -1)*x[S] for S in F)==1)
         s=cp_model.CpSolver(); s.parameters.max_time_in_seconds=20
-        if s.Solve(m) in (cp_model.OPTIMAL,cp_model.FEASIBLE): return B
+        if s.solve(m) in (cp_model.OPTIMAL,cp_model.FEASIBLE): return B
     return None
 n=int(sys.argv[1]); N=int(sys.argv[2]); random.seed(int(sys.argv[3]) if len(sys.argv)>3 else 0)
 allp=list(itertools.permutations(range(n))); seen=set(); found=0; tried=0; stats=[]

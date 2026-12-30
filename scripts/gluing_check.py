@@ -17,9 +17,9 @@ from lemma_c_data import orbits, model
 def all_residues(k, c):
     out = set()
     for r in range(k):
-        M, psi = model(k, c); z = M.NewIntVar(-10**6, 10**6, 'z'); M.Add(psi[1] - r == k * z)
+        M, psi = model(k, c); z = M.new_int_var(-10**6, 10**6, 'z'); M.add(psi[1] - r == k * z)
         S = cp_model.CpSolver(); S.parameters.num_workers = 2; S.parameters.max_time_in_seconds = 60
-        st = S.Solve(M)
+        st = S.solve(M)
         if st in (cp_model.OPTIMAL, cp_model.FEASIBLE): out.add(r)
         elif st != cp_model.INFEASIBLE: out.add(('?', r))
     return out

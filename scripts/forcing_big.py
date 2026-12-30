@@ -76,7 +76,7 @@ R = [rows_of(s[0]) for s in esets]; A_ = [arr(r) for r in R]
 DS = [sorted((bin(x).count('1') for x in r), reverse=True) for r in R]
 _IM = (ctypes.c_int * N)()
 EMBLIM = int(os.environ.get('FORCING_EMBLIMIT', 20000))
-M = cp_model.CpModel(); X = [M.NewBoolVar('') for _ in range(K)]; nrel = 0; nlit = 0; nsearch = 0
+M = cp_model.CpModel(); X = [M.new_bool_var('') for _ in range(K)]; nrel = 0; nlit = 0; nsearch = 0
 down = [0] * K
 for j in sorted(range(K), key=lambda i: size[i]):
     got = 0
@@ -91,21 +91,21 @@ for j in sorted(range(K), key=lambda i: size[i]):
     down[j] = got; b = got
     while b:
         i = (b & -b).bit_length() - 1; b &= b - 1
-        M.AddImplication(X[j], X[i]); nrel += 1
+        M.add_implication(X[j], X[i]); nrel += 1
 A = []
 for exact, qs, terms in conds:
-    a = M.NewBoolVar(''); A.append(a)
+    a = M.new_bool_var(''); A.append(a)
     chi = sum(v * X[k] for k, v in terms.items())
-    if exact: M.Add(chi == 1).OnlyEnforceIf(a)
+    if exact: M.add(chi == 1).only_enforce_if(a)
     else:
         for q in qs:
-            z = M.NewIntVar(-10**6, 10**6, ''); M.Add(chi == 1 + q * z).OnlyEnforceIf(a)
-    if not CORE: M.Add(a == 1)
-if CORE: M.AddAssumptions(A)
+            z = M.new_int_var(-10**6, 10**6, ''); M.add(chi == 1 + q * z).only_enforce_if(a)
+    if not CORE: M.add(a == 1)
+if CORE: M.add_assumptions(A)
 S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 1800; S.parameters.num_workers = 2
-st = S.Solve(M)
+st = S.solve(M)
 res = {cp_model.OPTIMAL: 'feasible', cp_model.FEASIBLE: 'feasible', cp_model.INFEASIBLE: 'INFEASIBLE'}.get(st, 'unknown')
 print(f"n={N} B={B} CAP={CAP}: {len(conds)} groups ({skipped} over CAP), {K} graph classes, {nrel} embedding relations ({nlit} literal, {nsearch} by search, EMBLIMIT={EMBLIM}) -> {res} ({time.time()-t0:.0f}s)")
 if CORE and st == cp_model.INFEASIBLE:
-    core = [i for i, a in enumerate(A) if a.Index() in set(S.SufficientAssumptionsForInfeasibility())]
+    core = [i for i, a in enumerate(A) if a.index in set(S.sufficient_assumptions_for_infeasibility())]
     print("core rows:", core)

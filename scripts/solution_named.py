@@ -48,7 +48,7 @@ for order, exact, qs, orbs in rows:
         k = cls[c]; terms[k] = terms.get(k, 0) + (1 if len(F) % 2 else -1)
     conds.append((exact, qs, terms))
 K = len(graphs)
-M = cp_model.CpModel(); X = [M.NewBoolVar('') for _ in range(K)]
+M = cp_model.CpModel(); X = [M.new_bool_var('') for _ in range(K)]
 order_ = sorted(range(K), key=lambda i: E[i]); nrel = 0
 down = [0] * K                     # bitset of classes embedding in each (transitivity: what lies below an embedded
 for j in order_:                   # class is inherited without a test; candidates are tried largest first)
@@ -61,7 +61,7 @@ for j in order_:                   # class is inherited without a test; candidat
     b = got
     while b:
         i = (b & -b).bit_length() - 1; b &= b - 1
-        M.AddImplication(X[j], X[i]); nrel += 1
+        M.add_implication(X[j], X[i]); nrel += 1
 
 from networkx.algorithms import isomorphism as iso
 def named_():
@@ -74,26 +74,26 @@ def named_():
     return out
 for exact, qs, terms in conds:
     chi = sum(v * X[k] for k, v in terms.items())
-    if exact: M.Add(chi == 1)
+    if exact: M.add(chi == 1)
     else:
         for q in qs:
-            z = M.NewIntVar(-10**6, 10**6, ''); M.Add(chi == 1 + q * z)
+            z = M.new_int_var(-10**6, 10**6, ''); M.add(chi == 1 + q * z)
 import os
 named = lambda: named_()
 if os.environ.get('FORBID'):
     for nm in os.environ['FORBID'].split(','):
         gg = named()[nm]
         for k in range(K):
-            if E[k] == gg.number_of_edges() and nx.is_isomorphic(graphs[k], gg): M.Add(X[k] == 0); print('forbidding', nm)
+            if E[k] == gg.number_of_edges() and nx.is_isomorphic(graphs[k], gg): M.add(X[k] == 0); print('forbidding', nm)
 S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 600; S.parameters.num_workers = 2
-st = S.Solve(M); print('status', S.StatusName(st))
+st = S.solve(M); print('status', S.status_name(st))
 NM = named_()
-chosen = [k for k in range(K) if S.Value(X[k])]
+chosen = [k for k in range(K) if S.value(X[k])]
 print('classes in P:', len(chosen), 'of', K, '; max edges', max(E[k] for k in chosen))
 for name, g in NM.items():
     hit = [k for k in range(K) if E[k] == g.number_of_edges() and nx.is_isomorphic(graphs[k], g)]
-    print(f'{name:10s} ({g.number_of_edges()} edges):', 'not a variable' if not hit else ('IN P' if S.Value(X[hit[0]]) else 'out of P'))
-maxi = [k for k in chosen if not any(S.Value(X[j]) and E[j] > E[k] and (down[j] >> k & 1) for j in range(K))]
+    print(f'{name:10s} ({g.number_of_edges()} edges):', 'not a variable' if not hit else ('IN P' if S.value(X[hit[0]]) else 'out of P'))
+maxi = [k for k in chosen if not any(S.value(X[j]) and E[j] > E[k] and (down[j] >> k & 1) for j in range(K))]
 if os.environ.get('DUMP') and st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
     json.dump([sorted(graphs[k].edges()) for k in maxi], open(os.environ['DUMP'], 'w'))
 print('maximal classes in P (edges, degree sequence, bipartite):')

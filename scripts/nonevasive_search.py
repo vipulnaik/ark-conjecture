@@ -57,22 +57,22 @@ reps = np.unique(lab); pos = {int(r): k for k, r in enumerate(reps)}
 print(f"n={N}: {len(reps)} restriction orbits ({time.time()-t0:.0f}s)", flush=True)
 def digits(r): return [(r // 3 ** i) % 3 for i in range(m)]
 M = cp_model.CpModel(); K = len(reps)
-E = [M.NewBoolVar('') for _ in range(K)]; ONE = [M.NewBoolVar('') for _ in range(K)]; ZERO = [M.NewBoolVar('') for _ in range(K)]
+E = [M.new_bool_var('') for _ in range(K)]; ONE = [M.new_bool_var('') for _ in range(K)]; ZERO = [M.new_bool_var('') for _ in range(K)]
 fvar = {}
 for k, r in enumerate(reps):
     r = int(r); d = digits(r); free = [i for i in range(m) if d[i] == 2]
     if not free:
-        M.Add(E[k] == 1); M.Add(ONE[k] + ZERO[k] == 1); fvar[r] = ONE[k]; continue
+        M.add(E[k] == 1); M.add(ONE[k] + ZERO[k] == 1); fvar[r] = ONE[k]; continue
     ch = [(pos[int(lab[r - 2 * 3 ** i])], pos[int(lab[r - 3 ** i])]) for i in free]
     a, b = ch[0]
-    M.AddBoolAnd([ONE[a], ONE[b]]).OnlyEnforceIf(ONE[k]); M.AddBoolOr([ONE[a].Not(), ONE[b].Not(), ONE[k]])
-    M.AddBoolAnd([ZERO[a], ZERO[b]]).OnlyEnforceIf(ZERO[k]); M.AddBoolOr([ZERO[a].Not(), ZERO[b].Not(), ZERO[k]])
-    lits = [ONE[k].Not(), ZERO[k].Not()]
+    M.add_bool_and([ONE[a], ONE[b]]).only_enforce_if(ONE[k]); M.add_bool_or([ONE[a].negated(), ONE[b].negated(), ONE[k]])
+    M.add_bool_and([ZERO[a], ZERO[b]]).only_enforce_if(ZERO[k]); M.add_bool_or([ZERO[a].negated(), ZERO[b].negated(), ZERO[k]])
+    lits = [ONE[k].negated(), ZERO[k].negated()]
     for a, b in ch:
-        o = M.NewBoolVar(''); M.AddBoolOr([E[a], E[b]]).OnlyEnforceIf(o); M.AddImplication(E[a], o); M.AddImplication(E[b], o)
+        o = M.new_bool_var(''); M.add_bool_or([E[a], E[b]]).only_enforce_if(o); M.add_implication(E[a], o); M.add_implication(E[b], o)
         lits.append(o)
-    M.AddBoolAnd(lits).OnlyEnforceIf(E[k]); M.AddBoolOr([l.Not() for l in lits] + [E[k]])
-root = pos[int(lab[T - 1])]; M.Add(E[root] == 0)
+    M.add_bool_and(lits).only_enforce_if(E[k]); M.add_bool_or([l.negated() for l in lits] + [E[k]])
+root = pos[int(lab[T - 1])]; M.add(E[root] == 0)
 if '--parity' in sys.argv:
     # redundant but strong: a subcube on which f is non-evasive is balanced, sum of (-1)^|x| f(x) over it = 0
     gcls = {}   # complete-graph orbit -> f variable index
@@ -92,21 +92,21 @@ if '--parity' in sys.argv:
         coef = np.bincount(w, weights=np.where(pcs[xs] % 2 == 0, 1, -1)).astype(int)
         terms = [(int(c), fvar[int(cl[j])]) for j, c in enumerate(coef) if c]
         if terms:
-            M.Add(sum(c * v for c, v in terms) == 0).OnlyEnforceIf(E[k].Not()); added += 1
+            M.add(sum(c * v for c, v in terms) == 0).only_enforce_if(E[k].negated()); added += 1
     print(f"   parity constraints: {added} ({time.time()-t0:.0f}s)", flush=True)
 empty, full = fvar[int(lab[0])], fvar[int(lab[(T - 1) // 2])]   # all digits 0 / all digits 1
 if '--matched' in sys.argv:
-    M.Add(empty == full); M.Add(ONE[root] == 0); M.Add(ZERO[root] == 0)
+    M.add(empty == full); M.add(ONE[root] == 0); M.add(ZERO[root] == 0)
 else:
-    M.Add(empty == 1); M.Add(full == 0)   # WLOG: negation f -> 1 - f preserves evasiveness and swaps the two cases
+    M.add(empty == 1); M.add(full == 0)   # WLOG: negation f -> 1 - f preserves evasiveness and swaps the two cases
 if os.environ.get('TIE'):   # TIE=FILE: each line a list of complete-restriction codes whose classes must share one f value
     import json
     for line in open(os.environ['TIE']):
         cs = json.loads(line)
-        for c in cs[1:]: M.Add(fvar[int(lab[cs[0]])] == fvar[int(lab[c])])
+        for c in cs[1:]: M.add(fvar[int(lab[cs[0]])] == fvar[int(lab[c])])
 if os.environ.get('FIX'):   # FIX="code:value,code:value": fix f on complete-restriction classes (nonevasive_split.py's cubes)
     for kv in os.environ['FIX'].split(','):
-        c, v = kv.split(':'); M.Add(fvar[int(lab[int(c)])] == int(v))
+        c, v = kv.split(':'); M.add(fvar[int(lab[int(c)])] == int(v))
 # optional shape conditions (session log 127): SELFDUAL=plain|twist asks f(complement(x)) = 1 - f(x), the complement
 # composed with a fixed transposition for "twist" (an odd map, so it swaps the two hands of each chiral class).
 # MINONES=1 minimises the number of labelled members of the 1-set; MINVIOL=1 the number of down-closure violations
@@ -118,9 +118,9 @@ if os.environ.get('SENS'):   # redundant: D >= sensitivity, so non-evasive => no
         bits = sum(1 << i for i in range(m) if (r // 3 ** i) % 3 == 1)
         same = []
         for i in range(m):
-            u = fvar[code(bits ^ (1 << i))]; z = M.NewBoolVar('')     # z -> f(x + e_i) == f(x)
-            M.Add(u == v).OnlyEnforceIf(z); same.append(z)
-        M.AddBoolOr(same); nsens += 1
+            u = fvar[code(bits ^ (1 << i))]; z = M.new_bool_var('')     # z -> f(x + e_i) == f(x)
+            M.add(u == v).only_enforce_if(z); same.append(z)
+        M.add_bool_or(same); nsens += 1
     log(f'SENS: {nsens} sensitivity clauses (one per complete class)')
 if 'SELFDUAL' in os.environ:
     tw = list(range(N)); tw[0], tw[1] = 1, 0
@@ -128,20 +128,20 @@ if 'SELFDUAL' in os.environ:
     for r, v in fvar.items():
         bits = sum(1 << i for i in range(m) if (r // 3 ** i) % 3 == 1)
         cb = sum(1 << perm[i] for i in range(m) if not bits >> i & 1)
-        M.Add(v + fvar[code(cb)] == 1)
+        M.add(v + fvar[code(cb)] == 1)
 if 'MINONES' in os.environ or 'MINVIOL' in os.environ:
     allb = {}
     for x in range(1 << m): c = code(x); allb[c] = allb.get(c, 0) + 1
-    if 'MINONES' in os.environ: M.Minimize(sum(w * fvar[c] for c, w in allb.items()))
+    if 'MINONES' in os.environ: M.minimize(sum(w * fvar[c] for c, w in allb.items()))
     else:
         terms = []
         for r, v in fvar.items():
             bits = sum(1 << i for i in range(m) if (r // 3 ** i) % 3 == 1)
             for i in range(m):
                 if bits >> i & 1:
-                    u = fvar[code(bits & ~(1 << i))]; z = M.NewBoolVar(''); M.AddBoolAnd([v, u.Not()]).OnlyEnforceIf(z)
-                    M.AddBoolOr([v.Not(), u, z]); terms.append(allb[r] * z)
-        M.Minimize(sum(terms))
+                    u = fvar[code(bits & ~(1 << i))]; z = M.new_bool_var(''); M.add_bool_and([v, u.negated()]).only_enforce_if(z)
+                    M.add_bool_or([v.negated(), u, z]); terms.append(allb[r] * z)
+        M.minimize(sum(terms))
 # SOLVING.  Progress: CP-SAT's own search log is forwarded to stderr with timestamps (QUIET=1 turns it off), and a
 # heartbeat line appears every 60 s regardless.  WORKERS (default: all cores) sets the parallel workers.
 # Interrupting: Ctrl-C (SIGINT) is caught by CP-SAT itself, which stops the search cleanly at its next check (during
@@ -164,7 +164,7 @@ def _watch():
         if os.path.exists(STOPFILE) and not _stopped: _stopped.append(1); log(f'{STOPFILE} found: stopping the search'); S.stop_search()
         if k % 12 == 0: log('heartbeat: still solving')
 threading.Thread(target=_watch, daemon=True).start()
-log(f'model built: {len(M.Proto().variables)} variables, {len(M.Proto().constraints)} constraints; solving with {S.parameters.num_workers} workers')
+log(f'model built: {len(M.proto.variables)} variables, {len(M.proto.constraints)} constraints; solving with {S.parameters.num_workers} workers')
 if 'COUNT' in os.environ:
     class CB(cp_model.CpSolverSolutionCallback):
         def __init__(s): super().__init__(); s.n = 0
@@ -172,18 +172,18 @@ if 'COUNT' in os.environ:
             s.n += 1
             if 'OUTALL' in os.environ:   # one line per solution: the 1-set's class representatives
                 with open(os.environ['OUTALL'], 'a') as fo:
-                    fo.write(repr([[X[i] for i, x in enumerate(digits(r)) if x == 1] for r, v in fvar.items() if s.Value(v)]) + '\n')
-            if s.n >= int(os.environ['COUNT']): s.StopSearch()
+                    fo.write(repr([[X[i] for i, x in enumerate(digits(r)) if x == 1] for r, v in fvar.items() if s.value(v)]) + '\n')
+            if s.n >= int(os.environ['COUNT']): s.stop_search()
     cb = CB(); S.parameters.num_workers = 1; S.parameters.enumerate_all_solutions = True
-    st = S.Solve(M, cb); print(f"COUNT: {cb.n} solutions found, status {S.StatusName(st)}")
+    st = S.solve(M, cb); print(f"COUNT: {cb.n} solutions found, status {S.status_name(st)}")
 else:
-    st = S.Solve(M)
+    st = S.solve(M)
 _done.set()
-if _stopped or (S.StatusName(st) == 'UNKNOWN' and S.wall_time < S.parameters.max_time_in_seconds - 1):
+if _stopped or (S.status_name(st) == 'UNKNOWN' and S.wall_time < S.parameters.max_time_in_seconds - 1):
     log('stopped early (Ctrl-C or STOPFILE): UNKNOWN below means interrupted, not timed out')
-print(f"{'matched' if '--matched' in sys.argv else 'mismatched'} endpoints: {S.StatusName(st)} ({time.time()-t0:.0f}s)")
+print(f"{'matched' if '--matched' in sys.argv else 'mismatched'} endpoints: {S.status_name(st)} ({time.time()-t0:.0f}s)")
 if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-    ones = [r for r, v in fvar.items() if S.Value(v)]
+    ones = [r for r, v in fvar.items() if S.value(v)]
     print(f"  property: {len(ones)} of {len(fvar)} isomorphism classes; edge counts of members:",
           sorted(sum(1 for x in digits(r) if x == 1) for r in ones))
     if 'OUT' in os.environ:   # the 1-set as edge lists of class representatives

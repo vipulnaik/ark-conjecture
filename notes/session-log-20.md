@@ -1176,3 +1176,16 @@ Each section is appended at the end of its note, so nothing is renumbered.
   - Test with warnings forced on: 1,000 deprecated calls write 94,000 bytes without it and 0 with it.
 - **Splitter.** `nonevasive_split.py` now deletes an INFEASIBLE cube's scratch log and OUT file as soon as the ledger has the row, and cuts any other per-cube log over 5 MB to its last 1 MB. Smoke-tested on the degree-6 A₄ group: the INFEASIBLE cubes' files are gone, and the OPTIMAL cube's are kept.
 - **`LONG_RUNS.md`** says `/tmp/nonevasive_split` is safe to delete whenever no split is running.
+
+## 129. The OR-Tools API migration
+
+- **What changed.** Every script that uses OR-Tools (61 files) now calls the snake_case API, with 569 renames:
+  - plain renames: `Add` → `add`, `NewBoolVar` → `new_bool_var`, `NewIntVar`, `AddImplication`, `AddBoolOr`/`AddBoolAnd`, `OnlyEnforceIf`, `Solve`, `StatusName`, `Value`, `Minimize`/`Maximize`, the assumption calls and `StopSearch`;
+  - properties: `.Index()` → `.index`, `.Proto()` → `.proto`, `.ObjectiveValue()` → `.objective_value`;
+  - negation: `.Not()` → `.negated()`.
+- **How the mapping was built.** The table came from `cp_model.py` itself: the pre-PEP 8 names it generates, its `@deprecated` methods, and the CamelCase methods of IntVar, Constraint and CpSolver that have a snake_case twin. Every CamelCase call left in these files is now a non-OR-Tools name (CpModel, Counter, Graph and so on).
+- **`ortools_quiet.py`** stays as the safety net. With `ORTOOLS_STRICT=1`, a deprecated call raises instead; positive control: `NewBoolVar` raises.
+- **Checks.**
+  - Before/after on a battery, the new code run with `ORTOOLS_STRICT=1`, gave the same outputs: `nonevasive_search.py` at n = 4, the degree-6 A₄ split (counterexample found), `cyclic_chi_small.py 30 5`, `rv_element_congruences.py` on A₄, `lemma_c_check.py 3 4` and `crt_pure_check.py 3 4`.
+  - **Byte-identical models.** The CP-SAT models built by the old and new `nonevasive_search.py` were exported (via `export_to_file`, hooked in front of the solve) and compared: identical at n = 4 (17,826 bytes) and on the degree-15 counterexample cube with `SELFDUAL=plain` and its full FIX string (33,636,744 bytes), the latter also under `ORTOOLS_STRICT=1`. So the solver sees exactly the same problem. A re-solve of that cube on the cloud's 2 cores did not finish in 1,800 s; on the laptop it took 157 s.
+- **A bug found on the way.** `cyclic_chi_small.py` never imported `sys` or `itertools`, so it could not have run as committed. Fixed; `30 5` gives FEASIBLE (reported OPTIMAL) again.

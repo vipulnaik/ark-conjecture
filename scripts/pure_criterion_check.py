@@ -37,14 +37,14 @@ def eq1_check(m, cap, l, other, target=1):
     idx = {}
     for i, (r, f, sz, o) in enumerate(orbs):
         for g in o: idx[g] = i
-    M = cp_model.CpModel(); X = [M.NewBoolVar('') for _ in orbs]
+    M = cp_model.CpModel(); X = [M.new_bool_var('') for _ in orbs]
     for i, (r, f, sz, o) in enumerate(orbs):
         if r > 1:
-            for g in itertools.combinations(f, r - 1): M.AddImplication(X[i], X[idx[g]])
+            for g in itertools.combinations(f, r - 1): M.add_implication(X[i], X[idx[g]])
     chi = sum((-1) ** (r - 1) * sz * X[i] for i, (r, f, sz, o) in enumerate(orbs))
-    z = M.NewIntVar(-10**7, 10**7, 'z'); M.Add(chi - target == l * z)
+    z = M.new_int_var(-10**7, 10**7, 'z'); M.add(chi - target == l * z)
     S = cp_model.CpSolver(); S.parameters.num_workers = 2; S.parameters.max_time_in_seconds = 120
-    st = S.Solve(M)
+    st = S.solve(M)
     return {cp_model.OPTIMAL: True, cp_model.FEASIBLE: True, cp_model.INFEASIBLE: False}.get(st, None)
 def digit_check(k, l, e, cap):
     """levels n_i = u l^i, i = 0..e-1: at most l - 1 free edge orbits added per level; edge orbits present at level i

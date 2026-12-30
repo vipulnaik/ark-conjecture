@@ -70,14 +70,14 @@ def level(orbitals, p):
     below = {F: {rep[F ^ (1 << i)] for i in range(t) if F >> i & 1 and F ^ (1 << i)} for F in reps}
     for B in sorted({w[F] for F in reps}):
         use = [F for F in reps if w[F] <= B]
-        M = cp_model.CpModel(); X = {F: M.NewBoolVar(str(F)) for F in use}
+        M = cp_model.CpModel(); X = {F: M.new_bool_var(str(F)) for F in use}
         for F in use:
             for G in below[F]:
-                M.AddImplication(X[F], X[G])
-        z = M.NewIntVar(-10 ** 7, 10 ** 7, "z")
-        M.Add(sum((1 if bin(F).count("1") % 2 else -1) * osz[F] * X[F] for F in use) == 1 + p * z)
+                M.add_implication(X[F], X[G])
+        z = M.new_int_var(-10 ** 7, 10 ** 7, "z")
+        M.add(sum((1 if bin(F).count("1") % 2 else -1) * osz[F] * X[F] for F in use) == 1 + p * z)
         S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 60
-        r = S.Solve(M)
+        r = S.solve(M)
         if r in (cp_model.OPTIMAL, cp_model.FEASIBLE):
             return B
         if r != cp_model.INFEASIBLE:

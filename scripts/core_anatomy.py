@@ -46,7 +46,7 @@ for order, exact, qs, orbs in rows:
         k = cls[c]; terms[k] = terms.get(k, 0) + (1 if len(F) % 2 else -1)
     conds.append((exact, qs, terms))
 K = len(graphs)
-M = cp_model.CpModel(); X = [M.NewBoolVar('') for _ in range(K)]
+M = cp_model.CpModel(); X = [M.new_bool_var('') for _ in range(K)]
 order_ = sorted(range(K), key=lambda i: E[i]); nrel = 0
 down = [0] * K                     # bitset of classes embedding in each (transitivity: what lies below an embedded
 for j in order_:                   # class is inherited without a test; candidates are tried largest first)
@@ -59,26 +59,26 @@ for j in order_:                   # class is inherited without a test; candidat
     b = got
     while b:
         i = (b & -b).bit_length() - 1; b &= b - 1
-        M.AddImplication(X[j], X[i]); nrel += 1
+        M.add_implication(X[j], X[i]); nrel += 1
 
 # --- anatomy of the minimal infeasible core: which steps force classes in, which force them out ---
 A = []
 for exact, qs, terms in conds:
-    a = M.NewBoolVar(''); A.append(a)
+    a = M.new_bool_var(''); A.append(a)
     chi = sum(v * X[k] for k, v in terms.items())
-    if exact: M.Add(chi == 1).OnlyEnforceIf(a)
+    if exact: M.add(chi == 1).only_enforce_if(a)
     else:
         for q in qs:
-            z = M.NewIntVar(-10**6, 10**6, ''); M.Add(chi == 1 + q * z).OnlyEnforceIf(a)
+            z = M.new_int_var(-10**6, 10**6, ''); M.add(chi == 1 + q * z).only_enforce_if(a)
 def solve(assume, extra=()):
-    M.ClearAssumptions(); M.AddAssumptions(list(assume) + list(extra))
+    M.clear_assumptions(); M.add_assumptions(list(assume) + list(extra))
     S2 = cp_model.CpSolver(); S2.parameters.max_time_in_seconds = 300; S2.parameters.num_workers = 4
-    st = S2.Solve(M)
+    st = S2.solve(M)
     return st, S2
-M.AddAssumptions(A)
+M.add_assumptions(A)
 st, S0 = solve(A)
 assert st == cp_model.INFEASIBLE, st
-idx = [i for i, a in enumerate(A) if a.Index() in set(S0.SufficientAssumptionsForInfeasibility())]
+idx = [i for i, a in enumerate(A) if a.index in set(S0.sufficient_assumptions_for_infeasibility())]
 keep = list(idx)
 for i in list(keep):
     t = [j for j in keep if j != i]
@@ -91,11 +91,11 @@ for g in keep:
     fin, fout, free = [], [], []
     for k in sorted(terms, key=lambda k: E[k]):
         one = solve(sub, [X[k]])[0] != cp_model.INFEASIBLE
-        zero = solve(sub, [X[k].Not()])[0] != cp_model.INFEASIBLE
+        zero = solve(sub, [X[k].negated()])[0] != cp_model.INFEASIBLE
         (fin if not zero else fout if not one else free).append(k)
     # g's own condition with only the forced-in classes imposed (plus embedding closure)
     only_in = solve([A[g]], [X[k] for k in fin])[0]
-    with_out = solve([A[g]], [X[k] for k in fin] + [X[k].Not() for k in fout])[0]
+    with_out = solve([A[g]], [X[k] for k in fin] + [X[k].negated() for k in fout])[0]
     verdict = ('forced-in classes alone overload it (no exclusion needed)' if only_in == cp_model.INFEASIBLE else
                'needs exclusions: infeasible once forced-out classes are imposed' if with_out == cp_model.INFEASIBLE else
                'per-class entailments do not suffice (joint reasoning)')

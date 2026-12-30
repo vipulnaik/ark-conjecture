@@ -42,13 +42,13 @@ def layers(B):
     A = [[t.get(c, 0) for c in cols] for *_, t in conds]
     out = {'linear': frank(A) == frank([r + [1] for r in A]), 'lattice': int_solvable(A, [1] * len(A))}
     for kind in ('0/1', '0/1+closure'):
-        m = cp_model.CpModel(); x = {c: m.NewBoolVar('') for c in cols}
-        for *_, t in conds: m.Add(sum(v * x[c] for c, v in t.items() if c in x) == 1)
+        m = cp_model.CpModel(); x = {c: m.new_bool_var('') for c in cols}
+        for *_, t in conds: m.add(sum(v * x[c] for c, v in t.items() if c in x) == 1)
         if kind == '0/1+closure':
             for a, b in rel:
-                if a in x and b in x: m.AddImplication(x[a], x[b])
+                if a in x and b in x: m.add_implication(x[a], x[b])
         s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = 120
-        out[kind] = s.Solve(m) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+        out[kind] = s.solve(m) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
     bad = [] if out['lattice'] or not out['linear'] else [l for l in (2, 3, 5, 7, 11, 13) if rank_mod([r + [1] for r in A], l) > rank_mod(A, l)]
     return out, bad
 first = {}

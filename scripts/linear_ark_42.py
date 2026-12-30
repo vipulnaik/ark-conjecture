@@ -159,10 +159,10 @@ for o in sorted(parts, key=len):
 conds = [dict(t) for t in {tuple(sorted(c.items())) for c in conds}]
 pickle.dump(canon_cache, open(CC, 'wb'))
 print(f"# classes {len(cls)}, distinct conditions {len(conds)}, containments {len(rel)}", flush=True)
-m = cp_model.CpModel(); x = {c: m.NewBoolVar('') for c in range(len(cls))}
-m.Add(x[cid(FULL)] == 0)
-for t in conds: m.Add(sum(v * x[c] for c, v in t.items()) == 1)
-for a, b in rel: m.AddImplication(x[a], x[b])
+m = cp_model.CpModel(); x = {c: m.new_bool_var('') for c in range(len(cls))}
+m.add(x[cid(FULL)] == 0)
+for t in conds: m.add(sum(v * x[c] for c, v in t.items()) == 1)
+for a, b in rel: m.add_implication(x[a], x[b])
 def images(mm):
     img = np.zeros(20160, dtype=np.int64)
     for c in range(5): img |= T[:, c, (mm >> 7 * c) & 127]
@@ -175,19 +175,19 @@ def embeds(d, c):                    # some GL-image of class d lies inside clas
 added = 0
 for it in range(1, 41):              # lazy exact closure: add violated containments, re-solve
     s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = 300; s.parameters.num_workers = 2
-    st = s.Solve(m)
+    st = s.solve(m)
     if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE): break
-    inP = [c for c in range(len(cls)) if s.Value(x[c])]
-    viol = [(c, d) for c in inP for d in range(len(cls)) if not s.Value(x[d]) and sz[d] < sz[c] and embeds(d, c)]
+    inP = [c for c in range(len(cls)) if s.value(x[c])]
+    viol = [(c, d) for c in inP for d in range(len(cls)) if not s.value(x[d]) and sz[d] < sz[c] and embeds(d, c)]
     print(f"# round {it}: {len(inP)} classes in P, {len(viol)} exact-closure violations", flush=True)
     if not viol: break
-    for c, d in viol: m.AddImplication(x[c], x[d]); added += 1
+    for c, d in viol: m.add_implication(x[c], x[d]); added += 1
 print(f"# exact containments added: {added}")
-print("# verdict:", s.StatusName(st), "(INFEASIBLE = every nontrivial monotone GL(4,2)-invariant property of line sets is evasive)")
+print("# verdict:", s.status_name(st), "(INFEASIBLE = every nontrivial monotone GL(4,2)-invariant property of line sets is evasive)")
 if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-    inP = [c for c in range(len(cls)) if s.Value(x[c])]
+    inP = [c for c in range(len(cls)) if s.value(x[c])]
     print(f"# surviving solution: {len(inP)} classes in P, largest has {max(sz[c] for c in inP)} lines;"
-          f" smallest class not in P has {min(sz[c] for c in range(len(cls)) if not s.Value(x[c]))} lines")
+          f" smallest class not in P has {min(sz[c] for c in range(len(cls)) if not s.value(x[c]))} lines")
     maxl0 = [rev[c] for c in inP if not any(c != d and sz[d] > sz[c] and embeds(c, d) for d in inP)]
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'linear_ark_42_P.txt'), 'w').write(
         "# maximal classes of the surviving family, as 35-bit masks over the sorted line list (canonical reps)\n"

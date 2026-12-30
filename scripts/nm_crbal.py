@@ -32,18 +32,18 @@ for k in range(1, max(budgets) + 1):
 for E in budgets:
     for mode in ("CR", "CR+bal"):
         M = cp_model.CpModel(); sub = [(k, s) for k, s in cls if k <= E]
-        x = [M.NewBoolVar("") for _ in sub]
+        x = [M.new_bool_var("") for _ in sub]
         S = 1 + sum((-1) ** k * s * xi for (k, s), xi in zip(sub, x))
         if mode == "CR":
-            B = 1 + sum(s for _, s in sub); q = M.NewIntVar(-(B // primorial) - 1, B // primorial + 1, ""); M.Add(S == primorial * q)
-        else: M.Add(S == 0)
+            B = 1 + sum(s for _, s in sub); q = M.new_int_var(-(B // primorial) - 1, B // primorial + 1, ""); M.add(S == primorial * q)
+        else: M.add(S == 0)
         sol = cp_model.CpSolver(); sol.parameters.max_time_in_seconds = 240; sol.parameters.num_workers = 2
-        if SHOW: M.Minimize(sum(x))
-        r = sol.Solve(M)
-        print(f"n={n} E={E} {mode}: {sol.StatusName(r)} ({len(sub)} classes)", flush=True)
+        if SHOW: M.minimize(sum(x))
+        r = sol.solve(M)
+        print(f"n={n} E={E} {mode}: {sol.status_name(r)} ({len(sub)} classes)", flush=True)
         if SHOW and r in (cp_model.OPTIMAL, cp_model.FEASIBLE):
             import networkx as nx
             for i, xi in enumerate(x):
-                if sol.Value(xi):
+                if sol.value(xi):
                     G = nx.Graph(reps[i]); comps = sorted((len(c), G.subgraph(c).number_of_edges()) for c in nx.connected_components(G))
                     print(f"    true: {cls[i][0]} edges, |X| = {cls[i][1]}, components (vertices, edges) {comps}, edges {reps[i]}")

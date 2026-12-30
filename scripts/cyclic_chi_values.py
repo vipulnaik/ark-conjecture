@@ -57,14 +57,14 @@ def attainable(k, target=1):
     from ortools.sat.python import cp_model
     import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
     seen, orbs = orbits(k)
-    M = cp_model.CpModel(); X = [M.NewBoolVar(f"x{i}") for i in range(len(orbs))]
-    M.Add(X[seen[(1 << k) - 1]] == 0)
+    M = cp_model.CpModel(); X = [M.new_bool_var(f"x{i}") for i in range(len(orbs))]
+    M.add(X[seen[(1 << k) - 1]] == 0)
     for i, (rep, _) in enumerate(orbs):
         for b in range(k):
-            if rep >> b & 1 and rep ^ (1 << b): M.AddImplication(X[i], X[seen[rep ^ (1 << b)]])
-    M.Add(sum(sign(rep) * sz * X[i] for i, (rep, sz) in enumerate(orbs)) == target)
+            if rep >> b & 1 and rep ^ (1 << b): M.add_implication(X[i], X[seen[rep ^ (1 << b)]])
+    M.add(sum(sign(rep) * sz * X[i] for i, (rep, sz) in enumerate(orbs)) == target)
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 300
-    r = S.Solve(M)
+    r = S.solve(M)
     return True if r in (cp_model.OPTIMAL, cp_model.FEASIBLE) else (False if r == cp_model.INFEASIBLE else None)
 
 def prime_factors(x):

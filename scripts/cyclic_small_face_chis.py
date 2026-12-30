@@ -19,13 +19,13 @@ def vset(m):
     lo=-sum(sz for f,sz in rep if len(f)%2==0); hi=sum(sz for f,sz in rep if len(f)%2)
     out=[]
     for c in range(lo,hi+1):
-        M=cp_model.CpModel(); X=[M.NewBoolVar('') for _ in rep]
+        M=cp_model.CpModel(); X=[M.new_bool_var('') for _ in rep]
         for i,(f,sz) in enumerate(rep):
             if len(f)>1:
-                for x in f: M.AddImplication(X[i], X[orb[f-{x}]])
-        M.Add(sum((1 if len(f)%2 else -1)*sz*X[i] for i,(f,sz) in enumerate(rep))==c)
+                for x in f: M.add_implication(X[i], X[orb[f-{x}]])
+        M.add(sum((1 if len(f)%2 else -1)*sz*X[i] for i,(f,sz) in enumerate(rep))==c)
         S=cp_model.CpSolver(); S.parameters.max_time_in_seconds=60; S.parameters.num_workers=2
-        st=S.Solve(M)
+        st=S.solve(M)
         if st in (cp_model.OPTIMAL,cp_model.FEASIBLE): out.append(c)
         elif st!=cp_model.INFEASIBLE: out.append(('?',c))
     return out

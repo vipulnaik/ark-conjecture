@@ -119,13 +119,13 @@ def verdicts(data, esz, emb, B):
     cols = [c for c in esz if esz[c] <= B]; A = [[data[nm].get(c, 0) for c in cols] for nm in data]
     out = {"linear": frank(A) == frank([r + [1] for r in A]), "lattice": int_solvable(A, [1] * len(A))}
     for kind in ("0/1", "0/1+closure"):
-        md = cp_model.CpModel(); x = {c: md.NewBoolVar('') for c in cols}
-        for nm in data: md.Add(sum(data[nm].get(c, 0) * x[c] for c in cols) == 1)
+        md = cp_model.CpModel(); x = {c: md.new_bool_var('') for c in cols}
+        for nm in data: md.add(sum(data[nm].get(c, 0) * x[c] for c in cols) == 1)
         if kind == "0/1+closure":
             for a, b in emb:
-                if a in x and b in x: md.AddImplication(x[a], x[b])
+                if a in x and b in x: md.add_implication(x[a], x[b])
         s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = 60
-        out[kind] = s.Solve(md) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+        out[kind] = s.solve(md) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
     bad = [l for l in (2, 3, 5, 7, 11, 13) if rank_mod([r + [1] for r in A], l) > rank_mod(A, l)] if not out["lattice"] else []
     return out, bad
 fmt = lambda o: ", ".join(f"{k} {'feas' if v else 'INF'}" for k, v in o.items())

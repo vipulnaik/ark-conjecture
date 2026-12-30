@@ -11,9 +11,9 @@ sys.path.insert(0, '.')
 from lemma_c_data import model
 def hit(k, cap, q):
     if cap < 1: return q == 1
-    M, psi = model(k, min(cap, k - 1)); z = M.NewIntVar(-10**6, 10**6, 'z'); M.Add(psi[1] - 1 == q * z)
+    M, psi = model(k, min(cap, k - 1)); z = M.new_int_var(-10**6, 10**6, 'z'); M.add(psi[1] - 1 == q * z)
     S = cp_model.CpSolver(); S.parameters.num_workers = 2; S.parameters.max_time_in_seconds = 120
-    return S.Solve(M) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+    return S.solve(M) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
 out = []
 for l in open('../outputs/ws_budget_scan.txt').read().strip().split('\n')[2:]:
     n, T, a, dA, kA, wA, cA, b, dB, kB, wB, cB, ex, R = ast.literal_eval(l)

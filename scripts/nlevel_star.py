@@ -73,8 +73,8 @@ def feasible(sel, B):
     M = cp_model.CpModel(); X = {}
     def x(g):
         if g not in X:
-            X[g] = M.NewBoolVar('')
-            if bin(g).count('1') > B or g == (1 << m) - 1: M.Add(X[g] == 0)
+            X[g] = M.new_bool_var('')
+            if bin(g).count('1') > B or g == (1 << m) - 1: M.add(X[g] == 0)
         return X[g]
     for j in sel:
         o, tr, orbs, gens, rd = info[j]; t = len(orbs); terms = []
@@ -85,15 +85,15 @@ def feasible(sel, B):
             if bin(g).count('1') > B: continue
             terms.append((1 if bin(k).count('1') % 2 else -1, x(g)))
             for i in range(t):
-                if k >> i & 1 and k != 1 << i: M.AddImplication(x(g), x(g & ~orbs[i]))
-            for p in gens: M.Add(x(g) == x(emask(p, g)))
+                if k >> i & 1 and k != 1 << i: M.add_implication(x(g), x(g & ~orbs[i]))
+            for p in gens: M.add(x(g) == x(emask(p, g)))
         chi = sum(s * v for s, v in terms)
-        if rd == 'e': M.Add(chi == 1)
+        if rd == 'e': M.add(chi == 1)
         else:
             for q in map(int, rd[1:].split(',')):
-                z = M.NewIntVar(-10**6, 10**6, ''); M.Add(chi == 1 + q * z)
+                z = M.new_int_var(-10**6, 10**6, ''); M.add(chi == 1 + q * z)
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 300; S.parameters.num_workers = 2
-    st = S.Solve(M)
+    st = S.solve(M)
     return {cp_model.OPTIMAL: True, cp_model.FEASIBLE: True, cp_model.INFEASIBLE: False}.get(st, None)
 
 lab = lambda j: f"{info[j][0]}{'T' if info[j][1] else ''}{'' if info[j][4] == 'e' else '/' + info[j][4]}"

@@ -141,16 +141,16 @@ def n6():
     empty = min(range(K), key=lambda k: reps[k][1]); full = max(range(K), key=lambda k: reps[k][1])
     down = [(k, cid[r & ~(1 << i)]) for k, (r, ee) in enumerate(reps) for i in range(m) if r >> i & 1]
     def sat(B, conds, closure=True):
-        md = cp_model.CpModel(); x = [md.NewBoolVar('') for _ in range(K)]
-        md.Add(x[full] == 0)
+        md = cp_model.CpModel(); x = [md.new_bool_var('') for _ in range(K)]
+        md.add(x[full] == 0)
         for k, (r, ee) in enumerate(reps):
-            if ee > B: md.Add(x[k] == 0)
+            if ee > B: md.add(x[k] == 0)
         if closure:
             for c, d in down:
-                if d != empty: md.AddImplication(x[c], x[d])
-        for mk in conds: md.Add(sum(mk[k] * x[k] for k in range(K) if reps[k][1] > 0) == 1)
+                if d != empty: md.add_implication(x[c], x[d])
+        for mk in conds: md.add(sum(mk[k] * x[k] for k in range(K) if reps[k][1] > 0) == 1)
         sv = cp_model.CpSolver(); sv.parameters.max_time_in_seconds = 60
-        return sv.Solve(md) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+        return sv.solve(md) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
     marks = [g[1] for g in pbc]
     least = lambda f: next(B for B in range(1, m + 1) if f(B))
     print(f"   full (0/1, closed): M*_OCR(6) = {least(lambda B: sat(B, marks))}; per-group maximum = "
@@ -234,15 +234,15 @@ def n10():
         for l in primes:
             M = mat(ex + [c for c in conds if not c[0] and l in c[1]])
             if rank_mod(M, l) > rank_mod(M[:, :K], l): bad.append(l)
-        md = cp_model.CpModel(); X = [md.NewBoolVar('') for _ in range(K)]
+        md = cp_model.CpModel(); X = [md.new_bool_var('') for _ in range(K)]
         for exact, qs, terms in conds:
             chi = sum(v * X[k] for k, v in terms.items())
-            if exact: md.Add(chi == 1)
+            if exact: md.add(chi == 1)
             else:
                 for q in qs:
-                    z = md.NewIntVar(-10**6, 10**6, ''); md.Add(chi == 1 + q * z)
+                    z = md.new_int_var(-10**6, 10**6, ''); md.add(chi == 1 + q * z)
         sv = cp_model.CpSolver(); sv.parameters.max_time_in_seconds = 400; sv.parameters.num_workers = 2
-        st = sv.StatusName(sv.Solve(md))
+        st = sv.status_name(sv.solve(md))
         print(f"n = 10, B = {B} (CAP 500: {len(g['rows'])} groups, {K} classes, {len(ex)} exact): "
               f"rational {'INFEASIBLE' if rb > ra else 'feasible'} (rank {ra} vs {rb}); "
               f"mod-l infeasible at {bad or 'no prime'} of {primes}; 0/1 without closure {st}")

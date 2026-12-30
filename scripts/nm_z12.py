@@ -19,25 +19,25 @@ H = [("C2", 2, 6), ("C4", 2, 3), ("C3", 3, 4)]
 fixed = {nm: [m for m in range(1 << N) if rot(m, g) == m] for nm, p, g in H}
 def solve(groups, fusion=True, bal=False, halves=False, mismatched=False):
     M = cp_model.CpModel()
-    if fusion: x = [M.NewBoolVar("") for _ in keys]; f = lambda m: x[cid[m]]
+    if fusion: x = [M.new_bool_var("") for _ in keys]; f = lambda m: x[cid[m]]
     else:
-        x = {m: M.NewBoolVar("") for nm in groups for m in fixed[nm]}; f = lambda m: x[m]
-    M.Add(f(0) == 1)
-    if mismatched: M.Add(f(FULL) == 0)
-    E = M.NewIntVar(0, N, "E")
+        x = {m: M.new_bool_var("") for nm in groups for m in fixed[nm]}; f = lambda m: x[m]
+    M.add(f(0) == 1)
+    if mismatched: M.add(f(FULL) == 0)
+    E = M.new_int_var(0, N, "E")
     dom = range(len(keys)) if fusion else x
     for i in dom:
         s = size[i] if fusion else bin(i).count("1")
-        M.Add(E >= s).OnlyEnforceIf(x[i])
+        M.add(E >= s).only_enforce_if(x[i])
     for nm in groups:
         p = {"C2": 2, "C4": 2, "C3": 3}[nm]
-        k = M.NewIntVar(-5000, 5000, ""); M.Add(sum(sgn(m) * f(m) for m in fixed[nm]) == p * k)
-    if bal: M.Add(sum(sgn(m) * f(m) for m in range(1 << N)) == 0)
+        k = M.new_int_var(-5000, 5000, ""); M.add(sum(sgn(m) * f(m) for m in fixed[nm]) == p * k)
+    if bal: M.add(sum(sgn(m) * f(m) for m in range(1 << N)) == 0)
     if halves:
-        for b in (0, 1): M.Add(sum(sgn(m) * f(m) for m in range(1 << N) if m & 1 == b) == 0)
-    M.Minimize(E); S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 120; S.parameters.num_workers = 2
-    r = S.Solve(M)
-    return S.Value(E) if r in (cp_model.OPTIMAL,) else ("infeasible" if r == cp_model.INFEASIBLE else "unknown")
+        for b in (0, 1): M.add(sum(sgn(m) * f(m) for m in range(1 << N) if m & 1 == b) == 0)
+    M.minimize(E); S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 120; S.parameters.num_workers = 2
+    r = S.solve(M)
+    return S.value(E) if r in (cp_model.OPTIMAL,) else ("infeasible" if r == cp_model.INFEASIBLE else "unknown")
 print("Z/12 regular on 12 points:", len(keys), "orbits of subsets")
 print("least orbit on points: C2 2, C4 4, C3 3, so mu*_nm = 4 (from C4)")
 for nm, p, g in H:

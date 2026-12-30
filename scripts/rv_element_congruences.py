@@ -34,10 +34,10 @@ for g in G:
     sig=(o,tuple(sorted(len(x) for x in orbs)),tuple(sorted((v[0],v[1]) for v in data.values())))
     if sig in seen: continue
     seen.add(sig)
-    M=cp_model.CpModel(); f={k:M.NewBoolVar('') for k in data}; z=M.NewIntVar(-10**6,10**6,'')
+    M=cp_model.CpModel(); f={k:M.new_bool_var('') for k in data}; z=M.new_int_var(-10**6,10**6,'')
     fX = 0; sX = (-1)**n
-    M.Add(1 + sum(((-1) if v[1] else 1)*v[0]*f[k] for k,v in data.items()) + 0 == o*z)  # f(X)=0
-    S_=cp_model.CpSolver(); st=S_.StatusName(S_.Solve(M))
+    M.add(1 + sum(((-1) if v[1] else 1)*v[0]*f[k] for k,v in data.items()) + 0 == o*z)  # f(X)=0
+    S_=cp_model.CpSolver(); st=S_.status_name(S_.solve(M))
     pairs=sorted((v[0], 'odd' if v[1] else 'even', len(k)) for k,v in data.items())
     out.append((o, sorted(len(x) for x in orbs), st in ('OPTIMAL','FEASIBLE'), pairs))
 for o,cyc,ok,pairs in out:

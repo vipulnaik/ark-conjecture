@@ -29,25 +29,25 @@ def model(k, c):
     orbs = orbits(k, c); idx = {}
     for i, (r, f, sz, st) in enumerate(orbs):
         for g in {tuple(sorted((x + j) % k for x in f)) for j in range(k)}: idx[g] = i
-    M = cp_model.CpModel(); X = [M.NewBoolVar('') for _ in orbs]
+    M = cp_model.CpModel(); X = [M.new_bool_var('') for _ in orbs]
     for i, (r, f, sz, st) in enumerate(orbs):
         if r > 1:
-            for g in itertools.combinations(f, r - 1): M.AddImplication(X[i], X[idx[g]])
+            for g in itertools.combinations(f, r - 1): M.add_implication(X[i], X[idx[g]])
     psi = {}
     for fdeg in divisors(k):
         psi[fdeg] = sum((-1) ** (r // fdeg - 1) * sz * X[i] for i, (r, f, sz, st) in enumerate(orbs) if st % fdeg == 0)
     return M, psi
 def feasible(k, c, vec):
     M, psi = model(k, c)
-    for fdeg, v in vec.items(): M.Add(psi[fdeg] == v)
+    for fdeg, v in vec.items(): M.add(psi[fdeg] == v)
     S = cp_model.CpSolver(); S.parameters.num_workers = 2; S.parameters.max_time_in_seconds = 60
-    st = S.Solve(M)
+    st = S.solve(M)
     return {cp_model.OPTIMAL: True, cp_model.FEASIBLE: True, cp_model.INFEASIBLE: False}.get(st, None)
 def chi_range(k, c):
     out = []
     for sense in (1, -1):
-        M, psi = model(k, c); M.Minimize(sense * psi[1])
-        S = cp_model.CpSolver(); S.parameters.num_workers = 2; S.Solve(M); out.append(sense * int(S.ObjectiveValue()))
+        M, psi = model(k, c); M.minimize(sense * psi[1])
+        S = cp_model.CpSolver(); S.parameters.num_workers = 2; S.solve(M); out.append(sense * int(S.objective_value))
     return out
 @lru_cache(maxsize=None)
 def D(k, c):

@@ -66,26 +66,26 @@ def solve(n, s):
     cnt = {i: factorial(n) // factorial(n - cls[i][1]) // aut[i] for i in use}
     sgn = {i: 1 if len(cls[i][0]) % 2 else -1 for i in use}
     tot = sum(cnt.values())
-    M = cp_model.CpModel(); X = {i: M.NewBoolVar(str(i)) for i in use}
+    M = cp_model.CpModel(); X = {i: M.new_bool_var(str(i)) for i in use}
     for i in use:
         for j in below[i]:
-            M.AddImplication(X[i], X[j])
-    M.Add(X[idx[((0, 1),)]] == 1)
+            M.add_implication(X[i], X[j])
+    M.add(X[idx[((0, 1),)]] == 1)
     if tot < 2 ** 60:
-        M.Add(sum(sgn[i] * cnt[i] * X[i] for i in use) == 1)
+        M.add(sum(sgn[i] * cnt[i] * X[i] for i in use) == 1)
     else:
         prod = 1
         for p in PRIMES:
-            z = M.NewIntVar(-len(use) - 1, len(use) + 1, f"z{p}")
-            M.Add(sum((sgn[i] * cnt[i] % p) * X[i] for i in use) == 1 + p * z)
+            z = M.new_int_var(-len(use) - 1, len(use) + 1, f"z{p}")
+            M.add(sum((sgn[i] * cnt[i] % p) * X[i] for i in use) == 1 + p * z)
             prod *= p
             if prod > 2 * tot + 2:
                 break
         assert prod > 2 * tot + 2
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = TL; S.parameters.num_workers = 8
-    r = S.Solve(M)
+    r = S.solve(M)
     if r in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-        P = [i for i in use if S.Value(X[i])]
+        P = [i for i in use if S.value(X[i])]
         assert sum(sgn[i] * cnt[i] for i in P) == 1
         gens = [i for i in P if not any(i in below[j] for j in P)]
         return "yes", [(len(cls[i][0]), cls[i][0]) for i in gens]

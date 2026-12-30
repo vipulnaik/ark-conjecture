@@ -17,13 +17,13 @@ def feasible(m, target, orbs=None):
     orbs=orbs or orbits(m); idx={}
     for i,(r,f,o) in enumerate(orbs):
         for g in o: idx[g]=i
-    M=cp_model.CpModel(); x=[M.NewBoolVar(f"x{i}") for i in range(len(orbs))]
+    M=cp_model.CpModel(); x=[M.new_bool_var(f"x{i}") for i in range(len(orbs))]
     for i,(r,f,o) in enumerate(orbs):
         if r>1:
-            for g in itertools.combinations(f,r-1): M.AddImplication(x[i], x[idx[g]])
-    M.Add(sum((-1)**(r-1)*len(o)*x[i] for i,(r,f,o) in enumerate(orbs))==target)
+            for g in itertools.combinations(f,r-1): M.add_implication(x[i], x[idx[g]])
+    M.add(sum((-1)**(r-1)*len(o)*x[i] for i,(r,f,o) in enumerate(orbs))==target)
     S=cp_model.CpSolver(); S.parameters.max_time_in_seconds=120; S.parameters.num_workers=8
-    st=S.Solve(M)
+    st=S.solve(M)
     return {cp_model.OPTIMAL:True,cp_model.FEASIBLE:True,cp_model.INFEASIBLE:False}.get(st,None)
 if __name__=="__main__":
     for m in map(int,sys.argv[1:]):

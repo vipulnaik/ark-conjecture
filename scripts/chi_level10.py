@@ -135,16 +135,16 @@ def analyse(orbs, exact, qs, B=None):
                 got |= (1 << i) | down[i]
         down[j] = got
         below[j] = [i for i in range(len(keys)) if got >> i & 1]
-    M = cp_model.CpModel(); X = [M.NewBoolVar('') for _ in keys]
+    M = cp_model.CpModel(); X = [M.new_bool_var('') for _ in keys]
     for j in range(len(keys)):
-        for i in below[j]: M.AddImplication(X[j], X[i])
+        for i in below[j]: M.add_implication(X[j], X[i])
     chi = sum(cls[k][0] * X[i] for i, k in enumerate(keys))
-    if exact: M.Add(chi == 1)
+    if exact: M.add(chi == 1)
     else:
         for q in qs:
-            z = M.NewIntVar(-10**6, 10**6, ''); M.Add(chi == 1 + q * z)
+            z = M.new_int_var(-10**6, 10**6, ''); M.add(chi == 1 + q * z)
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 600; S.parameters.num_workers = 2
-    st = S.Solve(M)
+    st = S.solve(M)
     return len(keys), {cp_model.OPTIMAL: 'feasible', cp_model.FEASIBLE: 'feasible',
                        cp_model.INFEASIBLE: 'INFEASIBLE'}.get(st, 'unknown')
 
@@ -173,19 +173,19 @@ def analyse_lazy(orbs, exact, qs, B=None):
     known = {}                                 # (i, j) -> embeds?
     rel = []
     while True:
-        M = cp_model.CpModel(); X = [M.NewBoolVar('') for _ in keys]
-        for i, j in rel: M.AddImplication(X[j], X[i])
+        M = cp_model.CpModel(); X = [M.new_bool_var('') for _ in keys]
+        for i, j in rel: M.add_implication(X[j], X[i])
         chi = sum(cls[k][0] * X[i] for i, k in enumerate(keys))
-        if exact: M.Add(chi == 1)
+        if exact: M.add(chi == 1)
         else:
             for q in qs:
-                z = M.NewIntVar(-10**6, 10**6, ''); M.Add(chi == 1 + q * z)
+                z = M.new_int_var(-10**6, 10**6, ''); M.add(chi == 1 + q * z)
         S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 600; S.parameters.num_workers = 2
-        st = S.Solve(M)
+        st = S.solve(M)
         if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
             return len(keys), {cp_model.INFEASIBLE: 'INFEASIBLE'}.get(st, 'unknown')
-        on = [i for i in range(len(keys)) if S.Value(X[i])]
-        off = [i for i in range(len(keys)) if not S.Value(X[i])]
+        on = [i for i in range(len(keys)) if S.value(X[i])]
+        off = [i for i in range(len(keys)) if not S.value(X[i])]
         new = []
         for j in on:
             for i in off:

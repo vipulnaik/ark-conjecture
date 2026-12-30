@@ -20,13 +20,13 @@ def residues(k, c, p, pure):
     for r in range(P):
         M, psi = model(k, c)
         if pure:
-            X = [v for v in M.Proto().variables]   # orbit variables are the first len(orbits) bool vars
+            X = [v for v in M.proto.variables]   # orbit variables are the first len(orbits) bool vars
             orbs = orbits(k, c)
             for i, (rr, f, sz, st) in enumerate(orbs):
-                if any(st % q == 0 for q in qs): M.Add(M.GetBoolVarFromProtoIndex(i) == 0)
-        z = M.NewIntVar(-10**6, 10**6, 'z'); M.Add(psi[1] - r == P * z)
+                if any(st % q == 0 for q in qs): M.add(M.get_bool_var_from_proto_index(i) == 0)
+        z = M.new_int_var(-10**6, 10**6, 'z'); M.add(psi[1] - r == P * z)
         S = cp_model.CpSolver(); S.parameters.num_workers = 2; S.parameters.max_time_in_seconds = 60
-        st = S.Solve(M)
+        st = S.solve(M)
         if st in (cp_model.OPTIMAL, cp_model.FEASIBLE): out.add(r)
         elif st != cp_model.INFEASIBLE: out.add(('?', r))
     return out

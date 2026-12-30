@@ -44,18 +44,18 @@ def embeds(a, b):          # canonical forms; a embeds in b
 
 def solve(classes, below, cond, must_exclude):
     """classes: list of (sign_sum, key); below[i]: indices that must be in if i is."""
-    M = cp_model.CpModel(); X = [M.NewBoolVar(str(i)) for i in range(len(classes))]
+    M = cp_model.CpModel(); X = [M.new_bool_var(str(i)) for i in range(len(classes))]
     for i in range(len(classes)):
-        for j in below[i]: M.AddImplication(X[i], X[j])
-    for i in must_exclude: M.Add(X[i] == 0)
+        for j in below[i]: M.add_implication(X[i], X[j])
+    for i in must_exclude: M.add(X[i] == 0)
     chi = sum(c[0] * X[i] for i, c in enumerate(classes))
     exact, qs = cond
-    if exact: M.Add(chi == 1)
+    if exact: M.add(chi == 1)
     else:
         for q in qs:
-            z = M.NewIntVar(-10**6, 10**6, f"z{q}"); M.Add(chi == 1 + q * z)
+            z = M.new_int_var(-10**6, 10**6, f"z{q}"); M.add(chi == 1 + q * z)
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 120
-    return S.Solve(M) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+    return S.solve(M) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
 
 def analyse(orbitals, cond, BMAX=15):
     t = len(orbitals); full = (1 << t) - 1

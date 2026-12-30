@@ -25,16 +25,16 @@ for l in open('/tmp/ws/lvl1.txt'):
         for y in orb: rep[y]=F
         reps.append((F,len(orb)))
     idx={F:i for i,(F,_) in enumerate(reps)}
-    M=cp_model.CpModel(); X=[M.NewBoolVar('') for _ in reps]
+    M=cp_model.CpModel(); X=[M.new_bool_var('') for _ in reps]
     for i,(F,_) in enumerate(reps):
         for j in range(t):
-            if F>>j&1 and F^(1<<j): M.AddImplication(X[i],X[idx[rep[F^(1<<j)]]])
+            if F>>j&1 and F^(1<<j): M.add_implication(X[i],X[idx[rep[F^(1<<j)]]])
     chi=sum((1 if bin(F).count('1')%2 else -1)*c*X[i] for i,(F,c) in enumerate(reps))
-    if exact: M.Add(chi==1)
+    if exact: M.add(chi==1)
     for q in qs:
-        z=M.NewIntVar(-10**6,10**6,''); M.Add(chi==1+q*z)
+        z=M.new_int_var(-10**6,10**6,''); M.add(chi==1+q*z)
     S=cp_model.CpSolver(); S.parameters.max_time_in_seconds=60
-    r=S.Solve(M)
+    r=S.solve(M)
     forced = r==cp_model.INFEASIBLE
     res[(m,k)].append((forced,int(order),t,sorted(sizes)))
 for key,v in res.items():

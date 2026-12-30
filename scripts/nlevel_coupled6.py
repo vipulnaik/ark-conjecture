@@ -69,8 +69,8 @@ def feasible(groups, B, allconj=True):
     M = cp_model.CpModel(); X = {}
     def x(g):
         if g not in X:
-            X[g] = M.NewBoolVar('')
-            if bin(g).count('1') > B or g == (1 << m) - 1: M.Add(X[g] == 0)
+            X[g] = M.new_bool_var('')
+            if bin(g).count('1') > B or g == (1 << m) - 1: M.add(X[g] == 0)
         return X[g]
     Hs = []
     for G in groups:
@@ -86,12 +86,12 @@ def feasible(groups, B, allconj=True):
             for j in range(t):
                 if k >> j & 1 and k != 1 << j:
                     h = g & ~orbs[j]
-                    M.AddImplication(x(g), x(h))
+                    M.add_implication(x(g), x(h))
             for p in NH:
-                M.Add(x(g) == x(emask(p, g)))
-        M.Add(sum(s * v for s, v in terms) == 1)
+                M.add(x(g) == x(emask(p, g)))
+        M.add(sum(s * v for s, v in terms) == 1)
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 300; S.parameters.num_workers = 2
-    st = S.Solve(M)
+    st = S.solve(M)
     return {cp_model.OPTIMAL: True, cp_model.FEASIBLE: True, cp_model.INFEASIBLE: False}.get(st, None)
 
 if __name__ == '__main__':

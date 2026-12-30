@@ -61,34 +61,34 @@ def search(m, s, want, nested, q=None, allow_full2=False, secs=60):
     idx = {c: i for i, (c, _) in enumerate(reps)}
     w = [(sz if len(c) % 2 else -sz) for c, sz in reps]
     M = cp_model.CpModel()
-    X1 = [M.NewBoolVar('') for _ in reps]
-    X2 = [M.NewBoolVar('') for _ in reps] if nested else X1
+    X1 = [M.new_bool_var('') for _ in reps]
+    X2 = [M.new_bool_var('') for _ in reps] if nested else X1
     for i, (c, _) in enumerate(reps):
         if len(c) > 1:
             for j in range(len(c)):
                 sub = idx[canon(c[:j] + c[j + 1:], m)]
-                M.AddImplication(X1[i], X1[sub])
+                M.add_implication(X1[i], X1[sub])
                 if nested:
-                    M.AddImplication(X2[i], X2[sub])
+                    M.add_implication(X2[i], X2[sub])
         if nested:
-            M.AddImplication(X1[i], X2[i])
+            M.add_implication(X1[i], X2[i])
     chi1 = sum(w[i] * X1[i] for i in range(len(reps)))
     if q is not None:
-        z = M.NewIntVar(-10**7, 10**7, '')
-        M.Add(chi1 == 1 + q * z)
+        z = M.new_int_var(-10**7, 10**7, '')
+        M.add(chi1 == 1 + q * z)
     elif nested:
-        M.Add(chi1 == want[0])
-        M.Add(sum(w[i] * X2[i] for i in range(len(reps))) == want[1])
+        M.add(chi1 == want[0])
+        M.add(sum(w[i] * X2[i] for i in range(len(reps))) == want[1])
     else:
-        M.Add(chi1 == want)
+        M.add(chi1 == want)
     S = cp_model.CpSolver()
     S.parameters.max_time_in_seconds = secs
     S.parameters.num_workers = 2
-    st = S.Solve(M)
+    st = S.solve(M)
     if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         return None
-    A1 = [reps[i][0] for i in range(len(reps)) if S.Value(X1[i])]
-    A2 = [reps[i][0] for i in range(len(reps)) if S.Value(X2[i])]
+    A1 = [reps[i][0] for i in range(len(reps)) if S.value(X1[i])]
+    A2 = [reps[i][0] for i in range(len(reps)) if S.value(X2[i])]
     return A1, A2, False
 
 

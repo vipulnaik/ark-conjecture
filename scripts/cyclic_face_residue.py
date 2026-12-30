@@ -24,13 +24,13 @@ def R(m, J, l):
     J = min(J, m - 1)
     if J <= 0: return (0 - 1) % l == 0 if l else False        # only the empty complex: chi = 0
     rep, orb = classes(m, J)
-    M = cp_model.CpModel(); X = [M.NewBoolVar('') for _ in rep]
+    M = cp_model.CpModel(); X = [M.new_bool_var('') for _ in rep]
     for i, (f, sz) in enumerate(rep):
         if len(f) > 1:
-            for x in f: M.AddImplication(X[i], X[orb[f - {x}]])
+            for x in f: M.add_implication(X[i], X[orb[f - {x}]])
     chi = sum((1 if len(f) % 2 else -1) * sz * X[i] for i, (f, sz) in enumerate(rep))
-    if l: z = M.NewIntVar(-10**7, 10**7, ''); M.Add(chi == 1 + l * z)
-    else: M.Add(chi == 1)
+    if l: z = M.new_int_var(-10**7, 10**7, ''); M.add(chi == 1 + l * z)
+    else: M.add(chi == 1)
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = 120; S.parameters.num_workers = 2
-    st = S.Solve(M)
+    st = S.solve(M)
     return {cp_model.OPTIMAL: True, cp_model.FEASIBLE: True, cp_model.INFEASIBLE: False}.get(st, None)

@@ -139,18 +139,18 @@ class Templates:
         s.new=[]
 
 def solve(T,active,G,timeout=60):
-    m=cp_model.CpModel(); x=[m.NewBoolVar(f"x{i}") for i in range(len(T.reps))]
+    m=cp_model.CpModel(); x=[m.new_bool_var(f"x{i}") for i in range(len(T.reps))]
     for i,b in T.below.items():
-        for j in b: m.AddImplication(x[i],x[j])
+        for j in b: m.add_implication(x[i],x[j])
     for gi in active:
         g=G[gi]; terms=[(T.id(mk),sg) for mk,sg in g['U']]
         expr=sum(sg*x[i] for i,sg in terms)
-        if g['exact']: m.Add(expr==1)
+        if g['exact']: m.add(expr==1)
         else:
             L=1
             for q in g['qs']: L=L*q//__import__('math').gcd(L,q)
-            k=m.NewIntVar(-10**6,10**6,f"k{gi}"); m.Add(expr-1==L*k)
+            k=m.new_int_var(-10**6,10**6,f"k{gi}"); m.add(expr-1==L*k)
     sv=cp_model.CpSolver(); sv.parameters.max_time_in_seconds=timeout; sv.parameters.num_workers=WORKERS
-    r=sv.Solve(m)
-    if r in (cp_model.OPTIMAL,cp_model.FEASIBLE): return {i for i in range(len(x)) if sv.Value(x[i])}
+    r=sv.solve(m)
+    if r in (cp_model.OPTIMAL,cp_model.FEASIBLE): return {i for i in range(len(x)) if sv.value(x[i])}
     return "INFEASIBLE" if r==cp_model.INFEASIBLE else "UNKNOWN"
