@@ -1299,3 +1299,8 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **Checked independently** (`verify_points_depth.py`; `outputs/rv14_21_counterexample_verify.txt`). Order 448, closed and transitive; 8,416 members; f(∅) = 1, f(X) = 0; not anti-self-dual; D = 13. The controls behave.
 - **Also under 2³:7 = T(14,6), a minimal survivor.** Its group file is contained in T(14,21)'s, and the check with all members listed gives D = 13. A first run that closed only the representatives under the smaller group built a different function (5,048 members, D = 14). Noted in §4, so that check is not misread.
 - **Consequences.** Every degree up to 19 is settled. The 2^{q−1}:q guess holds at q = 7. The Lovász–Young counterexample is now constructed. Recorded in `rv-mismatched-endpoints.md` (status line, table, §4) and `small-numbers.md`. `LONG_RUNS.md` items 1 and 1b are replaced by an optional run on PSL(2,13) and PSL(3,2).
+
+## 142. Degree 14: PSL(2,13) carries no counterexample; PSL(3,2) partly searched
+- **PSL(2,13) = T(14,30)** (Vipul's laptop run). K = 8 split, 52 complete classes, all 256 cubes INFEASIBLE in 91 s. No counterexample under it.
+- **PSL(3,2) = T(14,10)** (cloud, 2 jobs, 300 s). 156 complete classes. 172 of 256 cubes are INFEASIBLE at about 10 s each; cubes 162 and 163 are UNKNOWN at 300 s, and 82 have not run. Each restart re-attempts the UNKNOWN cubes first, so the rest moved to the laptop (`LONG_RUNS.md` item 1, at 1,800 s).
+- Recorded in `rv-mismatched-endpoints.md` (table and §4) and `small-numbers.md`.

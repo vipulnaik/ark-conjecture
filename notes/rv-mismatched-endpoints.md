@@ -18,7 +18,7 @@ The prime-power proof is the class-equation argument: orbits off the fixed set o
 | **6** | **counterexample**, the smallest | exactly one: A₄ = 2²:3 on the 6 edges of K₄ (eight functions, D = 5) | §2.1; `rv_search.c`, `rv6_a4.py` |
 | **10** | **counterexample**; **complete** | exactly two: A₅ on the 10 pairs of [5], and 2⁴:5. The other 43 transitive groups admit none: 37 by counting, 6 by exact search. | §2.2, §2.3; `outputs/rv_degree10_exact.txt` |
 | **12** | counterexample | Illies (ℤ/12 on a 3 × 4 grid, full group S₃ × D₄); also the composition of the N = 6 example | `monotone-transitive-note.md` §5b |
-| **14** | **counterexample** | 2⁶:7 = T(14,21), hence also its transitive subgroup 2³:7 = T(14,6), a minimal survivor: f with f(∅) = 1, f(X) = 0, D = 13, not anti-self-dual. PSL(3,2) and PSL(2,13), the other minimal survivors, are not searched. Counting leaves 13 of 63 groups. This constructs the counterexample Lovász–Young assert. | §4 |
+| **14** | **counterexample** | 2⁶:7 = T(14,21), hence also its transitive subgroup 2³:7 = T(14,6), a minimal survivor: f with f(∅) = 1, f(X) = 0, D = 13, not anti-self-dual. PSL(2,13) carries none (exact search). PSL(3,2), the last minimal survivor, is partly searched. Counting leaves 13 of 63 groups. This constructs the counterexample Lovász–Young assert. | §4 |
 | **15** | **counterexample**, the first at an odd degree | 3⁴:5 = T(15,26): an anti-self-dual f with D = 14. A₅ = T(15,5), the other minimal survivor, has not been searched. Counting rules out 86 of the 104 groups. | §4 |
 | 18 | counterexample (multiple of 6) | — | §2.4 |
 | **21** | open | counting leaves 19 of 164; minimal survivors 3⁶:7 and PSL(3,4). Not searched. | §4 |
@@ -442,7 +442,9 @@ Its outputs are in `outputs/rv_counting_degree{6,10,12,14,15,21}.txt`. A counter
   - **Also under 2³:7 = T(14,6).** Its group file is a subset of T(14,21)'s, and the checker, given all 8,416 members explicitly, confirms invariance, transitivity (order 56) and D = 13. (Closing the 152 representatives under the smaller group gives a different, smaller function, which is evasive; the representatives are T(14,21)-classes.) So the minimal survivor 2³:7 carries a counterexample.
   - **Shape.** Members by size, 0 to 12: 1, 14, 35, 112, 413, 952, 1,715, 2,178, 1,589, 714, 392, 238, 63. It has none of size 13 or 14, and it is far from monotone: 24,626 pairs A ∈ f, A ∖ {x} ∉ f.
   - **Consequences.** Degree 14 is settled, and with it every degree up to 19. Every multiple of 14 follows (§2.4). The monotone question at 14 (`small-numbers.md`) is untouched.
-- **Still open, for the group-by-group picture only:** PSL(3,2) = T(14,10) and PSL(2,13) = T(14,30). Neither contains 2³:7, so the result says nothing about them.
+- **The other minimal survivors** (for the group-by-group picture only; neither contains 2³:7: 56 does not divide 1,092, and PSL(3,2) has no subgroup of order 56, its maximal subgroups being S₄ and 7:3):
+  - **PSL(2,13) = T(14,30): no counterexample.** The K = 8 split (52 complete classes) has all 256 cubes INFEASIBLE, each in about 1 s, 91 s in all on the laptop (`outputs/split_grp_14_30.txt_k8.ledger`, log `outputs/split14_30.log`).
+  - **PSL(3,2) = T(14,10): partly searched.** The K = 8 split (156 complete classes) has 172 of 256 cubes INFEASIBLE in the cloud, about 10 s each. Cubes 162 and 163 are UNKNOWN at 300 s, and 82 have not run (`outputs/split_grp_14_10.txt_k8.ledger`, log `outputs/split14_10.log`). It continues on the laptop (`LONG_RUNS.md` item 1).
 
 **Degree 21.** Not searched.
 
