@@ -1151,3 +1151,18 @@ Each section is appended at the end of its note, so nothing is renumbered.
   - the monotone question at 15 is untouched.
 - **Docs:** `rv-mismatched-endpoints.md` §§1, 2.4 and 4; `monotone-transitive-note.md` §5b; `small-numbers.md`; `LONG_RUNS.md` cleaned up, with the laptop calibration recorded and a new suggested order.
 - **Literature:** a quick search found no earlier odd-degree counterexample. Illies's (1978) is at 12, and the others recorded here are at 6 and 10.
+
+## 127. `LONG_RUNS.md`: explicit commands for what remains
+
+- **New section, "Remaining runs, in suggested order"**, with a full command for each step:
+  1. resume the 2⁶:7 split with the WLOG fix;
+  2. the anti-self-dual 2⁶:7 split;
+  3. the S₄-on-arcs split, with a check on its first log lines;
+  4. the other degree-14 minimal survivors;
+  5. A₅ at degree 15 (optional).
+
+  The other runs are pointed to their sections, and verification and the verdict lines are described.
+- **Checked while writing:**
+  - an anti-self-dual f is possible at degree 14 under T(14,21), T(14,6) and T(14,30), since no 7-set is equivalent to its complement there;
+  - it is impossible under T(14,10) = PSL(3,2), where 336 of the 3,432 7-sets are equivalent to their complements;
+  - T(14,6) is literally a subgroup of T(14,21) in the committed group files.

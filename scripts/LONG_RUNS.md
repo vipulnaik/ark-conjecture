@@ -11,7 +11,58 @@ The session container stops processes after ten minutes in the foreground or thi
 - **Reading a ledger.** Ledgers are append-only, and a rerun adds new rows. A cube's status is its **last** row: an UNKNOWN followed later by INFEASIBLE is settled. The fourth column is seconds used. An UNKNOWN well below `--cube-seconds` means the run was cut short (stopped or killed), not that the cube is hard.
 - **Calibration (M5 Air, 16 GB).** On the degree-15 sub-splits a quick cube took 10 s alone, 15 s at 4 jobs and 18–21 s at 6 jobs, against 12–16 s in the cloud. Each job uses about 0.4 GB. So `--jobs 6` gives the most throughput, but each job then runs at about half its solo speed: set `--cube-seconds` about twice what the solving needs, and check the quick-cube times an hour in. If they pass about 30 s, the machine is throttling; drop to `--jobs 4`.
 
-**Suggested order.** Degree 15 is settled (a counterexample under 3⁴:5, see below), so its runs are no longer on the list. (1) Degree 14, 2⁶:7: now the smallest open degree. (2) The digraph split at n = 4 (S₄ on arcs): six open cubes. (3) A₅ at degree 15, only for the question of *which* groups carry counterexamples. (4) Everything else. This is a suggestion, not a dependency order.
+## Remaining runs, in suggested order
+
+All commands run from `scripts/`. The prefix `caffeinate -i nice -n 19` keeps a Mac awake and the desktop responsive; `--jobs 6` is the M5 Air setting (see Calibration). Every split run resumes from its ledger, so rerunning the same command after an interruption, or with a higher `--cube-seconds`, continues where it stopped. Commit the ledgers and logs in `../outputs/` as they grow. The detailed sections below give the background for each run.
+
+**1. Degree 14 under 2⁶:7 = T(14,21)** (the smallest open degree). Resume the WLOG-fixed split, the smaller of the two existing searches. It has 136 of 256 cubes INFEASIBLE and 10 UNKNOWN at 60 s. A short pass first, to see which cubes are quick:
+```
+caffeinate -i nice -n 19 python3 nonevasive_split.py 14 --group ../outputs/groups/grp_14_21.txt --k 8 --parity \
+  --extra-fix 1093:1 --jobs 6 --cube-seconds 600 2>> ../outputs/split14_21.log
+```
+This resumes `../outputs/split_grp_14_21.txt_k8_fix1093-1.ledger`; the ledger path printed on the first log line should say so. Do not add `--ends`, which would start a different split. Then rerun with `--cube-seconds 7200` for what is still UNKNOWN. If the hard cubes resist, sub-split them as degree 15 was: pass a hard cube's FIX string with `--extra-fix` and a new `--ledger` name. The 15 runs found, at each level, a class whose value 1 kills half the sub-cubes in seconds.
+
+**1b. Degree 14, anti-self-dual only** (a fresh split, the shape that worked at 15). It is possible under T(14,21), T(14,6) and T(14,30), since no 7-set is complement-equivalent to its own complement there. It is impossible under T(14,10) = PSL(3,2), where 336 of the 3,432 7-sets are.
+```
+SELFDUAL=plain caffeinate -i nice -n 19 python3 nonevasive_split.py 14 --group ../outputs/groups/grp_14_21.txt --k 8 --ends --parity \
+  --jobs 6 --cube-seconds 300 --ledger ../outputs/split_grp_14_21.txt_k8_ends_selfdual.ledger 2>> ../outputs/split14_21_selfdual.log
+```
+Run 1 and 1b one after the other, not side by side, unless `--jobs` is split between them (e.g. 3 + 3).
+
+**2. Digraphs at n = 4** (S₄ on the 12 arcs): 134 of 140 cubes INFEASIBLE, cubes 134–139 UNKNOWN at 60 s.
+```
+caffeinate -i nice -n 19 python3 nonevasive_split.py 12 --group ../outputs/groups/grp_arcs4_S4.txt --k 8 --parity \
+  --jobs 6 --cube-seconds 3600 2>> ../outputs/split_arcs4_S4.log
+```
+The command is reconstructed: its first log lines must report `split_grp_arcs4_S4.txt_k8.ledger` and "134 cubes already settled". If they report a different ledger, or 0 settled, stop it: the cube list does not match. For the directed chiral version, use `grp_arcs4_A4.txt` (no ledger yet).
+
+**3. The other minimal survivors at degree 14:** T(14,6) = 2³:7, T(14,10) = PSL(3,2), T(14,30) = PSL(2,13). These are fresh runs, so use `--ends`. Take them one group at a time:
+```
+for g in 6 10 30; do
+  caffeinate -i nice -n 19 python3 nonevasive_split.py 14 --group ../outputs/groups/grp_14_$g.txt --k 8 --ends --parity \
+    --jobs 6 --cube-seconds 600 2>> ../outputs/split14_$g.log
+done
+```
+In the committed files T(14,6) is literally a subgroup of T(14,21) (checked). So a counterexample under 2⁶:7 is also one under 2³:7. The converse fails: 2³:7 has the larger search space and can carry a counterexample that 2⁶:7 does not. So run 3 matters if 1 finds nothing.
+
+**4. A₅ at degree 15 = T(15,5)** (optional: which groups carry counterexamples, not the status of 15). An anti-self-dual split first:
+```
+SELFDUAL=plain caffeinate -i nice -n 19 python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_5.txt --k 8 --ends --parity \
+  --jobs 6 --cube-seconds 300 --ledger ../outputs/split_grp_15_5.txt_k8_ends_selfdual.ledger 2>> ../outputs/split15_5.log
+```
+About 240,000 orbits, so the first run builds a larger /tmp label cache (a few minutes).
+
+**5. The other runs below,** each with its command in its section:
+- graph and chiral properties at n = 6;
+- the nm min–max rungs at n = 11, 13, 14;
+- the G\*(22) upper bound;
+- the OCR relaxation layers and the A₅ orbit complexes;
+- linear ARK at (4, 2, 2);
+- *Other long runs* at the end (the n = 10 forcing CSP, the 10⁶ tables, the GAP reruns).
+
+**Reading the verdict line.** "COUNTEREXAMPLE FOUND" means the counterexample is copied next to the ledger. Check it with `python3 verify_points_depth.py OUT N GROUPFILE` (points) or `python3 depth_verify.py OUT n arcs S` (arcs; slow at 12 arcs), then report it. "NO COUNTEREXAMPLE under this group" means every cube is INFEASIBLE. "UNDECIDED" means rerun with a higher `--cube-seconds`.
+
+## Setup
 
 **0. Group element files.** The ones needed below are committed in `outputs/groups/grp_N_I.txt` (every element of TransitiveGroup(N, I), 0-based, one per line). For any other group, run `gap -q -c 'NN:=15;; II:=26;;' group_elements.g`, which writes `../outputs/groups/grp_15_26.txt`. The searches build their orbit labels on first use and cache them in /tmp, about 115 MB at 15 coordinates and not committed. `nonevasive_buildlab.py` does the same step on its own.
 
