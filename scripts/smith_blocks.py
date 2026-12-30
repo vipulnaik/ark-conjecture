@@ -24,6 +24,7 @@ usage: python3 smith_blocks.py [KMAX=4] [PMAX=43] [JMAX=4] [--compare] [--constr
 """
 import sys, itertools
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 KMAX = int(args[0]) if len(args) > 0 else 4

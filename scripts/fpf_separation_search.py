@@ -13,6 +13,7 @@ if MODE == "two_foreign":
     import csv, itertools
     from sympy import isprime, factorint
     from ortools.sat.python import cp_model
+    import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
     rows={int(r['n']):int(r['L_new']) for r in csv.DictReader(open('outputs/mu_cyc_bounds_4000.csv'))}
     C2=lambda x:x*(x-1)//2
     def decomps(r):

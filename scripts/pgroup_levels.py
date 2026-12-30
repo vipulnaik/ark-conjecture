@@ -16,6 +16,7 @@ import sys, json, itertools
 from sympy import factorint
 import pynauty
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 TWO = sys.argv[1] == "2x"            # "2x m": the translations of two blocks of size m = p^a, n = 2m
 if TWO:

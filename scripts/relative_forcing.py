@@ -14,6 +14,7 @@ usage: python3 relative_forcing.py GROUPFILE N B [CAP] [--solution OUT.json] [--
 import sys, json, itertools, collections, os, ctypes, subprocess, time
 import pynauty
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 GF, N, B = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 CAP = int(sys.argv[4]) if len(sys.argv) > 4 and not sys.argv[4].startswith('--') else 200000

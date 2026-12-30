@@ -19,6 +19,7 @@ Usage: python3 type_levels6.py          (run from scripts/; about a minute)
 """
 import itertools, json, sys
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 N = 6
 PAIRS = list(itertools.combinations(range(1, N + 1), 2)); IDX = {p: i for i, p in enumerate(PAIRS)}

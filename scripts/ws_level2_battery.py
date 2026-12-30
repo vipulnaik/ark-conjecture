@@ -14,6 +14,7 @@ and when the battery is feasible, the least e_max (largest member size) is M*_OC
 """
 import json, itertools
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 N = 14; FULL = (1 << N) - 1
 lines = [l.strip().split('|') for l in open('/tmp/ws/g14.txt')]
 for k in (10, 30):

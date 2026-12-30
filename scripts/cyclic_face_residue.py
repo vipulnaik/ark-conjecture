@@ -4,6 +4,7 @@ with every face of at most J points, whose chi is = 1 (mod l)?  (l = 0 means chi
 CP-SAT over orbit classes of faces with down-closure.  Used by three_p_coverage.py and two_p_nlevel_coverage.py."""
 import itertools, functools
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 @functools.lru_cache(None)
 def classes(m, J):

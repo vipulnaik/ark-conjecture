@@ -11,6 +11,7 @@ property (K_n excluded), and mark conditions.
 usage: python3 burnside_ocr.py N  (reads /tmp/marks_N.txt from burnside_marks.g) -> ../outputs/burnside_ocr_N.txt"""
 import sys, itertools
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 N = int(sys.argv[1])
 L = open(f'/tmp/marks_{N}.txt').read().split('\n')
 reps = []; groups = []

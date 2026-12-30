@@ -13,6 +13,7 @@ INFEASIBLE proves G admits no counterexample; feasible decides nothing.
 usage: python3 rv_counting_level2.py ELEMENTFILE [LEVEL]     (default 2)"""
 import sys, ast, numpy as np
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 G = [list(ast.literal_eval(l)) for l in open(sys.argv[1]) if l.strip()]
 LEVEL = int(sys.argv[2]) if len(sys.argv) > 2 else 2
 n = len(G[0]); FULL = (1 << n) - 1; ALL = np.arange(1 << n, dtype=np.int64)

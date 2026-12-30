@@ -13,6 +13,7 @@ usage: FORCING_N=98 FORCING_TOM=groups.txt python3 forcing_big.py B [CAP] [--cor
 import sys, os, json, time, itertools
 import pynauty
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 N = int(os.environ['FORCING_N']); B = int(sys.argv[1]); CAP = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2][0] != '-' else 10**6
 CORE = '--core' in sys.argv

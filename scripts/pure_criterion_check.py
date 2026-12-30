@@ -13,6 +13,7 @@ If the pure condition fails and k is square-free, the split condition with q the
 import itertools, sys
 from sympy import factorint, divisors
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 sys.path.insert(0, '.')
 import io, contextlib
 with contextlib.redirect_stdout(io.StringIO()):

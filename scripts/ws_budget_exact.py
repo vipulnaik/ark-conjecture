@@ -12,6 +12,7 @@ from math import comb, gcd
 from functools import reduce
 from sympy import isprime, divisors
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 sys.path.insert(0, '.')
 import ws_budget_scan as WB
 L, rows, cls, readings = WB.L, WB.rows, WB.cls, WB.readings

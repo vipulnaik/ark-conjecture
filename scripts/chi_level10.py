@@ -27,6 +27,7 @@ usage: python3 chi_level10.py [CAP] [B]     (defaults 1000000, 20)
 import sys, json, itertools, time
 import pynauty, networkx as nx
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 n = int(__import__('os').environ.get('CHI_N', 10))      # CHI_N=6 reruns the n = 6 check against type_levels6.py
 TOM = __import__('os').environ.get('CHI_TOM', f'../outputs/tom{n}.txt')

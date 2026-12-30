@@ -7,6 +7,7 @@ preserving that subcube.  usage: [SELFDUAL=1] python3 nonevasive_counting6.py [0
 # exact balance, and for every cyclic p-subgroup <g> preserving the subcube, the fixed-point congruence mod p
 import json, itertools, numpy as np, sys
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 N=6; X=list(itertools.combinations(range(N),2)); m=15; idx={x:i for i,x in enumerate(X)}
 ALL=np.arange(1<<m)
 def pimg(g): return [idx[tuple(sorted((g[a],g[b])))] for a,b in X]

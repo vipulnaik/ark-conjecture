@@ -2,6 +2,7 @@ import sys, json, pickle, time, itertools, os
 import networkx as nx
 from networkx.algorithms import isomorphism as iso
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 n=10; E=list(itertools.combinations(range(n),2)); eidx={e:i for i,e in enumerate(E)}; FULL=(1<<45)-1
 HERE=os.path.dirname(os.path.abspath(__file__))
 ST=os.environ.get("N10_STATE", os.path.join(HERE,"state.pkl"))

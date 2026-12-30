@@ -8,6 +8,7 @@ Usage: nm_fixedpts.py R_MIN R_MAX [E_START]"""
 import sys, itertools, math
 import pynauty
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 def classes_upto(r, E):
     pairs = list(itertools.combinations(range(r), 2))
     def g_of(es):

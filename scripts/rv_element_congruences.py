@@ -8,6 +8,7 @@ usage: python3 rv_element_congruences.py GROUPFILE"""
 # Report, for each q-element, the G-classes of its proper nonempty fixed sets with their multiplicities.
 import sys, ast, itertools
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 G=[tuple(ast.literal_eval(l)) for l in open(sys.argv[1])]; n=len(G[0])
 def order(g):
     h=g; o=1

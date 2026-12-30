@@ -7,6 +7,7 @@ counterexample; OPTIMAL (feasible) decides nothing.  Output per group: id, order
 constraints, verdict.  usage: python3 rv_counting_degree.py N GROUPLIST"""
 import ast, sys, numpy as np
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 import sys
 n=int(sys.argv[1]); F=(1<<n)-1; ALL=np.arange(1<<n)
 pc=np.array([bin(x).count('1') for x in range(1<<n)]); sgn=np.where(pc%2==0,1,-1)

@@ -26,6 +26,7 @@ import sys, itertools, os
 from math import factorial
 import pynauty
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 MODE, n, E = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); m = n // 2
 CHECK = len(sys.argv) > 4

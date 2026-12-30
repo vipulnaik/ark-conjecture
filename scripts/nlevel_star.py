@@ -17,6 +17,7 @@ absent = 'e').
 usage: python3 nlevel_star.py FILE n B [B ...]   [--core]"""
 import sys, itertools
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 F, n, Bs = args[0], int(args[1]), [int(b) for b in args[2:]]
 E = list(itertools.combinations(range(n), 2)); m = len(E); EI = {e: i for i, e in enumerate(E)}

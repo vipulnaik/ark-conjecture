@@ -11,6 +11,7 @@ import sys, itertools
 from functools import lru_cache
 from sympy import primefactors
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 sys.path.insert(0, '.')
 from lemma_c_data import orbits, model
 def all_residues(k, c):

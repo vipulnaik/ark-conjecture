@@ -14,6 +14,7 @@ import sys, itertools
 from functools import lru_cache
 from sympy import primefactors, divisors, mobius
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 @lru_cache(maxsize=None)
 def orbits(k, c):
     seen = set(); out = []

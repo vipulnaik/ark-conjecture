@@ -63,6 +63,7 @@ def int_solvable(A, b):
 
 def n6():
     from ortools.sat.python import cp_model
+    import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
     N = 6; P = list(itertools.permutations(range(N))); e = tuple(range(N))
     mul = lambda a, b: tuple(a[b[i]] for i in range(N))
     def close(gens):

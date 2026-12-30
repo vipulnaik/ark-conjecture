@@ -6,6 +6,7 @@ the orbitals, the N*-types (nauty), and the level-1 value m*_N* (least budget wi
 complex of chi = 1 mod 3; the full set of orbitals never fits the budgets reached)."""
 import itertools, pynauty
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 # Gamma = (C7 x| C3) x (C13 x| C3) on 0..6 and 7..19 ; Oliver: P = C7, H = C7 x C13, top q = 3
 n=20
 def perm(f): return [f(x) for x in range(n)]

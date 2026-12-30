@@ -6,6 +6,7 @@ for some split of the primes of Q, by CP-SAT on each side (lemma_c_data.model).
 usage: python3 join_close.py -> ../outputs/join_close.txt"""
 import ast, sys
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 sys.path.insert(0, '.')
 from lemma_c_data import model
 def hit(k, cap, q):

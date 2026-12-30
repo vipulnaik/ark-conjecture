@@ -46,6 +46,7 @@ if False:
 
 # exact values for the candidates
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 def nstar_acts(orbs,n):
     pairs=[frozenset(p) for p in itertools.combinations(range(n),2)]; pid={p:n+i for i,p in enumerate(pairs)}
     N=n+len(pairs)+len(orbs); adj={i:[] for i in range(N)}

@@ -16,6 +16,7 @@ import itertools
 from fractions import Fraction
 import numpy as np, pynauty
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 def frank(rows):
     M = [[Fraction(x) for x in r] for r in rows]; rk = 0

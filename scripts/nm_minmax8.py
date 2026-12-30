@@ -5,6 +5,7 @@ constraint runs over its fixed graphs with <= E edges. Usage: nm_minmax8.py n E"
 import sys, itertools, math
 import pynauty
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 from nm_ladder import primes_upto, young_sylow_candidates, group_elements, edge_orbits
 from nm_exhaustive import subgroups
 n, E = int(sys.argv[1]), int(sys.argv[2])

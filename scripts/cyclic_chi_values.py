@@ -55,6 +55,7 @@ def chi_values(k):
 
 def attainable(k, target=1):
     from ortools.sat.python import cp_model
+    import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
     seen, orbs = orbits(k)
     M = cp_model.CpModel(); X = [M.NewBoolVar(f"x{i}") for i in range(len(orbs))]
     M.Add(X[seen[(1 << k) - 1]] == 0)

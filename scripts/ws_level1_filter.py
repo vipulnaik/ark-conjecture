@@ -4,6 +4,7 @@ N*_G(H)-invariant proper complex on H-orbits meeting H's condition (chi = 1 if e
 every nontrivial monotone G-invariant function is evasive (threshold-beyond-mu.md §1.1, run in §8.1)."""
 import json, itertools
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 from collections import defaultdict
 res=defaultdict(list)
 for l in open('/tmp/ws/lvl1.txt'):

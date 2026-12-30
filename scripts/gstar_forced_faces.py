@@ -10,6 +10,7 @@ are FORCED, and the graphs they span must lie in every chi = 1 property with e_m
 usage: python3 gstar_forced_faces.py p"""
 import sys, itertools
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 p = int(sys.argv[1]); m = p; n = 2 * m
 sys.argv = ['x', '2x', str(m)]
 src = open('pgroup_levels.py').read().split('\nif TWO:\n    (pp')[0]

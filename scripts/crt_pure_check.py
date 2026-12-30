@@ -11,6 +11,7 @@ usage: python3 crt_pure_check.py KMIN KMAX  -> ../outputs/crt_pure_check.txt"""
 import sys
 from sympy import factorint
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 sys.path.insert(0, '.')
 from lemma_c_data import orbits, model
 def residues(k, c, p, pure):

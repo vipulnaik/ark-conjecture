@@ -3,6 +3,7 @@
 # (one CP-SAT feasibility call per candidate value).  Writes /tmp/vsets.json.
 import itertools, sys, json
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 def model(m):
     J=(m-1)//2
     faces=[frozenset(c) for j in range(1,J+1) for c in itertools.combinations(range(m),j)]

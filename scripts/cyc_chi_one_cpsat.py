@@ -4,6 +4,7 @@ all C_m-orbits of proper subsets (closure as implications).  usage: python3 cyc_
 Result (outputs/cyc_chi_one.txt): m = 6, 10, 14, 15, 18, 20 no; m = 12 yes."""
 import itertools, sys
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 def orbits(m):
     seen=set(); orbs=[]
     for r in range(1,m):

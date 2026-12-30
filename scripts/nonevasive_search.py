@@ -21,6 +21,7 @@ usage: python3 nonevasive_search.py N [--matched] [--chiral] [--arcs] [--group F
 import sys, itertools, os, time
 import numpy as np
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 N = int(sys.argv[1]); ARCS = '--arcs' in sys.argv; CHIRAL = '--chiral' in sys.argv
 X = list(itertools.permutations(range(N), 2)) if ARCS else list(itertools.combinations(range(N), 2)); m = len(X); idx = {x: i for i, x in enumerate(X)}

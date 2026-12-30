@@ -18,6 +18,7 @@ usage: python3 nlevel_coupled6.py      (reads /tmp/gens_6.txt from GAP; see khie
 """
 import itertools, sys
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 n = 6
 E = list(itertools.combinations(range(n), 2)); m = len(E); EI = {e: i for i, e in enumerate(E)}
 P = list(itertools.permutations(range(n)))

@@ -22,6 +22,7 @@ appends one line to ../outputs/forcing_exact_<ACTION><N>.txt"""
 import sys, json, time, math, itertools
 import pynauty
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 TOM, N, ACT, B = sys.argv[1], int(sys.argv[2]), sys.argv[3], int(sys.argv[4])
 import os

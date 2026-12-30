@@ -12,6 +12,7 @@ one cyclic subgroup each of order 5, 7, and one cyclic 2-subgroup per type of el
 usage: python3 linear_ark_42.py [MAXORB]"""
 import sys, os, itertools, numpy as np
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 MAXORB = int(sys.argv[1]) if len(sys.argv) > 1 else 14
 # --- GL(4,2) acting on points (nonzero vectors 1..15) and lines
 def mul(M, v):                       # M: 4 column vectors (ints); v: int

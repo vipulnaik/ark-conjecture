@@ -11,6 +11,7 @@ Closure is exact: class(X) -> class(X minus one line), over every line of a repr
 usage: python3 linear_ark_42_ladder.py [BMAX]   (default 9)"""
 import sys, os, itertools, numpy as np
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 BMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 9
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, 'linear_ark_42.py')).read()

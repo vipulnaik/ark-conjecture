@@ -93,6 +93,7 @@ def levels(n, p, gens, do_N):
 
 def minmax(n, allH, with_bal):
     from ortools.sat.python import cp_model
+    import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
     E = pairs(n)
     N = len(E)
     cls = {}

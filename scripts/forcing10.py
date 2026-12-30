@@ -24,6 +24,7 @@ import chi_level10 as C
 sys.argv = sys_argv
 import networkx as nx
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 rows = []
 for line in open(os.environ.get('FORCING_TOM', f'../outputs/tom{N}.txt')):
     p = line.strip().split('|')

@@ -5,6 +5,7 @@ feasibility at the given budgets; with SHOW=1, a solution with fewest true class
 import sys, itertools, math
 import pynauty
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 import os
 SHOW = os.environ.get('SHOW') == '1'
 n = int(sys.argv[1]); budgets = [int(x) for x in sys.argv[2:]]

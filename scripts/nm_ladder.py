@@ -259,6 +259,7 @@ def analyse(n, name, p, gens, do_N):
 def global_and_cr(n, cands):
     """All graphs on n vertices by iso class; global balance and simultaneous congruences."""
     from ortools.sat.python import cp_model
+    import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
     E = pairs(n)
     N = len(E)
     cls = {}

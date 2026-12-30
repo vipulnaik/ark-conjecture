@@ -13,6 +13,7 @@ Usage: python3 cyclic_chi_product.py      (the undecided k of mu_cyc_bounds.py b
 """
 from math import gcd
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 sys.path.insert(0, '.')
 import mu_cyc_bounds as M
 from sympy import primerange

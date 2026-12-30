@@ -1166,3 +1166,13 @@ Each section is appended at the end of its note, so nothing is renumbered.
   - an anti-self-dual f is possible at degree 14 under T(14,21), T(14,6) and T(14,30), since no 7-set is equivalent to its complement there;
   - it is impossible under T(14,10) = PSL(3,2), where 336 of the 3,432 7-sets are equivalent to their complements;
   - T(14,6) is literally a subgroup of T(14,21) in the committed group files.
+
+## 128. The OR-Tools deprecation flood
+
+- **The problem.** On the laptop, the degree-15 run filled `/tmp/nonevasive_split` with about 222 GB, mostly one repeated line: OR-Tools' "NewBoolVar is a deprecated function" warning.
+- **The cause** (read in `cp_model.py`). When its `enable_warnings` switch is on, the deprecation wrapper warns and then calls `warnings.simplefilter("default", DeprecationWarning)`. That resets Python's once-per-location registry, so the warning prints on every call, about 94 bytes a time, and a filter set by the script is undone by the next call.
+- **The fix.**
+  - `ortools_quiet.py` replaces `cp_model`'s reference to the `warnings` module with a no-op, and turns `enable_warnings` off if the switch exists. All 61 scripts that import OR-Tools now import it right after.
+  - Test with warnings forced on: 1,000 deprecated calls write 94,000 bytes without it and 0 with it.
+- **Splitter.** `nonevasive_split.py` now deletes an INFEASIBLE cube's scratch log and OUT file as soon as the ledger has the row, and cuts any other per-cube log over 5 MB to its last 1 MB. Smoke-tested on the degree-6 A₄ group: the INFEASIBLE cubes' files are gone, and the OPTIMAL cube's are kept.
+- **`LONG_RUNS.md`** says `/tmp/nonevasive_split` is safe to delete whenever no split is running.

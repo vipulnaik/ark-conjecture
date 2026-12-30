@@ -10,6 +10,7 @@ import itertools, random, sys
 sys.path.insert(0, '.')
 from lemma_c_data import orbits, model
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 M, psi = model(9, 4); M.Add(psi[1] == 30)
 S = cp_model.CpSolver(); S.parameters.num_workers = 2; assert S.Solve(M) in (cp_model.OPTIMAL, cp_model.FEASIBLE)
 orbs = orbits(9, 4)

@@ -4,6 +4,7 @@ congruence (no fusion, or G-fusion; in an abelian G the N, N* and iso levels all
 (CR), + exact balance, + balance on both halves at point 0. Also reports whether matched endpoints is
 forced at each rung and Illies's own e_max. Usage: nm_z12.py"""
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 N = 12; FULL = (1 << N) - 1
 rot = lambda m, k: ((m << k) | (m >> (N - k))) & FULL
 cls = {}

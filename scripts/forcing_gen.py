@@ -23,6 +23,7 @@ appends one line to ../outputs/forcing_<ACTION><N>.txt"""
 import sys, json, time, itertools, collections
 import pynauty
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 TOM, N, ACT, B = args[0], int(args[1]), args[2], int(args[3])

@@ -13,7 +13,8 @@ Rerunning the same command skips every cube already in the ledger with status IN
 never-attempted cubes first and then retries the UNKNOWN ones (time limit hit), with the --cube-seconds in force, so
 raise --cube-seconds when only UNKNOWN cubes remain.  The ledger lives in outputs/ by default (commit it: it is the
 resume point); per-cube logs and OUT files go to /tmp/nonevasive_split/ (scratch), and a counterexample is copied next
-to the ledger.  Kill the driver at any time (Ctrl-C): running cubes
+to the ledger.  Per-cube files of INFEASIBLE cubes are deleted as soon as the ledger has the row, and any other
+per-cube log over 5 MB is cut to its last 1 MB.  Kill the driver at any time (Ctrl-C): running cubes
 are lost, settled ones are kept.  The cube list depends only on the group and K, so keep K fixed across reruns.
 VERDICT: any cube OPTIMAL -> a counterexample exists (that job's OUT file holds it; check with depth_verify.py);
 all 2^K cubes INFEASIBLE -> no counterexample under this group.
@@ -89,6 +90,13 @@ def run(i):
     st = 'ERROR'
     for line in r.stdout.splitlines():
         if 'endpoints:' in line: st = line.split('endpoints:')[1].split()[0]
+    lp = os.path.join(LDIR, f'cube{i}.log')
+    if st == 'INFEASIBLE':   # scratch only: the ledger row is the record, so free the disk at once
+        for p in (lp, os.path.join(LDIR, f'cube{i}.out')):
+            if os.path.exists(p): os.remove(p)
+    elif os.path.exists(lp) and os.path.getsize(lp) > 5 * 2 ** 20:   # keep the last 1 MB of a big log
+        with open(lp, 'rb') as fh: fh.seek(-2 ** 20, 2); tail = fh.read()
+        with open(lp, 'wb') as fh: fh.write(b'[... truncated to the last 1 MB ...]\n' + tail)
     return i, st, time.time() - ts
 counts = {'INFEASIBLE': sum(v == 'INFEASIBLE' for v in done.values())}
 with open(LEDGER, 'a') as led, ThreadPoolExecutor(a.jobs) as ex:

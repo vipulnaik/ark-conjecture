@@ -3,6 +3,7 @@
 # (k-1)/2 points and chi = 1?  CP-SAT over orbit classes of faces, down-closure.  usage: python3 cyclic_chi_one_small_faces.py k
 import itertools, sys
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 k=int(sys.argv[1]); J=(k-1)//2
 faces=[frozenset(c) for j in range(1,J+1) for c in itertools.combinations(range(k),j)]
 orb={}; rep=[]

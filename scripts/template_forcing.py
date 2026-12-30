@@ -15,6 +15,7 @@ usage: python3 template_forcing.py GROUPFILE N TEMPLATES.json [CAP] [--solution 
 import sys, json, itertools, collections, os, ctypes, subprocess, time
 import pynauty
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 GF, N, TF = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 CAP = int(sys.argv[4]) if len(sys.argv) > 4 and not sys.argv[4].startswith('--') else 200000

@@ -5,6 +5,7 @@ isomorphism classes of orbitals (networkx), and both least budgets by CP-SAT wit
 """
 import itertools, random, sys, networkx as nx
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 def compose(a,b): return tuple(a[b[i]] for i in range(len(a)))
 def gen(gens,n):
     G={tuple(range(n))};f=list(G)

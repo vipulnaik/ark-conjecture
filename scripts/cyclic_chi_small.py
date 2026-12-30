@@ -7,6 +7,7 @@ INFEASIBLE says nothing about larger faces.
 Usage: python3 cyclic_chi_small.py k S [seconds]     e.g. 30 5 -> FEASIBLE (session-log-17 Part 9)
 """
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 k=int(sys.argv[1]); S=int(sys.argv[2])
 def canon(fs):
     return min(tuple(sorted((x+s)%k for x in fs)) for s in range(k))

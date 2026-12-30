@@ -23,6 +23,7 @@ usage: python3 cyclic_chi_witness_check.py [--modq] [--cert] [--product] [--pull
 """
 import ast, itertools, os, random, sys
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'outputs')

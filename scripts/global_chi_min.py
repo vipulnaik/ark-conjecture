@@ -18,6 +18,7 @@ import sys, itertools
 from math import factorial
 import pynauty
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 SMAX = int(sys.argv[1]); NS = [int(x) for x in sys.argv[2:]]
 TL = 300.0

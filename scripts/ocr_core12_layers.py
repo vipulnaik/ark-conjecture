@@ -11,6 +11,7 @@ For each B it reports: linear (Q), lattice (Z, exact HNF; obstructing primes), 0
 usage: python3 ocr_core12_layers.py   (about a minute)"""
 import sys, os, io, contextlib, itertools, json, re, tempfile
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 from fractions import Fraction
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))

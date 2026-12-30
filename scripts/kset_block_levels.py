@@ -17,6 +17,7 @@ import itertools
 from collections import Counter
 import pynauty
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 K = 3
 

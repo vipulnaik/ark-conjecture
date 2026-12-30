@@ -20,6 +20,7 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 GF, N, ACT, SYM = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
 MAXSOL = int(sys.argv[5]) if len(sys.argv) > 5 else 10000

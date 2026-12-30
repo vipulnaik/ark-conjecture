@@ -11,6 +11,7 @@ import sys, itertools
 from math import comb, gcd
 from functools import reduce
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 MAXU = int(sys.argv[1]) if len(sys.argv) > 1 else 14
 src = open('ws_gapclose_pp.py').read(); exec(src[:src.index("open_cfg = []")])
 def weights(a, cfg):

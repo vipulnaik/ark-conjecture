@@ -21,6 +21,7 @@ import sys, itertools
 from math import factorial, prod
 from collections import Counter
 from ortools.sat.python import cp_model
+import ortools_quiet  # noqa: F401  (stops OR-Tools' per-call deprecation flood; see the module)
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 PMAX = int(args[0]) if args else 31
