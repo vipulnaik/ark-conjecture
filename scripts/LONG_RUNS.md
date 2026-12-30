@@ -16,13 +16,6 @@ The session container stops processes after ten minutes in the foreground or thi
 
 All commands run from `scripts/`. The prefix `caffeinate -i nice -n 19` keeps a Mac awake and the desktop responsive; `--jobs 6` is the M5 Air setting (see Calibration). Every split run resumes from its ledger, so rerunning the same command after an interruption, or with a higher `--cube-seconds`, continues where it stopped. Commit the ledgers and logs in `../outputs/` as they grow. The detailed sections below give the background for each run.
 
-**0. Verify Henriksson's Lean proof** (`notes/henriksson-counterexample.md`; not run in the cloud, where a safety check blocked the build). It is outside this repo; it needs elan and a Mathlib cache of a few GB:
-```
-git clone https://github.com/ad-he-nx/rivest-vuillemin-lean && cd rivest-vuillemin-lean
-lake exe cache get && lake build Challenge Solution && python3 scripts/audit.py
-```
-Success means the build completes and `Solution.lean` prints only `propext`, `Classical.choice` and `Quot.sound` for the three theorems. Record the outcome in the note's status table.
-
 **1. Degree 14 under 2⁶:7 = T(14,21)** (the smallest open degree). Resume the WLOG-fixed split, the smaller of the two existing searches. It has 136 of 256 cubes INFEASIBLE and 10 UNKNOWN at 60 s. A short pass first, to see which cubes are quick:
 ```
 caffeinate -i nice -n 19 python3 nonevasive_split.py 14 --group ../outputs/groups/grp_14_21.txt --k 8 --parity \

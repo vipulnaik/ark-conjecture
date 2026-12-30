@@ -6,7 +6,7 @@
 
 | claim | standing |
 |---|---|
-| a nonconstant monotone weakly symmetric f with D(f) ≤ m − 1 exists | **claimed**, with a Lean proof; **not independently reviewed** (the repo says so). The Lean statements in `Challenge.lean` were read here and are faithful. The build was **not run here**: a safety check blocked it in the cloud session |
+| a nonconstant monotone weakly symmetric f with D(f) ≤ m − 1 exists | **claimed**, with a Lean proof; **not independently reviewed** (the repo says so). The Lean statements in `Challenge.lean` were read here and are faithful. **Built and audited on Vipul's laptop** (§7): the three theorems depend only on `propext`, `Classical.choice` and `Quot.sound`, and the proof library's statements and definitions match `Challenge.lean`'s, by manual comparison (the `lake comparator` step was not run) |
 | D(f_n) ≤ n^{1−ε} along n = m^j | follows from the first claim by Kulkarni's iteration (ITCS 2013), as the paper says |
 | the size of m | **computed here** (§3), from the Lean proof terms; the paper does not evaluate it |
 | the existential ladder collapse (§2) | **an inference here**, not in the paper; two points to check are listed |
@@ -261,3 +261,19 @@ So primitive groups admit contractible seeds and non-monotone mismatched counter
 - **Disclosed AI assistance.** `formalization.yaml` and the paper's "Use of AI tools" section credit GPT-6.3 Astra (OpenAI) with assistance in "the research, programs and draft", and GPT-6 via OpenAI Codex with the Lean 4.35 port, the standalone statements and the submission material. The paper states that the author is responsible for the content.
 - **The author works at scale.** The GitHub account ad-he-nx holds dozens of further Lean repositories from December 2026 alone, most on named open problems or known results across unrelated fields: the Moore bound, Gilbert–Pollak, Brocard–Ramanujan, Erdős #462, Shelah's universality spectrum, halving lines, and others. It also has many "roadmap" pull requests to TauCetiProject. The project's internal name, `UP0693`, looks like an identifier from a problem catalogue.
 - **The parallel claim.** Adiprasito, Benedetti and Menara announced a counterexample in talks at Miami (April 2026) and at Combinatorial Algebraic Topology & Applications IV in Pisa (23 June 2026; abstract at https://indico.sns.it/event/134/contributions/1080/). Their paper, "On the Topological Evasiveness Conjecture", is listed as in preparation on Benedetti's publications page (https://www.math.miami.edu/~bruno/publications.html), and no slides are posted. Henriksson cites it, describes it only as "a complex of very high dimension", and says his proof is "independent of their announced result". That is a claim about provenance, not that the construction differs.
+- **Our verification run.** Run on Vipul's M5 Air (macOS), since a safety check blocked the build in the cloud session. Each command was run separately:
+  ```
+  git clone git@github.com:ad-he-nx/rivest-vuillemin-lean.git
+  cd rivest-vuillemin-lean
+  lake exe cache get
+  lake build Challenge Solution
+  python3 scripts/audit.py
+  ```
+  - **`lake exe cache get`** installed the pinned toolchain (Lean 4.35.0), fetched the pinned Mathlib and its dependencies, and downloaded 9,031 cache files. The checkout then took 7.2 GB, almost all of it in `.lake/`; the repository itself is about 0.4 MB.
+  - **`lake build Challenge Solution`** completed (2,092 jobs, no errors). The warnings were the three expected `sorry` placeholders in `Challenge.lean`, deprecated Mathlib names and imports, a `let`/`letI` style lint and one unused `simp` argument; none affects correctness. `Solution.lean` reported that `UP.theorem_one`, `UP.UP0693_counterexample` and `UP.not_UP0693` each depend only on `propext`, `Classical.choice` and `Quot.sound`. No `sorryAx` and no `Lean.ofReduceBool` (`native_decide`) appear.
+  - **`scripts/audit.py`** checked 18 Lean files and 3 comparison targets. It reruns `lean --trust=0` on `Solution.lean` and confirms the same axiom report: "All selected proofs use only permitted axioms."
+- **What the run does and does not establish.** `Solution.lean` imports the proof library `UP0693`, not `Challenge`, and `scripts/check.py` enforces that. So the axiom audit certifies the library's own copies of the three theorems. Matching them to `Challenge.lean` is the job of `lake comparator`, the last step of `scripts/verify-comparator.sh`. It needs `bwrap` (Linux only) and was not run. In its place, the definitions (`Tree`, `Tree.eval`, `Tree.depth`, `Boolean`, `Nonconstant`, `WeaklySymmetric`, `Tree.run`, `Computes`, `depths`, `D`, `Required`) and the three statements in `UP0693/Tree.lean` and `UP0693/Boolean.lean` were compared with `Challenge.lean` here and are textually identical apart from docstrings.
+  - The library adds only `Fintype` and `Decidable` instances on internal types, so `Monotone` keeps Mathlib's pointwise order on `Bool`.
+  - Beyond `check.py`'s ban on `sorry`, `admit`, `sorryAx` and `native_decide`, a search of the proof files found no `axiom`, `implemented_by`, `extern`, `unsafe`, `opaque`, `csimp`, `macro`, `elab`, `#eval` or `run_cmd`.
+  - `check.py`'s source hashes sit in the same repository, so they detect later changes but are not independent evidence.
+  - What remains trusted: Lean's kernel and Mathlib. The 15 proof files were not read; the kernel check covers them.

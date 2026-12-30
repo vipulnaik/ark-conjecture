@@ -1288,3 +1288,8 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - Added `pending-checks.md` A56. No tier in the arithmetic table supplies structured (η = 1) groups, so s(n) has no proved lower bound short of (BCG).
 - Vipul pointed out that density and Weil still bound **s′**. KST and Weil give balanced bicliques of size about log n / log k in a foreign class of index k. That is constant under every tier except Elliott–Halberstam almost-all, where it grows past every constant. Logarithmic s′ needs index n^{o(1)}; linear needs (BCG).
 - The open gap is log n versus n^δ. The item records three routes. Summary line added to §9.7.
+
+## 140. Henriksson's Lean proof built and audited
+- Vipul ran the build on the M5 Air: SSH clone, then `lake exe cache get`, `lake build Challenge Solution` and `python3 scripts/audit.py`, each separately. The build completed (2,092 jobs). The three theorems depend only on `propext`, `Classical.choice` and `Quot.sound`, and the warnings are deprecations and style lints. The checkout is 7.2 GB, almost all of it `.lake/`.
+- `lake comparator` (Linux only) was not run. In its place, the proof library's definitions and statements were compared with `Challenge.lean` by hand (identical), and the proof files were searched for escape hatches (none).
+- Recorded in `henriksson-counterexample.md` (status row and §7). Item 0 removed from `LONG_RUNS.md`.
