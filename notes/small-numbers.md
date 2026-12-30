@@ -52,7 +52,7 @@
 | 11 | evasive (RV) | evasive (RV) |
 | **12** | evasive. T(12,162) is settled by bi-resistance (`mtn` §4) | **counterexample**: Illies (1978), ℤ/12 on a 3 × 4 torus grid (`mtn` §5b, `illies12.py`). Often misquoted as monotone; it is not. The composition of the N = 6 example with blocks of size 2 also works (D = 10). |
 | 13 | evasive (RV) | evasive (RV) |
-| **14** | **open by these methods** at T(14,10) = PSL(3,2) and T(14,30) = PSL(2,13), which admit bi-resistant properties. `mtn` §3 records the literature's verification range as N ≤ 14. | Lovász–Young assert one; it has not been constructed. Counting leaves 13 of 63 groups; the minimal ones are 2³:7, PSL(3,2) and PSL(2,13) (`rv-mismatched-endpoints.md`). |
+| **14** | **open by these methods** at T(14,10) = PSL(3,2) and T(14,30) = PSL(2,13), which admit bi-resistant properties. `mtn` §3 records the literature's verification range as N ≤ 14. | **counterexample**: under T(14,21) = 2⁶:7 and its subgroup T(14,6) = 2³:7, with D = 13, checked independently (`verify_points_depth.py`). This constructs the one Lovász–Young assert. PSL(3,2) and PSL(2,13) are not searched (`rv-mismatched-endpoints.md` §4). |
 | 15 | beyond the `mtn` scan (degrees 4–14). A counterexample to the monotone conjecture is **claimed** at an astronomically large m (Henriksson, `henriksson-counterexample.md`); only m ≥ 15 is known for the least one | **counterexample**, the first at an odd degree: under T(15,26) = 3⁴:5, an anti-self-dual f with D = 14, checked independently (`verify_points_depth.py`). Counting rules out 86 of the 104 groups, including every group with a regular C₁₅; A₅ = T(15,5) is not searched (`rv-mismatched-endpoints.md` §4) |
 | 16 | evasive (RV) | evasive (RV) |
 | 17 | evasive (RV) | evasive (RV) |
@@ -441,7 +441,7 @@ Each entry runs through the settings in the order of §§1–6: weakly symmetric
 | 3-uniform | 286 | ≥ 52 ᴸ | not recorded | not computed |
 
 **n = 14.**
-- W: monotone **open by these methods** (PSL(3,2), PSL(2,13)). Mismatched: Lovász–Young assert a counterexample, unconstructed.
+- W: monotone **open by these methods** (PSL(3,2), PSL(2,13)). Mismatched: **counterexample** under 2⁶:7 and 2³:7 (D = 13).
 - G, C: open.
 - D, DC: not examined.
 - 3U: not settled.

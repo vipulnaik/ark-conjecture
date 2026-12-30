@@ -16,19 +16,12 @@ The session container stops processes after ten minutes in the foreground or thi
 
 All commands run from `scripts/`. The prefix `caffeinate -i nice -n 19` keeps a Mac awake and the desktop responsive; `--jobs 6` is the M5 Air setting (see Calibration). Every split run resumes from its ledger, so rerunning the same command after an interruption, or with a higher `--cube-seconds`, continues where it stopped. Commit the ledgers and logs in `../outputs/` as they grow. The detailed sections below give the background for each run.
 
-**1. Degree 14 under 2⁶:7 = T(14,21)** (the smallest open degree). Resume the WLOG-fixed split, the smaller of the two existing searches. It has 136 of 256 cubes INFEASIBLE and 10 UNKNOWN at 60 s. A short pass first, to see which cubes are quick:
+**1. Degree 14: the other minimal survivors (optional).** Degree 14 is settled: the WLOG-fixed split under 2⁶:7 found a counterexample in cube 151 (`notes/rv-mismatched-endpoints.md` §4). It also works under 2³:7. What remains is the group-by-group picture at PSL(2,13) = T(14,30) and PSL(3,2) = T(14,10). Neither contains 2³:7. Try PSL(2,13) first; it is the larger group, so it has fewer orbits:
 ```
-caffeinate -i nice -n 19 python3 nonevasive_split.py 14 --group ../outputs/groups/grp_14_21.txt --k 8 --parity \
-  --extra-fix 1093:1 --jobs 6 --cube-seconds 600 2>> ../outputs/split14_21.log
+caffeinate -i nice -n 19 python3 nonevasive_split.py 14 --group ../outputs/groups/grp_14_30.txt --k 8 --parity \
+  --jobs 6 --cube-seconds 600 2>> ../outputs/split14_30.log
 ```
-This resumes `../outputs/split_grp_14_21.txt_k8_fix1093-1.ledger`; the ledger path printed on the first log line should say so. Do not add `--ends`, which would start a different split. Then rerun with `--cube-seconds 7200` for what is still UNKNOWN. If the hard cubes resist, sub-split them as degree 15 was: pass a hard cube's FIX string with `--extra-fix` and a new `--ledger` name. The 15 runs found, at each level, a class whose value 1 kills half the sub-cubes in seconds.
-
-**1b. Degree 14, anti-self-dual only** (a fresh split, the shape that worked at 15). It is possible under T(14,21), T(14,6) and T(14,30), since no 7-set is complement-equivalent to its own complement there. It is impossible under T(14,10) = PSL(3,2), where 336 of the 3,432 7-sets are.
-```
-SELFDUAL=plain caffeinate -i nice -n 19 python3 nonevasive_split.py 14 --group ../outputs/groups/grp_14_21.txt --k 8 --ends --parity \
-  --jobs 6 --cube-seconds 300 --ledger ../outputs/split_grp_14_21.txt_k8_ends_selfdual.ledger 2>> ../outputs/split14_21_selfdual.log
-```
-Run 1 and 1b one after the other, not side by side, unless `--jobs` is split between them (e.g. 3 + 3).
+Check any counterexample with `python3 verify_points_depth.py OUT 14 ../outputs/groups/grp_14_30.txt`.
 
 **1c. Exact collapsibility of the contractible chiral n = 6 complexes** (`notes/henriksson-counterexample.md` §3.2, `notes/orbital-evasiveness-notes.md` §7.9). In the cloud, CP-SAT returned UNKNOWN at 1,500 s on 2 cores. Start with the control, solution 395, which is certified non-collapsible and must come out INFEASIBLE; that tells you whether the encoding can finish at all. Then try solution 393, one of the 156 undecided:
 ```

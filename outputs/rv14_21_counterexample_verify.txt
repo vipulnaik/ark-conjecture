@@ -1,0 +1,12 @@
+group: order 448, closed, transitive on 14 points
+f: 8416 members, G-invariant=True, f(empty)=1, f(full)=0, anti-self-dual=False
+control OR:       D = 14 of N = 14 (evasive)
+control dictator: D = 1 of N = 14 (non-evasive)
+f:                D = 13 of N = 14 (non-evasive)
+
+# the same f (all 8416 members listed) under T(14,6) = 2^3:7, a transitive subgroup of T(14,21):
+group: order 56, closed, transitive on 14 points
+f: 8416 members, G-invariant=True, f(empty)=1, f(full)=0, anti-self-dual=False
+control OR:       D = 14 of N = 14 (evasive)
+control dictator: D = 1 of N = 14 (non-evasive)
+f:                D = 13 of N = 14 (non-evasive)

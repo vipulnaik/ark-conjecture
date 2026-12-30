@@ -1293,3 +1293,9 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - Vipul ran the build on the M5 Air: SSH clone, then `lake exe cache get`, `lake build Challenge Solution` and `python3 scripts/audit.py`, each separately. The build completed (2,092 jobs). The three theorems depend only on `propext`, `Classical.choice` and `Quot.sound`, and the warnings are deprecations and style lints. The checkout is 7.2 GB, almost all of it `.lake/`.
 - `lake comparator` (Linux only) was not run. In its place, the proof library's definitions and statements were compared with `Challenge.lean` by hand (identical), and the proof files were searched for escape hatches (none).
 - Recorded in `henriksson-counterexample.md` (status row and §7). Item 0 removed from `LONG_RUNS.md`.
+
+## 141. Degree 14 settled: a counterexample under 2⁶:7
+- **The run.** Vipul resumed the WLOG-fixed K = 8 split under T(14,21) on the M5 Air (600 s per cube, 6 jobs). Cube 151 came back OPTIMAL after 212 s (`outputs/split_grp_14_21.txt_k8_fix1093-1_cube151.out`, 152 class representatives).
+- **Checked independently** (`verify_points_depth.py`; `outputs/rv14_21_counterexample_verify.txt`). Order 448, closed and transitive; 8,416 members; f(∅) = 1, f(X) = 0; not anti-self-dual; D = 13. The controls behave.
+- **Also under 2³:7 = T(14,6), a minimal survivor.** Its group file is contained in T(14,21)'s, and the check with all members listed gives D = 13. A first run that closed only the representatives under the smaller group built a different function (5,048 members, D = 14). Noted in §4, so that check is not misread.
+- **Consequences.** Every degree up to 19 is settled. The 2^{q−1}:q guess holds at q = 7. The Lovász–Young counterexample is now constructed. Recorded in `rv-mismatched-endpoints.md` (status line, table, §4) and `small-numbers.md`. `LONG_RUNS.md` items 1 and 1b are replaced by an optional run on PSL(2,13) and PSL(3,2).

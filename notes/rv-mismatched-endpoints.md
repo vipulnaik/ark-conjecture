@@ -10,7 +10,7 @@ The prime-power proof is the class-equation argument: orbits off the fixed set o
 
 ## 1. Status by degree
 
-The settled degrees are all those up to 19 except 14. **15 is the first odd degree known to carry a counterexample.**
+**Every degree up to 19 is now settled.** 14 was the last: it carries a counterexample under 2⁶:7, and so under its transitive subgroup 2³:7 (§4). **15 is the first odd degree known to carry a counterexample.**
 
 | N | status | groups carrying a counterexample | source |
 |---|---|---|---|
@@ -18,7 +18,7 @@ The settled degrees are all those up to 19 except 14. **15 is the first odd degr
 | **6** | **counterexample**, the smallest | exactly one: A₄ = 2²:3 on the 6 edges of K₄ (eight functions, D = 5) | §2.1; `rv_search.c`, `rv6_a4.py` |
 | **10** | **counterexample**; **complete** | exactly two: A₅ on the 10 pairs of [5], and 2⁴:5. The other 43 transitive groups admit none: 37 by counting, 6 by exact search. | §2.2, §2.3; `outputs/rv_degree10_exact.txt` |
 | **12** | counterexample | Illies (ℤ/12 on a 3 × 4 grid, full group S₃ × D₄); also the composition of the N = 6 example | `monotone-transitive-note.md` §5b |
-| **14** | **open** | counting leaves 13 of 63 groups. Minimal survivors: 2³:7, PSL(3,2), PSL(2,13). Lovász–Young assert a counterexample, never constructed. | §4 |
+| **14** | **counterexample** | 2⁶:7 = T(14,21), hence also its transitive subgroup 2³:7 = T(14,6), a minimal survivor: f with f(∅) = 1, f(X) = 0, D = 13, not anti-self-dual. PSL(3,2) and PSL(2,13), the other minimal survivors, are not searched. Counting leaves 13 of 63 groups. This constructs the counterexample Lovász–Young assert. | §4 |
 | **15** | **counterexample**, the first at an odd degree | 3⁴:5 = T(15,26): an anti-self-dual f with D = 14. A₅ = T(15,5), the other minimal survivor, has not been searched. Counting rules out 86 of the 104 groups. | §4 |
 | 18 | counterexample (multiple of 6) | — | §2.4 |
 | **21** | open | counting leaves 19 of 164; minimal survivors 3⁶:7 and PSL(3,4). Not searched. | §4 |
@@ -412,7 +412,8 @@ Its outputs are in `outputs/rv_counting_degree{6,10,12,14,15,21}.txt`. A counter
 
 **The 2^{q−1}:q guess.** Does 2^{q−1}:q on 2q points carry a counterexample for every odd prime q? Yes at q = 3 and 5. At **q = 7** (T(14,21)):
 - K = 8 split, 256 cubes (`outputs/split_grp_14_21.txt_k8.ledger`). By the sensitivity fact only cubes 128–191 are genuine candidates. 128–135 are INFEASIBLE; 136–163 each hit limits of 45–200 s.
-- Fixing the transversal choice WLOG did not help.
+- Fixing the transversal choice WLOG did not help at first. Its K = 8 split (`outputs/split_grp_14_21.txt_k8_fix1093-1.ledger`) had 136 of 256 cubes INFEASIBLE and 10 UNKNOWN at 60 s.
+- **Result: a counterexample.** Resumed on the laptop at 600 s per cube with 6 jobs, the same split found one in cube 151 after 212 s (`outputs/split_grp_14_21.txt_k8_fix1093-1_cube151.out`, 152 class representatives; log `outputs/split14_21.log`). So **the guess holds at q = 7**.
 
 **Degree 15.**
 - **Result: a counterexample under 3⁴:5.** It was found by the anti-self-dual sub-split of cube 227, in sub-cube 113 of the 265720 = 0 branch (`outputs/split_grp_15_26.txt_k8_ends_selfdual_cube227_hard_k8_cube113.out`, 112 class representatives).
@@ -435,7 +436,13 @@ Its outputs are in `outputs/rv_counting_degree{6,10,12,14,15,21}.txt`. A counter
 - **A₅ (T(15,5)):** about 240,000 orbits; not attempted.
 - **The nilpotent-number guess is refuted.** 15 is a nilpotent number (every group of order 15 is cyclic), and it still carries a counterexample. The guess was that 15 would be the first composite degree, not a multiple of 6 or 10, with none.
 
-**Degree 14.** No exact search beyond the q = 7 split.
+**Degree 14.**
+- **Result: a counterexample under 2⁶:7** (`outputs/split_grp_14_21.txt_k8_fix1093-1_cube151.out`).
+  - **Checked independently** (`verify_points_depth.py`, `depth_points.c`; output `outputs/rv14_21_counterexample_verify.txt`). The group file is closed and transitive, of order 448. The closure of the representatives is G-invariant, with 8,416 members. f(∅) = 1 and f(X) = 0. f is not anti-self-dual. Exact depth: **D = 13**. Controls: OR gives 14, a dictator 1.
+  - **Also under 2³:7 = T(14,6).** Its group file is a subset of T(14,21)'s, and the checker, given all 8,416 members explicitly, confirms invariance, transitivity (order 56) and D = 13. (Closing the 152 representatives under the smaller group gives a different, smaller function, which is evasive; the representatives are T(14,21)-classes.) So the minimal survivor 2³:7 carries a counterexample.
+  - **Shape.** Members by size, 0 to 12: 1, 14, 35, 112, 413, 952, 1,715, 2,178, 1,589, 714, 392, 238, 63. It has none of size 13 or 14, and it is far from monotone: 24,626 pairs A ∈ f, A ∖ {x} ∉ f.
+  - **Consequences.** Degree 14 is settled, and with it every degree up to 19. Every multiple of 14 follows (§2.4). The monotone question at 14 (`small-numbers.md`) is untouched.
+- **Still open, for the group-by-group picture only:** PSL(3,2) = T(14,10) and PSL(2,13) = T(14,30). Neither contains 2³:7, so the result says nothing about them.
 
 **Degree 21.** Not searched.
 
