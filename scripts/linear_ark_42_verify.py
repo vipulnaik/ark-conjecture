@@ -5,7 +5,7 @@ outputs/linear_ark_42_P.txt, enumerates every GL(4,2)-class in their down-closur
 H = P<g> (same p-subgroups as linear_ark_42.py, no orbit limit, H = 1 included) computes
 chi(P^H) = sum over nonempty H-invariant X in P of (-1)^(#H-orbits in X - 1), by class: for each class, its members
 are the GL-images of its representative, filtered for H-invariance. A violation (chi != 1) is a valid refutation
-of this family. Violating partitions with <= 17 orbits are appended to outputs/linear_ark_42_extra.txt,
+of this family. Violating partitions with <= CUT orbits (env VERIFY_CUT, default 17) are appended to outputs/linear_ark_42_extra.txt,
 which linear_ark_42.py adds as conditions on its next run. Partitions are deduplicated exactly (conjugate H give the same chi, but conjugates are not merged,
 so every tested H is checked). usage: python3 linear_ark_42_verify.py"""
 import sys, os, numpy as np
@@ -58,6 +58,7 @@ print(f"# violations: {len(bad)} of {len(allp)} partitions", flush=True)
 print("# chi values by number of H-orbits:", {r: sorted(v) for r, v in sorted(chis.items())})
 EX = os.path.join(HERE, '..', 'outputs', 'linear_ark_42_extra.txt')
 old = [l for l in open(EX)] if os.path.exists(EX) else []
-new = [repr(o) + "\n" for r, chi, o in bad if r <= 17]
+CUT = int(os.environ.get('VERIFY_CUT', 17))
+new = [repr(o) + "\n" for r, chi, o in bad if r <= CUT]
 open(EX, 'w').write("".join(dict.fromkeys(old + new)))
-print(f"# appended {len(new)} violating partitions with <= 17 orbits to outputs/linear_ark_42_extra.txt")
+print(f"# appended {len(new)} violating partitions with <= {CUT} orbits to outputs/linear_ark_42_extra.txt")

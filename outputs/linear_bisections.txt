@@ -1,0 +1,3 @@
+skew lines: 35 vertices, degrees [16], |Aut| = 40320
+odd bisections: 35 vertices, degrees [16], |Aut| = 40320
+isomorphic: True

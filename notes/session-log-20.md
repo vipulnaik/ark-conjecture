@@ -1259,3 +1259,27 @@ Each section is appended at the end of its note, so nothing is renumbered.
   - One assumption: distinct assignments give distinct families.
 - **Consequence for the "small labels" idea.** The factorial counts the distinct conditions the function imposes, so it is intrinsic to this gadget's function, not to how the bits are labelled. A smaller version needs a modified gadget with a smaller, still transitive, set of conditions. The §3.3 text and the §3.4 table now say so.
 - **Tier by tier.** Contractible ⟹ a much smaller ℤ-acyclic example fails on our data: no ℤ-acyclic examples at the small degrees searched, and contractible arrives together with ℤ-acyclic at 15. Collapsible ⟹ a much smaller contractible example is unknown. Non-evasive ⟹ a much smaller collapsible example holds only up to the core reduction.
+
+## 137. Forced configurations and primitivity (`henriksson-counterexample.md` §§5.1–5.2)
+
+- **§5.1, forced configurations.**
+  - The biclique result (s(n), §9.7 of `orbital-evasiveness-notes.md`) is a lower-rung necessity: it follows from ℤ-acyclicity.
+  - Its general form: for each Oliver subgroup, at least one of its orbits lies in the property, so any configuration common to **all** of that subgroup's orbits is forced. Shapes in only some orbits are not (Vipul's correction of a looser first wording). The common shape is a biclique for graphs, supplied under the BCG hypotheses by one Oliver group for all (a, b) with a + b ≤ s(n) at once, since each group's region is a full triangle (§9.7 (c)), and a box for product-structured actions.
+  - Henriksson's function meets it on its twin classes (tags, label cosets). So the obstruction is absorbed by redundancy, or by Oliver-poverty after passing to the core.
+  - Twin classes form a block system, so a primitive group's complexes have no twins. Graph-property complexes (S_n on pairs is primitive for n ≥ 5) have no room to hide forced configurations.
+- **§5.2, primitivity as a barrier.**
+  - Transitivity is closed under products, wreath stacking, padding and iteration, which is why it was only a barrier for lack of construction technology.
+  - Each of those operations creates blocks, so primitivity forbids construction by composition. The one loophole is product action, which needs interchangeable factors.
+  - O'Nan–Scott shows "primitive" is far broader than hypergraphs.
+- **Primitivity checked by computation.**
+  - Primitive: A₆ on 15 pairs (our contractible seeds), A₅ on 10 pairs (the chiral mismatched examples), and PSL(2,13) = T(14,30).
+  - Imprimitive: T(15,26), T(15,5), T(14,10), T(14,21) and T(14,6).
+- **Vipul's prior is recorded:** for primitive actions, no recipe, and any counterexamples are arithmetic coincidences. So is the assessment: probably true for Johnson actions; for primitive actions in general uncertain, somewhat more likely true.
+
+## 138. Linear ARK revisited: lines as bisections, round 2 settled
+- **Lines ↔ bisections** (`scripts/linear_bisections.py`). The 35 lines of PG(3, 2) are the 35 bisections of 8 points, with GL(4, 2):2 = S₈ and GL(4, 2) = A₈ (graph isomorphism plus nauty automorphism orders). So linear ARK at (4, 2, 2) is ARK for A₈-invariant bisection properties of 8 points; the S₈ case is a weaker, undecided sub-case. Recorded in `linear-ark.md`.
+- **Round 2 at (4, 2, 2): feasible, then refuted.** `linear_ark_42.py` now reads `SOLVER_SECONDS` and `WORKERS`. At 2,400 s on 4 workers, the system was OPTIMAL after 8 closure rounds, giving 20 maximal classes. The verifier passes every H with at most 17 orbits and fails 316 partitions at 21, 23 and 35 orbits.
+- **Round 3 prepared.** The verifier takes `VERIFY_CUT`. At 23 it appended 315 violators (51 conditions after dedupe). The class enumeration was stopped after about 20 cloud minutes; the loop is moved to the laptop in `LONG_RUNS.md`.
+- **Commentary, unrecorded in notes beyond this:** Grassmann actions are primitive, so §5.2 of `henriksson-counterexample.md` applies; with μ\*_lin capped near N^{1/2}, linear ARK isolates the primitivity barrier from the arithmetic one.
+- **s′(n), a property-side variant of s(n)** (`orbital-evasiveness-notes.md` §9.7). It is the largest t such that every K_{a,b} with a + b ≤ t lies in every Oliver-resistant graph property, with the group allowed to depend on (a, b). s ≤ s′ always. Vipul observed that groups cannot combine: the K_{a,b}-free property is monotone decreasing, so K_{a,b} is forced iff a single Oliver group forces it (unlike OCR's non-monotone χ conditions). The only gap is single groups with non-2-homogeneous blocks, at most about 2√n, so s′ = s whenever s(n) > 2√n + 1, given §9.7 (d). This came up because Vipul had read s(n) this way.
+- **When s′ = s is immediate.** Under (BCG), at once (s linear). No tier in the arithmetic table supplies structured groups. The all-large (Chowla, E–H level) and almost-all rows all take r ≡ 1 (mod q) or q^e ≥ r^α at unbounded cofactor, so η → 0, the foreign block is pseudorandom, and the group does not count for s. The all-large tier reaches at most about √n toward s′, by (d) (an upper bound; supply unchecked). This corrects two earlier drafts in this turn that assumed those groups were structured; the error was caught by checking §9.7's η criterion.

@@ -174,7 +174,7 @@ def embeds(d, c):                    # some GL-image of class d lies inside clas
     return bool(((IMG[d] & ~np.int64(rev[c])) == 0).any())
 added = 0
 for it in range(1, 41):              # lazy exact closure: add violated containments, re-solve
-    s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = 300; s.parameters.num_workers = 2
+    s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = float(os.environ.get('SOLVER_SECONDS', 300)); s.parameters.num_workers = int(os.environ.get('WORKERS', 2))
     st = s.solve(m)
     if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE): break
     inP = [c for c in range(len(cls)) if s.value(x[c])]

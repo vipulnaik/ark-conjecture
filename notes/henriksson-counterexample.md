@@ -197,6 +197,54 @@ So for graphs the gap is double. There is no seed above ℚ-acyclic, and even wi
 
 **Open question this raises.** For graph properties, which rung's obstruction can be removed by a size-increasing operation compatible with S_n acting on pairs?
 
+### 5.1 Forced configurations, and where the counterexample hides them
+
+**The biclique result, recalled.** `orbital-evasiveness-notes.md` §9.7 defines s(n) as the largest smallest-minimal-block over Oliver groups whose minimal blocks are all 2-homogeneous. Every non-evasive monotone graph property contains K_{a,b} whenever a + b ≤ s(n), and s(n) = Θ(n) under the BCG hypotheses. It comes from Oliver resistance alone. For each Oliver group Γ, P contains at least one nonempty Γ-orbital, and this already follows from ℤ-acyclicity by Oliver's theorem. So what is forced is any shape contained in **every** orbital of a single Γ, not every orbital's shape. A shape present in only some orbitals is not forced, since P may hold just one of the others. The bicliques are such a common shape. Under the arithmetic supply hypotheses (BCG), there is a single Oliver group, one maximising β, every orbital of which contains K_{a,b} for every a + b ≤ s(n). This is uniform in (a, b): `orbital-evasiveness-notes.md` §9.7 (c) shows each such group's biclique region is the whole triangle a + b ≤ β(Γ), and s(n) is the largest β. So the result is a **lower-rung** necessity: any ℤ-acyclic graph property would have to contain those bicliques.
+
+**The general version.** For any transitive G and every Oliver Γ ≤ G, a ℤ-acyclic (a fortiori non-evasive) G-invariant family contains at least one whole Γ-orbit. Hence it contains every configuration common to all Γ-orbits. What makes graphs special is that orbits of S_n-subgroups on pairs have recognisable shapes (cliques on blocks, complete bipartite graphs between blocks), so a small shape common to every orbit of one group can be identified, and the number theory supplies groups for which it is large. Elsewhere the natural shape depends on how the coordinates are built:
+- complete k-partite pieces for Johnson presentations (`johnson-presentations.md`);
+- **boxes** A_s × A_v × A_t × A_i × A_g for product-structured actions like this one.
+
+**How the counterexample meets it.** Its best Oliver subgroups (§4) combine a cyclic group on the tags, a Sylow subgroup acting on labels and a q-group on rows. Every orbit of such a subgroup is a box, and what all of them have in common is a box whose long sides run along the tags and a coset of labels: exactly the directions of the **twin classes** of the core calculation (§3.3). So the forced common configuration lies along redundant coordinates and costs nothing. In the core the twins are gone, and the Oliver orbits shrink to sizes of order m^{o(1)}. Either way the obstruction is absorbed: by redundancy before the core, by Oliver-poverty after it.
+
+**Primitivity forbids the redundancy.** In a vertex-homogeneous complex the twin classes (vertices with the same closed star) form a block system for the automorphism group. So under a **primitive** group a complex either has no twins or is a simplex. S_n acting on pairs is primitive for n ≥ 5, so graph-property complexes have no twins: every forced orbital is a genuine part of the complex, and for the best groups it contains a linear biclique. The construction's slack is unavailable to graphs, not just its moves.
+
+### 5.2 Primitive actions: a barrier to recipes, not necessarily to counterexamples
+
+**Why transitivity was a weaker barrier than it looked.** Every step of the recipe is an operation under which transitivity is preserved:
+- products of copies with independent symmetries (Lemma 3, the joins of copies of K);
+- wreath-type stacking (Sym(I) on the copies, the tags);
+- inert padding (tags and labels making the bits one orbit);
+- iteration (f composed with copies of itself, giving G ≀ G).
+
+So a counterexample can be built hierarchically, with whatever internal structure helps the decision tree, wrapped in enough symmetry to make the top level transitive. Transitivity constrains only the outermost layer. The old intuition that it was a barrier reflected the lack of construction technology, not a real constraint.
+
+**Why primitivity is different in kind.** Each of those operations creates a block system: the fibres of a product, the copies in a wreath product, the twin classes of padding, the copies in an iteration. A primitive group has none. So **any recipe that assembles a large example from smaller pieces this way produces an imprimitive action**, and a primitive counterexample would have to be atomic.
+
+**The loophole.** Product action, H ≀ S_k on Δ^k with H primitive and not regular on Δ, is a primitive composition, but only of k interchangeable copies with all of S_k permuting them. The gadget uses components with distinct roles (source versus target block, the special position ∗) and independent symmetry per component, and product action allows neither. A principled primitive recipe would have to compose identical pieces symmetrically and still break the symmetry inside the decision tree. No such construction is known.
+
+**What primitivity still allows (O'Nan–Scott).**
+- *Affine:* prime-power degree, settled by Rivest–Vuillemin.
+- *Almost simple:* including, but far beyond, the Johnson actions (hypergraphs). For example PSL(2, q) on the projective line, and actions on cosets of maximal subgroups.
+- *Diagonal, product action and twisted wreath.*
+
+So "primitive" is far from "acting on hypergraphs". The non-large primitive groups are also small, of order at most n^{O(log n)}, so their Oliver constraints are weak. Being atomic forbids a recipe, but does not make coincidences unlikely.
+
+**The evidence.** Primitivity checked by computing block systems on the committed group files and the pair actions:
+
+| group | primitive? | relevance |
+|---|---|---|
+| A₆ on the 15 pairs of a 6-set | **yes** (Johnson J(6,2)) | home of our 336 contractible chiral seeds, all evasive |
+| A₅ on the 10 pairs of a 5-set | **yes** (J(5,2)) | 254 non-evasive *mismatched* examples (not monotone); monotone exhaustively evasive (`monotone-transitive-note.md` §6 item 3) |
+| PSL(2,13) = T(14,30) | **yes** | a minimal survivor at degree 14 (no transitive Oliver subgroup); monotone evasive per the literature (m ≤ 14) |
+| 3⁴:5 = T(15,26), A₅ = T(15,5), PSL(3,2) = T(14,10), 2⁶:7, 2³:7 | no | the degree-15 mismatched counterexample lives in an imprimitive group |
+
+So primitive groups admit contractible seeds and non-monotone mismatched counterexamples, and the mismatched ones come from the congruence coincidences of `rv-mismatched-endpoints.md` ("one congruence mechanism explains every known example"), not from a construction. Many primitive groups are settled outright because they contain a transitive Oliver subgroup, for instance PGL(2, q) on q + 1 points, which contains a regular cyclic group.
+
+**Vipul's prior, recorded.** For primitive actions there is probably no recipe of Henriksson's kind. Any counterexamples would come down to arithmetic coincidences, and would be sporadic in degree and group, best found by fixed-group searches over the minimal survivors. The assessment here: for Johnson (hypergraph-like) actions, probably true, as for graphs; for primitive actions in general, genuinely uncertain, somewhat more likely true than not. Two tests would move it:
+1. whether a product-action primitive group can carry a gadget like this one;
+2. whether small almost-simple actions not of Johnson type admit ℤ-acyclic or contractible seeds with no transitive Oliver subgroup.
+
 ---
 
 ## 6. Why this project did not find it
