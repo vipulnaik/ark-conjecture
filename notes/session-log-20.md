@@ -1133,3 +1133,21 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **`NMLadder.leastOrbit_ge`:** now a one-line corollary of `orbE_card_ge`, which was a verbatim copy of its body. `orbE_card_ge` moved up to sit before it.
 - **Left as is:** `orbV` (in `NMFormula`) stays a `Finset` filter like `orbE`, with `card_orbV` linking it to `MulAction.orbit`. Rewriting both on `MulAction.orbit` would touch every orbit proof for no change in results.
 - **Axioms:** unchanged (propext, Classical.choice and Quot.sound).
+
+## 126. A counterexample at degree 15 (3⁴:5)
+
+- **The run.** On the laptop (6 jobs, 150 s per sub-cube), the anti-self-dual sub-split of cubes 199 and 227 was carried out with 265720 = 0 fixed and 8 more classes split. Sub-cube 113 of cube 227 came back OPTIMAL after 157 s, a counterexample; cube 199 stood at 226 of 256 INFEASIBLE when the run stopped.
+- **Independent check** (`verify_points_depth.py`, `depth_points.c`, new; output `outputs/rv15_26_counterexample_verify.txt`):
+  - the group is closed, transitive and of order 405;
+  - f is G-invariant with 2¹⁴ members, f(∅) = 1, f(X) = 0, and it is anti-self-dual;
+  - the exact decision-tree depth over all 3¹⁵ subcubes is **D = 14**;
+  - controls: OR gives 15, a dictator 1.
+- **Shape:** 112 of 224 orbits; every set of size ≤ 2, none of size ≥ 13; not monotone. It is nearly a function of the block pattern (8 of 208 rotation classes split).
+- **Consequences:**
+  - degree 15 is settled, the first odd degree with a counterexample;
+  - so is every multiple of 15, by composition (D ≤ 14m);
+  - the minimal-survivor pattern holds at 15 for 3⁴:5, and the nilpotent-number guess is refuted;
+  - A₅ at 15 is not searched;
+  - the monotone question at 15 is untouched.
+- **Docs:** `rv-mismatched-endpoints.md` §§1, 2.4 and 4; `monotone-transitive-note.md` §5b; `small-numbers.md`; `LONG_RUNS.md` cleaned up, with the laptop calibration recorded and a new suggested order.
+- **Literature:** a quick search found no earlier odd-degree counterexample. Illies's (1978) is at 12, and the others recorded here are at 6 and 10.

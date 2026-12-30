@@ -9,8 +9,9 @@ The session container stops processes after ten minutes in the foreground or thi
 - **The orbit-label caches live in /tmp.** They disappear on reboot, and macOS also clears /tmp periodically. Losing them costs a few minutes of setup, not results.
 - **Throttling.** Use `nice -n 19` and fewer `--jobs`, as below. Don't use `cpulimit`.
 - **Reading a ledger.** Ledgers are append-only, and a rerun adds new rows. A cube's status is its **last** row: an UNKNOWN followed later by INFEASIBLE is settled. The fourth column is seconds used. An UNKNOWN well below `--cube-seconds` means the run was cut short (stopped or killed), not that the cube is hard.
+- **Calibration (M5 Air, 16 GB).** On the degree-15 sub-splits a quick cube took 10 s alone, 15 s at 4 jobs and 18–21 s at 6 jobs, against 12–16 s in the cloud. Each job uses about 0.4 GB. So `--jobs 6` gives the most throughput, but each job then runs at about half its solo speed: set `--cube-seconds` about twice what the solving needs, and check the quick-cube times an hour in. If they pass about 30 s, the machine is throttling; drop to `--jobs 4`.
 
-**Suggested order.** (1) The degree-15 3⁴:5 cubes: four cubes from settling a whole group, but see the note on Pass B first. (2) The anti-self-dual 3⁴:5 cubes, 199 and 227: two cubes. (3) Degree 14, 2⁶:7. (4) Everything else. This is a suggestion, not a dependency order.
+**Suggested order.** Degree 15 is settled (a counterexample under 3⁴:5, see below), so its runs are no longer on the list. (1) Degree 14, 2⁶:7: now the smallest open degree. (2) The digraph split at n = 4 (S₄ on arcs): six open cubes. (3) A₅ at degree 15, only for the question of *which* groups carry counterexamples. (4) Everything else. This is a suggestion, not a dependency order.
 
 **0. Group element files.** The ones needed below are committed in `outputs/groups/grp_N_I.txt` (every element of TransitiveGroup(N, I), 0-based, one per line). For any other group, run `gap -q -c 'NN:=15;; II:=26;;' group_elements.g`, which writes `../outputs/groups/grp_15_26.txt`. The searches build their orbit labels on first use and cache them in /tmp, about 115 MB at 15 coordinates and not committed. `nonevasive_buildlab.py` does the same step on its own.
 
@@ -35,59 +36,13 @@ OPTIMAL or FOUND means a counterexample, written to OUT or printed; INFEASIBLE o
 
 **Splitter options for fresh runs.** Add `--ends`. It fixes f = 1 on singletons and 0 on co-singletons, which the sensitivity bound forces (see `notes/rv-mismatched-endpoints.md` §3). Without it, three quarters of the cubes are trivially infeasible. Keep the default `--order extreme`: in a 4.5-minute test on 2⁶:7 with K = 6, extreme order settled 8 cubes and middle order (classes of half size) none. Existing ledgers were made without `--ends`, so resume them without it.
 
-**Degree 15, recommended: split into cubes** (`nonevasive_split.py`). Each cube fixes f on the 10 most extreme complete-set classes and runs as its own single-worker CP-SAT job, in parallel. Settled cubes go to a ledger in outputs/, which is the resume point, so commit it.
-- To finish 3⁴:5, where 1,020 of 1,024 cubes are INFEASIBLE and only cubes 707, 711, 739 and 743 remain (each over 250 s):
-  `python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_26.txt --k 10 --parity --jobs 4 --cube-seconds 14400 2>> ../outputs/split15_26.log`
-  Keep `--k 10` so the cube list matches. Only the four open cubes run. A FOUND there is a counterexample; four INFEASIBLEs settle 3⁴:5.
-  **Update:** the 4-hour run ended with all four still UNKNOWN (14,413 s each). They are being **sub-split**: `--extra-fix` takes a cube's FIX string from the ledger, and classes fixed there are never split on again.
+**Degree 15: settled.** The anti-self-dual sub-split of cube 227 found a counterexample under 3⁴:5 (`../outputs/split_grp_15_26.txt_k8_ends_selfdual_cube227_hard_k8_cube113.out`). Check it with `python3 verify_points_depth.py OUT 15 ../outputs/groups/grp_15_26.txt` (about 10 s; output in `../outputs/rv15_26_counterexample_verify.txt`). The remaining 3⁴:5 runs would only look for further examples, so they are optional. Their ledgers are the resume points if wanted:
+- the general K = 10 split, `split_grp_15_26.txt_k10.ledger`: cubes 707, 711, 739 and 743, each with 120 open sub-cubes in its Pass B ledger (`…_cube<c>_hard_k8.ledger`), all in the branch 265720 = 620014 = 0;
+- the anti-self-dual cube 199, `…_k8_ends_selfdual_cube199_hard_k8.ledger`: 30 of 256 open at 150 s.
 
-  **Pass A, the quick half.** Split each hard cube on 6 more classes with a short limit. The sub-cubes with the size-12 class 265720 = 1 die in about 25 s; the others come back UNKNOWN, and Pass B covers them. Done: 127 of the 128 quick sub-cubes are INFEASIBLE. The exception, cube 707's #43, was cut short by an abort; rerunning cube 707 retries it.
-  ```
-  for c in 707 711 739 743; do
-    F=$(awk -v c=$c '$1==c{print $2; exit}' ../outputs/split_grp_15_26.txt_k10.ledger)
-    python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_26.txt --k 6 --parity --cube-seconds 120 \
-      --extra-fix "$F" --ledger ../outputs/split_grp_15_26.txt_k10_cube${c}_k6.ledger 2>> ../outputs/split15_sub.log
-  done
-  ```
-
-  **Pass B, the hard branch.** Fix 265720 = 0 and split on 8 more classes. A sub-cube is quick (INFEASIBLE in about 25 s) exactly when the size-12 class 620014 is 1. With 620014 = 0 it outlasts 600 s: 184 ledger rows hit exactly that limit.
-
-  **State of the ledgers (checked 2026-12-22).** Each of the four cubes has 136 of 256 sub-cubes INFEASIBLE and 120 open. Every open one is in the 620014 = 0 branch. Their latest rows stopped at 73–104 s, a run cut short on 2026-12-11 (`split15_hard.log` ends "UNDECIDED: 136 of 256"). The earlier stale-STOP problem on cube 707 is fixed in `nonevasive_split.py`, and cube 707 now stands where the other three do.
-
-  > **Decision needed before rerunning Pass B as written.** The command below, with `--cube-seconds 600`, will most likely just reproduce UNKNOWN on all 480 open sub-cubes, about 80 hours of CPU for nothing, since 600 s is exactly where they timed out before. Two options:
-  > - **Pass C.** Add `,620014:0` to `--extra-fix` and split on more classes, as Passes A and B did. That pattern has worked so far, since each pass has found a class whose value 1 kills the sub-cube quickly.
-  > - **A long limit.** Rerun Pass B with a much longer `--cube-seconds` (hours) and fewer `--jobs`.
-  >
-  > Not yet tried; which one to use is the user's call. A Pass C command would follow the pattern below, with a new `--ledger` name.
-  ```
-  for c in 707 711 739 743; do
-    F=$(awk -v c=$c '$1==c{print $2; exit}' ../outputs/split_grp_15_26.txt_k10.ledger)
-    python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_26.txt --k 8 --parity --cube-seconds 600 \
-      --extra-fix "$F,265720:0" --ledger ../outputs/split_grp_15_26.txt_k10_cube${c}_hard_k8.ledger 2>> ../outputs/split15_hard.log
-  done
-  ```
-  **Cube c is settled** when its Pass A odd sub-cubes are all INFEASIBLE and its Pass B run reports "NO COUNTEREXAMPLE". The Pass B branch (265720 = 0) contains all of Pass A's even sub-cubes.
-  Logs go to `../outputs/` directly, so they can be committed with the ledgers. To keep the laptop responsive, use `nice -n 19` and fewer `--jobs`, not `cpulimit`: the cube limits are wall-clock, so throttling the solver jobs would turn real results into UNKNOWN.
-
-- **Anti-self-dual f under 3⁴:5:** 254 of 256 cubes are INFEASIBLE; finish cubes 199 and 227 by resuming their sub-splits:
-  ```
-  for c in 199 227; do
-    F=$(awk -v c=$c '$1==c{print $2; exit}' ../outputs/split_grp_15_26.txt_k8_ends_selfdual.ledger)
-    SELFDUAL=plain python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_26.txt --k 6 --ends --parity --cube-seconds 1800 \
-      --extra-fix "$F" --ledger ../outputs/split_grp_15_26.txt_k8_ends_selfdual_cube${c}_k6.ledger 2>> ../outputs/split15_selfdual.log
-  done
-  ```
-- For A₅: the same with `grp_15_5.txt`; consider `--k 12`.
+Each split was made with `nonevasive_split.py` and `--extra-fix` carrying the parent cube's FIX string from its ledger; the session logs and git history of this file have the exact commands.
+- **A₅ at degree 15** (`grp_15_5.txt`, about 240,000 orbits): not yet attempted. Its only use now is the question of which groups carry counterexamples (the minimal-survivor pattern predicts it does). Start with an anti-self-dual split, the shape that worked for 3⁴:5: `SELFDUAL=plain python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_5.txt --k 8 --ends --parity --jobs 6 --cube-seconds 300 2>> ../outputs/split15_5.log`.
 - Verdict line on stdout: "NO COUNTEREXAMPLE under this group" (all cubes INFEASIBLE), "COUNTEREXAMPLE FOUND" (copied next to the ledger), or "UNDECIDED" (rerun, raising --cube-seconds).
-
-**Degree 15, monolithic (not recommended).** A 2 h 22 min 8-worker run on 3⁴:5 stalled; see `outputs/ce15_26.log`. These two minimal survivors settle it.
-- **CP-SAT:** `SOLVER_SECONDS=1e9 OUT=ce15_26.txt python3 nonevasive_search.py 15 --group ../outputs/groups/grp_15_26.txt --parity 2> ../outputs/ce15_26.log`
-- **Depth-first, resumable.** It needs the cached labels, so run the CP-SAT command once first (Ctrl-C after "model built" is fine):
-  - `gcc -O2 -o nonevasive_dfs nonevasive_dfs.c`
-  - `python3 nonevasive_dfs_export.py 15 /tmp/nonevasive_lab_grp_15_26.txt.npy g15_26.bin --points`
-  - `./nonevasive_dfs g15_26.bin --ckpt g15_26.ck > ../outputs/g15_26.out 2> ../outputs/g15_26.log`
-- The same for `grp_15_5` (A₅, about 240,000 orbits; the harder one).
-- On a multi-core machine, run CP-SAT and the depth-first search side by side.
 
 **Degree 14.** First T(14,21) = 2⁶:7, the C₂-family candidate after A₄ at 6 and 2⁴:5 at 10. In its K = 8 split, cubes 0–135 are INFEASIBLE and 136–255 are the hard part. The ledger has reached cube 163: 28 of 136–163 are open, at short limits, and the rest have not been tried. To continue:
 `python3 nonevasive_split.py 14 --group ../outputs/groups/grp_14_21.txt --k 8 --parity --jobs 4 --cube-seconds 7200 2>> ../outputs/split14_21.log`

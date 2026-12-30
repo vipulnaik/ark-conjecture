@@ -10,7 +10,7 @@ The prime-power proof is the class-equation argument: orbits off the fixed set o
 
 ## 1. Status by degree
 
-The settled degrees are all those up to 14 except 14 itself, plus 16, 17, 18 and 19.
+The settled degrees are all those up to 19 except 14. **15 is the first odd degree known to carry a counterexample.**
 
 | N | status | groups carrying a counterexample | source |
 |---|---|---|---|
@@ -19,10 +19,10 @@ The settled degrees are all those up to 14 except 14 itself, plus 16, 17, 18 and
 | **10** | **counterexample**; **complete** | exactly two: A₅ on the 10 pairs of [5], and 2⁴:5. The other 43 transitive groups admit none: 37 by counting, 6 by exact search. | §2.2, §2.3; `outputs/rv_degree10_exact.txt` |
 | **12** | counterexample | Illies (ℤ/12 on a 3 × 4 grid, full group S₃ × D₄); also the composition of the N = 6 example | `monotone-transitive-note.md` §5b |
 | **14** | **open** | counting leaves 13 of 63 groups. Minimal survivors: 2³:7, PSL(3,2), PSL(2,13). Lovász–Young assert a counterexample, never constructed. | §4 |
-| **15** | **open: two groups left** | counting leaves 18 of 104; the minimal survivors are A₅ and 3⁴:5. 3⁴:5 is 1,020 of 1,024 cubes searched, with no counterexample. | §4 |
+| **15** | **counterexample**, the first at an odd degree | 3⁴:5 = T(15,26): an anti-self-dual f with D = 14. A₅ = T(15,5), the other minimal survivor, has not been searched. Counting rules out 86 of the 104 groups. | §4 |
 | 18 | counterexample (multiple of 6) | — | §2.4 |
 | **21** | open | counting leaves 19 of 164; minimal survivors 3⁶:7 and PSL(3,4). Not searched. | §4 |
-| multiples of 6 or 10 | counterexample | composition | §2.4 |
+| multiples of 6, 10 or 15 | counterexample | composition | §2.4 |
 
 **Graph-shaped versions** (G = S_n or A_n on pairs, or on arcs):
 - **Ordinary graph properties:** none on n ≤ 5 vertices (n = 4 exhaustively; n = 5 by Adamaszek, whose unique non-evasive property has matched endpoints). n = 7: none, by counting. **n = 6 and n = 11 are open**; n = 6 resisted about 5 hours of search (`orbital-evasiveness-notes.md` §7.14).
@@ -64,7 +64,7 @@ There are exactly **254** non-evasive A₅-invariant properties with f(∅) = 1,
 
 ### 2.4 Composition
 
-If f is a counterexample on k points under G, then f(AND(B₁), …, AND(B_k)) on blocks of size m is a counterexample on km points under G ≀ S_m, with D ≤ D(f)·m. Applying a mismatched outer function to copies of f also works. Hence every multiple of 6 and of 10 carries one. At 12 both compositions were checked: D = 10.
+If f is a counterexample on k points under G, then f(AND(B₁), …, AND(B_k)) on blocks of size m is a counterexample on km points under G ≀ S_m, with D ≤ D(f)·m. Applying a mismatched outer function to copies of f also works. Hence every multiple of 6, of 10 and of 15 carries one (at 15, D(f) = 14, so D ≤ 14m < 15m). At 12 both compositions were checked: D = 10.
 
 ---
 
@@ -88,6 +88,7 @@ Every known counterexample works the same way.
 **An empirical pattern instead.** At degrees 6 and 10, **the groups carrying counterexamples are exactly the minimal survivors** (A₄; A₅ and 2⁴:5). Every surviving proper overgroup carries none. One direction is automatic: an example under G is one under each transitive subgroup. The content is the other direction: every minimal survivor carries one.
 - With only two degrees of evidence this is a guess, not a rule.
 - If it held at 15, **degree 15 would carry a counterexample** (under A₅ or 3⁴:5). That is the opposite of what the nilpotent-number analogy suggests, so the 15 runs test one guess against the other.
+- **Outcome: the pattern wins.** 3⁴:5 carries a counterexample (§4), so the nilpotent-number analogy fails at 15. Whether A₅ also carries one is open; the pattern predicts it does.
 
 **Two cheap necessary facts:**
 - **Balance.** Every subcube a non-evasive tree reaches has signed count 0.
@@ -414,7 +415,11 @@ Its outputs are in `outputs/rv_counting_degree{6,10,12,14,15,21}.txt`. A counter
 - Fixing the transversal choice WLOG did not help.
 
 **Degree 15.**
-- **3⁴:5 (T(15,26)).**
+- **Result: a counterexample under 3⁴:5.** It was found by the anti-self-dual sub-split of cube 227, in sub-cube 113 of the 265720 = 0 branch (`outputs/split_grp_15_26.txt_k8_ends_selfdual_cube227_hard_k8_cube113.out`, 112 class representatives).
+  - **Checked independently** (`verify_points_depth.py`, `depth_points.c`, which share no code with the search; output `outputs/rv15_26_counterexample_verify.txt`). The group file is closed under composition and transitive, of order 405. The closure of the representatives is G-invariant, with 16,384 = 2¹⁴ members. f(∅) = 1, f(X) = 0, and f(X ∖ A) = 1 − f(A) for every A. The exact decision-tree depth, by dynamic programming over all 3¹⁵ subcubes, is **D = 14**. Controls: OR gives 15, a dictator 1.
+  - **Shape.** f is 112 of the 224 orbits of 3⁴:5 on subsets. It contains every set of size at most 2, 405 of the 455 3-sets, and no set of size 13 or more. It is not monotone: 44,100 pairs A ∈ f, A ∖ {x} ∉ f. It is almost, but not quite, a function of the block pattern in cycle order: 8 of the 208 rotation classes of patterns are split.
+  - **Consequences.** Degree 15 is settled, and so is every multiple of 15 (§2.4). The monotone question at 15 (`monotone-transitive-note.md` §6 item 3a) is untouched, since f is not monotone.
+- **The search history, 3⁴:5 (T(15,26)).**
   - A monolithic CP-SAT run stalled after 2 h 22 min (`outputs/ce15_26.log`).
   - The K = 10 split (`outputs/split_grp_15_26.txt_k10.ledger`) has 1,020 of 1,024 cubes INFEASIBLE. Only 707, 711, 739 and 743 remain, each over 250 s, all inside the 256 genuine cubes 512–767.
   - A 4-hour laptop run (4 parallel jobs) left all four still UNKNOWN.
@@ -426,8 +431,9 @@ Its outputs are in `outputs/rv_counting_degree{6,10,12,14,15,21}.txt`. A counter
     - 620014 has pattern (3,2,3,2,2). Its complement (0,1,0,1,1) is in class 31, also fixed to 1.
     - So the fast branches are where f agrees on a complementary pair, and **the hard core is where f is anti-self-dual on both pairs**: f(Ā) = 1 − f(A).
   - **Anti-self-dual f, searched directly** (`SELFDUAL=plain` with `nonevasive_split.py --k 8 --ends`). This is the shape of the 18 anti-self-dual chiral examples at n = 5. **254 of the 256 cubes are INFEASIBLE**, most in about 12 s. Cubes 199 and 227 time out at 240 s; their sub-splits stand at 7 INFEASIBLE and 6 UNKNOWN, and 9 and 4 (ledgers `outputs/split_grp_15_26.txt_k8_ends_selfdual*.ledger`). An anti-self-dual counterexample under 3⁴:5 is therefore confined to two cubes.
+    - **Laptop run (6 jobs, 150 s per sub-cube).** In both cubes the odd k6 sub-cubes are those with 265720 = 1. Fixing 265720 = 0 and splitting on 8 more classes: cube 199 has 226 of 256 INFEASIBLE and 30 UNKNOWN; cube 227 found the counterexample in sub-cube 113 after 157 s, which stopped the run (ledgers `…_cube199_hard_k8.ledger`, `…_cube227_hard_k8.ledger`, log `outputs/split15_selfdual_hard.log`).
 - **A₅ (T(15,5)):** about 240,000 orbits; not attempted.
-- If both are INFEASIBLE, **15 is the first composite degree that is not a multiple of 6 or 10 with no counterexample**. 15 is a nilpotent number: every group of order 15 is cyclic.
+- **The nilpotent-number guess is refuted.** 15 is a nilpotent number (every group of order 15 is cyclic), and it still carries a counterexample. The guess was that 15 would be the first composite degree, not a multiple of 6 or 10, with none.
 
 **Degree 14.** No exact search beyond the q = 7 split.
 
@@ -443,6 +449,7 @@ Its outputs are in `outputs/rv_counting_degree{6,10,12,14,15,21}.txt`. A counter
 | `nonevasive_split.py` | cube-and-conquer over 2^K sub-problems, with a resumable ledger in outputs/ |
 | `nonevasive_dfs.c` (+ `nonevasive_dfs_export.py --points`) | exhaustive depth-first search; `--ckpt` makes it resumable |
 | `depth_verify.py FILE N points GROUPFILE` | independent check: the exact decision-tree depth by DP over all 3^N subcubes |
+| `verify_points_depth.py OUT N GROUPFILE`, `depth_points.c` | the same check in C, fast enough for N = 15 (about 10 s): group closure and transitivity, invariance, endpoints, anti-self-duality, exact depth, with OR and dictator controls |
 | `rv_counting_degree.py`, `rv_counting_level2.py` | the counting filters |
 | `rv_wreath_ties.py` | structured ansatzes for 2^{q−1}:q |
 | `nm_ladder.py`, `nm_exhaustive.py`, `nm_values.py`, `nm_skipped8.py`, `nm_mu_formula.py`, `nm_settings.py`, `rv_rung_census.py`, `nm_z12.py`, `nm_minmax8.py`, `nm_iso_small.py`, `nm_fusion_levels.py`, `nm_iso_by_p.py`, `nm_mp.py`, `nm_level2p.py`, `nm_level3p_bound.py`, `nm_fixedpts.py`, `nm_fixedpts_scan.py`, `nm_fixedpts_r.py`, `nm_blockrule.py`, `nm_blockrule_general.py`, `nm_crbal.py`, `nm_mp_dir.py` | the nm ladder of §3a: per-group verdicts and values at each fusion level, the exhaustive subgroup check, and the min–max values |

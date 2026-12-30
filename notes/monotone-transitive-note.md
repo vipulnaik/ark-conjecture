@@ -126,8 +126,9 @@ i.e. ∅, the 12 points, the 24 grid edges, the 12 three-point paths in rows plu
 **Beyond Illies: the current picture is in `rv-mismatched-endpoints.md`.** Briefly:
 - **Degree 6** carries the smallest counterexample: A₄ on the 6 edges of K₄, a chiral graph property on 4 vertices.
 - **Degree 10** is completely classified: exactly two groups, A₅ on pairs (the chiral graph properties on 5 vertices) and 2⁴:5.
-- **Every multiple of 6 and of 10** carries one, by composition.
-- **Degrees 14, 15 and 21** are filtered by counting to a few minimal groups; degree 15 is down to A₅ and 3⁴:5, the latter 1,020 of 1,024 cubes searched.
+- **Degree 15** carries one, under 3⁴:5 (an anti-self-dual f with D = 14), the first at an odd degree.
+- **Every multiple of 6, of 10 and of 15** carries one, by composition.
+- **Degrees 14 and 21** are filtered by counting to a few minimal groups.
 - **One congruence mechanism explains every known example.**
 
 That note also lists the tools and the open runs. The material it was consolidated from was written in this section; see the git history for the original text.

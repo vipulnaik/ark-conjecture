@@ -53,7 +53,7 @@
 | **12** | evasive. T(12,162) is settled by bi-resistance (`mtn` §4) | **counterexample**: Illies (1978), ℤ/12 on a 3 × 4 torus grid (`mtn` §5b, `illies12.py`). Often misquoted as monotone; it is not. The composition of the N = 6 example with blocks of size 2 also works (D = 10). |
 | 13 | evasive (RV) | evasive (RV) |
 | **14** | **open by these methods** at T(14,10) = PSL(3,2) and T(14,30) = PSL(2,13), which admit bi-resistant properties. `mtn` §3 records the literature's verification range as N ≤ 14. | Lovász–Young assert one; it has not been constructed. Counting leaves 13 of 63 groups; the minimal ones are 2³:7, PSL(3,2) and PSL(2,13) (`rv-mismatched-endpoints.md`). |
-| 15 | beyond the `mtn` scan (degrees 4–14) | **reduced to two groups**: counting rules out 86 of the 104 transitive groups, including every group with a regular C₁₅; only T(15,5) = A₅ and T(15,26) = 3⁴:5 remain to be searched (`rv-mismatched-endpoints.md`) |
+| 15 | beyond the `mtn` scan (degrees 4–14) | **counterexample**, the first at an odd degree: under T(15,26) = 3⁴:5, an anti-self-dual f with D = 14, checked independently (`verify_points_depth.py`). Counting rules out 86 of the 104 groups, including every group with a regular C₁₅; A₅ = T(15,5) is not searched (`rv-mismatched-endpoints.md` §4) |
 | 16 | evasive (RV) | evasive (RV) |
 | 17 | evasive (RV) | evasive (RV) |
 | 18 | beyond the scan | **counterexample**: every multiple of 6 carries one, by composing the N = 6 example with AND-blocks (`rv-mismatched-endpoints.md`) |

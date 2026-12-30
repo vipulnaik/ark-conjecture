@@ -1,0 +1,5 @@
+group: order 405, closed, transitive on 15 points
+f: 16384 members, G-invariant=True, f(empty)=1, f(full)=0, anti-self-dual=True
+control OR:       D = 15 of N = 15 (evasive)
+control dictator: D = 1 of N = 15 (non-evasive)
+f:                D = 14 of N = 15 (non-evasive)
