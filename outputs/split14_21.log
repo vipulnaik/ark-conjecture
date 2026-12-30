@@ -1,0 +1,9 @@
+[2026-12-30 14:36:30] (+0s) building orbit labels
+[2026-12-30 14:36:31] (+0s) start: N=14, 14 coordinates, group of 448 elements from ../outputs/groups/grp_14_21.txt; labels /tmp/nonevasive_lab_grp_14_21.txt.npy
+[2026-12-30 14:36:31] (+0s) building orbit labels over 3^14 = 4782969 restrictions (cached afterwards)
+[2026-12-30 14:36:58] (+27s) BUILDONLY: labels ready, exiting
+[2026-12-30 14:36:59] (+29s) 316 complete classes; splitting on 8 of sizes [1, 13, 2, 2, 2, 2, 12, 12] -> 256 cubes; ledger /Users/vipulnaik/git/personal-public/ark-conjecture/scripts/../outputs/split_grp_14_21.txt_k8_fix1093-1.ledger
+[2026-12-30 14:36:59] (+29s) 136 cubes already settled; 120 to run with 6 parallel jobs, 600s each
+[2026-12-30 14:40:30] (+240s) cube 151: OPTIMAL (212s); totals {'INFEASIBLE': 136, 'OPTIMAL': 1} of 256
+[2026-12-30 14:40:30] (+240s) COUNTEREXAMPLE in cube 151: copied to /Users/vipulnaik/git/personal-public/ark-conjecture/scripts/../outputs/split_grp_14_21.txt_k8_fix1093-1_cube151.out; stopping the other jobs
+[2026-12-30 14:42:55] (+385s) COUNTEREXAMPLE FOUND
