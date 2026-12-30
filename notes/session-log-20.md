@@ -1212,4 +1212,11 @@ Each section is appended at the end of its note, so nothing is renumbered.
   - the counterexample means any proof for graphs must use structure specific to S_n acting on pairs, so the arithmetic here may be capturing what matters rather than being overkill;
   - progress came from removing one obstruction after another at the price of size, not from improving a quantity, which answers the "binary feel" of the rungs;
   - nothing in the construction transfers to graphs or k-uniform hypergraphs: the symmetries act independently on the pieces of a coordinate, and the groups are imprimitive.
-- **Provenance** is recorded factually in the note's §9 (disclosed AI assistance; many Lean repositories from the same author; the parallel Adiprasito–Benedetti–Menara announcement). Speculation about the author's process is deliberately left out.
+- **Provenance** is recorded factually in the note's §7 (disclosed AI assistance; many Lean repositories from the same author; the parallel Adiprasito–Benedetti–Menara announcement). Speculation about the author's process is deliberately left out.
+
+## 131. `henriksson-counterexample.md` restructured
+
+- **§2 now leads with the full existential ladder collapse** (old §§2 and 4 merged). The old §2 stated only the top-rung equivalence, which read as if that were all the general lemmas give. The chain ℤ-acyclic → contractible → simple → collapsible → non-evasive is laid out step by step, each step marked general or specific.
+- **§3 is the cost of each step** (old §§3 and 5 merged). A table gives what each step of §2 costs and how exact the figure is; Henriksson's instance is worked through it; and what is pending is marked: a rearranged certificate, a smaller group in place of H, and the collapsibility of our chiral seeds.
+- **Renumbering.** The later sections move up (arithmetic §4, graphs §5, why missed §6, provenance §7), and the cross-references in `orbital-evasiveness-notes.md`, `monotone-transitive-note.md` and §130 here are updated.
+- **Collapsibility run so far.** `collapse_exact.py` (CP-SAT, acyclic matching with one critical vertex) returned UNKNOWN at 1,500 s on 2 cores for both solution 395 (certified non-collapsible, the control) and solution 393 (undecided). So this encoding cannot yet refute collapsibility at about 13,000 faces. The random-restart search (`collapse_random.c`, new and not yet run) is next.
