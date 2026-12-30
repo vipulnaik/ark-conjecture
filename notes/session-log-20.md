@@ -1220,3 +1220,9 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **§3 is the cost of each step** (old §§3 and 5 merged). A table gives what each step of §2 costs and how exact the figure is; Henriksson's instance is worked through it; and what is pending is marked: a rearranged certificate, a smaller group in place of H, and the collapsibility of our chiral seeds.
 - **Renumbering.** The later sections move up (arithmetic §4, graphs §5, why missed §6, provenance §7), and the cross-references in `orbital-evasiveness-notes.md`, `monotone-transitive-note.md` and §130 here are updated.
 - **Collapsibility run so far.** `collapse_exact.py` (CP-SAT, acyclic matching with one critical vertex) returned UNKNOWN at 1,500 s on 2 cores for both solution 395 (certified non-collapsible, the control) and solution 393 (undecided). So this encoding cannot yet refute collapsibility at about 13,000 faces. The random-restart search (`collapse_random.c`, new and not yet run) is next.
+
+## 132. Random-restart collapses of the 168 contractible chiral pairs
+
+- **`collapse_random.c`** ran 10,000 uniform random greedy collapses per pair, on all 168 (12 certified non-collapsible, 156 undecided), in two parallel halves of about 25 minutes. Controls: a cone collapses in all 1,000 runs, a circle in none.
+- **Result: 0 collapses.** The best run on each pair still left 77–98% of its faces, and the certified and undecided pairs look the same (best left 10,021 and 10,365 faces respectively). Output in `outputs/ocr_chiral_pairs6_collapse_random.txt`.
+- **Reading.** This is strong evidence, not proof, that none is collapsible. The 15-vertex collapsible seed is unlikely among these. The cheaper route to a much smaller counterexample is now a rearranged expansion-then-collapse certificate for one contractible seed (`henriksson-counterexample.md` §3, "a better seed"). Docs updated: `orbital-evasiveness-notes.md` §7.9 and the note's §3.

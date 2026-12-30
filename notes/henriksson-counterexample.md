@@ -77,7 +77,7 @@ The paper notes that m is a multiple of 6 and that only m ≥ 15 is known for th
 **Most of this is avoidable.**
 - *Rearranging the certificate* (step 2). With δ = 1, the total is about 5 ghost/dual pairs, u ≈ 11,500 and log₂ log₂ m ≈ 5,800. **Pending:** constructing the rearranged certificate and rerunning the count.
 - *A smaller group in place of H* (step 4). **Pending:** check whether Lemma 5 survives.
-- *A better seed.* A contractible seed skips step 1, and a collapsible one skips steps 1–3. Our 336 contractible chiral complexes at n = 6 are 15-vertex vertex-homogeneous non-simplices (`orbital-evasiveness-notes.md` §7.9). If one is collapsible, K = X with u = 15 and k = 13,024 (solution 397), and with A ≥ 360, **log₂ m ≈ 128,000**. If none is, a rearranged certificate with e new vertices gives log₂ log₂ m ≈ 60(e + 1). **Pending:** the collapsibility tests (`collapse_exact.py`, random restarts).
+- *A better seed.* A contractible seed skips step 1, and a collapsible one skips steps 1–3. Our 336 contractible chiral complexes at n = 6 are 15-vertex vertex-homogeneous non-simplices (`orbital-evasiveness-notes.md` §7.9). If one is collapsible, K = X with u = 15 and k = 13,024 (solution 397), and with A ≥ 360, **log₂ m ≈ 128,000**. If none is, a rearranged certificate with e new vertices gives log₂ log₂ m ≈ 60(e + 1). **Pending:** the collapsibility tests. So far 10,000 random restarts per pair collapsed none of the 168 pairs, and CP-SAT was inconclusive (`orbital-evasiveness-notes.md` §7.9). That makes the contractible route, a rearranged certificate for one seed, the more promising of the two.
 
 ---
 
