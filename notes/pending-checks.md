@@ -710,3 +710,19 @@ Arguments: the largest orbital count t to check, and a wall-clock budget in seco
 ### A55. pynauty group orders above 10^10
 
 `pynauty.autgrp` returns the group order as a mantissa and a power of ten (fields 1 and 2). The exponent is non-zero once the order passes about 10^10, which first happens at n = 14 for sparse graphs. Scripts that read field 1 alone get wrong labelled counts from n = 14 on. This was found and fixed in the nm scripts (`nm_crbal.py`, `nm_iso_by_p.py`, `nm_fixedpts.py`, `nm_minmax8.py`): it showed up as a spurious "CR infeasible" at n = 15. Older scripts that read field 1 alone: `verify_property.py` and `forcing_exact.py` (recorded uses are at n ≤ 13, so unaffected); `lutzA.py` (prints the order on 30 vertices, informational only). `bigbip_nu.py`, `g6sum.py` and `tau_small.py` work at k ≤ 10 and are unaffected. *To do:* make the older scripts read both fields before any use at n ≥ 14.
+
+### A56. Lower bounds on s′(n) outside (BCG)
+`orbital-evasiveness-notes.md` §9.7: an Oliver-resistant (a fortiori ℤ-acyclic) graph property must contain every K_{a,b} with a + b ≤ s′(n), and s′(n) = s(n) once s(n) > 2√n + 1. Every lower bound on s(n) assumes a (BCG) variant, (BCG-AL) for all large n, (BCG-AA) for almost all n. Each tier of `arithmetic-of-density.md` takes its foreign prime at unbounded cofactor, so η → 0 and its groups are pseudorandom, and "every n ≤ 10⁴ has a structured group" is computed, not proved. Pseudorandom groups still bound **s′** through their orbitals' quasirandomness:
+- **Density (Kővári–Sós–Turán).** A foreign class of index k has density about 1/k, which forces K_{t,t} with t ≈ log n / log k: c·log n at bounded index, about 1/γ at index n^γ.
+- **Weil.** a vertices of a cyclotomic class of index k in F_r have r/k^a + O(a√r) common neighbours. That forces K_{a,b} with a ≈ log r / (2 log k) and b up to about √r. The lopsided side is new, but the balanced point decides s′, and there Weil matches density up to a factor of 2.
+- **By tier** (index k ≈ r^{1−α} when the tier supplies a divisor r^α of r − 1):
+  - almost-all under Elliott–Halberstam (every α < 1): s′ exceeds every constant for almost all n;
+  - Baker–Harman (α ≈ 0.677): a ≈ 1.5, essentially trivial;
+  - all-large (Chowla, BBKN's gadget, index about 7p ≈ n^{1/2}): a ≈ 1.
+  - Logarithmic s′ needs index n^{o(1)}, beyond every row; linear s′ needs (BCG-AL), or (BCG-AA) for almost all n.
+- **The question.** Close the gap between log n, the most a quasirandom argument gives, and n^δ, which needs structure. Does some supply weaker than (BCG-AL) and (BCG-AA) give s′(n) ≥ n^δ for all large or almost all n? Examples: a bounded-cofactor shifted prime in a range of size n^δ, or for a positive proportion of n.
+- **Routes:**
+  1. Foreign-free structured groups (prime-power and bounded-cofactor n), and how far sieve input extends them.
+  2. q = 2, 3 foreign families (r = 2·2^e + 1, 2·3^e + 1): density zero, but possibly s ≥ n^δ on a thin set.
+  3. Whether pseudorandom orbitals force more than KST/Weil predict. Lindsey-type bounds (ab ≤ r) suggest not much more. The cheap computation: the largest balanced biclique common to every orbital of the all-large tier's groups at small n, with `biclique_table.py`'s machinery.
+- **Cost.** Mostly thought, plus the route 3 computation.
