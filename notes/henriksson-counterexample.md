@@ -56,14 +56,76 @@ Notation: the seed X has u₀ vertices. K, the output of step 3, has u vertices,
 | 1. suspension | at most two ghost/dual pairs (the un-suspension step) and 1 or 2 coordinates | done, exact |
 | 2. contractible ⟹ simple | one ghost of size \|E\| (the new vertices the certificate uses) plus δ ghost/dual pairs of size 1, where δ counts the alternations between runs of expansions and runs of collapses, given the Lean transfer rule below | δ is **exact** for a given certificate (`henriksson_size.py`). How small \|E\| and δ can be for a given seed is **pending** |
 | 3. substitution (Lemma 3) | each ghost of size c multiplies the ground set by c + 1, and the family becomes a product of c + 1 copies; each dual complements it. So u = u₀ · Π(cᵢ + 1). After a final doubling and dual, k ≥ 2^{u/2+1} − 1, and k ≤ 2^u | **exact for u**; k is bounded, not computed |
-| 4. gadget | m = 6 · \|V\| · \|I\| · \|H\| = 6 · u · (k/2 + 1)² · \|Aut P\|, with P the join of k/2 + 1 copies of K. If K is not a join, Aut P = Aut(K) ≀ Sym(I) and **m = 6 · u · (k/2 + 1)² · A^{k/2+1} · (k/2 + 1)!** | exact formula. Whether a smaller transitive subgroup of H can replace H is **pending** |
+| 4. gadget | m = 6 · \|V\| · \|I\| · \|H\| = 6 · u · (k/2 + 1)² · \|Aut P\|, with P the join of k/2 + 1 copies of K. If K is not a join, Aut P = Aut(K) ≀ Sym(I) and **m = 6 · u · (k/2 + 1)² · A^{k/2+1} · (k/2 + 1)!** | exact formula. A smaller *group* cannot replace H, since any group containing the gᵢ maps onto Sym(I) (§3.3); a smaller *label set* might (**pending**) |
 | iteration (Kulkarni) | n = m^j with D ≤ (m − 1)^j | exact |
 
 **The transfer rule.** This is `Simple.transfer` in `Cuts.lean`, the mechanism behind step 2's δ. When the known family is the larger one, a Step at the leaf of a witness appends a ghost of size 1 and a dual. Each dual already in the witness flips the direction. `Words.move_ok` uses that direction for additions and the other for removals. Hence δ is the number of direction changes, and a certificate with all expansions first (always possible by Whitehead's rearrangement lemma) has δ = 1.
 
 **What dominates.** In step 4 the factorial does: log m ≈ (k/2) log k + (k/2) log A, so m depends on K mainly through its number of faces. Indexing the bits by all of H is what makes the bits a single orbit and forces the factorial. In step 3, k is close to 2^u whenever the last operation is a dual of a product. So, as a rule, log₂ log₂ m ≈ u/2 = u₀ · Π(cᵢ + 1)/2.
 
-**Henriksson's instance, put together** (`scripts/henriksson_size.py`, output `outputs/henriksson_size.txt`, which replays the certificate against the cloned repo):
+The three subsections below take the transitions of §2 one at a time: ℤ-acyclic to contractible (§3.1), contractible to collapsible (§3.2), collapsible to non-evasive (§3.3). Each covers what the step costs, how much tighter it could be made, in general and for particular seeds, and whether examples exist that reach the target rung directly, bypassing the step. §3.4 puts the scenarios side by side. Every size uses the formula of step 4; the scenario figures are from a short calculation with |X| = 13,024 for the chiral seed (solution 397, counting ∅).
+
+### 3.1 ℤ-acyclic ⟹ contractible (suspension)
+
+**What it costs.** In the "simple" world, suspension is not free. Un-suspension prepends two ghost/dual pairs, and its transfer adds a third when the parity calls for it. Each ghost of size 1 doubles the ground set in step 3, so the suspension multiplies u by 4 to 8. Because the final k is roughly 2^u, that is a factor of 4 to 8 in the exponent of log₂ m, not in m itself.
+
+**Is it needed?** Only to kill π₁. A ℤ-acyclic complex with trivial π₁ is already contractible, and the step is skipped. For a ℤ-acyclic seed with π₁ ≠ 1, some step of this kind is unavoidable, because simple-homotopy moves preserve π₁. Suspension is the cheapest standard one. A cheaper alternative would be an operation inside lower families that kills π₁ while adding fewer coordinates, such as a single join with a point pair. Nothing better than one suspension is evident.
+
+**Bypass: contractible seeds exist directly, and are common.**
+- *Lutz's infinite series* of contractible vertex-homogeneous non-simplices; the smallest has 60 vertices (`literature-findings.md` §§26–27).
+- *Our 336 chiral graph properties at n = 6.* They are 15-vertex contractible vertex-homogeneous non-simplices (`orbital-evasiveness-notes.md` §7.9), built directly: an isolated-vertex frame, a wedge of five 3-spheres, killed by spanning graphs. They are not suspensions of anything.
+
+In practice this step costs nothing. Henriksson uses it only because his Lean-checkable seed, the nerve of Lutz's triangulation, is ℤ-acyclic with π₁ the binary icosahedral group. Starting from any contractible seed removes the factor of 4 to 8 in the exponent.
+
+**For particular seeds.** Our near-miss seeds, A₅ on 15 points and the chiral n = 5 candidate, are not candidates. They are ℚ-acyclic, and acyclic mod 3, 5 and 7, but have 2-torsion, so they are not ℤ-acyclic (`monotone-transitive-note.md` §6 item 3a). Suspension shifts the homology up a degree but keeps the torsion, so step 1 does not apply. The seeds of ours that are ℤ-acyclic, the 336 chiral n = 6 complexes, are also simply connected, hence already contractible, and skip step 1.
+
+### 3.2 Contractible ⟹ collapsible (certificate and substitution)
+
+This is where the size explodes, and the explosion has a clean cause.
+
+**What it costs.** Two parts:
+- *The certificate.* A sequence of elementary expansions and collapses taking the seed to a point. It uses |E| new vertices (one ghost of size |E|) and costs δ ghost/dual pairs, where δ counts the changes of direction between expansions and collapses (the transfer rule above).
+- *The substitution.* Lemma 3 turns each ghost of size c into a product of c + 1 copies, and each dual into a complement, so u = u₀ · (|E| + 1) · 2^δ.
+
+**The dichotomy.** If the witness has no dual at all, the seed is already collapsible and K = X, with k = |X|. Once there is a dual, the final family is the complement of a product on u coordinates, so k = 2^u − |R| ≈ 2^u, exponential in u. Then log₂ log₂ m ≈ u/2. So the move from "collapsible seed" to "merely contractible seed" costs one exponential, unavoidably within this construction, because the dual is how the certificate's direction changes are absorbed.
+
+**How tight it can be, in general.**
+- **δ = 1 is achievable.** By Whitehead's rearrangement lemma, any formal deformation can be reordered with all expansions first. That gives one direction change, so u = 2u₀(|E| + 1). For Henriksson's seed this would cut 145 pairs to 1, and the total to about 5, i.e. u ≈ 11,500 and log₂ log₂ m ≈ 5,800, against 2^156.5. *Pending:* building the rearranged certificate and recounting with `henriksson_size.py`.
+- **|E| = 0 may be achievable.** When the expansions needed to unblock a non-collapsible core can use simplices on existing vertices, as for a dunce-hat-like core where one expansion adds a simplex spanned by current vertices, no ghost of new vertices is needed. Then u = 2u₀, the least this route allows.
+- **Equivariant certificates are impossible.** The obvious way to avoid Lemma 3's symmetry repair would be a certificate made of whole G-orbits of moves, so the family stays G-invariant throughout. That cannot work: the last face to survive an equivariant collapse would be a G-fixed vertex, and a transitive action has none. So the certificate must break the symmetry, and the substitution's cost of restoring it is intrinsic to the route, not an artefact.
+
+**For particular seeds (the chiral n = 6 complexes).**
+- With |E| = 0, u = 30, k = 2^30 − 13,024² ≈ 9.0 × 10⁸, so log₂ m ≈ 2.0 × 10¹⁰ (log₂ log₂ m ≈ 34.3).
+- With |E| = 1, u = 60, so log₂ log₂ m ≈ 65.5.
+
+Their cores (`orbital-evasiveness-notes.md` §7.9) are pure 6- or 7-dimensional complexes of 7-edge graphs in which every codimension-one face lies in at least two facets. That is the dunce-hat pattern, which a single well-chosen expansion typically unblocks. So |E| = 0 or 1 with δ = 1 is plausible. *Pending:* searching for such a certificate for solution 397, i.e. a few expansions followed by a full greedy collapse.
+
+**Bypass: collapsible vertex-homogeneous non-simplices directly.** Barmak–Minian assert they exist, citing Oliver through Lutz; Joswig–Lutz listed the question as open; Henriksson's K is one, but astronomically large. No small one is known.
+- *Our search.* 1.68 million random collapses over the 168 chiral pairs collapsed none, and CP-SAT was inconclusive (`orbital-evasiveness-notes.md` §7.9).
+- *Likelihood.* Small collapsible examples look rare: contractible vertex-homogeneous complexes seem to get stuck generically. Benedetti–Lutz's random discrete Morse runs also failed on the 60-vertex example. A direct small one would be worth a great deal, since §3.3's whole cost would then be paid on a complex of polynomial size.
+
+### 3.3 Collapsible ⟹ non-evasive (the gadget)
+
+**What it costs.** m = 6 · u · (k/2 + 1)² · |Aut P|, and the factorial inside |Aut P| ≥ (k/2 + 1)! dominates. So log m ≈ (k/2)(log k + log A): a factor of m that is exponential in k, on top of whatever made k large.
+
+**Where the factorial comes from.**
+- *The bits must form one orbit.* So the labels g range over a group acting on itself, and the bits are indexed by all of that group.
+- *The group must contain the automorphisms gᵢ.* Each gᵢ swaps the positions ∗ and a of P and applies an automorphism of K there.
+- *Those generate Sym(I).* The gᵢ include all the transpositions (∗ a), so any group containing them contains Sym(I).
+
+So **within the gadget as written, |H| ≥ (k/2 + 1)! cannot be avoided by choosing a smaller group.** The note's earlier hope that a smaller H might do fails for this reason.
+
+**How tight it can be, in general.** The factorial is a property of the encoding, not of the problem. Two tightenings look plausible, neither checked:
+- *Labels from cosets, not the whole group.* The bits need only a label set that is a union of orbits of some group Γ acting transitively on V, together with the needed gᵢ. If the conditions St ∈ Lᵢ could be encoded with labels in Γ·{gᵢ} for a group Γ of order about |V| (a regular action on the rows), rather than all of ⟨gᵢ⟩, then m ≈ 6 · u² · (k/2 + 1)³, polynomial in k. *Pending:* whether Lemmas 5–6 survive this. The delicate point is that Lᵢ = gᵢ L∗ has to be expressible by the available labels.
+- *Fewer copies.* The (k/2 + 1)² comes from one copy of K per matched pair. A matching with few distinct pivot ranks might let pairs of equal weight share a label, cutting |I|. *Pending:* whether Lemma 5's weight argument allows it.
+
+**For particular seeds.** The polynomial tightening would matter enormously. For a collapsible 15-vertex seed (k = 13,024), the gadget as written gives log₂ m ≈ 1.3 × 10⁵. With labels from a small transitive group, m ≈ 6 · 15² · 6513³ ≈ 3.7 × 10¹⁴, an ordinary-sized number of coordinates. For the |E| = 0 chiral route (k ≈ 9 × 10⁸) the same tightening gives m ≈ 5 × 10²⁹.
+
+**Bypass: non-evasive directly.** That would be a small counterexample found by search. None is known. The literature verifies m ≤ 14 and Henriksson notes m ≥ 15. At m = 15, A₅ on 15 points has been searched at the acyclicity rungs only (`monotone-transitive-note.md` §6 item 3a). Exhaustive search over the invariant monotone functions at any other small degree with a non-Oliver group would test this directly, but the candidate spaces grow quickly (2⁴³⁴ at A₅ on 15).
+
+### 3.4 Henriksson's instance and the alternatives
+
+**Henriksson's instance, as built** (`scripts/henriksson_size.py`, output `outputs/henriksson_size.txt`, which replays the certificate against the cloned repo):
 
 | quantity | value |
 |---|---|
@@ -74,10 +136,19 @@ Notation: the seed X has u₀ vertices. K, the output of step 3, has u vertices,
 
 The paper notes that m is a multiple of 6 and that only m ≥ 15 is known for the least one.
 
-**Most of this is avoidable.**
-- *Rearranging the certificate* (step 2). With δ = 1, the total is about 5 ghost/dual pairs, u ≈ 11,500 and log₂ log₂ m ≈ 5,800. **Pending:** constructing the rearranged certificate and rerunning the count.
-- *A smaller group in place of H* (step 4). **Pending:** check whether Lemma 5 survives.
-- *A better seed.* A contractible seed skips step 1, and a collapsible one skips steps 1–3. Our 336 contractible chiral complexes at n = 6 are 15-vertex vertex-homogeneous non-simplices (`orbital-evasiveness-notes.md` §7.9). If one is collapsible, K = X with u = 15 and k = 13,024 (solution 397), and with A ≥ 360, **log₂ m ≈ 128,000**. If none is, a rearranged certificate with e new vertices gives log₂ log₂ m ≈ 60(e + 1). **Pending:** the collapsibility tests. So far 10,000 random restarts per pair collapsed none of the 168 pairs, and CP-SAT was inconclusive (`orbital-evasiveness-notes.md` §7.9). That makes the contractible route, a rearranged certificate for one seed, the more promising of the two.
+| route | u | k | log₂ m | log₂ log₂ m |
+|---|---|---|---|---|
+| Henriksson as built (149 pairs) | 360 · 2¹⁴⁹ | ≈ 2^(u/2) or more | ≈ 2^(1.3 × 10⁴⁷) | ≈ 1.3 × 10⁴⁷ |
+| Henriksson, rearranged certificate (about 5 pairs) | ≈ 11,500 | ≈ 2^5,760 | ≈ 2^5,773 | ≈ 5,773 |
+| chiral seed, rearranged, \|E\| = 1 | 60 | ≈ 1.1 × 10¹⁸ | ≈ 5.2 × 10¹⁹ | ≈ 65.5 |
+| chiral seed, rearranged, \|E\| = 0 | 30 | ≈ 9.0 × 10⁸ | ≈ 2.0 × 10¹⁰ | ≈ 34.3 |
+| chiral seed, if collapsible (K = X) | 15 | 13,024 | ≈ 1.3 × 10⁵ | ≈ 17.0 |
+| same, with labels from a small group (§3.3, unchecked) | 15 | 13,024 | ≈ 48 (m ≈ 3.7 × 10¹⁴) | ≈ 5.6 |
+
+**Reading the table.**
+- *The seed matters most.* Each rung the seed starts higher on removes an exponential. A collapsible seed saves one compared with a contractible one, because there is no dual in step 3. A small-label gadget would save another, by removing the factorial in step 4.
+- *The certificate's ordering is the cheapest saving.* Rearranging needs no new idea.
+- *The smallest open question it points to.* Is there a small collapsible vertex-homogeneous non-simplex, and does the gadget work with labels from a small group? Together these would give a counterexample with m in the hundreds of trillions or less.
 
 ---
 
@@ -90,6 +161,23 @@ The paper notes that m is a multiple of 6 and that only m ≥ 15 is known for th
 ---
 
 ## 5. Why it does not reach graphs or k-uniform hypergraphs
+
+**Graph properties have no seed on the relevant rungs, and the moves leave their world.** Three facts, side by side with the settings where counterexamples exist:
+
+| | weakly symmetric (any transitive group) | chiral graph properties (A_n on pairs) | graph properties (S_n on pairs) |
+|---|---|---|---|
+| ℤ-acyclic or contractible non-trivial example | yes: Oliver; Lutz's series (60 vertices up); the nerve X (30) | **yes**: 336 contractible at n = 6, all evasive (`orbital-evasiveness-notes.md` §7.9) | **none known.** The highest rung reached is ℚ-acyclic: P1 and P2 at n = 6, with torsion (least e_max at ℤ-acyclic is 15 = C(6,2), i.e. only the trivial property). The open question is in `orbital-evasiveness-notes.md` §7.2 |
+| non-evasive with mismatched endpoints | yes: degrees 6, 10, 12, 15 and their multiples (`rv-mismatched-endpoints.md`) | yes: n = 4 (A₄) and n = 5 (254 of them) | **none known**: none for n ≤ 5 or n = 7; n = 6 and 11 open (`small-numbers.md` §2) |
+| monotone non-evasive | claimed (this note) | not known | not known (ARK) |
+
+**Which of the construction's moves stay inside graph properties.** Only the Alexander dual: {G : Ḡ ∉ P} is again S_n-invariant on the same pairs. None of the others does:
+- suspension and ghost coordinates add coordinates outside the pairs of [n];
+- the substitution of Lemma 3 and the gadget of §3.3 build products of copies with independent symmetries;
+- the composition used for mismatched endpoints (`rv-mismatched-endpoints.md` §2.4) builds blocks of coordinates.
+
+The same holds for chiral graph properties. So applying the chain to our chiral seeds would give a weakly symmetric counterexample, not a chiral one.
+
+So for graphs the gap is double. There is no seed above ℚ-acyclic, and even with one, no known size-increasing move preserves the setting.
 
 - **No additive structure.** For graphs, the coordinates are pairs from an n-set with S_n acting diagonally. An additive split n = a + b then gives edge orbits of quadratic size, which is where μ\*'s number theory enters. Here every component of a bit (s, v, t, i, g) carries its own independent symmetry, so orbits are products of component orbits, and additive decompositions have nothing to act on. *Near miss:* the row v = (j, u) and the tag i both range over I, but two independent copies of Sym(I) act on j and on i, not one diagonal copy.
 - **Primitivity.** S_n acting on k-subsets is primitive for n > 2k. Every step of the construction produces an imprimitive group (ghost coordinates, products of copies, rows of bits), and subgroups of an imprimitive group are imprimitive. So, unless f has more symmetry than the construction builds in, f has no Johnson presentation (`johnson-presentations.md`) of any arity, and arity cannot be tuned to fit it.

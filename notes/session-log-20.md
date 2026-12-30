@@ -1226,3 +1226,24 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **`collapse_random.c`** ran 10,000 uniform random greedy collapses per pair, on all 168 (12 certified non-collapsible, 156 undecided), in two parallel halves of about 25 minutes. Controls: a cone collapses in all 1,000 runs, a circle in none.
 - **Result: 0 collapses.** The best run on each pair still left 77–98% of its faces, and the certified and undecided pairs look the same (best left 10,021 and 10,365 faces respectively). Output in `outputs/ocr_chiral_pairs6_collapse_random.txt`.
 - **Reading.** This is strong evidence, not proof, that none is collapsible. The 15-vertex collapsible seed is unlikely among these. The cheaper route to a much smaller counterexample is now a rearranged expansion-then-collapse certificate for one contractible seed (`henriksson-counterexample.md` §3, "a better seed"). Docs updated: `orbital-evasiveness-notes.md` §7.9 and the note's §3.
+
+## 133. `henriksson-counterexample.md` §3 expanded into §§3.1–3.4
+
+- **Structure.** One subsection per transition of §2: ℤ-acyclic to contractible, contractible to collapsible, collapsible to non-evasive. Each covers the cost, the room for tightening (in general and for particular seeds), and examples that bypass the step. §3.4 compares six routes in one table.
+- **Points worked out for this.**
+  - *Suspension costs a factor of 4–8 in u*, so in the exponent of log₂ m. It is unnecessary in practice, since contractible seeds are common (Lutz's series, our 336 chiral ones).
+  - *Collapsible versus merely contractible.* For a collapsible seed K = X. For a merely contractible one the witness contains a dual, so k ≈ 2^u: one extra exponential, intrinsic to this route.
+  - *No equivariant certificate.* An equivariant certificate would end at a G-fixed vertex, which a transitive action does not have. So the symmetry repair of Lemma 3 is unavoidable.
+  - *A smaller group cannot replace H.* The gᵢ include the transpositions (∗ a) of positions, so any group containing them maps onto Sym(I). The earlier "smaller H" pending item is withdrawn. A smaller *label set* (cosets of a group of order about |V|) might make m polynomial in k; that is unchecked.
+- **Scenario figures.** A chiral seed with a rearranged certificate gives log₂ log₂ m ≈ 34.3 (|E| = 0) or 65.5 (|E| = 1). If the seed were collapsible, log₂ m ≈ 1.3 × 10⁵. With the unchecked small-label gadget, m ≈ 3.7 × 10¹⁴.
+
+## 134. Wording fix, and where graph properties stand
+
+- **`henriksson-counterexample.md` §3.1.** The phrase "ℤ-acyclic seeds" for A₅ on 15 points and the chiral n = 5 candidate was wrong. They are ℚ-acyclic with 2-torsion, so they are not ℤ-acyclic, and suspension keeps the torsion. Reworded; the 336 chiral n = 6 complexes are noted as the ℤ-acyclic (indeed contractible) seeds.
+- **New opening for §5.** A table compares weakly symmetric functions, chiral graph properties and graph properties on three counts: ℤ-acyclic or contractible examples, non-evasive properties with mismatched endpoints, and monotone non-evasive ones. Graph properties have none of the first two: their highest rung is ℚ-acyclic (P1/P2 at n = 6), and there is no mismatched example for n ≤ 5 or n = 7, with 6 and 11 open. Of the construction's moves, only the Alexander dual stays inside graph properties. So for graphs the gap is double: no seed, and no setting-preserving move. Both points as Vipul summarised them, checked against `small-numbers.md` §2 and `orbital-evasiveness-notes.md` §7.9.
+
+## 135. Long-run additions
+
+- **`LONG_RUNS.md`** has two new items. 0: build Henriksson's Lean project on the laptop and record the axiom audit. 1c: exact collapsibility, with the control 395 first and then 393, at 4 hours and 8 workers each.
+- **`collapse_exact.py`** takes an optional worker count as its fifth argument.
+- **Not added yet:** the certificate search for solution 397 (a short expansion-then-collapse sequence). It needs a script first, and is listed as pending in `henriksson-counterexample.md` §3.2.

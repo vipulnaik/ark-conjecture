@@ -10,7 +10,7 @@ diagram has no directed cycle).  FEASIBLE is a collapse certificate (checked by 
 complex is not collapsible.  Unlike the greedy collapses of ocr_collapse_explore.py, the answer does not depend on an
 order.
 
-usage: python3 collapse_exact.py SOLUTIONS.jsonl[.gz] S|A INDEX [SECONDS]      (graph properties on pairs, n = 6)
+usage: python3 collapse_exact.py SOLUTIONS.jsonl[.gz] S|A INDEX [SECONDS [WORKERS]]   (graph properties on pairs, n = 6)
        python3 collapse_exact.py --test                                        (controls: cone, circle, simplex)
 The decisive control is a contractible non-collapsible complex: solution 395, certified non-collapsible by
 ocr_noncollapsible.py, must come out INFEASIBLE."""
@@ -93,4 +93,5 @@ if __name__ == '__main__':
         print('tetrahedron (collapsible)', solve(closure([(0, 1, 2, 3)]), 60))
     else:
         k = int(sys.argv[3]); sec = float(sys.argv[4]) if len(sys.argv) > 4 else 600
-        r = solve(pair_faces(sys.argv[1], sys.argv[2], k), sec); r['i'] = k; print(json.dumps(r), flush=True)
+        wk = int(sys.argv[5]) if len(sys.argv) > 5 else 2
+        r = solve(pair_faces(sys.argv[1], sys.argv[2], k), sec, wk); r['i'] = k; print(json.dumps(r), flush=True)

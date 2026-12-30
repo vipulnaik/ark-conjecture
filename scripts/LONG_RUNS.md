@@ -16,6 +16,13 @@ The session container stops processes after ten minutes in the foreground or thi
 
 All commands run from `scripts/`. The prefix `caffeinate -i nice -n 19` keeps a Mac awake and the desktop responsive; `--jobs 6` is the M5 Air setting (see Calibration). Every split run resumes from its ledger, so rerunning the same command after an interruption, or with a higher `--cube-seconds`, continues where it stopped. Commit the ledgers and logs in `../outputs/` as they grow. The detailed sections below give the background for each run.
 
+**0. Verify Henriksson's Lean proof** (`notes/henriksson-counterexample.md`; not run in the cloud, where a safety check blocked the build). It is outside this repo; it needs elan and a Mathlib cache of a few GB:
+```
+git clone https://github.com/ad-he-nx/rivest-vuillemin-lean && cd rivest-vuillemin-lean
+lake exe cache get && lake build Challenge Solution && python3 scripts/audit.py
+```
+Success means the build completes and `Solution.lean` prints only `propext`, `Classical.choice` and `Quot.sound` for the three theorems. Record the outcome in the note's status table.
+
 **1. Degree 14 under 2⁶:7 = T(14,21)** (the smallest open degree). Resume the WLOG-fixed split, the smaller of the two existing searches. It has 136 of 256 cubes INFEASIBLE and 10 UNKNOWN at 60 s. A short pass first, to see which cubes are quick:
 ```
 caffeinate -i nice -n 19 python3 nonevasive_split.py 14 --group ../outputs/groups/grp_14_21.txt --k 8 --parity \
@@ -29,6 +36,14 @@ SELFDUAL=plain caffeinate -i nice -n 19 python3 nonevasive_split.py 14 --group .
   --jobs 6 --cube-seconds 300 --ledger ../outputs/split_grp_14_21.txt_k8_ends_selfdual.ledger 2>> ../outputs/split14_21_selfdual.log
 ```
 Run 1 and 1b one after the other, not side by side, unless `--jobs` is split between them (e.g. 3 + 3).
+
+**1c. Exact collapsibility of the contractible chiral n = 6 complexes** (`notes/henriksson-counterexample.md` §3.2, `notes/orbital-evasiveness-notes.md` §7.9). In the cloud, CP-SAT returned UNKNOWN at 1,500 s on 2 cores. Start with the control, solution 395, which is certified non-collapsible and must come out INFEASIBLE; that tells you whether the encoding can finish at all. Then try solution 393, one of the 156 undecided:
+```
+for i in 395 393; do
+  caffeinate -i nice -n 19 python3 collapse_exact.py ../outputs/ocr_chiral_pairs6.jsonl.gz A $i 14400 8 >> ../outputs/collapse_exact_chiral6.jsonl
+done
+```
+FEASIBLE with `replay_ok: true` on any undecided pair would be a 15-vertex collapsible vertex-homogeneous non-simplex (report it at once). INFEASIBLE proves non-collapsibility. UNKNOWN on the control means the encoding needs strengthening before the other 155 are worth running. This is one job using 8 workers, so run it alone or lower the 8.
 
 **2. Digraphs at n = 4** (S₄ on the 12 arcs): 134 of 140 cubes INFEASIBLE, cubes 134–139 UNKNOWN at 60 s.
 ```
