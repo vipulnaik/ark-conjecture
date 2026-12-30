@@ -115,7 +115,17 @@ Their cores (`orbital-evasiveness-notes.md` §7.9) are pure 6- or 7-dimensional 
 
 So **within the gadget as written, |H| ≥ (k/2 + 1)! cannot be avoided by choosing a smaller group.** The note's earlier hope that a smaller H might do fails for this reason.
 
-**How tight it can be, in general.** The factorial is a property of the encoding, not of the problem. Two tightenings look plausible, neither checked:
+**The core: the size that is really there.** Barmak–Minian (`literature-findings.md` §25) show that removing dominated vertices preserves vertex-homogeneity and non-evasiveness. Every vertex-homogeneous complex is a multiple of its core, so the core is the honest measure of a counterexample's size. In the gadget:
+- **Twins.** Two bits with the same source s, row v and target t, whose conditions are the same translate gL∗ = g′L∗, are twins: adding one to an accepted input that contains the other keeps it accepted. So all tags i, and all labels g in one coset of Stab_H(L∗), collapse to a single vertex.
+- **No further domination.** Two distinct translates have the same size, so neither contains the other. And an input whose section S_t lies in one translate but not the other separates their bits. Bits with different (s, v) or t are separated by choosing which rows are present. So the core is exactly the twin quotient, with
+  **m_core = 6 · |V| · |H : Stab_H(L∗)|.**
+- **The factorial survives.** A translate of L∗ = {Y : some section Y_j ⊆ D_j} is fixed by an assignment of faces to positions: position σ(j) gets φ_j(D_j), for σ ∈ Sym(I) and φ_j ∈ Aut K. Let the types τ be the Aut(K)-orbits of the prescribed faces D_∗ = {w} and D_a = a, with n_τ of them in orbit τ. Then the number of translates is the multinomial |I|! / Π n_τ! times Π_τ |τ|^{n_τ}. The n_τ faces of type τ are distinct members of the orbit τ, so |τ|^{n_τ} ≥ n_τ^{n_τ} ≥ n_τ!, hence **|H : Stab_H(L∗)| ≥ |I|!** and **m_core ≥ 6 · |V| · (k/2 + 1)!**.
+
+  *Assumption:* distinct assignments give distinct families, i.e. a union of such cylinders determines its prescribed faces. This is plausible, since no D_j is the full ground set, but not checked.
+- **What the core removes.** The tags, giving a factor |I|, and the Aut(K)^{|I|} part of H. **What it keeps:** the factorial. So the triple-exponential size of Henriksson's instance stands: its estimate used only |H| ≥ |I|!. For a collapsible 15-vertex seed (§3.4) the core bound is log₂ m_core ≥ 73,100, against the as-built lower bound of about 128,000.
+- **So the factorial belongs to the function, not to its labelling.** It counts the distinct conditions the function imposes. The tightening below would therefore have to change the function, not just relabel it.
+
+**How tight it can be, in general.** The factorial is a property of this gadget's family of conditions, not of the problem. Two tightenings look plausible, neither checked:
 - *Labels from cosets, not the whole group.* The bits need only a label set that is a union of orbits of some group Γ acting transitively on V, together with the needed gᵢ. If the conditions St ∈ Lᵢ could be encoded with labels in Γ·{gᵢ} for a group Γ of order about |V| (a regular action on the rows), rather than all of ⟨gᵢ⟩, then m ≈ 6 · u² · (k/2 + 1)³, polynomial in k. *Pending:* whether Lemmas 5–6 survive this. The delicate point is that Lᵢ = gᵢ L∗ has to be expressible by the available labels.
 - *Fewer copies.* The (k/2 + 1)² comes from one copy of K per matched pair. A matching with few distinct pivot ranks might let pairs of equal weight share a label, cutting |I|. *Pending:* whether Lemma 5's weight argument allows it.
 
@@ -143,7 +153,8 @@ The paper notes that m is a multiple of 6 and that only m ≥ 15 is known for th
 | chiral seed, rearranged, \|E\| = 1 | 60 | ≈ 1.1 × 10¹⁸ | ≈ 5.2 × 10¹⁹ | ≈ 65.5 |
 | chiral seed, rearranged, \|E\| = 0 | 30 | ≈ 9.0 × 10⁸ | ≈ 2.0 × 10¹⁰ | ≈ 34.3 |
 | chiral seed, if collapsible (K = X) | 15 | 13,024 | ≈ 1.3 × 10⁵ | ≈ 17.0 |
-| same, with labels from a small group (§3.3, unchecked) | 15 | 13,024 | ≈ 48 (m ≈ 3.7 × 10¹⁴) | ≈ 5.6 |
+| same, core of the as-built function (§3.3) | 15 | 13,024 | ≥ 73,100 | ≥ 16.2 |
+| same, with a small set of conditions (§3.3, unchecked, a modified gadget) | 15 | 13,024 | ≈ 48 (m ≈ 3.7 × 10¹⁴) | ≈ 5.6 |
 
 **Reading the table.**
 - *The seed matters most.* Each rung the seed starts higher on removes an exponential. A collapsible seed saves one compared with a contractible one, because there is no dual in step 3. A small-label gadget would save another, by removing the factorial in step 4.

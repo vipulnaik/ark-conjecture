@@ -1247,3 +1247,15 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **`LONG_RUNS.md`** has two new items. 0: build Henriksson's Lean project on the laptop and record the axiom audit. 1c: exact collapsibility, with the control 395 first and then 393, at 4 hours and 8 workers each.
 - **`collapse_exact.py`** takes an optional worker count as its fifth argument.
 - **Not added yet:** the certificate search for solution 397 (a short expansion-then-collapse sequence). It needs a script first, and is listed as pending in `henriksson-counterexample.md` §3.2.
+
+## 136. The core of Henriksson's function
+
+- **Motivation.** Vipul asked whether a converse holds: does a large non-evasive example contain a much smaller one at the same or a lower tier, as a subquotient? The one known symmetry-preserving reduction is Barmak–Minian's core, the quotient by dominated vertices. Links of queried vertices are smaller and non-evasive, but keep only a point stabiliser's symmetry.
+- **The core of the gadget, worked out** (`henriksson-counterexample.md` §3.3).
+  - Twins are the bits with the same (s, v, t) and the same translate of L∗; there is no further domination. So m_core = 6 · |V| · |H : Stab_H(L∗)|.
+  - The number of translates is a multinomial over Aut(K)-orbit types times Π|τ|^{n_τ}, which is at least |I|!.
+  - So the core removes the tags and the Aut(K)^{|I|} factor, but keeps the factorial. The triple-exponential estimate for Henriksson's instance stands.
+  - For a collapsible 15-vertex seed, log₂ m_core ≥ 73,100.
+  - One assumption: distinct assignments give distinct families.
+- **Consequence for the "small labels" idea.** The factorial counts the distinct conditions the function imposes, so it is intrinsic to this gadget's function, not to how the bits are labelled. A smaller version needs a modified gadget with a smaller, still transitive, set of conditions. The §3.3 text and the §3.4 table now say so.
+- **Tier by tier.** Contractible ⟹ a much smaller ℤ-acyclic example fails on our data: no ℤ-acyclic examples at the small degrees searched, and contractible arrives together with ℤ-acyclic at 15. Collapsible ⟹ a much smaller contractible example is unknown. Non-evasive ⟹ a much smaller collapsible example holds only up to the core reduction.
