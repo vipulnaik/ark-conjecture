@@ -16,9 +16,13 @@ The session container stops processes after ten minutes in the foreground or thi
 
 All commands run from `scripts/`. The prefix `caffeinate -i nice -n 19` keeps a Mac awake and the desktop responsive; `--jobs 6` is the M5 Air setting (see Calibration). Every split run resumes from its ledger, so rerunning the same command after an interruption, or with a higher `--cube-seconds`, continues where it stopped. Commit the ledgers and logs in `../outputs/` as they grow. The detailed sections below give the background for each run.
 
-**1. Degree 14: PSL(3,2): parked.** Splitting did not converge (`notes/rv-mismatched-endpoints.md` §4): 12 of 256 cubes open at 1,800 s, then 48 of 256 sub-cubes in region B at 30 s, then 60 of 76 in its piece C1 at 600 s, with INFEASIBLE sub-cubes settling in about 5 s and the rest timing out. Degree 14 is settled, so this matters only for which groups carry counterexamples. Do not resume the sub-splits. Revisit only with a different method, such as the complete χ conditions for PSL(3,2)'s subgroups or a search organised around its 7:3 subgroup.
+**1. Linear ARK round 3 at (4, 2, 2)** (`notes/linear-ark.md`; the loop is described under *Linear ARK* below). This run changes a note's status. INFEASIBLE proves (4, 2, 2) for the tested subgroups; FEASIBLE gives a new family to verify and refute.
+```
+SOLVER_SECONDS=1e9 WORKERS=8 caffeinate -i nice -n 19 python3 linear_ark_42.py 13
+```
+Expect the class enumeration to be the slow step: it did not finish in about 20 cloud minutes. If the solve is FEASIBLE, run `VERIFY_CUT=35 python3 linear_ark_42_verify.py` (about 3 min) and rerun. This is one job using 8 workers, so run it alone.
 
-**1c. Exact collapsibility of the contractible chiral n = 6 complexes** (`notes/henriksson-counterexample.md` §3.2, `notes/orbital-evasiveness-notes.md` §7.9). In the cloud, CP-SAT returned UNKNOWN at 1,500 s on 2 cores. Start with the control, solution 395, which is certified non-collapsible and must come out INFEASIBLE; that tells you whether the encoding can finish at all. Then try solution 393, one of the 156 undecided:
+**2. Exact collapsibility of the contractible chiral n = 6 complexes** (`notes/henriksson-counterexample.md` §3.2, `notes/orbital-evasiveness-notes.md` §7.9). In the cloud, CP-SAT returned UNKNOWN at 1,500 s on 2 cores. Start with the control, solution 395, which is certified non-collapsible and must come out INFEASIBLE; that tells you whether the encoding can finish at all. Then try solution 393, one of the 156 undecided:
 ```
 for i in 395 393; do
   caffeinate -i nice -n 19 python3 collapse_exact.py ../outputs/ocr_chiral_pairs6.jsonl.gz A $i 14400 8 >> ../outputs/collapse_exact_chiral6.jsonl
@@ -26,21 +30,12 @@ done
 ```
 FEASIBLE with `replay_ok: true` on any undecided pair would be a 15-vertex collapsible vertex-homogeneous non-simplex (report it at once). INFEASIBLE proves non-collapsibility. UNKNOWN on the control means the encoding needs strengthening before the other 155 are worth running. This is one job using 8 workers, so run it alone or lower the 8.
 
-**2. Digraphs at n = 4** (S₄ on the 12 arcs): 134 of 140 cubes INFEASIBLE, cubes 134–139 UNKNOWN at 60 s.
+**3. Digraphs at n = 4** (S₄ on the 12 arcs): 134 of 140 cubes INFEASIBLE, cubes 134–139 UNKNOWN at 60 s.
 ```
 caffeinate -i nice -n 19 python3 nonevasive_split.py 12 --group ../outputs/groups/grp_arcs4_S4.txt --k 8 --parity \
   --jobs 6 --cube-seconds 3600 2>> ../outputs/split_arcs4_S4.log
 ```
 The command is reconstructed: its first log lines must report `split_grp_arcs4_S4.txt_k8.ledger` and "134 cubes already settled". If they report a different ledger, or 0 settled, stop it: the cube list does not match. For the directed chiral version, use `grp_arcs4_A4.txt` (no ledger yet).
-
-**3. The other minimal survivors at degree 14:** T(14,6) = 2³:7, T(14,10) = PSL(3,2), T(14,30) = PSL(2,13). These are fresh runs, so use `--ends`. Take them one group at a time:
-```
-for g in 6 10 30; do
-  caffeinate -i nice -n 19 python3 nonevasive_split.py 14 --group ../outputs/groups/grp_14_$g.txt --k 8 --ends --parity \
-    --jobs 6 --cube-seconds 600 2>> ../outputs/split14_$g.log
-done
-```
-In the committed files T(14,6) is literally a subgroup of T(14,21) (checked). So a counterexample under 2⁶:7 is also one under 2³:7. The converse fails: 2³:7 has the larger search space and can carry a counterexample that 2⁶:7 does not. So run 3 matters if 1 finds nothing.
 
 **4. A₅ at degree 15 = T(15,5)** (optional: which groups carry counterexamples, not the status of 15). An anti-self-dual split first:
 ```
@@ -54,8 +49,9 @@ About 240,000 orbits, so the first run builds a larger /tmp label cache (a few m
 - the nm min–max rungs at n = 11, 13, 14;
 - the G\*(22) upper bound;
 - the OCR relaxation layers and the A₅ orbit complexes;
-- linear ARK at (4, 2, 2);
 - *Other long runs* at the end (the n = 10 forcing CSP, the 10⁶ tables, the GAP reruns).
+
+**Parked: degree 14 under PSL(3,2).** Splitting did not converge (`notes/rv-mismatched-endpoints.md` §4): 12 of 256 cubes open at 1,800 s, then 48 of 256 sub-cubes in region B at 30 s, then 60 of 76 in its piece C1 at 600 s, with INFEASIBLE sub-cubes settling in about 5 s and the rest timing out. Degree 14 is settled, so this matters only for which groups carry counterexamples. Do not resume the sub-splits. Revisit only with a different method, such as the complete χ conditions for PSL(3,2)'s subgroups or a search organised around its 7:3 subgroup.
 
 **Reading the verdict line.** "COUNTEREXAMPLE FOUND" means the counterexample is copied next to the ledger. Check it with `python3 verify_points_depth.py OUT N GROUPFILE` (points) or `python3 depth_verify.py OUT n arcs S` (arcs; slow at 12 arcs), then report it. "NO COUNTEREXAMPLE under this group" means every cube is INFEASIBLE. "UNDECIDED" means rerun with a higher `--cube-seconds`.
 

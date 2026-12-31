@@ -1314,3 +1314,7 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **A correction.** The rule I first gave, "2191 = 0 and 264991 = 0", fitted only the first 91 sub-cubes, which all had 796432 = 0. Its proposed core command would have rerun 32 settled sub-cubes and missed C2. The lesson: check a pattern against the whole ledger before calling it a rule.
 - **C1 sub-split at 600 s**, stopped by Vipul after 76 of 256: 16 INFEASIBLE (about 5 s each; in this sample exactly 85 = 0, 88573 = 1, 265639 = 1), 60 UNKNOWN at the limit. Bimodal, and the open fraction grows with depth (12/256, then 48/256, then 60/76), so further splitting would multiply work.
 - **Decision.** PSL(3,2) is recorded as open, and `LONG_RUNS.md` item 1 now says not to resume. Revisit only with a different method. Recorded in `rv-mismatched-endpoints.md` §4 and `small-numbers.md`.
+
+## 145. LONG_RUNS reordered
+- At Vipul's request, the suggested order now matches the recommendation: 1 linear ARK round 3 at (4, 2, 2), the one run whose outcome changes a note's status; 2 exact collapsibility (formerly 1c); 3 digraphs at n = 4; 4 A₅ at degree 15; 5 the rest. PSL(3,2) moved to a "Parked" entry at the end.
+- The stale item "other minimal survivors at degree 14" is removed: 2³:7 carries a counterexample, PSL(2,13) none, and PSL(3,2) is parked.
