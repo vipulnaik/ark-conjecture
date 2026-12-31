@@ -1308,3 +1308,9 @@ Each section is appended at the end of its note, so nothing is renumbered.
 ## 143. PSL(3,2) at degree 14: 12 hard cubes, two sub-split regions
 - Vipul's laptop run at 1,800 s left 244 of 256 cubes INFEASIBLE and 12 UNKNOWN. These all share singleton = 1, co-singleton = 0, class 4 = 1 and class 265720 = 0. They split into two regions: 2188 = 1 (cubes 176–183) and 2188 = 0, 13 = 1 (cubes 162, 163, 166, 167). Two `--extra-fix` sub-splits therefore cover exactly the open cubes.
 - Cloud calibration of region B (`--ends`, 120 s per sub-cube, 2 jobs): 16 of the first 23 sub-cubes INFEASIBLE, 7 UNKNOWN. The commands for both regions are in `LONG_RUNS.md` item 1, at 600 s per sub-cube.
+
+## 144. PSL(3,2) at degree 14 parked: splitting does not converge
+- **Region B, all 256 sub-cubes** (Vipul's laptop, final pass at 30 s): 208 INFEASIBLE. The 48 UNKNOWN are exactly C1 (2191 = 264991 = 796432 = 0; 32) and C2 (2191 = 0, 264991 = 796432 = 1, 88573 = 0; 16).
+- **A correction.** The rule I first gave, "2191 = 0 and 264991 = 0", fitted only the first 91 sub-cubes, which all had 796432 = 0. Its proposed core command would have rerun 32 settled sub-cubes and missed C2. The lesson: check a pattern against the whole ledger before calling it a rule.
+- **C1 sub-split at 600 s**, stopped by Vipul after 76 of 256: 16 INFEASIBLE (about 5 s each; in this sample exactly 85 = 0, 88573 = 1, 265639 = 1), 60 UNKNOWN at the limit. Bimodal, and the open fraction grows with depth (12/256, then 48/256, then 60/76), so further splitting would multiply work.
+- **Decision.** PSL(3,2) is recorded as open, and `LONG_RUNS.md` item 1 now says not to resume. Revisit only with a different method. Recorded in `rv-mismatched-endpoints.md` §4 and `small-numbers.md`.
