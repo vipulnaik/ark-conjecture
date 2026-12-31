@@ -1304,3 +1304,7 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - **PSL(2,13) = T(14,30)** (Vipul's laptop run). K = 8 split, 52 complete classes, all 256 cubes INFEASIBLE in 91 s. No counterexample under it.
 - **PSL(3,2) = T(14,10)** (cloud, 2 jobs, 300 s). 156 complete classes. 172 of 256 cubes are INFEASIBLE at about 10 s each; cubes 162 and 163 are UNKNOWN at 300 s, and 82 have not run. Each restart re-attempts the UNKNOWN cubes first, so the rest moved to the laptop (`LONG_RUNS.md` item 1, at 1,800 s).
 - Recorded in `rv-mismatched-endpoints.md` (table and §4) and `small-numbers.md`.
+
+## 143. PSL(3,2) at degree 14: 12 hard cubes, two sub-split regions
+- Vipul's laptop run at 1,800 s left 244 of 256 cubes INFEASIBLE and 12 UNKNOWN. These all share singleton = 1, co-singleton = 0, class 4 = 1 and class 265720 = 0. They split into two regions: 2188 = 1 (cubes 176–183) and 2188 = 0, 13 = 1 (cubes 162, 163, 166, 167). Two `--extra-fix` sub-splits therefore cover exactly the open cubes.
+- Cloud calibration of region B (`--ends`, 120 s per sub-cube, 2 jobs): 16 of the first 23 sub-cubes INFEASIBLE, 7 UNKNOWN. The commands for both regions are in `LONG_RUNS.md` item 1, at 600 s per sub-cube.

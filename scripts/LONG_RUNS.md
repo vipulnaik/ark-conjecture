@@ -16,12 +16,22 @@ The session container stops processes after ten minutes in the foreground or thi
 
 All commands run from `scripts/`. The prefix `caffeinate -i nice -n 19` keeps a Mac awake and the desktop responsive; `--jobs 6` is the M5 Air setting (see Calibration). Every split run resumes from its ledger, so rerunning the same command after an interruption, or with a higher `--cube-seconds`, continues where it stopped. Commit the ledgers and logs in `../outputs/` as they grow. The detailed sections below give the background for each run.
 
-**1. Degree 14: PSL(3,2) (optional).** Degree 14 is settled: there is a counterexample under 2⁶:7 and 2³:7 (`notes/rv-mismatched-endpoints.md` §4). PSL(2,13) = T(14,30) carries none: its split was all INFEASIBLE in 91 s. That leaves PSL(3,2) = T(14,10) for the group-by-group picture. Its K = 8 split stands at 172 of 256 INFEASIBLE (about 10 s each in the cloud), cubes 162 and 163 UNKNOWN at 300 s, and 82 not yet run. Resume it, with a longer limit for the two hard cubes:
+**1. Degree 14: PSL(3,2) (optional).** Degree 14 is settled: there is a counterexample under 2⁶:7 and 2³:7 (`notes/rv-mismatched-endpoints.md` §4). PSL(2,13) = T(14,30) carries none. That leaves PSL(3,2) = T(14,10), for the group-by-group picture only.
+
+The K = 8 split (`../outputs/split_grp_14_10.txt_k8.ledger`) stands at 244 of 256 INFEASIBLE. The 12 UNKNOWN cubes (at 1,800 s) all have singleton = 1, co-singleton = 0, class 4 = 1 and class 265720 = 0. Within that, they are exactly:
+- **Region A**, 2188 = 1: cubes 176–183.
+- **Region B**, 2188 = 0 and 13 = 1: cubes 162, 163, 166 and 167.
+
+So two sub-splits cover the 12 cubes and nothing already settled. Run them one after the other:
 ```
-caffeinate -i nice -n 19 python3 nonevasive_split.py 14 --group ../outputs/groups/grp_14_10.txt --k 8 --parity \
-  --jobs 6 --cube-seconds 1800 2>> ../outputs/split14_10.log
+caffeinate -i nice -n 19 python3 nonevasive_split.py 14 --group ../outputs/groups/grp_14_10.txt --k 8 --ends --parity \
+  --extra-fix 4:1,265720:0,2188:0,13:1 --jobs 6 --cube-seconds 600 \
+  --ledger ../outputs/split_grp_14_10.txt_k8_hardB.ledger 2>> ../outputs/split14_10_hard.log
+caffeinate -i nice -n 19 python3 nonevasive_split.py 14 --group ../outputs/groups/grp_14_10.txt --k 8 --ends --parity \
+  --extra-fix 4:1,265720:0,2188:1 --jobs 6 --cube-seconds 600 \
+  --ledger ../outputs/split_grp_14_10.txt_k8_hardA.ledger 2>> ../outputs/split14_10_hard.log
 ```
-This resumes `../outputs/split_grp_14_10.txt_k8.ledger`. If 162 and 163 still resist, sub-split them with `--extra-fix` and a new `--ledger` name, as for degree 15. Check any counterexample with `python3 verify_points_depth.py OUT 14 ../outputs/groups/grp_14_10.txt`.
+Region B was calibrated in the cloud (2 jobs, 120 s per cube): 16 of the first 23 sub-cubes were INFEASIBLE, mostly within 10 s, and 7 were UNKNOWN. The first command resumes that ledger. Its split classes are 8 further classes (sizes 12, 3, 3, 3, 3, 11, 11, 11), chosen after the fixed ones. If an UNKNOWN pattern appears, as at degree 15, sub-split again on its shared prefix. Check any counterexample with `python3 verify_points_depth.py OUT 14 ../outputs/groups/grp_14_10.txt`.
 
 **1c. Exact collapsibility of the contractible chiral n = 6 complexes** (`notes/henriksson-counterexample.md` §3.2, `notes/orbital-evasiveness-notes.md` §7.9). In the cloud, CP-SAT returned UNKNOWN at 1,500 s on 2 cores. Start with the control, solution 395, which is certified non-collapsible and must come out INFEASIBLE; that tells you whether the encoding can finish at all. Then try solution 393, one of the 156 undecided:
 ```

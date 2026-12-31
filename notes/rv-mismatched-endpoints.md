@@ -444,7 +444,7 @@ Its outputs are in `outputs/rv_counting_degree{6,10,12,14,15,21}.txt`. A counter
   - **Consequences.** Degree 14 is settled, and with it every degree up to 19. Every multiple of 14 follows (§2.4). The monotone question at 14 (`small-numbers.md`) is untouched.
 - **The other minimal survivors** (for the group-by-group picture only; neither contains 2³:7: 56 does not divide 1,092, and PSL(3,2) has no subgroup of order 56, its maximal subgroups being S₄ and 7:3):
   - **PSL(2,13) = T(14,30): no counterexample.** The K = 8 split (52 complete classes) has all 256 cubes INFEASIBLE, each in about 1 s, 91 s in all on the laptop (`outputs/split_grp_14_30.txt_k8.ledger`, log `outputs/split14_30.log`).
-  - **PSL(3,2) = T(14,10): partly searched.** The K = 8 split (156 complete classes) has 172 of 256 cubes INFEASIBLE in the cloud, about 10 s each. Cubes 162 and 163 are UNKNOWN at 300 s, and 82 have not run (`outputs/split_grp_14_10.txt_k8.ledger`, log `outputs/split14_10.log`). It continues on the laptop (`LONG_RUNS.md` item 1).
+  - **PSL(3,2) = T(14,10): partly searched.** The K = 8 split (156 complete classes; `outputs/split_grp_14_10.txt_k8.ledger`, log `outputs/split14_10.log`) has 244 of 256 cubes INFEASIBLE. The other 12 are UNKNOWN at 1,800 s on the laptop. They share singleton = 1, co-singleton = 0, class 4 = 1 and class 265720 = 0, and form two regions: 2188 = 1 (cubes 176–183), and 2188 = 0 with 13 = 1 (cubes 162, 163, 166, 167). The two regions are being sub-split (`LONG_RUNS.md` item 1). In a cloud calibration of the second region at 120 s per sub-cube, 16 of 23 were INFEASIBLE and 7 UNKNOWN (`outputs/split_grp_14_10.txt_k8_hardB.ledger`).
 
 **Degree 21.** Not searched.
 

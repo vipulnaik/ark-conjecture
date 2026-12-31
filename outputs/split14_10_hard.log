@@ -1,0 +1,25 @@
+[2026-12-30 17:12:03] (+0s) 156 complete classes; splitting on 8 of sizes [12, 3, 3, 3, 3, 11, 11, 11] -> 256 cubes; ledger ../outputs/split_grp_14_10.txt_k8_hardB.ledger
+[2026-12-30 17:12:03] (+0s) 0 cubes already settled; 256 to run with 2 parallel jobs, 120s each
+[2026-12-30 17:12:13] (+10s) cube 1: INFEASIBLE (10s); totals {'INFEASIBLE': 1} of 256
+[2026-12-30 17:14:11] (+128s) cube 0: UNKNOWN (128s); totals {'INFEASIBLE': 1, 'UNKNOWN': 1} of 256
+[2026-12-30 17:14:18] (+135s) cube 3: INFEASIBLE (7s); totals {'INFEASIBLE': 2, 'UNKNOWN': 1} of 256
+[2026-12-30 17:14:18] (+135s) cube 2: UNKNOWN (126s); totals {'INFEASIBLE': 2, 'UNKNOWN': 2} of 256
+[2026-12-30 17:14:26] (+143s) cube 5: INFEASIBLE (8s); totals {'INFEASIBLE': 3, 'UNKNOWN': 2} of 256
+[2026-12-30 17:16:24] (+261s) cube 4: UNKNOWN (126s); totals {'INFEASIBLE': 3, 'UNKNOWN': 3} of 256
+[2026-12-30 17:16:32] (+269s) cube 7: INFEASIBLE (8s); totals {'INFEASIBLE': 4, 'UNKNOWN': 3} of 256
+[2026-12-30 17:16:32] (+269s) cube 6: UNKNOWN (126s); totals {'INFEASIBLE': 4, 'UNKNOWN': 4} of 256
+[2026-12-30 17:16:39] (+276s) cube 8: INFEASIBLE (7s); totals {'INFEASIBLE': 5, 'UNKNOWN': 4} of 256
+[2026-12-30 17:16:39] (+276s) cube 9: INFEASIBLE (7s); totals {'INFEASIBLE': 6, 'UNKNOWN': 4} of 256
+[2026-12-30 17:16:47] (+284s) cube 10: INFEASIBLE (8s); totals {'INFEASIBLE': 7, 'UNKNOWN': 4} of 256
+[2026-12-30 17:16:48] (+285s) cube 11: INFEASIBLE (8s); totals {'INFEASIBLE': 8, 'UNKNOWN': 4} of 256
+[2026-12-30 17:16:54] (+291s) cube 12: INFEASIBLE (7s); totals {'INFEASIBLE': 9, 'UNKNOWN': 4} of 256
+[2026-12-30 17:16:55] (+292s) cube 13: INFEASIBLE (7s); totals {'INFEASIBLE': 10, 'UNKNOWN': 4} of 256
+[2026-12-30 17:17:02] (+299s) cube 14: INFEASIBLE (7s); totals {'INFEASIBLE': 11, 'UNKNOWN': 4} of 256
+[2026-12-30 17:17:02] (+299s) cube 15: INFEASIBLE (7s); totals {'INFEASIBLE': 12, 'UNKNOWN': 4} of 256
+[2026-12-30 17:17:09] (+306s) cube 17: INFEASIBLE (7s); totals {'INFEASIBLE': 13, 'UNKNOWN': 4} of 256
+[2026-12-30 17:19:07] (+424s) cube 16: UNKNOWN (126s); totals {'INFEASIBLE': 13, 'UNKNOWN': 5} of 256
+[2026-12-30 17:19:15] (+432s) cube 19: INFEASIBLE (7s); totals {'INFEASIBLE': 14, 'UNKNOWN': 5} of 256
+[2026-12-30 17:19:15] (+432s) cube 18: UNKNOWN (126s); totals {'INFEASIBLE': 14, 'UNKNOWN': 6} of 256
+[2026-12-30 17:19:24] (+440s) cube 21: INFEASIBLE (9s); totals {'INFEASIBLE': 15, 'UNKNOWN': 6} of 256
+[2026-12-30 17:21:24] (+561s) cube 20: UNKNOWN (129s); totals {'INFEASIBLE': 15, 'UNKNOWN': 7} of 256
+[2026-12-30 17:21:32] (+569s) cube 23: INFEASIBLE (8s); totals {'INFEASIBLE': 16, 'UNKNOWN': 7} of 256
