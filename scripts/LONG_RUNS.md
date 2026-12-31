@@ -18,9 +18,12 @@ All commands run from `scripts/`. The prefix `caffeinate -i nice -n 19` keeps a 
 
 **1. Linear ARK round 3 at (4, 2, 2)** (`notes/linear-ark.md`; the loop is described under *Linear ARK* below). This run changes a note's status. INFEASIBLE proves (4, 2, 2) for the tested subgroups; FEASIBLE gives a new family to verify and refute.
 ```
-SOLVER_SECONDS=1e9 WORKERS=8 caffeinate -i nice -n 19 python3 linear_ark_42.py 13
+OBJECTIVE=max SOLVER_SECONDS=1800 WORKERS=8 caffeinate -i nice -n 19 python3 linear_ark_42.py 13
 ```
-Expect the class enumeration to be the slow step: it did not finish in about 20 cloud minutes. If the solve is FEASIBLE, run `VERIFY_CUT=35 python3 linear_ark_42_verify.py` (about 3 min) and rerun. This is one job using 8 workers, so run it alone.
+**First attempt, stopped after 14 rounds (about 7 hours):** 125,127 classes and 51 conditions. The closure loop swung between near-empty (about 300 classes) and near-full (about 124,800) families, with violation counts from 2 to 34,287 and no convergence; later rounds took 25–50 minutes each. Its learned containments were lost, because the script then kept them only in memory.
+- **Now** each round appends its containments to `../outputs/linear_ark_42_learned.txt`, as canonical-mask pairs, and a restart reloads them. They are exact containments, true whatever the conditions, so reloading is always sound. Stopping costs only the round in progress; commit the file as it grows.
+- **`OBJECTIVE=max`** steers the solver toward the near-full basin, where the violation counts were smallest and steadiest (3, 31, 92). `OBJECTIVE=min` is the alternative if that basin stalls. With an objective, the solver keeps improving instead of stopping at the first solution, so `SOLVER_SECONDS` must be finite. At the limit a FEASIBLE solution is still used, and INFEASIBLE, if it comes, is still a proof. If a round ends UNKNOWN, raise the limit and rerun; the learned file is kept.
+- If the solve is FEASIBLE with no violations, run `VERIFY_CUT=35 python3 linear_ark_42_verify.py` (about 3 min) and rerun. This is one job using 8 workers, so run it alone.
 
 **2. Exact collapsibility of the contractible chiral n = 6 complexes** (`notes/henriksson-counterexample.md` §3.2, `notes/orbital-evasiveness-notes.md` §7.9). In the cloud, CP-SAT returned UNKNOWN at 1,500 s on 2 cores. Start with the control, solution 395, which is certified non-collapsible and must come out INFEASIBLE; that tells you whether the encoding can finish at all. Then try solution 393, one of the 156 undecided:
 ```

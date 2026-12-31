@@ -1318,3 +1318,8 @@ Each section is appended at the end of its note, so nothing is renumbered.
 ## 145. LONG_RUNS reordered
 - At Vipul's request, the suggested order now matches the recommendation: 1 linear ARK round 3 at (4, 2, 2), the one run whose outcome changes a note's status; 2 exact collapsibility (formerly 1c); 3 digraphs at n = 4; 4 A₅ at degree 15; 5 the rest. PSL(3,2) moved to a "Parked" entry at the end.
 - The stale item "other minimal survivors at degree 14" is removed: 2³:7 carries a counterexample, PSL(2,13) none, and PSL(3,2) is parked.
+
+## 146. Linear ARK round 3: first attempt stopped; script made resumable
+- Vipul's laptop run (8 workers, unlimited solve time) found 125,127 classes and 51 conditions. The closure loop ran 14 rounds in about 7 hours. Families alternated between about 300 and about 124,800 classes, with violation counts from 2 to 34,287, so there was no convergence. Rounds 8–10 looked like settling into the near-full basin, but round 13 broke that. Stopped.
+- `linear_ark_42.py` now appends each round's added containments to `outputs/linear_ark_42_learned.txt` (as canonical-mask pairs) and reloads them at startup. These are exact containments, valid whatever the conditions, so reloading is sound. It also takes `OBJECTIVE=min|max`, which needs a finite `SOLVER_SECONDS`.
+- `LONG_RUNS.md` item 1 now runs with `OBJECTIVE=max SOLVER_SECONDS=1800`. Recorded in `linear-ark.md`.

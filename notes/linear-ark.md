@@ -142,4 +142,6 @@ So the family is not a candidate. The χ conditions just past the orbit cutoff a
 
 **Round 3: set up, not run.** `linear_ark_42_verify.py` now takes `VERIFY_CUT` (default 17). At 23 it appended the 315 violators with at most 23 orbits to the extra file; after dedupe they give 51 conditions, now including 21- and 23-orbit ones. The class enumeration did not finish within about 20 minutes in the cloud and was stopped. The loop continues on the laptop (`scripts/LONG_RUNS.md`).
 
-**Next.** Run round 3. If it is infeasible, (4, 2, 2) is proved for these subgroups. If it is feasible, verify the result with `VERIFY_CUT=35` (or the largest orbit count among the violators) and add them. A family that survives every tested H would call for the full 2-subgroup list, then a direct nonevasiveness test.
+**Round 3, first attempt: no convergence.** 125,127 classes and 51 conditions. The lazy closure loop ran 14 rounds in about 7 hours on the laptop, alternating between near-empty and near-full families with no trend, and was stopped. The script now persists learned containments and can take an objective (`LONG_RUNS.md` item 1).
+
+**Next.** Run round 3 again with those changes. If it is infeasible, (4, 2, 2) is proved for these subgroups. If it is feasible, verify the result with `VERIFY_CUT=35` (or the largest orbit count among the violators) and add them. A family that survives every tested H would call for the full 2-subgroup list, then a direct nonevasiveness test.

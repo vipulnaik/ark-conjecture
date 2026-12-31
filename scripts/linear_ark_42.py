@@ -163,6 +163,19 @@ m = cp_model.CpModel(); x = {c: m.new_bool_var('') for c in range(len(cls))}
 m.add(x[cid(FULL)] == 0)
 for t in conds: m.add(sum(v * x[c] for c, v in t.items()) == 1)
 for a, b in rel: m.add_implication(x[a], x[b])
+# learned exact containments from earlier runs, stored as canonical-mask pairs so they survive restarts
+LEARN = os.environ.get('LEARNED', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'linear_ark_42_learned.txt'))
+learned = set()
+if os.path.exists(LEARN):
+    for l in open(LEARN):
+        if l.strip() and not l.startswith('#'):
+            u, v = map(int, l.split())
+            if u in cls and v in cls: learned.add((cls[u], cls[v]))
+    for c, d in learned: m.add_implication(x[c], x[d])
+    print(f"# reloaded {len(learned)} learned containments from {LEARN}", flush=True)
+OBJ = os.environ.get('OBJECTIVE', 'none')       # none | min | max: steer the solver toward small or large families
+if OBJ == 'min': m.minimize(sum(x.values()))
+elif OBJ == 'max': m.maximize(sum(x.values()))
 def images(mm):
     img = np.zeros(20160, dtype=np.int64)
     for c in range(5): img |= T[:, c, (mm >> 7 * c) & 127]
@@ -181,7 +194,10 @@ for it in range(1, 41):              # lazy exact closure: add violated containm
     viol = [(c, d) for c in inP for d in range(len(cls)) if not s.value(x[d]) and sz[d] < sz[c] and embeds(d, c)]
     print(f"# round {it}: {len(inP)} classes in P, {len(viol)} exact-closure violations", flush=True)
     if not viol: break
-    for c, d in viol: m.add_implication(x[c], x[d]); added += 1
+    with open(LEARN, 'a') as fh:
+        for c, d in viol:
+            m.add_implication(x[c], x[d]); added += 1
+            fh.write(f"{rev[c]} {rev[d]}\n")
 print(f"# exact containments added: {added}")
 print("# verdict:", s.status_name(st), "(INFEASIBLE = every nontrivial monotone GL(4,2)-invariant property of line sets is evasive)")
 if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
