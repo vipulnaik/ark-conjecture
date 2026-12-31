@@ -23,3 +23,73 @@
 [2026-12-30 17:19:24] (+440s) cube 21: INFEASIBLE (9s); totals {'INFEASIBLE': 15, 'UNKNOWN': 6} of 256
 [2026-12-30 17:21:24] (+561s) cube 20: UNKNOWN (129s); totals {'INFEASIBLE': 15, 'UNKNOWN': 7} of 256
 [2026-12-30 17:21:32] (+569s) cube 23: INFEASIBLE (8s); totals {'INFEASIBLE': 16, 'UNKNOWN': 7} of 256
+[2026-12-30 17:26:10] (+0s) 156 complete classes; splitting on 8 of sizes [12, 3, 3, 3, 3, 11, 11, 11] -> 256 cubes; ledger ../outputs/split_grp_14_10.txt_k8_hardB.ledger
+[2026-12-30 17:26:10] (+0s) 16 cubes already settled; 240 to run with 6 parallel jobs, 600s each
+[2026-12-30 17:26:14] (+4s) cube 24: INFEASIBLE (4s); totals {'INFEASIBLE': 17} of 256
+[2026-12-30 17:26:14] (+4s) cube 27: INFEASIBLE (4s); totals {'INFEASIBLE': 18} of 256
+[2026-12-30 17:26:14] (+4s) cube 25: INFEASIBLE (4s); totals {'INFEASIBLE': 19} of 256
+[2026-12-30 17:26:14] (+4s) cube 26: INFEASIBLE (4s); totals {'INFEASIBLE': 20} of 256
+[2026-12-30 17:26:14] (+4s) cube 28: INFEASIBLE (4s); totals {'INFEASIBLE': 21} of 256
+[2026-12-30 17:26:17] (+7s) cube 29: INFEASIBLE (3s); totals {'INFEASIBLE': 22} of 256
+[2026-12-30 17:26:17] (+7s) cube 33: INFEASIBLE (3s); totals {'INFEASIBLE': 23} of 256
+[2026-12-30 17:26:17] (+7s) cube 31: INFEASIBLE (3s); totals {'INFEASIBLE': 24} of 256
+[2026-12-30 17:26:17] (+7s) cube 30: INFEASIBLE (3s); totals {'INFEASIBLE': 25} of 256
+[2026-12-30 17:26:20] (+10s) cube 35: INFEASIBLE (3s); totals {'INFEASIBLE': 26} of 256
+[2026-12-30 17:26:20] (+10s) cube 37: INFEASIBLE (3s); totals {'INFEASIBLE': 27} of 256
+[2026-12-30 17:26:23] (+13s) cube 39: INFEASIBLE (3s); totals {'INFEASIBLE': 28} of 256
+[2026-12-30 17:26:26] (+16s) cube 40: INFEASIBLE (3s); totals {'INFEASIBLE': 29} of 256
+[2026-12-30 17:26:29] (+19s) cube 41: INFEASIBLE (3s); totals {'INFEASIBLE': 30} of 256
+[2026-12-30 17:26:33] (+22s) cube 42: INFEASIBLE (3s); totals {'INFEASIBLE': 31} of 256
+[2026-12-30 17:26:36] (+26s) cube 43: INFEASIBLE (3s); totals {'INFEASIBLE': 32} of 256
+[2026-12-30 17:26:39] (+29s) cube 44: INFEASIBLE (3s); totals {'INFEASIBLE': 33} of 256
+[2026-12-30 17:26:42] (+32s) cube 45: INFEASIBLE (3s); totals {'INFEASIBLE': 34} of 256
+[2026-12-30 17:26:46] (+35s) cube 46: INFEASIBLE (3s); totals {'INFEASIBLE': 35} of 256
+[2026-12-30 17:26:49] (+38s) cube 47: INFEASIBLE (3s); totals {'INFEASIBLE': 36} of 256
+[2026-12-30 17:36:14] (+603s) cube 22: UNKNOWN (603s); totals {'INFEASIBLE': 36, 'UNKNOWN': 1} of 256
+[2026-12-30 17:36:18] (+607s) cube 49: INFEASIBLE (4s); totals {'INFEASIBLE': 37, 'UNKNOWN': 1} of 256
+[2026-12-30 17:36:18] (+608s) cube 32: UNKNOWN (605s); totals {'INFEASIBLE': 37, 'UNKNOWN': 2} of 256
+[2026-12-30 17:36:20] (+610s) cube 34: UNKNOWN (603s); totals {'INFEASIBLE': 37, 'UNKNOWN': 3} of 256
+[2026-12-30 17:36:21] (+611s) cube 36: UNKNOWN (604s); totals {'INFEASIBLE': 37, 'UNKNOWN': 4} of 256
+[2026-12-30 17:36:23] (+612s) cube 51: INFEASIBLE (4s); totals {'INFEASIBLE': 38, 'UNKNOWN': 4} of 256
+[2026-12-30 17:36:23] (+613s) cube 38: UNKNOWN (603s); totals {'INFEASIBLE': 38, 'UNKNOWN': 5} of 256
+[2026-12-30 17:36:25] (+615s) cube 53: INFEASIBLE (4s); totals {'INFEASIBLE': 39, 'UNKNOWN': 5} of 256
+[2026-12-30 17:36:27] (+617s) cube 55: INFEASIBLE (4s); totals {'INFEASIBLE': 40, 'UNKNOWN': 5} of 256
+[2026-12-30 17:36:29] (+618s) cube 56: INFEASIBLE (4s); totals {'INFEASIBLE': 41, 'UNKNOWN': 5} of 256
+[2026-12-30 17:36:31] (+620s) cube 57: INFEASIBLE (4s); totals {'INFEASIBLE': 42, 'UNKNOWN': 5} of 256
+[2026-12-30 17:36:33] (+622s) cube 58: INFEASIBLE (4s); totals {'INFEASIBLE': 43, 'UNKNOWN': 5} of 256
+[2026-12-30 17:36:35] (+624s) cube 59: INFEASIBLE (4s); totals {'INFEASIBLE': 44, 'UNKNOWN': 5} of 256
+[2026-12-30 17:36:37] (+626s) cube 60: INFEASIBLE (4s); totals {'INFEASIBLE': 45, 'UNKNOWN': 5} of 256
+[2026-12-30 17:36:39] (+628s) cube 61: INFEASIBLE (4s); totals {'INFEASIBLE': 46, 'UNKNOWN': 5} of 256
+[2026-12-30 17:36:41] (+630s) cube 62: INFEASIBLE (4s); totals {'INFEASIBLE': 47, 'UNKNOWN': 5} of 256
+[2026-12-30 17:36:43] (+632s) cube 63: INFEASIBLE (4s); totals {'INFEASIBLE': 48, 'UNKNOWN': 5} of 256
+[2026-12-30 17:36:47] (+636s) cube 65: INFEASIBLE (4s); totals {'INFEASIBLE': 49, 'UNKNOWN': 5} of 256
+[2026-12-30 17:36:52] (+642s) cube 48: UNKNOWN (603s); totals {'INFEASIBLE': 49, 'UNKNOWN': 6} of 256
+[2026-12-30 17:36:56] (+646s) cube 67: INFEASIBLE (4s); totals {'INFEASIBLE': 50, 'UNKNOWN': 6} of 256
+[2026-12-30 17:46:22] (+1212s) cube 50: UNKNOWN (604s); totals {'INFEASIBLE': 50, 'UNKNOWN': 7} of 256
+[2026-12-30 17:46:24] (+1213s) cube 52: UNKNOWN (604s); totals {'INFEASIBLE': 50, 'UNKNOWN': 8} of 256
+[2026-12-30 17:46:26] (+1216s) cube 69: INFEASIBLE (4s); totals {'INFEASIBLE': 51, 'UNKNOWN': 8} of 256
+[2026-12-30 17:46:27] (+1217s) cube 54: UNKNOWN (604s); totals {'INFEASIBLE': 51, 'UNKNOWN': 9} of 256
+[2026-12-30 17:46:30] (+1220s) cube 71: INFEASIBLE (4s); totals {'INFEASIBLE': 52, 'UNKNOWN': 9} of 256
+[2026-12-30 17:46:31] (+1221s) cube 72: INFEASIBLE (4s); totals {'INFEASIBLE': 53, 'UNKNOWN': 9} of 256
+[2026-12-30 17:46:35] (+1224s) cube 73: INFEASIBLE (4s); totals {'INFEASIBLE': 54, 'UNKNOWN': 9} of 256
+[2026-12-30 17:46:35] (+1225s) cube 74: INFEASIBLE (4s); totals {'INFEASIBLE': 55, 'UNKNOWN': 9} of 256
+[2026-12-30 17:46:39] (+1229s) cube 75: INFEASIBLE (4s); totals {'INFEASIBLE': 56, 'UNKNOWN': 9} of 256
+[2026-12-30 17:46:40] (+1229s) cube 76: INFEASIBLE (4s); totals {'INFEASIBLE': 57, 'UNKNOWN': 9} of 256
+[2026-12-30 17:46:43] (+1233s) cube 77: INFEASIBLE (4s); totals {'INFEASIBLE': 58, 'UNKNOWN': 9} of 256
+[2026-12-30 17:46:44] (+1234s) cube 78: INFEASIBLE (4s); totals {'INFEASIBLE': 59, 'UNKNOWN': 9} of 256
+[2026-12-30 17:46:45] (+1234s) cube 64: UNKNOWN (604s); totals {'INFEASIBLE': 59, 'UNKNOWN': 10} of 256
+[2026-12-30 17:46:47] (+1237s) cube 79: INFEASIBLE (4s); totals {'INFEASIBLE': 60, 'UNKNOWN': 10} of 256
+[2026-12-30 17:46:49] (+1239s) cube 81: INFEASIBLE (4s); totals {'INFEASIBLE': 61, 'UNKNOWN': 10} of 256
+[2026-12-30 17:46:51] (+1240s) cube 66: UNKNOWN (604s); totals {'INFEASIBLE': 61, 'UNKNOWN': 11} of 256
+[2026-12-30 17:46:53] (+1243s) cube 83: INFEASIBLE (4s); totals {'INFEASIBLE': 62, 'UNKNOWN': 11} of 256
+[2026-12-30 17:46:58] (+1247s) cube 85: INFEASIBLE (4s); totals {'INFEASIBLE': 63, 'UNKNOWN': 11} of 256
+[2026-12-30 17:47:00] (+1250s) cube 68: UNKNOWN (604s); totals {'INFEASIBLE': 63, 'UNKNOWN': 12} of 256
+[2026-12-30 17:47:05] (+1254s) cube 87: INFEASIBLE (5s); totals {'INFEASIBLE': 64, 'UNKNOWN': 12} of 256
+[2026-12-30 17:47:09] (+1259s) cube 88: INFEASIBLE (4s); totals {'INFEASIBLE': 65, 'UNKNOWN': 12} of 256
+[2026-12-30 17:47:13] (+1263s) cube 89: INFEASIBLE (4s); totals {'INFEASIBLE': 66, 'UNKNOWN': 12} of 256
+[2026-12-30 17:47:18] (+1268s) cube 90: INFEASIBLE (5s); totals {'INFEASIBLE': 67, 'UNKNOWN': 12} of 256
+[2026-12-30 17:47:24] (+1273s) cube 91: INFEASIBLE (6s); totals {'INFEASIBLE': 68, 'UNKNOWN': 12} of 256
+[2026-12-30 17:47:29] (+1279s) cube 92: INFEASIBLE (6s); totals {'INFEASIBLE': 69, 'UNKNOWN': 12} of 256
+[2026-12-30 17:47:34] (+1283s) cube 93: INFEASIBLE (4s); totals {'INFEASIBLE': 70, 'UNKNOWN': 12} of 256
+[2026-12-30 17:47:38] (+1288s) cube 94: INFEASIBLE (4s); totals {'INFEASIBLE': 71, 'UNKNOWN': 12} of 256
+[2026-12-30 17:47:42] (+1292s) cube 95: INFEASIBLE (5s); totals {'INFEASIBLE': 72, 'UNKNOWN': 12} of 256
