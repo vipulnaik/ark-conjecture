@@ -25,7 +25,12 @@ all 2^K cubes INFEASIBLE -> no counterexample under this group.
 --ends fixes f = 1 on singletons and 0 on co-singletons (forced: D >= sensitivity, G transitive), so no cube is wasted
   on them; recommended for every new run.  --order middle splits on the classes closest to half size instead.
   Both change the cube list, so they are part of the ledger name.
-usage: python3 nonevasive_split.py N --group GROUPFILE [--parity] [--k K] [--extra-fix F] [--jobs J] [--cube-seconds S] [--ledger FILE]
+--probe runs no search: each cube gets a root-refutation test (presolve, propagation, root LP) and the result goes to
+  <ledger>.probe, with a comparison against the ledger if one exists. It predicted the easy/hard split exactly where
+  tested, but it is NOT cheaper than a short solving pass: the root LP costs about 45 s per cube at digraphs n = 4 and
+  60-80 s at A5 on 15 points (more than the full solve there), and each probe holds the whole model in memory.
+  For planning a run, a short pilot pass (--cube-seconds 30-60) is the cheaper tool; --only i,j,... probes given cubes.
+usage: python3 nonevasive_split.py N --group GROUPFILE [--probe] [--parity] [--k K] [--extra-fix F] [--jobs J] [--cube-seconds S] [--ledger FILE]
   defaults: K = 8, J = number of cores, S = 3600, ledger = ../outputs/split_<groupfile basename>_k<K>.ledger."""
 import sys, os, time, subprocess, itertools, argparse
 import numpy as np
@@ -35,6 +40,8 @@ ap.add_argument('--parity', action='store_true'); ap.add_argument('--k', type=in
 ap.add_argument('--jobs', type=int, default=os.cpu_count() or 2); ap.add_argument('--cube-seconds', type=float, default=3600)
 ap.add_argument('--ledger'); ap.add_argument('--extra-fix', default='', help='code:v,... fixed in every cube (a WLOG choice)')
 ap.add_argument('--ends', action='store_true', help='fix f(singleton) = 1 and f(co-singleton) = 0 (forced by sensitivity, G transitive) and split on other classes')
+ap.add_argument('--only', default='', help='with --probe: probe only these cube indices (comma-separated)')
+ap.add_argument('--probe', action='store_true', help='only test each cube for refutation at the root (presolve, propagation, LP relaxation): a cheap prediction of the easy/hard split; writes <ledger>.probe, not the ledger')
 ap.add_argument('--order', choices=['extreme', 'middle'], default='extreme', help='split classes: most extreme sizes first (default) or closest to half first')
 a = ap.parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__)); SEARCH = os.path.join(HERE, 'nonevasive_search.py')
@@ -69,6 +76,35 @@ cls.sort(key=lambda v: (sign * abs(2 * v[1] - m), v[0]))   # deterministic order
 chosen = cls[:a.k]; K = len(chosen)
 cubes = [','.join(f'{code}:{bit}' for (code, _), bit in zip(chosen, bits)) for bits in itertools.product((0, 1), repeat=K)]
 log(f'{len(seen)} complete classes; splitting on {K} of sizes {[s for _, s in chosen]} -> {len(cubes)} cubes; ledger {LEDGER}')
+if a.probe:   # prediction only: root refutation for every cube, written to a separate file; the ledger is untouched
+    PROBE = LEDGER + '.probe'
+    def probe(i):
+        env = {**os.environ, 'FIX': cubes[i] + (',' + a.extra_fix if a.extra_fix else ''), 'SOLVER_SECONDS': str(a.cube_seconds),
+               'WORKERS': '1', 'QUIET': '1', 'PROBE': '1', 'OUT': os.path.join(LDIR, f'probe{i}.out')}
+        ts = time.time()
+        r = subprocess.run([sys.executable, SEARCH, str(a.N), '--group', a.group] + (['--parity'] if a.parity else []),
+                           env=env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        st = 'ERROR'
+        for line in r.stdout.splitlines():
+            if 'endpoints:' in line: st = line.split('endpoints:')[1].split()[0]
+        return i, st, time.time() - ts
+    res = {}
+    if a.only: PROBE += '.only'
+    with open(PROBE, 'w') as pf, ThreadPoolExecutor(a.jobs) as ex:
+        sel = [int(x) for x in a.only.split(',')] if a.only else range(len(cubes))
+        for fu in as_completed([ex.submit(probe, i) for i in sel]):
+            i, st, dt = fu.result(); res[i] = st; pf.write(f'{i} {cubes[i]} {"ROOT-REFUTED" if st == "INFEASIBLE" else "NEEDS-SEARCH" if st == "UNKNOWN" else st} {dt:.0f}\n'); pf.flush()
+    nref = sum(v == 'INFEASIBLE' for v in res.values())
+    log(f'probe: {nref} of {len(res)} probed cubes refuted at the root, {len(res) - nref} need search; written to {PROBE}')
+    if os.path.exists(LEDGER):   # compare with the ledger where both exist
+        led = {}
+        for line in open(LEDGER):
+            p = line.split()
+            if len(p) >= 3: led[int(p[0])] = p[2]
+        from collections import Counter
+        tag = lambda s: "root" if s == "INFEASIBLE" else "search" if s == "UNKNOWN" else s   # ERROR (e.g. killed) kept apart
+        log('probe vs ledger: ' + str(dict(Counter((tag(res[i]), led[i]) for i in led if i in res))))
+    sys.exit(0)
 done, tried = {}, set()
 if os.path.exists(LEDGER):
     for line in open(LEDGER):

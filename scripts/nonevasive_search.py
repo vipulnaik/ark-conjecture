@@ -153,6 +153,10 @@ if 'MINONES' in os.environ or 'MINVIOL' in os.environ:
 import threading
 S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = float(os.environ.get('SOLVER_SECONDS', 3000))
 S.parameters.num_workers = int(os.environ.get('WORKERS', os.cpu_count() or 2))
+if os.environ.get('PROBE'):   # PROBE=1: root refutation only (presolve, root propagation, root LP relaxation), no search.
+    # INFEASIBLE then means the cube is refuted at the root; UNKNOWN means it would need branching. Used by
+    # nonevasive_split.py --probe to predict which cubes are easy before solving them.
+    S.parameters.num_workers = 1; S.parameters.linearization_level = 2; S.parameters.max_number_of_conflicts = 0
 if not os.environ.get('QUIET'):
     S.parameters.log_search_progress = True; S.parameters.log_to_stdout = False
     S.log_callback = lambda line: line.strip() and log('cp-sat: ' + line.rstrip())

@@ -46,6 +46,8 @@ About 240,000 orbits, so the first run builds a larger /tmp label cache (a few m
 
 ## Monitoring, stopping, resuming
 
+**Plan a split with a short pilot pass.** Cube times have come in two shapes. *Bimodal*: easy cubes in seconds, the rest beyond any limit (PSL(3,2) at degree 14, digraphs at n = 4). *Unimodal*: every settled cube takes about the same time (A₅ at degree 15 under anti-self-duality: 28–40 s). A first pass at `--cube-seconds 30`–`60` shows which, and how large the hard set is, before committing long limits. `--probe` (root refutation: presolve, propagation and the root LP) predicted the split exactly where tested: 44 of 44 live digraph cubes, and 5 of 5 A₅ cubes that did not run out of memory. So the easy cubes are those refuted at the root, a Sherali–Adams-level-1 phenomenon. But the probe costs as much as a pilot pass, or more, so it is a diagnostic, not a shortcut.
+
 There are two kinds of search, and they behave differently.
 
 **`nonevasive_search.py` (CP-SAT).**
@@ -101,7 +103,14 @@ Enumerating the classes takes about 4 minutes. The solve was UNKNOWN at 420 s in
 ## OCR relaxation layers and the bisection family (`burnside-ring-view.md` §§7.1b, 7.9)
 
 Added 2026-12-23, after exploratory runs in the cloud.
-1. **Sherali–Adams level 3 on the n = 12 core.** Level 2 reaches 30 (`ocr_core12_cert.py --sa`); the question is whether level 3 reaches 36, the closure-layer value. Extend `solve()` with triple products y_{cde}, multiplying each equation and containment by x_d x_e and its three complements. Expect about 55,000 extra variables and a few million rows, so several GB and hours in HiGHS. Infeasible at 35 means degree 3 captures all of the closure gain on this core. If so, extract the Farkas ray as `--ray` does.
+1. **Sherali–Adams level 3 on the n = 12 core** (`burnside-ring-view.md` §7.1b). Level 2 reaches 30. `ocr_core12_cert.py --level=L` is now a generic builder, checked against SA2. The question is whether level 3 reaches 36, the closure-layer value: INFEASIBLE at B = 35 means it does. Two runs, cheaper first:
+   ```
+   caffeinate -i nice -n 19 python3 ocr_core12_cert.py --level=3 --cl-level=2 --B=35 --B=34 --B=33 --B=32 --B=31 > ../outputs/ocr_core12_sa3_mixed.txt 2>&1
+   caffeinate -i nice -n 19 python3 ocr_core12_cert.py --level=3 --B=35 > ../outputs/ocr_core12_sa3.txt 2>&1
+   ```
+   - *The mixed one* (level 2 on containments) is about 800,000 rows. It is infeasible at 30, so it is at least 31; the listed budgets find its exact value, stopping at the first feasible one. In the cloud, B = 30 took about 4 minutes and B = 35 ran past 30.
+   - *The full one* is 11.6 million rows at B = 35 and needs well over 7 GB. Watch memory, and stop it if the machine starts swapping hard.
+   - Either prints one line per budget. If full SA3 is infeasible at 35, extract the certificate as `--ray` does for SA2 (that needs extending to level 3).
 2. **The lower layers on the full S₁₂ list.** `ocr_core12_layers.py` runs on the 9-group core only, so its rational, integer and 0/1 thresholds (12, 18, 18) are lower bounds. Rerun `layers()` with every exact-reading line of `outputs/n12/groups_out_12_tom.txt`, plus the mod-q lines as integer slack rows. The cost is the orbital-union enumeration up to 35 edges for 6,211 groups, and the class count, which may reach the tens of thousands. Run 18–35 in descending order, and stop at the first infeasible B for each layer.
 3. **B′(10): does forcing reach 100 at n = 20?** This needs GAP. Build a list with soluble transitive groups, `RunPairs(20)` (unfinished in the cloud, past 18,000 groups), Sylow p-subgroups of S₂₀ and their Oliver subgroups up to conjugacy, and three-part products. Then run `forcing10.py` at 99 and descending. The n = 12 core contains 3-groups and two table-of-marks-only groups, so a list without p-subgroups will undershoot, as the calibration in §6 shows (30 against 36 at n = 12).
 4. **The A₅ orbit complexes beyond four types** (`monotone-transitive-note.md` §6 item 3a). The 15-point set is exhausted: all 8,191 unions in 18 s, with none passing the link test. Two runs did not finish in the cloud:
