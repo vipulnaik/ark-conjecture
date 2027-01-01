@@ -22,12 +22,17 @@ All commands run from `scripts/`. The prefix `caffeinate -i nice -n 19` keeps a 
 
 **3. Digraphs at n = 4: parked** (`notes/rv-mismatched-endpoints.md`). The K = 8 split finished at 204 INFEASIBLE and 52 UNKNOWN of 256. Only 64 cubes are live, and 52 of those stay open: cube times are bimodal (about 2 s, or beyond 3,600 s), and no small conjunction isolates the hard ones. Do not sub-split; revisit only with a different method. The directed chiral version (`grp_arcs4_A4.txt`, no ledger yet) is untried. It is likely harder: A₄ has half as many elements as S₄ on the same 12 arcs, so there are more classes. A short run at `--cube-seconds 60` would show whether it has the same shape.
 
-**4. A₅ at degree 15 = T(15,5)** (optional: which groups carry counterexamples, not the status of 15). An anti-self-dual split first:
+**4. A₅ at degree 15 = T(15,5)** (optional: which groups carry counterexamples, not the status of 15). An anti-self-dual split. The restriction makes INFEASIBLE everywhere mean "no *anti-self-dual* counterexample under A₅", not no counterexample at all.
+- **First pass, done:** `--cube-seconds 60`. 688 complete classes; 242 of 256 INFEASIBLE and 14 UNKNOWN (cubes 39, 54, 75, 90, 99, 114, 141, 156, 165, 180, 201, 216, 225, 240). *Unimodal*: settled cubes took 28–40 s. The probe says cube 54 needs search, so some of the 14 may resist longer limits too (`notes/session-log-20.md` §159).
+- **Second pass, the current run:** the same ledger, retrying only the 14 at 600 s:
 ```
 SELFDUAL=plain caffeinate -i nice -n 19 python3 nonevasive_split.py 15 --group ../outputs/groups/grp_15_5.txt --k 8 --ends --parity \
-  --jobs 6 --cube-seconds 300 --ledger ../outputs/split_grp_15_5.txt_k8_ends_selfdual.ledger 2>> ../outputs/split15_5.log
+  --jobs 6 --cube-seconds 600 --ledger ../outputs/split_grp_15_5.txt_k8_ends_selfdual.ledger 2>> ../outputs/split15_5.log
 ```
-About 240,000 orbits, so the first run builds a larger /tmp label cache (a few minutes).
+- **Then:**
+  - *Any OPTIMAL:* a counterexample; check it with `verify_points_depth.py OUT 15 ../outputs/groups/grp_15_5.txt`.
+  - *All INFEASIBLE:* record "no anti-self-dual counterexample under A₅".
+  - *Some still UNKNOWN:* look at their shared values on the whole ledger before sub-splitting.
 
 **5. The other runs below,** each with its command in its section:
 - graph and chiral properties at n = 6;
