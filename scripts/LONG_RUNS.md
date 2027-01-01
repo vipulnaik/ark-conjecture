@@ -16,13 +16,7 @@ The session container stops processes after ten minutes in the foreground or thi
 
 All commands run from `scripts/`. The prefix `caffeinate -i nice -n 19` keeps a Mac awake and the desktop responsive; `--jobs 6` is the M5 Air setting (see Calibration). Every split run resumes from its ledger, so rerunning the same command after an interruption, or with a higher `--cube-seconds`, continues where it stopped. Commit the ledgers and logs in `../outputs/` as they grow. The detailed sections below give the background for each run.
 
-**1. Linear ARK at (4, 2, 2): verify round 3's family** (`notes/linear-ark.md`). Round 3 came back FEASIBLE with a near-full family (124,863 of 125,127 classes; `../outputs/linear_ark_42_P.txt`). The old verifier cannot enumerate a family that large, so use the complement verifier:
-```
-JOBS=6 VERIFY_CUT=35 caffeinate -i nice -n 19 python3 linear_ark_42_verify_co.py > ../outputs/linear_ark_42_verify_round3.txt 2>&1
-```
-- **What to expect.** In the cloud, the 6,983 partitions with at most 17 orbits took about an hour single-threaded; that run reported nothing before it was stopped, so their χ values are still unknown. The 210 with 21 orbits ran at about 40 s each, and the 105 with 23 will be slower. The one with 35 orbits (H = 1) may be SKIPPED at `MAX_NONMEMBERS` (default 3·10⁶); that is reported, not guessed.
-- **The output.** Each violation is printed as `# VIOLATION: r orbits, chi = …` when found, so a stopped run still shows what it found. Commit the output file as it grows.
-- **Then.** If there are violations, the script appends those with at most `VERIFY_CUT` orbits to `../outputs/linear_ark_42_extra.txt`. Run round 4: `OBJECTIVE=max SOLVER_SECONDS=1800 WORKERS=8 python3 linear_ark_42.py 13`. It reloads `../outputs/linear_ark_42_learned.txt`, so commit that too. If there are none, see `notes/linear-ark.md` before reading anything into it.
+**1. Linear ARK at (4, 2, 2): on hold.** Round 3's near-full family passed every tested H ≠ 1 but failed H = 1: χ(P) = −20,159, exactly one regular GL-orbit off (`notes/linear-ark.md`). The solver cannot impose χ(P) = 1 yet; the note lists three ways to add it. Do not rerun `linear_ark_42.py` until one is chosen: it now skips the appended H = 1 condition and would likely return another family of the same kind.
 
 **2. Exact collapsibility of the contractible chiral n = 6 complexes** (`notes/henriksson-counterexample.md` §3.2, `notes/orbital-evasiveness-notes.md` §7.9). In the cloud, CP-SAT returned UNKNOWN at 1,500 s on 2 cores. Start with the control, solution 395, which is certified non-collapsible and must come out INFEASIBLE; that tells you whether the encoding can finish at all. Then try solution 393, one of the 156 undecided:
 ```

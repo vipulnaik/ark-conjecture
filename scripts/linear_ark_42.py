@@ -143,7 +143,10 @@ if os.path.exists(EXF):              # verifier-found conditions: kept, but one 
     for o in ex:
         ms = [sum(1 << a for a in orb) for orb in o]
         seenx.setdefault((tuple(sorted(canon(m) for m in ms)), tuple(sorted(canon(a | b) for a, b in itertools.combinations(ms, 2)))), o)
-    parts += [o for o in seenx.values() if o not in parts]
+    XMAX = int(os.environ.get('MAX_EXTRA_ORBITS', 23))   # a condition costs 2^r subsets; H = 1 (r = 35) is out of reach here
+    big = [o for o in seenx.values() if len(o) > XMAX]
+    if big: print(f"# skipped {len(big)} verifier conditions with more than {XMAX} orbits (orbit counts {sorted(len(o) for o in big)})", flush=True)
+    parts += [o for o in seenx.values() if o not in parts and len(o) <= XMAX]
     print(f"# verifier conditions kept after their own dedupe: {len(seenx)}", flush=True)
 print(f"# after conjugacy-invariant dedupe: {len(parts)} partitions, orbit counts {sorted(len(o) for o in parts)}", flush=True)
 for o in sorted(parts, key=len):
