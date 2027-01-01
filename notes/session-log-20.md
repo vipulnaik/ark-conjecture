@@ -1404,3 +1404,12 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - Second pass at 600 s (Vipul's laptop): none of the 14 UNKNOWN cubes settled, each stopped at the limit. So the run is bimodal after all, with settled cubes at 28–40 s and the rest beyond 600 s. This agrees with the probe's verdict on cube 54.
 - Twelve of the 14 pair up with indices summing to 255, possibly through the anti-self-duality; unchecked.
 - Recorded in `rv-mismatched-endpoints.md` (table and §4); `LONG_RUNS.md` item 4 is parked.
+
+## 161. LONG_RUNS.md reorganised
+- At Vipul's request, *Remaining runs, in suggested order* now lists only runnable items, each with its command:
+  1. mixed Sherali–Adams level 3 at n = 12;
+  2. full level 3 (only if item 1 is feasible below 35);
+  3. G\*(22);
+  4. graphs at n = 6, mismatched (bounded first try);
+  5. the nm rungs (confirmation).
+- The parked and on-hold items (linear ARK; exact collapsibility; digraphs at n = 4; A₅ at degree 15; PSL(3,2) at degree 14) moved to a new *Parked and on hold* section. The stale digraph split line in the graph section now points there, and the scope line covers the OCR and linear-ARK sections.

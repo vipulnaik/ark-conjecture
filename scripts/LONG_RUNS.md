@@ -2,7 +2,7 @@
 
 The session container stops processes after ten minutes in the foreground or thirty in the background. Each run below needs a few GB of RAM and an unknown number of hours. Run from `scripts/`. Prerequisites: python3 with numpy and ortools; pynauty for the forcing scripts; GAP only for writing group element files (step 0).
 
-**Scope.** This file covers the mismatched-endpoints searches and the G\* upper bound. Other heavy runs are documented where their results are used; see *Other long runs* at the end.
+**Scope.** This file covers the mismatched-endpoints searches, the G\* upper bound, the OCR relaxation layers and linear ARK. Other heavy runs are documented where their results are used; see *Other long runs* at the end.
 
 **On a laptop.**
 - **Keep it awake.** On macOS, prefix runs with `caffeinate -i` (e.g. `caffeinate -i python3 nonevasive_split.py …`). Otherwise sleep suspends the solver. The cube limits are wall-clock, so the time asleep is counted, and cubes come back UNKNOWN.
@@ -16,24 +16,53 @@ The session container stops processes after ten minutes in the foreground or thi
 
 All commands run from `scripts/`. The prefix `caffeinate -i nice -n 19` keeps a Mac awake and the desktop responsive; `--jobs 6` is the M5 Air setting (see Calibration). Every split run resumes from its ledger, so rerunning the same command after an interruption, or with a higher `--cube-seconds`, continues where it stopped. Commit the ledgers and logs in `../outputs/` as they grow. The detailed sections below give the background for each run.
 
-**1. Linear ARK at (4, 2, 2): on hold.** Round 3's near-full family passed every tested H ≠ 1 but failed H = 1: χ(P) = −20,159, exactly one regular GL-orbit off (`notes/linear-ark.md`). The solver cannot impose χ(P) = 1 yet; the note lists three ways to add it. Do not rerun `linear_ark_42.py` until one is chosen: it now skips the appended H = 1 condition and would likely return another family of the same kind.
+**1. Sherali–Adams level 3 at n = 12, mixed** (`burnside-ring-view.md` §7.1b; details under *OCR relaxation layers* below). Level 3 on the mark equations, level 2 on the containments: about 800,000 rows. It is infeasible at B = 30 (so at least 31); this finds its exact value, stopping at the first feasible budget:
+```
+caffeinate -i nice -n 19 python3 ocr_core12_cert.py --level=3 --cl-level=2 --B=35 --B=34 --B=33 --B=32 --B=31 > ../outputs/ocr_core12_sa3_mixed.txt 2>&1
+```
+INFEASIBLE at 35 means this mixed relaxation already captures the whole closure gain on this core.
 
-**2. Exact collapsibility of the contractible chiral n = 6 complexes: parked.** The control, solution 395 (certified non-collapsible, so it must come out INFEASIBLE), returned **UNKNOWN at 14,400 s on 8 workers** on the laptop (13,023 faces, 74,505 candidate pairs; `../outputs/collapse_exact_chiral6.jsonl`), as it had at 1,500 s in the cloud. The encoding cannot finish even where the answer is known, so 393 and the other 155 undecided pairs are not worth running with it. Revisit only with a stronger encoding, for example symmetry-breaking under the complex's automorphisms, or a certificate-based (discrete Morse) formulation instead of the plain acyclic-matching one.
+**2. Sherali–Adams level 3 at n = 12, full.** 11.6 million rows at B = 35, needing well over 7 GB, so watch memory and stop it if the machine swaps hard. Worth running only if item 1 is feasible somewhere below 35, since the mixed relaxation is weaker:
+```
+caffeinate -i nice -n 19 python3 ocr_core12_cert.py --level=3 --B=35 > ../outputs/ocr_core12_sa3.txt 2>&1
+```
 
-**3. Digraphs at n = 4: parked** (`notes/rv-mismatched-endpoints.md`). The K = 8 split finished at 204 INFEASIBLE and 52 UNKNOWN of 256. Only 64 cubes are live, and 52 of those stay open: cube times are bimodal (about 2 s, or beyond 3,600 s), and no small conjunction isolates the hard ones. Do not sub-split; revisit only with a different method. The directed chiral version (`grp_arcs4_A4.txt`, no ledger yet) is untried. It is likely harder: A₄ has half as many elements as S₄ on the same 12 arcs, so there are more classes. A short run at `--cube-seconds 60` would show whether it has the same shape.
+**3. G\*(22) upper bound** (`threshold-beyond-mu.md` §10; details under *G\*(22) upper bound* below). One solve; a FOUND line pins G\*(22) = 22 exactly:
+```
+CIRC="11:1,2:1;11:1,3:1" SOLVER_SECONDS=1e9 caffeinate -i nice -n 19 python3 global_chi_forced.py circ 22 12
+```
+Recheck any FOUND with `verify_global_chi.py`.
 
-**4. A₅ at degree 15 = T(15,5): parked** (`notes/rv-mismatched-endpoints.md` §4). In the anti-self-dual split, 242 of 256 cubes are INFEASIBLE (each in 28–40 s), and the 14 others stayed UNKNOWN at 60 s and again at 600 s. The timing is bimodal with a high threshold. Do not raise the limit again; revisit only with a different method. A first step would be to check whether the 12 paired cubes (indices summing to 255) are equivalent under anti-self-duality, which would halve the hard set.
+**4. Graphs at n = 6, mismatched endpoints** (optional; an open cell of `small-numbers.md`). A monolithic search, so no ledger. Give it a bounded first try:
+```
+SOLVER_SECONDS=3600 caffeinate -i nice -n 19 python3 nonevasive_search.py 6 --parity
+```
+Expect UNKNOWN: it is the same kind of search that parked PSL(3,2) and the digraphs. The chiral variant adds `--chiral`.
 
-**5. The other runs below,** each with its command in its section:
-- graph and chiral properties at n = 6;
-- the nm min–max rungs at n = 11, 13, 14;
-- the G\*(22) upper bound;
-- the OCR relaxation layers and the A₅ orbit complexes;
-- *Other long runs* at the end (the n = 10 forcing CSP, the 10⁶ tables, the GAP reruns).
+**5. The nm min–max rungs at n = 11, 13, 14** (optional; confirmation only, with expected values 22, 26 and 14):
+```
+caffeinate -i nice -n 19 python3 nm_crbal.py 11 21 22
+caffeinate -i nice -n 19 python3 nm_crbal.py 13 25 26
+caffeinate -i nice -n 19 python3 nm_crbal.py 14 13 14
+```
 
-**Parked: degree 14 under PSL(3,2).** Splitting did not converge (`notes/rv-mismatched-endpoints.md` §4): 12 of 256 cubes open at 1,800 s, then 48 of 256 sub-cubes in region B at 30 s, then 60 of 76 in its piece C1 at 600 s, with INFEASIBLE sub-cubes settling in about 5 s and the rest timing out. Degree 14 is settled, so this matters only for which groups carry counterexamples. Do not resume the sub-splits. Revisit only with a different method, such as the complete χ conditions for PSL(3,2)'s subgroups or a search organised around its 7:3 subgroup.
+The rest (the lower OCR layers on the full S₁₂ list, B′(10) with GAP, the A₅ orbit complexes, and *Other long runs* at the end) are documented options, not needed for the write-up.
 
 **Reading the verdict line.** "COUNTEREXAMPLE FOUND" means the counterexample is copied next to the ledger. Check it with `python3 verify_points_depth.py OUT N GROUPFILE` (points) or `python3 depth_verify.py OUT n arcs S` (arcs; slow at 12 arcs), then report it. "NO COUNTEREXAMPLE under this group" means every cube is INFEASIBLE. "UNDECIDED" means rerun with a higher `--cube-seconds`.
+
+## Parked and on hold
+
+Each entry says why it stopped and what would be needed to resume.
+
+**Linear ARK at (4, 2, 2): on hold.** Round 3's near-full family passed every tested H ≠ 1 but failed H = 1: χ(P) = −20,159, exactly one regular GL-orbit off (`notes/linear-ark.md`). The solver cannot impose χ(P) = 1 yet; the note lists three ways to add it. Do not rerun `linear_ark_42.py` until one is chosen: it now skips the appended H = 1 condition and would likely return another family of the same kind.
+
+**Exact collapsibility of the contractible chiral n = 6 complexes: parked.** The control, solution 395 (certified non-collapsible, so it must come out INFEASIBLE), returned **UNKNOWN at 14,400 s on 8 workers** on the laptop (13,023 faces, 74,505 candidate pairs; `../outputs/collapse_exact_chiral6.jsonl`), as it had at 1,500 s in the cloud. The encoding cannot finish even where the answer is known, so 393 and the other 155 undecided pairs are not worth running with it. Revisit only with a stronger encoding, for example symmetry-breaking under the complex's automorphisms, or a certificate-based (discrete Morse) formulation instead of the plain acyclic-matching one.
+
+**Digraphs at n = 4: parked** (`notes/rv-mismatched-endpoints.md`). The K = 8 split finished at 204 INFEASIBLE and 52 UNKNOWN of 256. Only 64 cubes are live, and 52 of those stay open: cube times are bimodal (about 2 s, or beyond 3,600 s), and no small conjunction isolates the hard ones. Do not sub-split; revisit only with a different method. The directed chiral version (`grp_arcs4_A4.txt`, no ledger yet) is untried. It is likely harder: A₄ has half as many elements as S₄ on the same 12 arcs, so there are more classes. A short run at `--cube-seconds 60` would show whether it has the same shape.
+
+**A₅ at degree 15 = T(15,5): parked** (`notes/rv-mismatched-endpoints.md` §4). In the anti-self-dual split, 242 of 256 cubes are INFEASIBLE (each in 28–40 s), and the 14 others stayed UNKNOWN at 60 s and again at 600 s. The timing is bimodal with a high threshold. Do not raise the limit again; revisit only with a different method. A first step would be to check whether the 12 paired cubes (indices summing to 255) are equivalent under anti-self-duality, which would halve the hard set.
+
+**Degree 14 under PSL(3,2): parked.** Splitting did not converge (`notes/rv-mismatched-endpoints.md` §4): 12 of 256 cubes open at 1,800 s, then 48 of 256 sub-cubes in region B at 30 s, then 60 of 76 in its piece C1 at 600 s, with INFEASIBLE sub-cubes settling in about 5 s and the rest timing out. Degree 14 is settled, so this matters only for which groups carry counterexamples. Do not resume the sub-splits. Revisit only with a different method, such as the complete χ conditions for PSL(3,2)'s subgroups or a search organised around its 7:3 subgroup.
 
 ## Setup
 
@@ -81,7 +110,7 @@ Then the minimal survivors T(14,6), T(14,10), T(14,30), the same way.
 - **Graphs, n = 6:** `SOLVER_SECONDS=1e9 python3 nonevasive_search.py 6 --parity`. Optionally prefix SELFDUAL=plain (anti-self-dual only).
 - **Chiral, n = 6:** the same with `--chiral`.
 - **Digraphs and directed chiral, n = 4:** `python3 nonevasive_search.py 4 --arcs --parity`, and the same with `--chiral`. The monolithic search was UNKNOWN at about 255 s for both S₄ and A₄.
-  - **There is also a split run,** with S₄ as a group on the 12 arcs (`outputs/groups/grp_arcs4_S4.txt`; `grp_arcs4_A4.txt` for A₄). Ledger `split_grp_arcs4_S4.txt_k8.ledger`: 134 of 140 INFEASIBLE, with cubes 134–139 UNKNOWN at 60 s (session log 19 §138). Resume with `python3 nonevasive_split.py 12 --group ../outputs/groups/grp_arcs4_S4.txt --k 8 --parity --cube-seconds 3600`. This command is reconstructed from the ledger name and the session log, not copied from the original, so check that its first output line reports the same cube list.
+  - **The split run under S₄ is parked;** see *Parked and on hold* above. The A₄ version (`grp_arcs4_A4.txt`) is untried.
 
 - **The nm min–max rungs at n = 11, 13, 14:** `python3 nm_crbal.py 11 21 22`, `python3 nm_crbal.py 13 25 26`, `python3 nm_crbal.py 14 13 14`. The expected values are 22, 26 and 14, which equal μ\*_{nm,iso}. The cost is the class enumeration: hundreds of thousands of classes. (n = 10 is done: 10.)
 
