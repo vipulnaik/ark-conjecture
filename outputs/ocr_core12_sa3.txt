@@ -1,0 +1,4 @@
+/opt/homebrew/lib/python3.15/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+#   B = 35: n = 75 classes, 70375 variables, 11642982 rows
+SA3 at B = 35: feasible
