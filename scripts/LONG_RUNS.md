@@ -20,12 +20,7 @@ All commands run from `scripts/`. The prefix `caffeinate -i nice -n 19` keeps a 
 
 **2. Exact collapsibility of the contractible chiral n = 6 complexes: parked.** The control, solution 395 (certified non-collapsible, so it must come out INFEASIBLE), returned **UNKNOWN at 14,400 s on 8 workers** on the laptop (13,023 faces, 74,505 candidate pairs; `../outputs/collapse_exact_chiral6.jsonl`), as it had at 1,500 s in the cloud. The encoding cannot finish even where the answer is known, so 393 and the other 155 undecided pairs are not worth running with it. Revisit only with a stronger encoding, for example symmetry-breaking under the complex's automorphisms, or a certificate-based (discrete Morse) formulation instead of the plain acyclic-matching one.
 
-**3. Digraphs at n = 4** (S₄ on the 12 arcs): 134 of 140 cubes INFEASIBLE, cubes 134–139 UNKNOWN at 60 s.
-```
-caffeinate -i nice -n 19 python3 nonevasive_split.py 12 --group ../outputs/groups/grp_arcs4_S4.txt --k 8 --parity \
-  --jobs 6 --cube-seconds 3600 2>> ../outputs/split_arcs4_S4.log
-```
-The command is reconstructed: its first log lines must report `split_grp_arcs4_S4.txt_k8.ledger` and "134 cubes already settled". If they report a different ledger, or 0 settled, stop it: the cube list does not match. For the directed chiral version, use `grp_arcs4_A4.txt` (no ledger yet).
+**3. Digraphs at n = 4: parked** (`notes/rv-mismatched-endpoints.md`). The K = 8 split finished at 204 INFEASIBLE and 52 UNKNOWN of 256. Only 64 cubes are live, and 52 of those stay open: cube times are bimodal (about 2 s, or beyond 3,600 s), and no small conjunction isolates the hard ones. Do not sub-split; revisit only with a different method. The directed chiral version (`grp_arcs4_A4.txt`, no ledger yet) is untried. It is likely harder: A₄ has half as many elements as S₄ on the same 12 arcs, so there are more classes. A short run at `--cube-seconds 60` would show whether it has the same shape.
 
 **4. A₅ at degree 15 = T(15,5)** (optional: which groups carry counterexamples, not the status of 15). An anti-self-dual split first:
 ```

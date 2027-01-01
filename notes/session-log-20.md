@@ -1386,3 +1386,8 @@ Each section is appended at the end of its note, so nothing is renumbered.
 ## 157. Exact collapsibility parked: the control stays UNKNOWN at 4 hours
 - Vipul's laptop run of `collapse_exact.py` on solution 395, the certified non-collapsible control (13,023 faces, 74,505 candidate pairs), returned UNKNOWN at 14,400 s on 8 workers, as at 1,500 s in the cloud. 393 was stopped before it ran.
 - `LONG_RUNS.md` item 2 is parked, pending a stronger encoding (symmetry-breaking, or a discrete-Morse certificate formulation). Recorded in `orbital-evasiveness-notes.md` §7.9.
+
+## 158. Digraphs at n = 4 parked
+- Vipul's laptop run of the K = 8 split under S₄ on the 12 arcs: first at 3,600 s per cube, stopped after six cubes timed out, then at Vipul's suggestion resumed at 60 s to map the rest quickly.
+- Final: 204 INFEASIBLE, 52 UNKNOWN. Only 64 cubes are live (singleton in, co-singleton out). 52 of them are hard: all 32 with class 30 = 1 and 20 of 32 with 30 = 0, checked on the whole ledger, with no smaller isolating conjunction. The timing is bimodal.
+- Same shape as PSL(3,2), so parked without a sub-split. Recorded in `rv-mismatched-endpoints.md` and `LONG_RUNS.md` item 3; the directed chiral variant (A₄) remains untried.
