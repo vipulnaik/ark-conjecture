@@ -19,7 +19,7 @@ The prime-power proof is the class-equation argument: orbits off the fixed set o
 | **10** | **counterexample**; **complete** | exactly two: A₅ on the 10 pairs of [5], and 2⁴:5. The other 43 transitive groups admit none: 37 by counting, 6 by exact search. | §2.2, §2.3; `outputs/rv_degree10_exact.txt` |
 | **12** | counterexample | Illies (ℤ/12 on a 3 × 4 grid, full group S₃ × D₄); also the composition of the N = 6 example | `monotone-transitive-note.md` §5b |
 | **14** | **counterexample** | 2⁶:7 = T(14,21), hence also its transitive subgroup 2³:7 = T(14,6), a minimal survivor: f with f(∅) = 1, f(X) = 0, D = 13, not anti-self-dual. PSL(2,13) carries none (exact search). PSL(3,2), the last minimal survivor, is partly searched. Counting leaves 13 of 63 groups. This constructs the counterexample Lovász–Young assert. | §4 |
-| **15** | **counterexample**, the first at an odd degree | 3⁴:5 = T(15,26): an anti-self-dual f with D = 14. A₅ = T(15,5), the other minimal survivor, has not been searched. Counting rules out 86 of the 104 groups. | §4 |
+| **15** | **counterexample**, the first at an odd degree | 3⁴:5 = T(15,26): an anti-self-dual f with D = 14. A₅ = T(15,5), the other minimal survivor, is partly searched (anti-self-dual only; 14 of 256 cubes open, §4). Counting rules out 86 of the 104 groups. | §4 |
 | 18 | counterexample (multiple of 6) | — | §2.4 |
 | **21** | open | counting leaves 19 of 164; minimal survivors 3⁶:7 and PSL(3,4). Not searched. | §4 |
 | multiples of 6, 10 or 15 | counterexample | composition | §2.4 |
@@ -433,7 +433,11 @@ Its outputs are in `outputs/rv_counting_degree{6,10,12,14,15,21}.txt`. A counter
     - So the fast branches are where f agrees on a complementary pair, and **the hard core is where f is anti-self-dual on both pairs**: f(Ā) = 1 − f(A).
   - **Anti-self-dual f, searched directly** (`SELFDUAL=plain` with `nonevasive_split.py --k 8 --ends`). This is the shape of the 18 anti-self-dual chiral examples at n = 5. **254 of the 256 cubes are INFEASIBLE**, most in about 12 s. Cubes 199 and 227 time out at 240 s; their sub-splits stand at 7 INFEASIBLE and 6 UNKNOWN, and 9 and 4 (ledgers `outputs/split_grp_15_26.txt_k8_ends_selfdual*.ledger`). An anti-self-dual counterexample under 3⁴:5 is therefore confined to two cubes.
     - **Laptop run (6 jobs, 150 s per sub-cube).** In both cubes the odd k6 sub-cubes are those with 265720 = 1. Fixing 265720 = 0 and splitting on 8 more classes: cube 199 has 226 of 256 INFEASIBLE and 30 UNKNOWN; cube 227 found the counterexample in sub-cube 113 after 157 s, which stopped the run (ledgers `…_cube199_hard_k8.ledger`, `…_cube227_hard_k8.ledger`, log `outputs/split15_selfdual_hard.log`).
-- **A₅ (T(15,5)):** about 240,000 orbits; not attempted.
+- **A₅ (T(15,5)): partly searched, parked.** Anti-self-dual split (`SELFDUAL=plain`, `--ends`, K = 8; 688 complete classes; `outputs/split_grp_15_5.txt_k8_ends_selfdual.ledger`, log `outputs/split15_5.log`): **242 of 256 cubes INFEASIBLE, 14 UNKNOWN.**
+  - *Timing is bimodal, with a high threshold.* Settled cubes took 28–40 s. The 14 open ones (39, 54, 75, 90, 99, 114, 141, 156, 165, 180, 201, 216, 225, 240) survived 60 s and then 600 s.
+  - *Prediction held.* The root-refutation probe said cube 54 needs search (`session-log-20.md` §159).
+  - *A curiosity, unchecked.* Twelve of the 14 come in pairs with indices summing to 255, which suggests the anti-self-duality pairs cubes.
+  - *Scope.* So there is no anti-self-dual counterexample under A₅ outside those 14 cubes. Inside them it is open, and nothing is known without the anti-self-duality restriction.
 - **The nilpotent-number guess is refuted.** 15 is a nilpotent number (every group of order 15 is cyclic), and it still carries a counterexample. The guess was that 15 would be the first composite degree, not a multiple of 6 or 10, with none.
 
 **Degree 14.**

@@ -1399,3 +1399,8 @@ Each section is appended at the end of its note, so nothing is renumbered.
   - *A₅:* the 4 INFEASIBLE cubes probed were root-refuted, and UNKNOWN cube 54 needs search. Five probes were killed for memory in the cloud.
   - *Reading.* Easy cubes are root-refutable, a level-1 (LP plus propagation) phenomenon, as suggested when Vipul asked whether the split connects to Sherali–Adams. But the probe costs 45–80 s per cube, as much as or more than a pilot pass, so `LONG_RUNS.md` now recommends a pilot pass for planning. Probe outputs: `outputs/split_grp_arcs4_S4.txt_k8.ledger.probe` (172 of 256, run stopped), `outputs/split_grp_15_5.txt_k8_ends_selfdual.ledger.probe.only`.
 - **`ocr_core12_cert.py --level=L`:** a generic Sherali–Adams builder. It reproduces box + closure at L = 1 and SA2 at L = 2, after fixing an aliasing bug that first made it too strong. The mixed level 3 (`--cl-level=2`) is infeasible at B = 30, so at least 31. Full SA3 at B = 35 (11.6M rows) ran out of memory at 7 GB, and the mixed B = 35 run was lost. Both are in `LONG_RUNS.md` (OCR item 1); recorded in `burnside-ring-view.md` §7.1b.
+
+## 160. A₅ at degree 15 parked
+- Second pass at 600 s (Vipul's laptop): none of the 14 UNKNOWN cubes settled, each stopped at the limit. So the run is bimodal after all, with settled cubes at 28–40 s and the rest beyond 600 s. This agrees with the probe's verdict on cube 54.
+- Twelve of the 14 pair up with indices summing to 255, possibly through the anti-self-duality; unchecked.
+- Recorded in `rv-mismatched-endpoints.md` (table and §4); `LONG_RUNS.md` item 4 is parked.
