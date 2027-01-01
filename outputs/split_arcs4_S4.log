@@ -1,0 +1,16 @@
+[2027-01-01 00:34:43] (+0s) building orbit labels
+[2027-01-01 00:34:44] (+0s) start: N=12, 12 coordinates, group of 24 elements from ../outputs/groups/grp_arcs4_S4.txt; labels /tmp/nonevasive_lab_grp_arcs4_S4.txt.npy
+[2027-01-01 00:34:44] (+0s) building orbit labels over 3^12 = 531441 restrictions (cached afterwards)
+[2027-01-01 00:34:44] (+0s) BUILDONLY: labels ready, exiting
+[2027-01-01 00:34:44] (+0s) 218 complete classes; splitting on 8 of sizes [1, 11, 2, 2, 2, 2, 2, 10] -> 256 cubes; ledger /Users/vipulnaik/git/personal-public/ark-conjecture/scripts/../outputs/split_grp_arcs4_S4.txt_k8.ledger
+[2027-01-01 00:34:44] (+0s) 134 cubes already settled; 122 to run with 6 parallel jobs, 3600s each
+[2027-01-01 00:34:46] (+2s) cube 144: INFEASIBLE (2s); totals {'INFEASIBLE': 135} of 256
+[2027-01-01 00:34:46] (+2s) cube 145: INFEASIBLE (2s); totals {'INFEASIBLE': 136} of 256
+[2027-01-01 00:34:48] (+5s) cube 147: INFEASIBLE (2s); totals {'INFEASIBLE': 137} of 256
+[2027-01-01 00:34:48] (+5s) cube 146: INFEASIBLE (2s); totals {'INFEASIBLE': 138} of 256
+[2027-01-01 01:34:46] (+3602s) cube 143: UNKNOWN (3602s); totals {'INFEASIBLE': 138, 'UNKNOWN': 1} of 256
+[2027-01-01 01:34:46] (+3602s) cube 141: UNKNOWN (3602s); totals {'INFEASIBLE': 138, 'UNKNOWN': 2} of 256
+[2027-01-01 01:34:46] (+3602s) cube 140: UNKNOWN (3602s); totals {'INFEASIBLE': 138, 'UNKNOWN': 3} of 256
+[2027-01-01 01:34:50] (+3607s) cube 148: UNKNOWN (3602s); totals {'INFEASIBLE': 138, 'UNKNOWN': 4} of 256
+[2027-01-01 01:34:50] (+3607s) cube 149: UNKNOWN (3602s); totals {'INFEASIBLE': 138, 'UNKNOWN': 5} of 256
+[2027-01-01 01:34:50] (+3607s) cube 142: UNKNOWN (3606s); totals {'INFEASIBLE': 138, 'UNKNOWN': 6} of 256
