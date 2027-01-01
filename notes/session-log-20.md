@@ -1367,3 +1367,6 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - Henriksson's counterexample is now "known, Lean-verified" rather than "claimed", in both places.
 - The n = 6 entry gets a lower-rungs table (M\*_cyc, M\*_ntop, M\*_OCR for graphs, chiral and digraphs).
 - New §8 collects the global-χ rungs: their definitions, what each rung can see (the cyclic marks fix the residue mod |G|; free orbits; nontrivial-top's blind cores), a table of where a rung caught or missed something (n = 10 battery, linear round 3, n = 6), and four lessons.
+
+## 154. The lower rungs on the max–min side
+- Vipul asked why only the M\* side was covered. Answer, recorded in `threshold-beyond-mu.md` §1 item 1 and `small-numbers.md` §8: μ\* ≤ μ\*_ntop ≤ μ\*_χ. The lower bound holds because a void fixed complex fails every congruence; the upper because congruences are weaker than the exact condition. The same holds for the per-group cyclic rung. So wherever μ\*_χ = μ\* (n = 6, 10, 12), the per-group lower rungs equal μ\*. The global rung's per-group value is already G\*; its relaxations (mod |G|, mod small primes) are not computed.

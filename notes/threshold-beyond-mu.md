@@ -60,6 +60,11 @@ The general setting can be much easier. If G contains a transitive Oliver subgro
 
 **What is general theory, and what is not.** "No theory" (`monotone-transitive-note.md` §2) is right about *values*. A single (N, G) has no family index, so nothing has asymptotics, constants or a shape-space formula. It is not right about *structure*: three things hold in full generality.
 1. **The inequalities.** μ\*_G ≤ μ\*_{N,G} ≤ μ\*_{χ,G} ≤ M\*_OCR ≤ M\*_NE, with G\*_G ≤ μ\*_{N,G}.
+   - *The rungs below Oliver-χ, per group* (`orbital-evasiveness-notes.md` §7.2, `burnside-ring-view.md` §2.1). Let μ\*_ntop be the max, over nontrivial Oliver K, of the least e_max at which K's nontrivial-top congruences can be met. Then **μ\* ≤ μ\*_ntop ≤ μ\*_χ**.
+     - *Lower bound:* a void fixed complex has χ = 0 ≢ 1 (mod q), so meeting a congruence needs an orbital in P. Every nontrivial Oliver group has a nontrivial-top reading, so the group attaining μ\* counts.
+     - *Upper bound:* a congruence is weaker than the full condition.
+     - The same squeeze holds for the per-group cyclic rung. So at n = 6, 10 and 12, where μ\*_χ = μ\*, these rungs equal μ\* with nothing to compute. Their separations show only on the min–max side, where M\*_cyc(6) = 6 < M\*_ntop(6) = M\*_OCR(6) = 9 for graphs.
+     - The global rung's per-group quantity is G\*. Its relaxations (χ ≡ 1 modulo \|G\| or modulo the small primes) lie below it and are not computed.
 2. **A level-1 closure criterion.** If G has an Oliver subgroup H such that no N\*_G(H)-invariant proper complex on H's orbits meets H's condition, then every nontrivial monotone G-invariant function is evasive. Here N\*_G(H) is the stabiliser in G of H's orbit partition, and the condition is χ = 1 for an exact reading, χ ≡ 1 (mod q) for each available top prime.
    - **t = 1** (one orbit) is `monotone-transitive-note.md` Proposition 1.
    - **One type**, the orbits cycled by N\*, is the Proposition of §3 below. Its goodness calculus (reduction, skeleta, pull-back) applies unchanged.

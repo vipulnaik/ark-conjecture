@@ -562,4 +562,5 @@ The nontrivial-top congruences already give M\*_OCR in all three settings. The c
 - **A battery that omits the trivial group, or the small p-groups, can be satisfied by families that are nowhere near acyclic.** This happened at n = 10 for graphs and again in linear ARK. Include the global χ and every p-by-cyclic class before reading anything into a feasible solution.
 - **Free orbits are a blind spot that no subgroup test removes.** In a near-full family, a failure can hide there.
 - **Small global χ is weak, and often automatic.** It follows from the Sylow subgroups' conditions (`oen` §7.2 fact 6), and from the cyclic ones in the group-order form (fact 9). It is not a useful filter on its own.
+- **On the max–min side the lower rungs are squeezed flat.** μ\* ≤ μ\*_ntop ≤ μ\*_χ (`threshold-beyond-mu.md` §1, item 1), so at n = 6, 10 and 12 they equal μ\*. Only the min–max quantities (M\*_cyc, M\*_ntop) can separate; the global rung's per-group value is G\*.
 - **Nontrivial-top is where the strength sits at n = 6.** The exact conditions and the global χ did not move the min–max there. Whether that persists at larger n is open (`pc` A57).
