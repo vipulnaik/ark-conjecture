@@ -18,13 +18,7 @@ All commands run from `scripts/`. The prefix `caffeinate -i nice -n 19` keeps a 
 
 **1. Linear ARK at (4, 2, 2): on hold.** Round 3's near-full family passed every tested H ≠ 1 but failed H = 1: χ(P) = −20,159, exactly one regular GL-orbit off (`notes/linear-ark.md`). The solver cannot impose χ(P) = 1 yet; the note lists three ways to add it. Do not rerun `linear_ark_42.py` until one is chosen: it now skips the appended H = 1 condition and would likely return another family of the same kind.
 
-**2. Exact collapsibility of the contractible chiral n = 6 complexes** (`notes/henriksson-counterexample.md` §3.2, `notes/orbital-evasiveness-notes.md` §7.9). In the cloud, CP-SAT returned UNKNOWN at 1,500 s on 2 cores. Start with the control, solution 395, which is certified non-collapsible and must come out INFEASIBLE; that tells you whether the encoding can finish at all. Then try solution 393, one of the 156 undecided:
-```
-for i in 395 393; do
-  caffeinate -i nice -n 19 python3 collapse_exact.py ../outputs/ocr_chiral_pairs6.jsonl.gz A $i 14400 8 >> ../outputs/collapse_exact_chiral6.jsonl
-done
-```
-FEASIBLE with `replay_ok: true` on any undecided pair would be a 15-vertex collapsible vertex-homogeneous non-simplex (report it at once). INFEASIBLE proves non-collapsibility. UNKNOWN on the control means the encoding needs strengthening before the other 155 are worth running. This is one job using 8 workers, so run it alone or lower the 8.
+**2. Exact collapsibility of the contractible chiral n = 6 complexes: parked.** The control, solution 395 (certified non-collapsible, so it must come out INFEASIBLE), returned **UNKNOWN at 14,400 s on 8 workers** on the laptop (13,023 faces, 74,505 candidate pairs; `../outputs/collapse_exact_chiral6.jsonl`), as it had at 1,500 s in the cloud. The encoding cannot finish even where the answer is known, so 393 and the other 155 undecided pairs are not worth running with it. Revisit only with a stronger encoding, for example symmetry-breaking under the complex's automorphisms, or a certificate-based (discrete Morse) formulation instead of the plain acyclic-matching one.
 
 **3. Digraphs at n = 4** (S₄ on the 12 arcs): 134 of 140 cubes INFEASIBLE, cubes 134–139 UNKNOWN at 60 s.
 ```

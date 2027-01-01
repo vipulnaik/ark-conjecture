@@ -1382,3 +1382,7 @@ Each section is appended at the end of its note, so nothing is renumbered.
   - the project's positivity form is parametric Dickson;
   - coefficients ≠ 1 do not change difficulty (Sophie Germain ≈ twin primes); the target n and designated pairs do.
 - On Maynard–Tao with general forms: equal leading coefficients give bounded gaps (differences compose). Unequal ones give "some relation α p′ − β p = γ from a finite list", which does not compress. Ours (p′ = dp + 1) is not closed under composition: the triangle-free argument of §155.
+
+## 157. Exact collapsibility parked: the control stays UNKNOWN at 4 hours
+- Vipul's laptop run of `collapse_exact.py` on solution 395, the certified non-collapsible control (13,023 faces, 74,505 candidate pairs), returned UNKNOWN at 14,400 s on 8 workers, as at 1,500 s in the cloud. 393 was stopped before it ran.
+- `LONG_RUNS.md` item 2 is parked, pending a stronger encoding (symmetry-breaking, or a discrete-Morse certificate formulation). Recorded in `orbital-evasiveness-notes.md` §7.9.
