@@ -261,3 +261,20 @@
 [2027-01-01 03:35:24] (+1702s) cube 254: INFEASIBLE (29s); totals {'INFEASIBLE': 241, 'UNKNOWN': 14} of 256
 [2027-01-01 03:35:25] (+1702s) cube 255: INFEASIBLE (28s); totals {'INFEASIBLE': 242, 'UNKNOWN': 14} of 256
 [2027-01-01 03:35:25] (+1702s) UNDECIDED: 242 of 256 cubes INFEASIBLE; rerun to retry the rest
+[2027-01-01 13:47:18] (+0s) 688 complete classes; splitting on 8 of sizes [2, 2, 2, 2, 13, 13, 13, 13] -> 256 cubes; ledger ../outputs/split_grp_15_5.txt_k8_ends_selfdual.ledger
+[2027-01-01 13:47:18] (+0s) 242 cubes already settled; 14 to run with 6 parallel jobs, 600s each
+[2027-01-01 13:59:27] (+728s) cube 39: UNKNOWN (728s); totals {'INFEASIBLE': 242, 'UNKNOWN': 1} of 256
+[2027-01-01 13:59:29] (+731s) cube 114: UNKNOWN (731s); totals {'INFEASIBLE': 242, 'UNKNOWN': 2} of 256
+[2027-01-01 13:59:34] (+736s) cube 54: UNKNOWN (736s); totals {'INFEASIBLE': 242, 'UNKNOWN': 3} of 256
+[2027-01-01 13:59:38] (+740s) cube 99: UNKNOWN (740s); totals {'INFEASIBLE': 242, 'UNKNOWN': 4} of 256
+[2027-01-01 13:59:38] (+740s) cube 90: UNKNOWN (740s); totals {'INFEASIBLE': 242, 'UNKNOWN': 5} of 256
+[2027-01-01 13:59:39] (+740s) cube 75: UNKNOWN (740s); totals {'INFEASIBLE': 242, 'UNKNOWN': 6} of 256
+[2027-01-01 14:11:27] (+1449s) cube 180: UNKNOWN (709s); totals {'INFEASIBLE': 242, 'UNKNOWN': 7} of 256
+[2027-01-01 14:11:35] (+1456s) cube 156: UNKNOWN (726s); totals {'INFEASIBLE': 242, 'UNKNOWN': 8} of 256
+[2027-01-01 14:11:37] (+1458s) cube 141: UNKNOWN (730s); totals {'INFEASIBLE': 242, 'UNKNOWN': 9} of 256
+[2027-01-01 14:11:37] (+1459s) cube 165: UNKNOWN (723s); totals {'INFEASIBLE': 242, 'UNKNOWN': 10} of 256
+[2027-01-01 14:11:38] (+1459s) cube 216: UNKNOWN (719s); totals {'INFEASIBLE': 242, 'UNKNOWN': 11} of 256
+[2027-01-01 14:11:40] (+1462s) cube 201: UNKNOWN (722s); totals {'INFEASIBLE': 242, 'UNKNOWN': 12} of 256
+[2027-01-01 14:21:58] (+2079s) cube 225: UNKNOWN (631s); totals {'INFEASIBLE': 242, 'UNKNOWN': 13} of 256
+[2027-01-01 14:22:01] (+2083s) cube 240: UNKNOWN (627s); totals {'INFEASIBLE': 242, 'UNKNOWN': 14} of 256
+[2027-01-01 14:22:01] (+2083s) UNDECIDED: 242 of 256 cubes INFEASIBLE; rerun to retry the rest
