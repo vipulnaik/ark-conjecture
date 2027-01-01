@@ -11,7 +11,10 @@ one-element additions (pynauty certificates).  Constraints:
     member of P.
 So INFEASIBLE at B is M*_OCR > B exactly for this ground set, and feasible at B means M*_OCR <= B holds for the
 conditions of these Oliver classes (the whole Oliver condition when the table is complete, as S_n's is).
-usage: [GLOBAL=full|mod|none] [SOLVER_SECONDS=t] [SOLUTION=FILE] python3 forcing_exact.py TOMFILE N ACTION B
+MODE=ntop keeps only the nontrivial-top congruences, with the primes read from NTOP_PRIMES (a JSON list aligned
+with the TOM rows, e.g. outputs/tom6_arcs_ntop_primes.json); the trivial group is dropped. MODE=cyc keeps only chi = 1
+on the nontrivial cyclic rows named by CYCLIC_ROWS (e.g. outputs/tom6_arcs_cyclic.json).
+usage: [MODE=full|ntop] [GLOBAL=full|mod|none] [SOLVER_SECONDS=t] [SOLUTION=FILE] python3 forcing_exact.py TOMFILE N ACTION B
   (ACTION: pairs | arcs)
 GLOBAL=mod relaxes the trivial group's equation to "= 1 mod n!", over the NON-RIGID classes only.  A rigid class
 (trivial automorphism group) enters no fixed complex except the global one, with weight +-n!, so this is implied by
@@ -77,11 +80,23 @@ def count(sz):
     return sum(dp) - 1
 
 
+MODE = os.environ.get('MODE', 'full')      # full | ntop (needs NTOP_PRIMES=JSON) | cyc (needs CYCLIC_ROWS=JSON)
+NTOP = json.load(open(os.environ['NTOP_PRIMES'])) if MODE == 'ntop' else None
+CYC = json.load(open(os.environ['CYCLIC_ROWS'])) if MODE == 'cyc' else None   # JSON booleans aligned with TOM rows
+row = -1
 ngroups = 0
 for line in open(TOM):
     p = line.strip().split('|')
     if len(p) < 6: continue
     order, exact, qs = int(p[0]), p[2] == 'true', json.loads(p[3])
+    row += 1
+    if MODE == 'ntop':                      # nontrivial-top congruences only; the trivial group dropped
+        if order == 1: continue
+        qs = NTOP[row]; exact = False
+        if not qs: continue
+    if MODE == 'cyc':                       # chi = 1 on the nontrivial cyclic classes only
+        if order == 1 or not CYC[row]: continue
+        exact = True
     terms = {}
     if order == 1:                          # global chi, weighted by labelled counts
         if GLOBAL == 'none': continue
@@ -125,7 +140,7 @@ if 'FIX' in os.environ:                    # fix every NON-RIGID class to its va
 S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = SECS; S.parameters.num_workers = 2
 st = S.solve(M)
 verdict = {cp_model.INFEASIBLE: 'INFEASIBLE', cp_model.OPTIMAL: 'feasible', cp_model.FEASIBLE: 'feasible'}.get(st, S.status_name(st))
-line = f"n={N} {ACT} B={B} exact: {ngroups} groups (GLOBAL={GLOBAL}{', FIX' if 'FIX' in os.environ else ''}), {B} budget, {K} classes, {nimp} deletion links -> {verdict} ({time.time()-t0:.0f}s)"
+line = f"n={N} {ACT} B={B} exact: {ngroups} groups (MODE={MODE}, GLOBAL={GLOBAL if MODE == 'full' else 'dropped'}{', FIX' if 'FIX' in os.environ else ''}), {B} budget, {K} classes, {nimp} deletion links -> {verdict} ({time.time()-t0:.0f}s)"
 print(line)
 if verdict == 'feasible' and 'SOLUTION' in os.environ:
     with open(os.environ['SOLUTION'], 'w') as f:

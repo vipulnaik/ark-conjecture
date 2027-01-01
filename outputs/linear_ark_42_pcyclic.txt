@@ -1,0 +1,10 @@
+# p-subgroup reps: 19
+# tested partitions (exact): 7299
+# p-subgroups enumerated: 225 inside U, 6 inside the Sylow 3, plus C5, C7
+# 1/232 p-subgroups, 34 partitions
+# 101/232 p-subgroups, 1161 partitions
+# 201/232 p-subgroups, 8418 partitions
+# p-by-cyclic orbit partitions (exact): 8511
+# conjugacy classes of p-by-cyclic partitions: 67; already tested: 56; new: 11
+# new classes by orbit count: {5: 1, 6: 4, 7: 2, 8: 1, 11: 1, 12: 1, 13: 1}
+# wrote 11 partitions to outputs/linear_ark_42_pcyclic_partitions.txt

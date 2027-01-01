@@ -1,0 +1,8 @@
+# p-subgroup reps: 19
+# family: 29 maximal classes
+# partitions from ../outputs/linear_ark_42_pcyclic_partitions.txt
+# tested H: 11 distinct orbit partitions
+# VIOLATION: 13 orbits, chi = 17: ((0, 18), (1, 29), (2, 3, 4, 6, 10, 20, 27, 34), (5, 22), (7, 13, 15, 23, 25, 26, 32, 33), (8,), (9, 16), (11, 31), (12, 30), (14, 21), (17,), (19, 24), (28,))
+# violations: 1 of 11 checked partitions (0 skipped; 0 above MAX_ORBITS)
+# chi values by number of H-orbits: {5: [1], 6: [1], 7: [1], 8: [1], 11: [1], 12: [1], 13: [17]}
+# (P file given explicitly: nothing appended; 1 would be)

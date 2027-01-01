@@ -726,3 +726,13 @@ Arguments: the largest orbital count t to check, and a wall-clock budget in seco
   2. q = 2, 3 foreign families (r = 2·2^e + 1, 2·3^e + 1): density zero, but possibly s ≥ n^δ on a thin set.
   3. Whether pseudorandom orbitals force more than KST/Weil predict. Lindsey-type bounds (ab ≤ r) suggest not much more. The cheap computation: the largest balanced biclique common to every orbital of the all-large tier's groups at small n, with `biclique_table.py`'s machinery.
 - **Cost.** Mostly thought, plus the route 3 computation.
+
+### A57. Do the rungs below Oliver-χ ever give a different min–max?
+`burnside-ring-view.md` §2.1 places nontrivial-top Oliver-χ, global χ and group-order global χ as projections of the mark vector. Define M\*_ntop(n) and M\*_cyc(n) as the least e_max of a nontrivial down-closed family that meets, respectively, every nontrivial-top congruence, or χ = 1 on every nontrivial cyclic subgroup. Both are at most M\*_OCR(n).
+- **The question.** Is M\*_ntop or M\*_cyc ever strictly smaller than M\*_OCR? If never, at the sizes checked, these rungs lose nothing for sparse evasiveness. If sometimes, the lost conditions (exact marks at p-groups and p-by-cyclic groups with m(K) = 1, or the count of free orbits) are doing real work.
+- **Settled at n = 6** (`burnside-ring-view.md` §2.1; `outputs/lower_rungs_n6.txt`):
+  - M\*_ntop = M\*_OCR for graphs (9), chiral (6) and digraphs (12);
+  - M\*_cyc = 6 in all three, strictly below M\*_OCR for graphs and digraphs.
+
+  (An earlier draft of this item said the chiral case was a filter over the 7,894 OCR properties. That was wrong: the weaker rungs have larger solution sets, so they need relaxed models, which is what `MODE=ntop|cyc` adds.)
+- **Still open:** whether M\*_ntop = M\*_OCR persists at larger n. The next test is graphs at n = 10, where M\*_OCR(10) ≥ 22 comes from `burnside-ring-view.md` §5, and it needs that section's restricted machinery rather than an exact model.

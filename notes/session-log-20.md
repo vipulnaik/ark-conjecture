@@ -1340,3 +1340,30 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - Vipul's observation: the round-3 family has χ(P) ≡ 1 modulo \|GL(4,2)\|, stronger than small global-χ-resistance. The two rungs are now defined for weakly symmetric functions in `orbital-evasiveness-notes.md` §7.2: **group-order global-χ-resistant** means χ ≡ 1 (mod \|G\|), and **small global-χ-resistant** means χ ≡ 1 modulo each prime dividing \|G\|, which for S_n is the old "every p ≤ n".
 - **New fact 9** (§7.2): χ = 1 on every nontrivial cyclic subgroup ⇒ χ(Δ_P) ≡ 1 (mod \|G\|), by Burnside's lemma applied to Lefschetz numbers after subdivision. It consumes only ℚ-acyclicity, and it explains the round-3 family: the trivial group is in `P_list`, so every cyclic ⟨g⟩ was tested.
 - **Open, recorded in `linear-ark.md`:** whether the family is nontrivial-top Oliver-χ-resistant. Its tested subgroups are all p-by-cyclic and all pass. The full p-by-cyclic list would settle it through fact 5. Vipul guesses it is.
+
+## 150. The round-3 family on every p-by-cyclic subgroup
+- **`scripts/linear_ark_42_pcyclic.py`** enumerates every p-by-cyclic subgroup of GL(4,2): all 225 subgroups of the unitriangular Sylow 2, the Sylow 3's 6 subgroups, C₅ and C₇, each extended by every normalising element. That gives 8,511 orbit partitions, reduced by an exact canonical form to 67 conjugacy classes. 56 were already tested (matching the note) and 11 are new.
+- **`linear_ark_42_verify_co.py`** now takes `PARTITIONS=FILE`. On the 11 new classes, 10 give χ = 1, and one gives **χ = 17** at H ≅ 2³ (order 8, N(H) of order 64), confirmed by a direct sum.
+- **Verdict.** Not Oliver-χ-resistant, and not 𝔽₂-acyclic (Smith at a 2-group), even setting the global χ aside. But nontrivial-top Oliver-χ-resistant: the only failing cores are 1 (χ − 1 = −20,160) and 2³ (χ − 1 = 16, only 2-tops over it). Vipul's guess holds for the nontrivial-top rung. Cyclic χ-resistance was already settled (every g tested).
+- Recorded in `linear-ark.md` and as a separation in `orbital-evasiveness-notes.md` §7.2 fact 9.
+
+## 151. The lower rungs in the Burnside-ring language
+- Vipul noticed that the §7.2 rungs below Oliver-χ (small global, nontrivial-top) were set aside when `threshold-beyond-mu.md` went upward, and asked whether they are worth extending.
+- **`burnside-ring-view.md` §2.1** (new) places them as projections of the mark vector:
+  - the cyclic marks fix the global residue mod |G| (a Dress congruence; §7.2 fact 9), so the global condition's extra content is one integer, the count of free orbits;
+  - nontrivial-top sees each p-by-cyclic mark φ_K only modulo m(K), the product of the primes with q-tops over K.
+
+  Round 3's family sits in both gaps (φ_1 = 1 − |G|; φ at 2³ = 17 with m = 2).
+- **Assessment.** Structurally saturated. Numerically open whether these rungs ever give a smaller min–max than M\*_OCR: `pending-checks.md` A57, cheapest on the chiral n = 6 enumeration.
+
+## 152. The lower rungs, computed at n = 6
+- **`ocr_small.py`** gets `MODE=ntop|cyc`. Top primes are computed from generators, as the primes q with O^q(K) a proper p-by-cyclic subgroup. **`forcing_exact.py`** gets the same modes, with primes and cyclicity for `tom6_arcs.txt` rows from `scripts/tom6_arcs_match_rows.py`, which matches rows by canonical arc-orbit partition.
+- **The full mode reproduces** M\*_OCR = 9 (graphs) and 6 (chiral).
+- **Results** (`outputs/lower_rungs_n6.txt`): M\*_ntop = M\*_OCR in all three settings (9, 6, 12); M\*_cyc = 6 in all three. So the nontrivial-top congruences carry the whole min–max at n = 6, and the cyclic and group-order rungs lose a lot.
+- **A side finding:** the GAP exports' top-prime field is incomplete at orders 18 and 24. For example, it omits q = 2 for C₂ × A₄.
+- **A correction:** the first draft of A57 called the chiral check a filter over the 7,894 OCR properties. Vipul pointed out that the weaker rungs have larger solution sets, so it is not. Recorded in `burnside-ring-view.md` §2.1 and A57.
+
+## 153. `small-numbers.md` brought up to date on the χ rungs
+- Henriksson's counterexample is now "known, Lean-verified" rather than "claimed", in both places.
+- The n = 6 entry gets a lower-rungs table (M\*_cyc, M\*_ntop, M\*_OCR for graphs, chiral and digraphs).
+- New §8 collects the global-χ rungs: their definitions, what each rung can see (the cyclic marks fix the residue mod |G|; free orbits; nontrivial-top's blind cores), a table of where a rung caught or missed something (n = 10 battery, linear round 3, n = 6), and four lessons.

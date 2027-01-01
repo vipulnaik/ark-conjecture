@@ -317,6 +317,7 @@ What separates the global test from the CSP is only the orbital cap: the trivial
    - The hypothesis involves only cyclic groups, which are Oliver with a trivial bottom, so by the table above it consumes only ℚ-acyclicity. Oliver-χ-resistance therefore implies it.
    - Nontrivial-top Oliver-χ-resistance does not obviously imply it. It gives cyclic groups only congruences mod their top primes, not χ = 1 exactly.
    - *Instance:* the round-3 family of linear ARK at (4, 2, 2) (`linear-ark.md`). It has χ = 1 on every nontrivial cyclic subgroup of GL(4,2) and χ(Δ_P) = 1 − 20,160 = 1 − \|GL(4,2)\|, the smallest failure of the global condition that fact 9 allows.
+   - *The same family separates two rungs.* It is nontrivial-top Oliver-χ-resistant, but it fails the exact condition at an elementary abelian 2³ (χ = 17), whose normaliser is a 2-group, as well as at the trivial group. All p-by-cyclic subgroups of GL(4,2) were checked, 67 classes up to conjugacy. So **nontrivial-top Oliver-χ ⇏ Oliver-χ, even on nontrivial groups**, in the weakly symmetric setting. The gap comes from a p-group whose normaliser adds no new prime, so no congruence can see its failure.
 
 **Implications**, all proved:
 

@@ -1,0 +1,13 @@
+S6 ntop: least e_max = 9 (49 Oliver classes used)
+S6 cyc B=1: TypeError: can only concatenate tuple (not "list") to tuple
+S6 full: least e_max = 9 (50 Oliver classes used)
+A6 ntop: least e_max = 6 (18 Oliver classes used)
+A6 cyc B=1: TypeError: can only concatenate tuple (not "list") to tuple
+A6 full: least e_max = 6 (19 Oliver classes used)
+S6 cyc: least e_max = 6 (10 Oliver classes used)
+A6 cyc: least e_max = 6 (5 Oliver classes used)
+D6 ntop (forcing_exact.py, MODE=ntop, tom6_arcs.txt): INFEASIBLE at B = 8, 9, 10, 11; feasible at B = 12 -> least e_max = 12 (49 groups)
+D6 cyc  (forcing_exact.py, MODE=cyc,  tom6_arcs.txt): INFEASIBLE at B = 3, 4, 5; feasible at B = 6 -> least e_max = 6 (10 groups)
+# S6/A6 lines: ocr_small.py MODE=ntop|cyc|full, EMAX searched upward. Full reproduces M*_OCR = 9 (graphs) and 6 (chiral).
+# ntop primes are computed from generators (ocr_small.py ntop_primes); for digraphs they are matched to tom6_arcs.txt rows
+# by canonical arc-orbit partition (outputs/tom6_arcs_ntop_primes.json, outputs/tom6_arcs_cyclic.json).

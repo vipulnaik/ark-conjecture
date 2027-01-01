@@ -2,7 +2,7 @@
 
 *A lookup page. For each small n it records what is known, in each setting, about monotone evasiveness and about mismatched endpoints (f(∅) ≠ f(full)). It proves nothing new: every entry points to the document that holds the argument or the computation, except two short derivations marked as such. Where this page and its source disagree, the source is right and this page needs fixing.*
 
-**How the page is laid out.** §0 gives the settings and where each stops being degenerate. §§1–6 take one setting at a time, with one row per n and columns for the monotone question and the mismatched-endpoint question. §7 turns this around: one entry per n, summarising across all the settings, each with a table of the μ\*- and M\*-type quantities.
+**How the page is laid out.** §0 gives the settings and where each stops being degenerate. §§1–6 take one setting at a time, with one row per n and columns for the monotone question and the mismatched-endpoint question. §7 turns this around: one entry per n, summarising across all the settings, each with a table of the μ\*- and M\*-type quantities. §8 collects what is known about the rungs at and below the global χ: small global χ, group-order global χ, cyclic and nontrivial-top χ.
 
 **Abbreviations.** `mtn` = `monotone-transitive-note.md`, `chi` = `chiral-graph-properties.md`, `dir` = `directed-graph-properties.md`, `3u` = `three-uniform-note.md`, `gk` = `general-k-note.md`, `oen` = `orbital-evasiveness-notes.md`, `bsr` = `burnside-ring-view.md`, `sdv` = `small-degree-verification.md`, `pc` = `pending-checks.md`.
 
@@ -53,7 +53,7 @@
 | **12** | evasive. T(12,162) is settled by bi-resistance (`mtn` §4) | **counterexample**: Illies (1978), ℤ/12 on a 3 × 4 torus grid (`mtn` §5b, `illies12.py`). Often misquoted as monotone; it is not. The composition of the N = 6 example with blocks of size 2 also works (D = 10). |
 | 13 | evasive (RV) | evasive (RV) |
 | **14** | **open by these methods** at T(14,10) = PSL(3,2) and T(14,30) = PSL(2,13), which admit bi-resistant properties. `mtn` §3 records the literature's verification range as N ≤ 14. | **counterexample**: under T(14,21) = 2⁶:7 and its subgroup T(14,6) = 2³:7, with D = 13, checked independently (`verify_points_depth.py`). This constructs the one Lovász–Young assert. PSL(2,13) carries none; PSL(3,2) is open: its split did not converge (`rv-mismatched-endpoints.md` §4). |
-| 15 | beyond the `mtn` scan (degrees 4–14). A counterexample to the monotone conjecture is **claimed** at an astronomically large m (Henriksson, `henriksson-counterexample.md`); only m ≥ 15 is known for the least one | **counterexample**, the first at an odd degree: under T(15,26) = 3⁴:5, an anti-self-dual f with D = 14, checked independently (`verify_points_depth.py`). Counting rules out 86 of the 104 groups, including every group with a regular C₁₅; A₅ = T(15,5) is not searched (`rv-mismatched-endpoints.md` §4) |
+| 15 | beyond the `mtn` scan (degrees 4–14). A counterexample to the monotone conjecture is **known** at an astronomically large m: Henriksson's construction, whose Lean proof was built and audited here (`henriksson-counterexample.md` §7); only m ≥ 15 is known for the least one | **counterexample**, the first at an odd degree: under T(15,26) = 3⁴:5, an anti-self-dual f with D = 14, checked independently (`verify_points_depth.py`). Counting rules out 86 of the 104 groups, including every group with a regular C₁₅; A₅ = T(15,5) is not searched (`rv-mismatched-endpoints.md` §4) |
 | 16 | evasive (RV) | evasive (RV) |
 | 17 | evasive (RV) | evasive (RV) |
 | 18 | beyond the scan | **counterexample**: every multiple of 6 carries one, by composing the N = 6 example with AND-blocks (`rv-mismatched-endpoints.md`) |
@@ -345,6 +345,16 @@ Each entry runs through the settings in the order of §§1–6: weakly symmetric
 - **Chiral, ℤ and contractible.** Every property acyclic over all of 𝔽₂, 𝔽₃, 𝔽₅, 𝔽₇ and ℚ (456), every ℤ-acyclic one and every contractible one (336) sits at e_max exactly 10.
 - **The separation.** M\*_ℤ exceeds M\*_OCR by 4 at chiral 6, and the jump comes from odd torsion.
 
+*Lower rungs* (`bsr` §2.1; `outputs/lower_rungs_n6.txt`). M\*_ntop and M\*_cyc are the least e_max under the nontrivial-top congruences alone, or under χ = 1 on the nontrivial cyclic classes alone. Both drop the global χ.
+
+| setting | M\*_cyc | M\*_ntop | M\*_OCR |
+|---|---|---|---|
+| graph | 6 | 9 | 9 |
+| chiral | 6 | 6 | 6 |
+| directed | 6 | 12 | 12 |
+
+The nontrivial-top congruences already give M\*_OCR in all three settings. The cyclic rung (and with it group-order global χ, §8) falls to 6 in all three.
+
 **n = 7 (prime, ≡ 3 mod 4).**
 - W, G, C, D: evasive. G has no mismatched example (counting).
 - DC: not examined.
@@ -455,7 +465,7 @@ Each entry runs through the settings in the order of §§1–6: weakly symmetric
 | 3-uniform | 364 | ≥ 42 ᴸ | not recorded | not computed |
 
 **n = 15.**
-- W: monotone beyond the `mtn` scan (a counterexample is claimed at a huge m, `henriksson-counterexample.md`). Mismatched: **counterexample** under 3⁴:5 (`rv-mismatched-endpoints.md` §4).
+- W: monotone beyond the `mtn` scan (a counterexample is known at a huge m, Lean-verified, `henriksson-counterexample.md` §7). Mismatched: **counterexample** under 3⁴:5 (`rv-mismatched-endpoints.md` §4).
 - G, C: open.
 - D, DC: not examined.
 - 3U: not settled.
@@ -529,3 +539,27 @@ Each entry runs through the settings in the order of §§1–6: weakly symmetric
 | graph, n = 34 | 561 | 272 | not recorded | ≥ 272 (field family only) |
 | graph, n = 50 | 1225 | 600 | not recorded | ≥ 600 (field family only) |
 | graph, n = 98 | 4753 | 2352 | not recorded | ≥ 2352 (field family only) |
+
+---
+
+## 8. The global-χ rungs and what they have shown
+
+*Definitions* (`oen` §7.2, for S_n and for any transitive G). **Global χ:** χ(Δ_P) = 1, the trivial group's exact condition. **Group-order global χ:** χ(Δ_P) ≡ 1 (mod \|G\|). **Small global χ:** χ(Δ_P) ≡ 1 modulo each prime dividing \|G\|, which for S_n means every p ≤ n. **Nontrivial-top:** the congruence χ(Δ_P^K) ≡ 1 (mod q) for every nontrivial Oliver K and each top prime q of its readings. Each implies the next: Oliver-χ ⇒ global ⇒ group-order ⇒ small.
+
+*What each rung can see* (`bsr` §2.1, `oen` §7.2 fact 9).
+- **The cyclic marks fix the global residue.** χ = 1 on every nontrivial cyclic subgroup forces χ(Δ_P) ≡ 1 (mod \|G\|), by Burnside's lemma on Lefschetz numbers. What the global condition adds beyond that is one integer: the number of free G-orbits in the reduced Euler characteristic. No nontrivial subgroup's condition can see free orbits.
+- **Nontrivial-top sees each core mark only modulo its top primes.** It is blind at a p-by-cyclic K whose normaliser adds no new prime.
+
+*Where a rung has caught or missed something.*
+
+| case | passes | fails | source |
+|---|---|---|---|
+| graphs, n = 10: battery solutions at e_max 22–24 | the restricted battery (every group with few orbitals) | the global χ (45,856,441 rather than 1); small groups were missing from the battery | `bsr` §5, §7.9 |
+| linear ARK (4, 2, 2): round 3's near-full family (N = 35 lines, GL(4,2)) | every nontrivial cyclic subgroup; every nontrivial-top congruence; so group-order and small global χ | the global χ by exactly one free orbit (χ = 1 − 20,160), and the exact Smith condition at H ≅ 2³ (χ = 17), whose normaliser is a 2-group | `linear-ark.md`, round 3 |
+| n = 6, graphs and digraphs | M\*_ntop = M\*_OCR (9 and 12) | M\*_cyc = 6, far below | §7, n = 6 |
+
+*Lessons.*
+- **A battery that omits the trivial group, or the small p-groups, can be satisfied by families that are nowhere near acyclic.** This happened at n = 10 for graphs and again in linear ARK. Include the global χ and every p-by-cyclic class before reading anything into a feasible solution.
+- **Free orbits are a blind spot that no subgroup test removes.** In a near-full family, a failure can hide there.
+- **Small global χ is weak, and often automatic.** It follows from the Sylow subgroups' conditions (`oen` §7.2 fact 6), and from the cyclic ones in the group-order form (fact 9). It is not a useful filter on its own.
+- **Nontrivial-top is where the strength sits at n = 6.** The exact conditions and the global χ did not move the min–max there. Whether that persists at larger n is open (`pc` A57).

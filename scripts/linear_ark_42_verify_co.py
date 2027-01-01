@@ -12,7 +12,8 @@ listed in outputs/linear_ark_42_P.txt (exact test against all those images).
 Same tested H as linear_ark_42_verify.py (no orbit limit, H = 1 included); the same output conventions:
 violating partitions with <= VERIFY_CUT orbits (default 17) are appended to outputs/linear_ark_42_extra.txt.
 Env JOBS (default 1) spreads partitions over processes; each violation is printed as soon as it is found. Env MAX_ORBITS (default 35) checks only partitions with at most that many orbits. Env MAX_NONMEMBERS (default 3e6) skips a partition whose non-member count passes that, reporting it as SKIPPED
-rather than guessing. usage: VERIFY_CUT=35 python3 linear_ark_42_verify_co.py [P_FILE]"""
+rather than guessing. Env PARTITIONS=FILE checks the partitions listed there instead (nothing is appended then).
+usage: VERIFY_CUT=35 python3 linear_ark_42_verify_co.py [P_FILE]"""
 import sys, os, time, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, 'linear_ark_42.py')).read()
@@ -42,6 +43,11 @@ for P in P_list:
         gi = inv(g)
         if all(comp(comp(g, xx), gi) in P for xx in pg):
             o = orbits(pg + [g]); allp.setdefault(o, pg + [g])
+PARTS = os.environ.get('PARTITIONS')           # optional file of partitions (repr per line) to check instead
+if PARTS:
+    import ast
+    allp = {ast.literal_eval(l): None for l in open(PARTS) if l.strip() and not l.startswith('#')}
+    print(f"# partitions from {PARTS}", flush=True)
 print(f"# tested H: {len(allp)} distinct orbit partitions", flush=True)
 CUT = int(os.environ.get('VERIFY_CUT', 17)); CAP = int(float(os.environ.get('MAX_NONMEMBERS', 3e6)))
 maxsz = max(bin(m).count('1') for m in maxl)
@@ -89,7 +95,7 @@ if skipped: print("# skipped orbit counts:", sorted(r for r, o in skipped))
 EX = os.path.join(HERE, '..', 'outputs', 'linear_ark_42_extra.txt')
 old = [l for l in open(EX)] if os.path.exists(EX) else []
 new = [repr(o) + "\n" for r, chi, o in bad if r <= CUT and repr(o) + "\n" not in old]
-if PF == os.path.join(HERE, '..', 'outputs', 'linear_ark_42_P.txt'):
+if PF == os.path.join(HERE, '..', 'outputs', 'linear_ark_42_P.txt') and not PARTS:
     open(EX, 'a').writelines(new)
     print(f"# appended {len(new)} violating partitions with <= {CUT} orbits to outputs/linear_ark_42_extra.txt")
 else:
