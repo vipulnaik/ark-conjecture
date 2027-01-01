@@ -14,3 +14,41 @@
 [2027-01-01 01:34:50] (+3607s) cube 148: UNKNOWN (3602s); totals {'INFEASIBLE': 138, 'UNKNOWN': 4} of 256
 [2027-01-01 01:34:50] (+3607s) cube 149: UNKNOWN (3602s); totals {'INFEASIBLE': 138, 'UNKNOWN': 5} of 256
 [2027-01-01 01:34:50] (+3607s) cube 142: UNKNOWN (3606s); totals {'INFEASIBLE': 138, 'UNKNOWN': 6} of 256
+[2027-01-01 02:34:49] (+7205s) cube 150: UNKNOWN (3603s); totals {'INFEASIBLE': 138, 'UNKNOWN': 7} of 256
+[2027-01-01 02:34:49] (+7205s) cube 151: UNKNOWN (3603s); totals {'INFEASIBLE': 138, 'UNKNOWN': 8} of 256
+[2027-01-01 02:34:49] (+7205s) cube 152: UNKNOWN (3603s); totals {'INFEASIBLE': 138, 'UNKNOWN': 9} of 256
+[2027-01-01 02:34:53] (+7210s) cube 153: UNKNOWN (3603s); totals {'INFEASIBLE': 138, 'UNKNOWN': 10} of 256
+[2027-01-01 02:34:53] (+7210s) cube 154: UNKNOWN (3603s); totals {'INFEASIBLE': 138, 'UNKNOWN': 11} of 256
+[2027-01-01 02:34:53] (+7210s) cube 155: UNKNOWN (3603s); totals {'INFEASIBLE': 138, 'UNKNOWN': 12} of 256
+[2027-01-01 02:34:56] (+7213s) cube 160: INFEASIBLE (3s); totals {'INFEASIBLE': 139, 'UNKNOWN': 12} of 256
+[2027-01-01 02:34:56] (+7213s) cube 161: INFEASIBLE (3s); totals {'INFEASIBLE': 140, 'UNKNOWN': 12} of 256
+[2027-01-01 02:35:09] (+7226s) interrupted: touching STOP so running cubes end; settled cubes are in the ledger
+Traceback (most recent call last):
+  File "/Users/vipulnaik/git/personal-public/ark-conjecture/scripts/nonevasive_split.py", line 102, in <module>
+    with open(LEDGER, 'a') as led, ThreadPoolExecutor(a.jobs) as ex:
+                                   ~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/concurrent/futures/_base.py", line 700, in __exit__
+    self.shutdown(wait=True)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/concurrent/futures/thread.py", line 273, in shutdown
+    t.join()
+    ~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/threading.py", line 1270, in join
+    self._os_thread_handle.join(timeout)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyboardInterrupt
+Exception ignored on threading shutdown:
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/threading.py", line 1715, in _shutdown
+    atexit_call()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/threading.py", line 1685, in <lambda>
+    _threading_atexits.append(lambda: func(*arg, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/concurrent/futures/thread.py", line 31, in _python_exit
+    t.join()
+    ~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/threading.py", line 1270, in join
+    self._os_thread_handle.join(timeout)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyboardInterrupt
