@@ -94,10 +94,19 @@ The forms may carry a fixed common denominator, as in ψ = (n − dq − 1)/F; i
 
 | | linear | degree ≥ 2 |
 |---|---|---|
-| **fixed system** (no target) | k-tuples conjecture | Bateman–Horn; Schinzel's Hypothesis H qualitatively |
+| **fixed system** (no target) | Dickson's conjecture (1904) qualitatively; Bateman–Horn in degree 1 quantitatively. The Hardy–Littlewood k-tuples conjecture is its translate case | Bateman–Horn; Schinzel's Hypothesis H qualitatively |
 | **parametric** (represent n) | **(PHL)** | no standard name; contains n = p + m² |
 
-So adding degree while keeping the target n would not land in Bateman–Horn as such, which has no target, but in the unnamed lower-right cell. (Hardy and Littlewood's own Partitio Numerorum III reportedly includes conjectures in that cell and in the upper-right one; in their own usage "Hardy–Littlewood" was not restricted to linear forms. Not checked against the paper.)
+So adding degree while keeping the target n would not land in Bateman–Horn as such, which has no target, but in the unnamed lower-right cell.
+
+**Positivity only: "parametric Dickson".** The project uses only the positivity form of (PHL): some x in the window makes all the forms prime. That is the parametric analogue of Dickson's conjecture, the degree-1 case of Schinzel's H. So it is fair to describe what we use as parametric Dickson, or as the existence part of a linear parametric Bateman–Horn. (PHL) keeps its name, following the Green–Tao usage above.
+
+**What the coefficients do and do not change.** Coefficients other than 1 do not change the difficulty: Sophie Germain pairs (q, 2q + 1), with coefficient 2, are believed about as hard as twin primes, and face the same parity obstruction. Two other features do.
+- *The target n.* A form such as n − q, with n fixed and the variable entering with coefficient −1, is what puts a system in binary-Goldbach territory. The −1s matter because they come with the target.
+- *Designated pairs.* Sieves of Maynard–Tao type handle admissible sets of general linear forms a_i x + b_i, but they deliver *some* primes among the forms, not designated ones. Whether that output compresses into a clean theorem depends on the target relation being closed under composition (`arithmetic-of-density.md` §6, after the Zhang-style remark):
+  - *Equal leading coefficients* a_i = a: two primes differ by b_j − b_i, a bounded constant. Differences compose, so any pair gives the target: bounded gaps, even among primes in one residue class mod a.
+  - *Unequal coefficients:* two primes p = a_i x + b_i and p′ = a_j x + b_j satisfy a_i p′ − a_j p = a_i b_j − a_j b_i. So one gets infinitely many prime pairs satisfying *some* relation from a fixed finite list of relations α p′ − β p = γ. It is a true statement, roughly "bounded ratio with bounded error", but it does not compress: which relation holds is not known, and the relations share no common form.
+  - *Ours,* p′ = d·p + 1 with d bounded: also linear, but not closed under composition. The graph of forms related this way is triangle-free, so the guaranteed primes can always avoid it. (Hardy and Littlewood's own Partitio Numerorum III reportedly includes conjectures in that cell and in the upper-right one; in their own usage "Hardy–Littlewood" was not restricted to linear forms. Not checked against the paper.)
 
 **If we ever extended to higher degree: "parametric Bateman–Horn".** The skeleton of §1 carries over unchanged:
 - the count R(n);

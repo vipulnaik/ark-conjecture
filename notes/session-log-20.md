@@ -1370,3 +1370,15 @@ Each section is appended at the end of its note, so nothing is renumbered.
 
 ## 154. The lower rungs on the max–min side
 - Vipul asked why only the M\* side was covered. Answer, recorded in `threshold-beyond-mu.md` §1 item 1 and `small-numbers.md` §8: μ\* ≤ μ\*_ntop ≤ μ\*_χ. The lower bound holds because a void fixed complex fails every congruence; the upper because congruences are weaker than the exact condition. The same holds for the per-group cyclic rung. So wherever μ\*_χ = μ\* (n = 6, 10, 12), the per-group lower rungs equal μ\*. The global rung's per-group value is already G\*; its relaxations (mod |G|, mod small primes) are not computed.
+
+## 155. Why Maynard-type sieves cannot supply bounded-cofactor pairs, sharpened
+- Vipul's point: the bounded-cofactor relation is not transitive, unlike differences of translates, so "at least two of many forms prime" does not help; what the reduction needs is a disjunction over designated pairs.
+- Made precise in `arithmetic-of-density.md` §6, after the existing Zhang-style remark. For any polynomial forms, the graph of pairs with f_j − 1 = d·f_i^a is triangle-free: it is acyclically oriented, and a transitive triangle would need f_j^b to divide c·f_i^s although f_j ≡ 1 (mod f_i). So it has independent sets of size ≫ √(k log k), far above Maynard–Tao's m ≍ log k. The guaranteed primes can therefore always avoid every good pair, whatever the forms. The scope (pairwise only; designated-form sieves excluded) is stated there.
+
+## 156. Naming: Dickson, parametric Dickson, and what the coefficients change
+- Vipul asked whether non-unit leading coefficients, not only the parametric aspect, take (PHL) outside classical Hardy–Littlewood, and whether "parametric Bateman–Horn, existence only, linear" is the right description.
+- `parametric-hardy-littlewood.md` already follows the Green–Tao usage (arbitrary coefficients). Added there:
+  - the fixed-linear cell now names Dickson's conjecture (qualitative) and Bateman–Horn in degree 1 (quantitative), with the k-tuples conjecture as its translate case;
+  - the project's positivity form is parametric Dickson;
+  - coefficients ≠ 1 do not change difficulty (Sophie Germain ≈ twin primes); the target n and designated pairs do.
+- On Maynard–Tao with general forms: equal leading coefficients give bounded gaps (differences compose). Unequal ones give "some relation α p′ − β p = γ from a finite list", which does not compress. Ours (p′ = dp + 1) is not closed under composition: the triangle-free argument of §155.
