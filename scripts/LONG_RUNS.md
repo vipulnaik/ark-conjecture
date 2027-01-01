@@ -16,16 +16,17 @@ The session container stops processes after ten minutes in the foreground or thi
 
 All commands run from `scripts/`. The prefix `caffeinate -i nice -n 19` keeps a Mac awake and the desktop responsive; `--jobs 6` is the M5 Air setting (see Calibration). Every split run resumes from its ledger, so rerunning the same command after an interruption, or with a higher `--cube-seconds`, continues where it stopped. Commit the ledgers and logs in `../outputs/` as they grow. The detailed sections below give the background for each run.
 
-**1. Sherali–Adams level 3 at n = 12, mixed** (`burnside-ring-view.md` §7.1b; details under *OCR relaxation layers* below). Level 3 on the mark equations, level 2 on the containments: about 800,000 rows. It is infeasible at B = 30 (so at least 31); this finds its exact value, stopping at the first feasible budget:
+**1. Sherali–Adams level 3 at n = 12: pin the least feasible budget** (`burnside-ring-view.md` §7.1b). Full level 3 is **feasible at B = 35** (`../outputs/ocr_core12_sa3.txt`, about an hour on the laptop), and infeasible at 30 because the mixed relaxation already is. So its value lies between 31 and 35. First the cheaper mixed relaxation; its INFEASIBLE budgets are lower bounds for full SA3:
 ```
-caffeinate -i nice -n 19 python3 ocr_core12_cert.py --level=3 --cl-level=2 --B=35 --B=34 --B=33 --B=32 --B=31 > ../outputs/ocr_core12_sa3_mixed.txt 2>&1
+caffeinate -i nice -n 19 python3 ocr_core12_cert.py --level=3 --cl-level=2 --B=31 --B=32 --B=33 --B=34 > ../outputs/ocr_core12_sa3_mixed.txt 2>&1
 ```
-INFEASIBLE at 35 means this mixed relaxation already captures the whole closure gain on this core.
+It runs upward and stops at the first feasible budget b. Full SA3 is infeasible wherever the mixed relaxation is, so **full SA3 ≥ b**. If the mixed relaxation is infeasible at all of 31–34, full SA3 is exactly 35.
 
-**2. Sherali–Adams level 3 at n = 12, full.** 11.6 million rows at B = 35, needing well over 7 GB, so watch memory and stop it if the machine swaps hard. Worth running only if item 1 is feasible somewhere below 35, since the mixed relaxation is weaker:
+**2. Full Sherali–Adams level 3 from the mixed value up.** If the mixed value is b < 35, run full SA3 at b, b + 1, …, 34 (about an hour each; stops at the first feasible budget):
 ```
-caffeinate -i nice -n 19 python3 ocr_core12_cert.py --level=3 --B=35 > ../outputs/ocr_core12_sa3.txt 2>&1
+caffeinate -i nice -n 19 python3 ocr_core12_cert.py --level=3 --B=b --B=... --B=34 >> ../outputs/ocr_core12_sa3.txt 2>&1
 ```
+The first feasible budget is full SA3's value. Skip this item if item 1 already gave 35.
 
 **3. G\*(22) upper bound** (`threshold-beyond-mu.md` §10; details under *G\*(22) upper bound* below). One solve; a FOUND line pins G\*(22) = 22 exactly:
 ```

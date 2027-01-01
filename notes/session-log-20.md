@@ -1413,3 +1413,7 @@ Each section is appended at the end of its note, so nothing is renumbered.
   4. graphs at n = 6, mismatched (bounded first try);
   5. the nm rungs (confirmation).
 - The parked and on-hold items (linear ARK; exact collapsibility; digraphs at n = 4; A₅ at degree 15; PSL(3,2) at degree 14) moved to a new *Parked and on hold* section. The stale digraph split line in the graph section now points there, and the scope line covers the OCR and linear-ARK sections.
+
+## 162. Full Sherali–Adams level 3 at n = 12: feasible at 35
+- Vipul's laptop run of the full level-3 relaxation (11.6M rows, about an hour) is **feasible at B = 35** (`outputs/ocr_core12_sa3.txt`). So degree-3 products do not capture the whole closure gain to 36 on the 9-group core; the forcing needs degree ≥ 4.
+- With the mixed relaxation infeasible at 30 (and full SA3 containing it), full SA3's value lies in 31–35. `LONG_RUNS.md` items 1–2 now pin it: the mixed relaxation at 31–34 upward first, then full SA3 from the mixed value up. Recorded in `burnside-ring-view.md` §7.1b.
