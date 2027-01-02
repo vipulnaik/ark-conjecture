@@ -1447,3 +1447,42 @@ Each section is appended at the end of its note, so nothing is renumbered.
   - instance choice, a bootstrap that runs the independent checks, `tmux`, monitoring, retrieval and a teardown checklist;
   - the CSP's rehearsal and real commands.
 - Vipul's request: a draft to review now, with the actual execution deferred. `LONG_RUNS.md`'s scope line points to it.
+
+## 168. Ternary oriented model: exhaustive n = 4, a mod-p proof at n = 5 and 7
+- New `scripts/oriented_sweep.py`: every S_n-invariant, deletion-closed oriented property as a down-set of the isomorphism-class poset, with exact ternary decision-tree depth and a lift test. `WEAK=1` uses the weak nontriviality condition as a control. Results:
+  - n = 3: 9 strictly nontrivial properties (3 lifts), 0 non-evasive, matching `directed-graph-properties.md`;
+  - **n = 4: 37,378 strictly nontrivial properties (22 lifts), 0 non-evasive**, about 20 s;
+  - control (weak condition): 40,186 properties at n = 4, 4 non-evasive, each containing tournaments.
+- The weighted count W(P) = Σ_{D∈P} (−2)^{(number of absent pairs)}: non-evasive implies W = 0, since at every leaf one free pair sums to zero. At n = 4:
+  - W ≠ 0 for all but 302 of the 37,378;
+  - the full top-degree coefficient (64 products of the weights (−2, 1, 1) and (0, 1, −1)) certifies all but 60;
+  - the 4 non-evasive weak-condition properties all have W = 0.
+- New `scripts/oriented_circulant_modp.py`: at n = p, Z_p-orbit counting gives W(P) ≡ W(circulant part of P) (mod p). The circulant part is a multiplier-invariant down-set in the three-state poset over the (p − 1)/2 classes. Admissible fixed sets, and those with W ≡ 0:
+  - p = 3: 1, none;
+  - p = 5: 2, none;
+  - p = 7: 5, none;
+  - p = 11: 990, 37;
+  - p = 13: 3,961,956, 417,263.
+  So **the ternary oriented conjecture holds at n = 5 and 7** (and 3) by this argument; at 11 and 13 the method does not close. `EMBED=1` adds subgraph-embedding relations between circulants and leaves the counts unchanged.
+- Cross-check at n = 5: exact depth for max out-degree ≤ 1, no directed path of length 2, and no directed path of length 3. All three are evasive, with W mod 5 = 1, 4, 4.
+- Literature not yet checked for the n = 5, 7 result. Note updates are deferred until the computations settle.
+- The rung ladder at n = 4, over the 37,378 strictly nontrivial properties (all evasive). Surviving each rung:
+  - plain (a nonempty Z₃-fixed member): 36,463;
+  - W ≡ 0 (mod 3): 6,036;
+  - W = 0: 302;
+  - full top-degree coefficient zero: 60.
+  For any p-subgroup Γ, W(P^Γ) ≡ W(P) (mod p), so all p-groups give the same congruence: the Boolean OCR, nontrivial-top and cyclic rungs collapse to one condition per odd prime. The fixed set of a Sylow p-subgroup is only the cheapest way to evaluate it.
+- New `scripts/oriented_mu_plain.py`: the oriented plain rung μ\*_or(n), the largest least pair-orbit size over odd p-groups. An odd-order group has no self-paired orbitals, so every arc orbit is itself an oriented graph, and the Sylow subgroup maximises the least orbit. **μ\*_or(n) = the largest odd prime power dividing n or n − 1**, checked for 3 ≤ n ≤ 20. This is the odd-p half of the μ\*_nm formula (§77), whose odd-p argument applies verbatim; p = 2 is absent because the congruence is dead there.
+- New `scripts/oriented_capped.py`: for an arc cap E, the least largest-member size at which some invariant down-set passes each rung (plain, congruence for every odd p ≤ n, global W = 0). At n = 4, all three rungs are first met at 3 arcs, equal to μ\*_or(4) = 3, though all 37,378 properties are evasive. At n = 5, caps 2 and 3 give none, as μ\*_or(5) = 5 forces; cap 4 was stopped after 10 minutes, and cap 5 is beyond this brute force.
+- New `scripts/oriented_sylow_modp.py`: the congruence test for any n and odd p, via the Sylow p-subgroup and its normaliser. `EMBED=1` also closes the fixed sets under subgraph embedding. It reproduces the n = 5 and 7 proofs. Each prime alone fails:
+  - n = 6: mod 3 (5 of 12 fixed sets give W ≡ 0) and mod 5 (5 of 22);
+  - n = 8: mod 7 (24 of 205);
+  - n = 9: mod 3 (2 of 4).
+  The counts are unchanged under `EMBED=1`. The joint test, one property across all odd primes, has not been run.
+- New `scripts/oriented_revpair.py`: the down-closure of a least orbit (with or without its reverse, which is isomorphic to it) has W ≢ 0 modulo the prime p = n at n = 5 and 7. So the capped congruence rung does not sit at μ\*_or, unlike the non-monotone rungs, which sit at μ\*_nm.
+- New note `notes/evasiveness-variants-dictionary.md`, at Vipul's request. It compares the monotone Boolean, non-monotone Boolean and ternary worlds:
+  - the one cause behind both collapses;
+  - the ternary results and the n = 4 ladder;
+  - the plain-rung formula;
+  - a theory-only sketch of higher arity (for the k-state star, the dead primes are those dividing k − 1);
+  - open questions.
