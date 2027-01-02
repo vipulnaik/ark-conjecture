@@ -50,7 +50,7 @@ This is the non-monotone log's observation ("exact balance implies every p-congr
 
 **The model.** An oriented graph on n vertices assigns to each of the C(n, 2) pairs one of three states: absent, or an arc in one of two directions. A query returns a pair's state. P is monotone decreasing (closed under arc deletion), S_n-invariant, and strictly nontrivial: ∅ ∈ P and no tournament in P. The conjecture is that every such P requires all C(n, 2) queries. By the lift (`directed-graph-properties.md` Proposition D4) it implies ARK: it is logically stronger, so harder to prove, and for the same reason it could be false with no consequence for ARK.
 
-**The certificate.** W(P) = Σ_{D∈P} (−2)^{(number of absent pairs of D)}. At a leaf of a non-evasive tree some pair is still free, and its three weights sum to zero, so non-evasive implies W(P) = 0. Topologically, P is a subcomplex of the cross-polytope boundary (the join of C(n, 2) copies of S⁰). A leaf on which P is true everywhere is a sub-join, which is a **sphere**, not a cone. That is why collapsibility, and with it the Oliver argument, does not transfer.
+**The certificate.** W(P) = Σ_{D∈P} (−2)^{(number of absent pairs of D)}. At a leaf of a non-evasive tree some pair is still free, and its three weights sum to zero, so non-evasive implies W(P) = 0. Topologically, P is a subcomplex of the cross-polytope boundary (the join of C(n, 2) copies of S⁰). A leaf on which P is true everywhere is a sub-join, which is a **sphere**, not a cone. That is why collapsibility, and with it the Oliver argument, does not transfer. Ben-David's 2012 report claims collapsibility in exactly this setting; the claim fails (`literature-findings.md` §34). W itself is Rivest–Vuillemin's weight-enumerator argument: each free pair contributes a factor (1 + 2t), and W is the enumerator at t = −1/2.
 
 **Results.**
 
@@ -67,7 +67,7 @@ This is the non-monotone log's observation ("exact balance implies every p-congr
 
 The failing fixed sets at n = 6, 8 and 9 stay failing when the fixed sets are also required to be closed under subgraph embedding (`EMBED=1`), so they are not artefacts of the over-approximation.
 
-The n = 5 case can be checked by hand. The multipliers merge the four circulant tournaments into one orbit and the four one-class circulants into another, so the only admissible fixed sets are {∅} (W = 4) and ∅ with the one-class circulants (W = 4 − 8 ≡ 1 mod 5). The literature has not yet been checked for these results.
+The n = 5 case can be checked by hand. The multipliers merge the four circulant tournaments into one orbit and the four one-class circulants into another, so the only admissible fixed sets are {∅} (W = 4) and ∅ with the one-class circulants (W = 4 − 8 ≡ 1 mod 5). No prior source for these results was found (`literature-findings.md` §34).
 
 **The ladder at n = 4.** Of the 37,378 strictly nontrivial properties, all evasive, these many pass each rung:
 
@@ -125,5 +125,5 @@ So the loss of p = 2 for oriented graphs comes from k − 1 = 2, not from the hi
 1. **Joint congruences.** At n = 6, 8, 9, 11 and 13, a single property must pass the congruence for every odd prime p ≤ n at once. Each prime alone fails, but no joint test has been run. This needs enumeration over properties, or a CSP over fixed-set data for several primes at once, rather than fixed sets one prime at a time.
 2. **The mod-p² rung at n = 9,** and whether it is ever stronger than mod p in practice.
 3. **Which primes close the congruence.** It closes at p = 3, 5 and 7 with Z_p and fails from 11 on. Is there a structural reason, for instance in how many one-class orbits the multipliers leave?
-4. **Literature.** Check whether the ternary results at n = 5 and 7, or the certificate W, are known.
+4. **~~Literature.~~ Checked (`literature-findings.md` §34):** W is Rivest–Vuillemin transplanted. The n = 5 and 7 results, the μ\*_or formula and the ladder were not found. Ben-David's 2012 collapsibility claim for this setting is false.
 5. **The 60 properties at n = 4** that are evasive with no algebraic witness: what they have in common, and whether a finer invariant catches them.

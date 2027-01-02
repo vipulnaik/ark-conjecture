@@ -1493,3 +1493,11 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - §5b: a paragraph saying the strict condition removes the one known counterexample but does not show it was the only obstruction.
 - New §5c: a summary of §168, pointing to `evasiveness-variants-dictionary.md` §3.
 - Open questions 1a to 1c annotated; 1c is done.
+
+## 170. Literature for the ternary model
+- New `literature-findings.md` §34:
+  - the certificate W is Rivest–Vuillemin's weight enumerator, with a factor (1 + 2t) per free pair; the top-degree check is Best–van Emde Boas–Lenstra;
+  - the dominant-vertex knock-out is BRS97 (rediscovered by Procaccia), with Maiti–Dey for tournament solutions;
+  - Ben-David's 2012 report sets up the same complex for non-Boolean alphabets, but its Theorem 4.5 (non-evasive implies collapsible) fails at M ≥ 2, by a two-coordinate example. Its group action fixes the labels, so it does not cover orientation;
+  - nothing found covers the n = 4 sweep, the proofs at n = 5 and 7, μ\*_or or the ladder.
+- Pointers added in `directed-graph-properties.md` §5b and §5c, and in `evasiveness-variants-dictionary.md` §3 and §5 (open question 4 marked done).
