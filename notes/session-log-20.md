@@ -1421,3 +1421,8 @@ Each section is appended at the end of its note, so nothing is renumbered.
 ## 163. The mixed level-3 relaxation reaches 33
 - Vipul's laptop run: the mixed relaxation (level 3 on equations, level 2 on containments) is infeasible at 31 and 32 and feasible at 33 (`outputs/ocr_core12_sa3_mixed.txt`). So full SA3 is 33, 34 or 35. The class count jumps from 69 to 75 between 32 and 33.
 - `burnside-ring-view.md` §7.1b gets a ladder table (box 12, SA2 30, mixed 33, full SA3 33–35, closure 36). `LONG_RUNS.md` item 1 is now full SA3 at 33 and 34, and the later items are renumbered.
+
+## 164. Full Sherali–Adams level 3 at n = 12 is 33
+- Vipul's laptop run: full SA3 is feasible at B = 33. With the mixed relaxation infeasible at 32, **full SA3 = 33 = mixed**. So degree-2 products on the containments add nothing; level 3's gain (30 → 33) comes from degree-3 products on the mark equations.
+- B = 33, 34 and 35 build the same model (75 classes; none with 34 or 35 edges), so 36 is the next class step. Level 3 misses the closure value by exactly one step, and degree ≥ 4 is needed.
+- `burnside-ring-view.md` §7.1b ladder table completed. `LONG_RUNS.md`: the SA item is removed and recorded as done; the others are renumbered (G\*(22) is now item 1).
