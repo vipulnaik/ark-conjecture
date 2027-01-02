@@ -1426,3 +1426,7 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - Vipul's laptop run: full SA3 is feasible at B = 33. With the mixed relaxation infeasible at 32, **full SA3 = 33 = mixed**. So degree-2 products on the containments add nothing; level 3's gain (30 → 33) comes from degree-3 products on the mark equations.
 - B = 33, 34 and 35 build the same model (75 classes; none with 34 or 35 edges), so 36 is the next class step. Level 3 misses the closure value by exactly one step, and degree ≥ 4 is needed.
 - `burnside-ring-view.md` §7.1b ladder table completed. `LONG_RUNS.md`: the SA item is removed and recorded as done; the others are renumbered (G\*(22) is now item 1).
+
+## 165. G\*(22): the base form is infeasible at E = 12
+- Vipul's laptop run (about 2 minutes; the cloud had stopped at 420 s): forced C₁₁(1,2) and C₁₁(1,3) plus a family D of at most 12 edges has no χ = 1 solution (58,211 free classes). So E = 9–12 are all infeasible, and G\*(22) ≥ 22 is still all that is known.
+- `LONG_RUNS.md` item 1 now lists three next tries: the optional 22-cycle at E = 12; the optional C₁₁ plus cross matching at E = 12; and the base form at E = 13. Recorded in `threshold-beyond-mu.md` §10; output in `outputs/global_chi_circ_22_E12.txt`.
