@@ -143,12 +143,28 @@ if MODE.endswith("star"):
     for j in range(1, n):
         k, w, a = canon(tuple((0, i) for i in range(1, j + 1))); info.setdefault(k, (w, a)); forced.add(k)
     S0, NAME = (n - 1, f"K_(1,{n-1})") if MODE == "star" else (max(S0, n - 1), NAME + f" and K_(1,{n-1})")
+def factor(x):
+    out, d = [], 2
+    while d * d <= x:
+        while x % d == 0: out.append(d); x //= d
+        d += 1
+    return out + ([x] if x > 1 else [])
 free = [H for H in info if H not in forced and len(H) <= E]
 cnt = lambda H: factorial(n) // factorial(n - info[H][0]) // info[H][1]
 sgn = lambda H: 1 if len(H) % 2 else -1
 c0 = sum(sgn(H) * cnt(H) for H in forced)
 print(f"n = {n}: {len(forced)} classes of subgraphs of {NAME} (chi of that property alone: {c0}); "
       f"{len(free)} free classes with at most {E} edges", flush=True)
+if os.environ.get('GCDCHECK'):   # GCDCHECK=1: a divisibility test, no solve. chi = 1 needs sum over D of sign*count = 1 - c0,
+    # so if g = gcd of the free classes' signed counts does not divide 1 - c0, no D exists, whatever the closure.
+    # If g divides it, the test is inconclusive (it ignores closure).
+    from math import gcd
+    g = 0
+    for H in free: g = gcd(g, cnt(H))
+    target = 1 - c0
+    print(f"GCDCHECK: gcd of the {len(free)} free classes' counts g = {g} (factored: {factor(g)}); target 1 - chi(forced) = {target}; "
+          + ("g does NOT divide the target: no family D exists (infeasible)" if target % g else "g divides the target: inconclusive"), flush=True)
+    sys.exit(0)
 idx = {H: i for i, H in enumerate(free)}
 M = cp_model.CpModel(); X = [M.new_bool_var(str(i)) for i in range(len(free))]
 for H in free:

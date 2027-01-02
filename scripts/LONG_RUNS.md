@@ -16,14 +16,12 @@ The session container stops processes after ten minutes in the foreground or thi
 
 All commands run from `scripts/`. The prefix `caffeinate -i nice -n 19` keeps a Mac awake and the desktop responsive; `--jobs 6` is the M5 Air setting (see Calibration). Every split run resumes from its ledger, so rerunning the same command after an interruption, or with a higher `--cube-seconds`, continues where it stopped. Commit the ledgers and logs in `../outputs/` as they grow. The detailed sections below give the background for each run.
 
-**1. G\*(22) upper bound** (`threshold-beyond-mu.md` §10; details under *G\*(22) upper bound* below). The base form is **infeasible at E = 12** (`../outputs/global_chi_circ_22_E12.txt`, about 2 minutes on the laptop), as at 9–11, and so is (a), the base form plus the optional 22-cycle (`../outputs/global_chi_circ_22_E12_a.txt`). Two next tries, cheapest first; each either prints FOUND (G\*(22) = 22; recheck with `verify_global_chi.py`) or "infeasible" for that form:
+**1. G\*(22) upper bound** (`threshold-beyond-mu.md` §10; details under *G\*(22) upper bound* below). The base form is **infeasible at E = 12** (`../outputs/global_chi_circ_22_E12.txt`, about 2 minutes on the laptop), as at 9–11, and so are (a) and (b), the base form plus either optional graph (`../outputs/global_chi_circ_22_E12_a.txt`, `_b.txt`). One next try, now running; each either prints FOUND (G\*(22) = 22; recheck with `verify_global_chi.py`) or "infeasible" for that form:
 ```
-# (b) add the other optional graph, C11 plus a cross matching, as an explicit edge list, at E = 12
-CIRC="11:1,2:1;11:1,3:1;E$(python3 -c "print(','.join([f'{i}-{(i+1)%11}' for i in range(11)]+[f'{i}-{i+11}' for i in range(11)]))")" SOLVER_SECONDS=1e9 caffeinate -i nice -n 19 python3 global_chi_forced.py circ 22 12
 # (c) the base form at E = 13 (about 3.5 times the classes of E = 12)
 CIRC="11:1,2:1;11:1,3:1" SOLVER_SECONDS=1e9 caffeinate -i nice -n 19 python3 global_chi_forced.py circ 22 13
 ```
-Save each run's output next to the E = 12 file (for example `> ../outputs/global_chi_circ_22_E12_a.txt`).
+Save each run's output next to the E = 12 file (for example `> ../outputs/global_chi_circ_22_E12_a.txt`). At E = 13 there are 240,059 free classes, and the divisibility test (`GCDCHECK=1`, seconds) is inconclusive, so only the solve decides. It was still running after an hour on the laptop; give it about 12 hours, then stop.
 
 **2. Graphs at n = 6, mismatched endpoints** (optional; an open cell of `small-numbers.md`). A monolithic search, so no ledger. Give it a bounded first try:
 ```
