@@ -1,0 +1,13 @@
+  2 edges: 2 classes
+  3 edges: 5 classes
+  4 edges: 11 classes
+  5 edges: 26 classes
+  6 edges: 68 classes
+  7 edges: 177 classes
+  8 edges: 497 classes
+  9 edges: 1476 classes
+  10 edges: 4613 classes
+  11 edges: 15216 classes
+  12 edges: 52942 classes
+n = 22: 65421 classes of subgraphs of circulant 11:1,2:1;11:1,3:1;E0-1,1-2,2-3,3-4,4-5,5-6,6-7,7-8,8-9,9-10,10-0,0-11,1-12,2-13,3-14,4-15,5-16,6-17,7-18,8-19,9-20,10-21 (chi of that property alone: -68808147634194701633); 56684 free classes with at most 12 edges
+no family D found: infeasible
