@@ -18,8 +18,8 @@ All commands run from `scripts/`. The prefix `caffeinate -i nice -n 19` keeps a 
 
 **1. G\*(22) upper bound** (`threshold-beyond-mu.md` §10; details under *G\*(22) upper bound* below). The base form is **infeasible at E = 12** (`../outputs/global_chi_circ_22_E12.txt`, about 2 minutes on the laptop), as at 9–11, and so are (a) and (b), the base form plus either optional graph (`../outputs/global_chi_circ_22_E12_a.txt`, `_b.txt`). One next try, now running; each either prints FOUND (G\*(22) = 22; recheck with `verify_global_chi.py`) or "infeasible" for that form:
 ```
-# (c) the base form at E = 13 (about 3.5 times the classes of E = 12)
-CIRC="11:1,2:1;11:1,3:1" SOLVER_SECONDS=1e9 caffeinate -i nice -n 19 python3 global_chi_forced.py circ 22 13
+# (c) the base form at E = 13 (about 3.5 times the classes of E = 12); with 8 workers it thrashed, so use 4
+CIRC="11:1,2:1;11:1,3:1" WORKERS=4 SOLVER_SECONDS=1e9 caffeinate -i nice -n 19 python3 global_chi_forced.py circ 22 13
 ```
 Save each run's output next to the E = 12 file (for example `> ../outputs/global_chi_circ_22_E12_a.txt`). At E = 13 there are 240,059 free classes, and the divisibility test (`GCDCHECK=1`, seconds) is inconclusive, so only the solve decides. It was still running after an hour on the laptop; give it about 12 hours, then stop.
 
@@ -61,6 +61,14 @@ Each entry says why it stopped and what would be needed to resume.
 **0. Group element files.** The ones needed below are committed in `outputs/groups/grp_N_I.txt` (every element of TransitiveGroup(N, I), 0-based, one per line). For any other group, run `gap -q -c 'NN:=15;; II:=26;;' group_elements.g`, which writes `../outputs/groups/grp_15_26.txt`. The searches build their orbit labels on first use and cache them in /tmp, about 115 MB at 15 coordinates and not committed. `nonevasive_buildlab.py` does the same step on its own.
 
 ## Monitoring, stopping, resuming
+
+**Memory and swap.** Memory can bind before time does. Check it early in any long run, especially the CP-SAT ones, whose memory grows roughly linearly with the number of workers: each worker copies the model and keeps its own learned clauses and LP state.
+- *Reading `vm_stat 5` on a Mac.* The first row is cumulative since boot; read the 5-second rows after it. **Swap traffic is the `swapins` and `swapouts` columns**, not `pageout`, which counts file-backed pages only. Pages are 16 KB.
+  - Tens of thousands of swapins and swapouts per interval means thrashing: the working set does not fit in RAM, and the run is spending most of its time waiting for pages.
+  - A few hundred or fewer is fine, even if a lot of swap is *in use*. Idle pages parked in swap (often left over from an earlier run) cost nothing until touched.
+  - Heavy `comprs`/`dcomprs` traffic, the compressor, is the early stage of the same pressure.
+- *What to do.* Stop and restart with fewer workers (`WORKERS=4`, then `2`). A CP-SAT run cannot be resumed, so the restart loses the time spent, but a thrashing run can easily take many times longer than one that fits.
+- *Observed.* The G\*(22) solve at E = 13 with 8 workers held about 14 GB of RAM and 34 GB of swap, swapping at about 200–280 MB/s each way. Restarted with `WORKERS=4`, swap traffic fell to under 100 pages per interval. Other memory limits met so far: full Sherali–Adams level 3 at n = 12 (11.6M rows) does not fit in 7 GB; each `--probe` process at A₅ on 15 points holds the whole model, so two at once ran out in 7 GB.
 
 **Plan a split with a short pilot pass.** Cube times have come in two shapes. *Bimodal*: easy cubes in seconds, the rest beyond any limit (PSL(3,2) at degree 14, digraphs at n = 4). *Unimodal*: every settled cube takes about the same time (A₅ at degree 15 under anti-self-duality: 28–40 s). A first pass at `--cube-seconds 30`–`60` shows which, and how large the hard set is, before committing long limits. `--probe` (root refutation: presolve, propagation and the root LP) predicted the split exactly where tested: 44 of 44 live digraph cubes, and 5 of 5 A₅ cubes that did not run out of memory. So the easy cubes are those refuted at the root, a Sherali–Adams-level-1 phenomenon. But the probe costs as much as a pilot pass, or more, so it is a diagnostic, not a shortcut.
 

@@ -1433,3 +1433,9 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - Try (a), the base form plus the optional 22-cycle at E = 12, is also infeasible (57,997 free classes; `outputs/global_chi_circ_22_E12_a.txt`). Tries (b) and (c) remain in `LONG_RUNS.md` item 1.
 - Try (b), the base form plus C₁₁ and a cross matching at E = 12, is infeasible too (56,684 free classes; `outputs/global_chi_circ_22_E12_b.txt`). So every choice of forced part fails at E = 12; (c), the base form at E = 13, is running.
 - `global_chi_forced.py` gets `GCDCHECK=1`, a divisibility test without solving: if the gcd of the free classes' signed counts does not divide 1 − χ(forced), no family exists. It reproduces gcd 209 at E = 11 and gives 209 again at E = 13 (240,059 free classes), so the test is inconclusive there; (c) has to be settled by the solve.
+
+## 166. Memory and swap
+- The G\*(22) solve at E = 13 with 8 workers thrashed: about 14 GB of RAM and 34 GB of swap, with swapins and swapouts at about 200–280 MB/s each way. Restarted by Vipul with `WORKERS=4`, the swap traffic fell to under 100 pages per interval, the stored swap being idle leftovers.
+- Recorded in two places, at Vipul's suggestion:
+  - `LONG_RUNS.md` *Monitoring* gains a *Memory and swap* paragraph: how to read `vm_stat`, the thrashing signature, fewer workers as the remedy, and the memory limits met so far. Item 1's E = 13 command now has `WORKERS=4`.
+  - `threshold-beyond-mu.md` §9.1 gains *Space as well as time*: what dominates memory (enumerated objects, lifted relaxations, the solver's workers), and how a space shortfall becomes a time cost on a real machine. The table's complexity classes are unchanged; its measured column assumes the working set fits.
