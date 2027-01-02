@@ -1,0 +1,13 @@
+  2 edges: 2 classes
+  3 edges: 5 classes
+  4 edges: 11 classes
+  5 edges: 26 classes
+  6 edges: 68 classes
+  7 edges: 177 classes
+  8 edges: 497 classes
+  9 edges: 1476 classes
+  10 edges: 4613 classes
+  11 edges: 15216 classes
+  12 edges: 52942 classes
+  13 edges: 193355 classes
+n = 22: 57134 classes of subgraphs of circulant 11:1,2:1;11:1,3:1 (chi of that property alone: 66254018217487); 240059 free classes with at most 13 edges
