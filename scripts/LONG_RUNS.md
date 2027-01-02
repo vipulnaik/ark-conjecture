@@ -2,7 +2,7 @@
 
 The session container stops processes after ten minutes in the foreground or thirty in the background. Each run below needs a few GB of RAM and an unknown number of hours. Run from `scripts/`. Prerequisites: python3 with numpy and ortools; pynauty for the forcing scripts; GAP only for writing group element files (step 0).
 
-**Scope.** This file covers the mismatched-endpoints searches, the G\* upper bound, the OCR relaxation layers and linear ARK. Other heavy runs are documented where their results are used; see *Other long runs* at the end.
+**Scope.** This file covers the mismatched-endpoints searches, the G\* upper bound, the OCR relaxation layers and linear ARK. Other heavy runs are documented where their results are used; see *Other long runs* at the end. Runs that would need a cloud machine (more cores or RAM than the laptop) are drafted in `CLOUD_RUNS.md`.
 
 **On a laptop.**
 - **Keep it awake.** On macOS, prefix runs with `caffeinate -i` (e.g. `caffeinate -i python3 nonevasive_split.py …`). Otherwise sleep suspends the solver. The cube limits are wall-clock, so the time asleep is counted, and cubes come back UNKNOWN.

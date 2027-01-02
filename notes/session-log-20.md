@@ -1439,3 +1439,11 @@ Each section is appended at the end of its note, so nothing is renumbered.
 - Recorded in two places, at Vipul's suggestion:
   - `LONG_RUNS.md` *Monitoring* gains a *Memory and swap* paragraph: how to read `vm_stat`, the thrashing signature, fewer workers as the remedy, and the memory limits met so far. Item 1's E = 13 command now has `WORKERS=4`.
   - `threshold-beyond-mu.md` §9.1 gains *Space as well as time*: what dominates memory (enumerated objects, lifted relaxations, the solver's workers), and how a space shortfall becomes a time cost on a real machine. The table's complexity classes are unchanged; its measured column assumes the working set fits.
+
+## 167. A draft plan for cloud runs
+- New `scripts/CLOUD_RUNS.md`, a draft, untried. It covers:
+  - the principles: no credentials on the instance, with code in by anonymous clone at a pinned commit and results out by `rsync` pulled from the laptop; every job rehearsed small first; one run directory;
+  - the candidate jobs ranked. The n = 10 CSP on the full TOM battery is first: parallel and checkpointed, about 7.6 h on 32 cores by §8.2a's model, and an UNSAT would mean ARK at n = 10. Then linear ARK with χ(P) = 1, and SA level 4, both needing code first;
+  - instance choice, a bootstrap that runs the independent checks, `tmux`, monitoring, retrieval and a teardown checklist;
+  - the CSP's rehearsal and real commands.
+- Vipul's request: a draft to review now, with the actual execution deferred. `LONG_RUNS.md`'s scope line points to it.
