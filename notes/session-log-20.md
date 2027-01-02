@@ -1430,3 +1430,4 @@ Each section is appended at the end of its note, so nothing is renumbered.
 ## 165. G\*(22): the base form is infeasible at E = 12
 - Vipul's laptop run (about 2 minutes; the cloud had stopped at 420 s): forced C₁₁(1,2) and C₁₁(1,3) plus a family D of at most 12 edges has no χ = 1 solution (58,211 free classes). So E = 9–12 are all infeasible, and G\*(22) ≥ 22 is still all that is known.
 - `LONG_RUNS.md` item 1 now lists three next tries: the optional 22-cycle at E = 12; the optional C₁₁ plus cross matching at E = 12; and the base form at E = 13. Recorded in `threshold-beyond-mu.md` §10; output in `outputs/global_chi_circ_22_E12.txt`.
+- Try (a), the base form plus the optional 22-cycle at E = 12, is also infeasible (57,997 free classes; `outputs/global_chi_circ_22_E12_a.txt`). Tries (b) and (c) remain in `LONG_RUNS.md` item 1.
