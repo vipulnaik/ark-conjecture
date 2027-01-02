@@ -241,7 +241,16 @@ So on this core, positivity and arithmetic add nothing beyond μ\*, and **the wh
 - **Level 3, partly.** `ocr_core12_cert.py --level=L` now builds Sherali–Adams at any level generically. Each mark equation and containment is multiplied by every product of at most L − 1 factors x_d or (1 − x_d), plus nonnegativity of every product of at most L factors.
   - *Checks.* Level 1 reproduces box + closure (12), and level 2 reproduces the hand-coded SA2 exactly: infeasible at 28 and 29, feasible at 30 and 31. A first version was stronger than SA2 at 30 and 31. That came from an aliasing bug, with the right-hand side subtracted twice in products; it was found by evaluating SA2's own solution against the generic rows.
   - *Full level 3* at B = 35 has 75 classes, 70,375 monomial variables and 11.6 million rows. It ran out of memory in a 7 GB cloud session, but on the laptop it is **feasible at B = 35** (`outputs/ocr_core12_sa3.txt`). **So degree 3 does not capture the whole closure gain to 36 on this core:** the forcing needs degree 4 or more.
-  - *A mixed relaxation*, level 3 on the equations and nonnegativity but level 2 on the containments (`--cl-level=2`; 628,222 rows at B = 30), is **infeasible at B = 30**, where SA2 is feasible. It contains SA2, so **degree-3 products on the mark equations alone push past 30.** At B = 35 (800,236 rows) it had not finished after about 30 minutes and was lost; it too is in `LONG_RUNS.md`. Full level 3 contains the mixed relaxation, so it is infeasible at 30 too. **Its least feasible budget is therefore between 31 and 35:** level 3 adds at least one step beyond SA2's 30, but not the last one to 36. The exact value is in `LONG_RUNS.md`.
+  - *A mixed relaxation*, level 3 on the equations and nonnegativity but level 2 on the containments (`--cl-level=2`; 628,222 rows at B = 30), is **infeasible at B = 30**, where SA2 is feasible. It contains SA2, so **degree-3 products on the mark equations alone push past 30.** At B = 35 (800,236 rows) it had not finished after about 30 minutes and was lost; it too is in `LONG_RUNS.md`. Full level 3 contains the mixed relaxation, so it is infeasible at 30 too. **Its least feasible budget is therefore between 31 and 35:** level 3 adds at least one step beyond SA2's 30, but not the last one to 36.
+  - *The mixed relaxation's exact value is 33* (`outputs/ocr_core12_sa3_mixed.txt`): infeasible at 31 and 32, feasible at 33. So **full level 3 is 33, 34 or 35**. The class count jumps from 69 to 75 between budgets 32 and 33, where the mixed relaxation first gives way. The last two full runs are in `LONG_RUNS.md`.
+
+  | relaxation | least feasible B |
+  |---|---|
+  | box; box + closure | 12 |
+  | Sherali–Adams level 2 | 30 |
+  | level 3 on equations, level 2 on containments | 33 |
+  | full Sherali–Adams level 3 | 33–35 |
+  | closure (exact) | 36 |
 
 So the two infinite families sit in different columns: **3p is number-theoretic and prime-local, 2p genuinely needs positivity.** Both use k = 3 groups, and in both the cone lemma (§7.8) caps the gain for the template. The n = 12 doubling uses the third mechanism, closure. No proof yet works in that column.
 

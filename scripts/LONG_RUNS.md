@@ -16,31 +16,25 @@ The session container stops processes after ten minutes in the foreground or thi
 
 All commands run from `scripts/`. The prefix `caffeinate -i nice -n 19` keeps a Mac awake and the desktop responsive; `--jobs 6` is the M5 Air setting (see Calibration). Every split run resumes from its ledger, so rerunning the same command after an interruption, or with a higher `--cube-seconds`, continues where it stopped. Commit the ledgers and logs in `../outputs/` as they grow. The detailed sections below give the background for each run.
 
-**1. Sherali–Adams level 3 at n = 12: pin the least feasible budget** (`burnside-ring-view.md` §7.1b). Full level 3 is **feasible at B = 35** (`../outputs/ocr_core12_sa3.txt`, about an hour on the laptop), and infeasible at 30 because the mixed relaxation already is. So its value lies between 31 and 35. First the cheaper mixed relaxation; its INFEASIBLE budgets are lower bounds for full SA3:
+**1. Full Sherali–Adams level 3 at n = 12, at B = 33 and 34** (`burnside-ring-view.md` §7.1b). Known: the mixed relaxation's value is 33, and full SA3 is feasible at 35, so full SA3 is 33, 34 or 35. About an hour per budget, 11.6 million rows each:
 ```
-caffeinate -i nice -n 19 python3 ocr_core12_cert.py --level=3 --cl-level=2 --B=31 --B=32 --B=33 --B=34 > ../outputs/ocr_core12_sa3_mixed.txt 2>&1
+caffeinate -i nice -n 19 python3 ocr_core12_cert.py --level=3 --B=33 --B=34 >> ../outputs/ocr_core12_sa3.txt 2>&1
 ```
-It runs upward and stops at the first feasible budget b. Full SA3 is infeasible wherever the mixed relaxation is, so **full SA3 ≥ b**. If the mixed relaxation is infeasible at all of 31–34, full SA3 is exactly 35.
+It stops at the first feasible budget: feasible at 33 gives 33; infeasible at 33 but feasible at 34 gives 34; infeasible at both gives 35.
 
-**2. Full Sherali–Adams level 3 from the mixed value up.** If the mixed value is b < 35, run full SA3 at b, b + 1, …, 34 (about an hour each; stops at the first feasible budget):
-```
-caffeinate -i nice -n 19 python3 ocr_core12_cert.py --level=3 --B=b --B=... --B=34 >> ../outputs/ocr_core12_sa3.txt 2>&1
-```
-The first feasible budget is full SA3's value. Skip this item if item 1 already gave 35.
-
-**3. G\*(22) upper bound** (`threshold-beyond-mu.md` §10; details under *G\*(22) upper bound* below). One solve; a FOUND line pins G\*(22) = 22 exactly:
+**2. G\*(22) upper bound** (`threshold-beyond-mu.md` §10; details under *G\*(22) upper bound* below). One solve; a FOUND line pins G\*(22) = 22 exactly:
 ```
 CIRC="11:1,2:1;11:1,3:1" SOLVER_SECONDS=1e9 caffeinate -i nice -n 19 python3 global_chi_forced.py circ 22 12
 ```
 Recheck any FOUND with `verify_global_chi.py`.
 
-**4. Graphs at n = 6, mismatched endpoints** (optional; an open cell of `small-numbers.md`). A monolithic search, so no ledger. Give it a bounded first try:
+**3. Graphs at n = 6, mismatched endpoints** (optional; an open cell of `small-numbers.md`). A monolithic search, so no ledger. Give it a bounded first try:
 ```
 SOLVER_SECONDS=3600 caffeinate -i nice -n 19 python3 nonevasive_search.py 6 --parity
 ```
 Expect UNKNOWN: it is the same kind of search that parked PSL(3,2) and the digraphs. The chiral variant adds `--chiral`.
 
-**5. The nm min–max rungs at n = 11, 13, 14** (optional; confirmation only, with expected values 22, 26 and 14):
+**4. The nm min–max rungs at n = 11, 13, 14** (optional; confirmation only, with expected values 22, 26 and 14):
 ```
 caffeinate -i nice -n 19 python3 nm_crbal.py 11 21 22
 caffeinate -i nice -n 19 python3 nm_crbal.py 13 25 26
