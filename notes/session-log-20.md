@@ -1486,3 +1486,10 @@ Each section is appended at the end of its note, so nothing is renumbered.
   - the plain-rung formula;
   - a theory-only sketch of higher arity (for the k-state star, the dead primes are those dividing k − 1);
   - open questions.
+
+## 169. Pointers from `directed-graph-properties.md` to the ternary results
+- Status table: a new §5c row.
+- §5a: "at least as hard" glossed as logical strength, which also makes the conjecture more likely to be false, with no consequence for ARK. §5a0 says "stronger" rather than "harder".
+- §5b: a paragraph saying the strict condition removes the one known counterexample but does not show it was the only obstruction.
+- New §5c: a summary of §168, pointing to `evasiveness-variants-dictionary.md` §3.
+- Open questions 1a to 1c annotated; 1c is done.
